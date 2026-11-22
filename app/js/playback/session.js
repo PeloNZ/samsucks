@@ -1,6 +1,6 @@
 // Playback session: chooses direct play or HLS, opens the backend, seeks, maps
 // tracks, reports the timeline and finds the next episode. No DOM, router or screen.
-import { decideMode, streamsOf } from './policy.js';
+import { decideMode, streamsOf, isSidecarText } from './policy.js';
 
 /**
  * @typedef {object} PlaybackState
@@ -81,10 +81,24 @@ export function createPlayback(deps, listener) {
   });
 
   async function open(atMs) {
-    const url = server.url(part.key);
-    player.open(url, {});
+    let url;
+    if (state.mode === 'direct') {
+      base = 0;
+      url = server.url(part.key);
+    } else {
+      base = atMs;
+      // Burn in only what the app cannot draw itself (image subs, embedded text).
+      const burn = state.subStream && !isSidecarText(state.subStream);
+      url = await server.startTranscode(state.item, {
+        session: deps.id,
+        offsetMs: atMs,
+        audioStreamID: state.audioStream && state.audioStream.id,
+        subtitleStreamID: burn ? state.subStream.id : undefined,
+      });
+    }
+    player.open(url, { uhd: media.videoResolution === '4k' && !!deps.supports4K && deps.supports4K() });
     await player.prepare();
-    if (atMs > 0) await player.seek(atMs);
+    if (state.mode === 'direct' && atMs > 0) await player.seek(atMs);
     player.play();
     state.paused = false;
     state.started = true;
