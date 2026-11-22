@@ -14,7 +14,8 @@ const LOCK =
  */
 export function UsersScreen({ connection, onDone }) {
   const el = h('div', 'screen users');
-  const ambience = useAmbience();
+  const FLAT = '0b0d12'; // the approved screens have a flat background
+  const ambience = useAmbience({ topLeft: FLAT, topRight: FLAT, bottomLeft: FLAT, bottomRight: FLAT });
   h('h1', 'users-title', el).textContent = 'Who is watching?';
   const row = h('div', 'users-row', el);
   const status = h('div', 'users-status', el);
@@ -60,10 +61,10 @@ export function UsersScreen({ connection, onDone }) {
     users = list;
     tiles = users.map((u, i) => {
       const tile = h('div', 'user', row);
+      h('div', 'user-ring', tile); // before the avatar, so the lock badge draws over the ring
       const avatar = h('div', 'user-avatar user-c' + (i % 4), tile);
       h('span', 'user-letter', avatar).textContent = (u.title || '?').charAt(0).toUpperCase();
       if (u.protected) h('span', 'user-lock', avatar).innerHTML = LOCK;
-      h('div', 'user-ring', tile);
       h('div', 'user-name', tile).textContent = u.title;
       if (u.restricted) h('div', 'user-tag', tile).textContent = 'Restricted';
       return tile;
