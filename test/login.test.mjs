@@ -33,7 +33,6 @@ class FakeEl {
   }
 }
 const storage = new Map();
-globalThis.window = {};
 globalThis.localStorage = {
   getItem: k => (storage.has(k) ? storage.get(k) : null),
   setItem: (k, v) => storage.set(k, String(v)),
@@ -71,7 +70,9 @@ globalThis.fetch = async (url, opts = {}) => {
   return { ok: false, status: 503, text: async () => '' };
 };
 
+const { initClient } = await import('../app/js/plex/client.js');
 const { LoginScreen } = await import('../app/js/screens/login.js');
+initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const count = prefix => calls.filter(c => c.startsWith(prefix)).length;
