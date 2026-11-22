@@ -27,7 +27,7 @@ A Plex metadata record that the app shows: movie, show, season, episode, and lat
 _Avoid_: media, entry
 
 **Tile kind**:
-One of the fixed tile sizes and layouts: `poster`, `wide`, `grid`, `episode`.
+A named tile size (width, height, optional grid columns) in the registry. The core kinds are fixed: `poster`, `wide`, `grid`, `episode`. A feature may add kinds; it cannot redeclare a core kind, and two features cannot declare the same kind.
 _Avoid_: tile type, tile size
 
 **Feature module**:

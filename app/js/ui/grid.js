@@ -4,7 +4,8 @@
 // focus ring moves horizontally on its own layer.
 import { h, setTransform } from '../util/dom.js';
 import { createPool, gridMove } from './pool.js';
-import { createTile, fillTile, KINDS } from './tile.js';
+import { createTile, fillTile } from './tile.js';
+import { registry } from '../features/index.js';
 
 /**
  * @typedef {object} GridOptions
@@ -39,7 +40,7 @@ export class Grid {
     onWarm,
   }) {
     this.cols = cols;
-    this.size = KINDS[kind];
+    this.size = registry.kinds[kind];
     this.stepX = this.size.w + gapX;
     this.stepY = this.size.h + captionH + gapY;
     this.getItem = getItem;

@@ -3,7 +3,8 @@
 // transform and the ring never repaints.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from './pool.js';
-import { createTile, fillTile, KINDS } from './tile.js';
+import { createTile, fillTile } from './tile.js';
+import { registry } from '../features/index.js';
 
 const GAP = 28;
 const LEFT = 96;
@@ -24,7 +25,7 @@ export class Row {
   /** @param {RowOptions} options */
   constructor({ title, kind = 'poster', items = [], caption = false, hubId, onFocus, onSelect }) {
     this.kind = kind;
-    this.size = KINDS[kind];
+    this.size = registry.kinds[kind];
     this.step = this.size.w + GAP;
     this.items = items;
     this.index = 0;
