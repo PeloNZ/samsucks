@@ -15,7 +15,7 @@ import { realTimers } from './util/timers.js';
  *   | {kind: 'pick', servers: any[], choose: (resource: any, onStatus: OnStatus) => Flow}
  *   | {kind: 'connecting', name: string}
  *   | {kind: 'no-servers'}
- *   | {kind: 'failed', message: string}
+ *   | {kind: 'failed', message: string, route?: 'login' | 'users'}
  *   | {kind: 'done'}} Status
  */
 /** @typedef {(status: Status) => void} OnStatus */
@@ -94,19 +94,20 @@ export function createConnection({ auth, store, timers }) {
       await work();
     } catch (e) {
       error('connection failed', e);
-      flow.emit({ kind: 'failed', message: e.message });
+      flow.emit({ kind: 'failed', message: e.message, route: e.route });
     }
   }
 
   // `ctx.persist` saves the server record; `ctx.activate` writes the rest of the session. Both run
   // only after the connect succeeds and only while the flow is alive.
-  /** @typedef {{ persist: boolean, activate?: () => void }} Ctx */
+  /** @typedef {{ persist: boolean, token: 'account' | 'user', activate?: () => void }} Ctx */
   // Saves the server record only when no Home user is active: a user's server token stays in memory.
   const persistNow = () => session.userId === null;
   const PERSIST = {
     get persist() {
       return persistNow();
     },
+    token: /** @type {const} */ ('account'),
   };
 
   function saveServer(resource, uri, persist) {
@@ -129,7 +130,9 @@ export function createConnection({ auth, store, timers }) {
   /** @param {Ctx} ctx */
   async function findServers(flow, token, ctx) {
     flow.emit({ kind: 'finding-servers' });
-    const servers = await auth.getServers(token);
+    const servers = await auth.getServers(token).catch(e => {
+      throw routed(ctx.token, e);
+    });
     if (!flow.alive()) return;
     const remembered = servers.find(s => s.clientIdentifier === store.get('serverId'));
     if (!servers.length) flow.emit({ kind: 'no-servers' });
@@ -188,7 +191,9 @@ export function createConnection({ auth, store, timers }) {
 
     // The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
     async reconnect() {
-      const servers = await auth.getServers(session.token);
+      const servers = await auth.getServers(session.token).catch(e => {
+        throw routed(session.userId === null ? 'account' : 'user', e);
+      });
       const current = session.server && servers.find(s => s.clientIdentifier === session.server.id);
       const resource = current || servers[0];
       if (!resource) throw new Error('No Plex servers on this account');
@@ -205,6 +210,7 @@ export function createConnection({ auth, store, timers }) {
       guard(flow, () =>
         findServers(flow, token, {
           persist: true,
+          token: 'account',
           activate() {
             session.token = token;
             session.user = store.get('user', null);
@@ -233,6 +239,7 @@ export function createConnection({ auth, store, timers }) {
         if (!flow.alive()) return;
         await findServers(flow, token, {
           persist: false,
+          token: 'user',
           activate() {
             session.token = token;
             session.user = { title: user.title, thumb: user.thumb };
