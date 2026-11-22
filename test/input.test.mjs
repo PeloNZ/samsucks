@@ -68,6 +68,10 @@ test('desktop key 4 sends blue', () => {
   assert.deepEqual(press(52).actions, ['blue']);
 });
 
+test('desktop key I sends info', () => {
+  assert.deepEqual(press(73).actions, ['info']);
+});
+
 test('injected direction keys pressed in quick succession count as a held key', () => {
   inject('down');
   inject('down');
