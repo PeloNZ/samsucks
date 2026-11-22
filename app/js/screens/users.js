@@ -1,6 +1,7 @@
 // "Who is watching?": the Home users in one row. Enter on a user switches to it.
-import { h, toggleClass } from '../util/dom.js';
+import { h, setText, toggleClass } from '../util/dom.js';
 import { useAmbience } from '../ui/backdrop.js';
+import { statusText } from '../ui/server-picker.js';
 
 const LOCK =
   '<svg viewBox="0 0 24 24" fill="none" stroke="#fff7e6" stroke-width="2" stroke-linecap="round">' +
@@ -15,15 +16,30 @@ export function UsersScreen({ connection, onDone }) {
   const ambience = useAmbience();
   h('h1', 'users-title', el).textContent = 'Who is watching?';
   const row = h('div', 'users-row', el);
+  const status = h('div', 'users-status', el);
   /** @type {HTMLElement[]} */
   let tiles = [];
+  let users = [];
   let index = 0;
+  /** @type {{ cancel(): void } | null} */
+  let flow = null;
+
+  function onStatus(s) {
+    setText(status, statusText(s));
+    if (s.kind === 'done') onDone();
+  }
+
+  function startSwitch(user) {
+    if (flow) flow.cancel();
+    flow = connection.switchUser(user, undefined, onStatus);
+  }
 
   function render() {
     tiles.forEach((t, i) => toggleClass(t, 'focus', i === index));
   }
 
-  function show(users) {
+  function show(list) {
+    users = list;
     tiles = users.map((u, i) => {
       const tile = h('div', 'user', row);
       const avatar = h('div', 'user-avatar user-c' + (i % 4), tile);
@@ -47,6 +63,11 @@ export function UsersScreen({ connection, onDone }) {
       if (action === 'left' || action === 'right') {
         index = Math.max(0, Math.min(tiles.length - 1, index + (action === 'right' ? 1 : -1)));
         render();
+        return true;
+      }
+      if (action === 'enter') {
+        // A protected user needs the PIN pad (a later ticket); until then Enter does nothing there.
+        if (users[index] && !users[index].protected) startSwitch(users[index]);
         return true;
       }
       return false;
