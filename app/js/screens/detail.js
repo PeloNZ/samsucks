@@ -155,7 +155,7 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
     // Land on the first unwatched episode.
     const next = kids.findIndex(k => !k.viewCount || k.viewOffset);
     episodes.row.focusIndex(next >= 0 ? next : 0);
-    renderFocus();
+    renderButtons();
   }
 
   async function load() {
