@@ -29,6 +29,11 @@ class FakeEl {
     c.parentNode = this;
     return c;
   }
+  removeChild(c) {
+    this.children = this.children.filter(x => x !== c);
+    c.parentNode = null;
+    return c;
+  }
   insertBefore(c) {
     return this.appendChild(c);
   }
@@ -97,7 +102,9 @@ function fakeConnection({ users = USERS, listError = null } = {}) {
 async function open(options) {
   const connection = fakeConnection(options);
   const done = [];
-  const screen = UsersScreen({ connection, onDone: () => done.push(true) });
+  const signOuts = [];
+  const screen = UsersScreen({ connection, onDone: () => done.push(true), onSignOut: () => signOuts.push(true) });
+  connection.signOuts = signOuts;
   await flush();
   return { connection, done, screen };
 }
@@ -430,4 +437,39 @@ test('a failed no-Home connect shows the message, and Enter connects again', asy
   assert.equal(screen.el.find('users-status').textContent, 'Could not reach Home Press OK to retry.');
   screen.onKey('enter');
   assert.equal(connection.accountCalls, 2);
+});
+
+// 401 routing: connection.js tags a failure with `route` (login or users).
+const routed = (status, route) => Object.assign(new Error('HTTP ' + status), { status, route });
+
+test('a 401 from plex.tv for the account token on the list signs out: onSignOut runs, no retry text', async () => {
+  const { screen, connection } = await open({ listError: routed(401, 'login') });
+  assert.equal(connection.signOuts.length, 1);
+  assert.equal(screen.el.find('users-status').textContent, '');
+});
+
+test('a switch that fails with route login signs out', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('right');
+  screen.onKey('enter');
+  connection.switches[0].onStatus({ kind: 'failed', message: 'HTTP 401', route: 'login' });
+  assert.equal(connection.signOuts.length, 1);
+});
+
+test('a no-Home connect that fails with route login signs out', async () => {
+  const { connection } = await open({ users: null });
+  connection.accountStatus({ kind: 'failed', message: 'HTTP 401', route: 'login' });
+  assert.equal(connection.signOuts.length, 1);
+});
+
+test('a switch that fails with route users loads the user list again and replaces the tiles', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('right');
+  screen.onKey('enter');
+  connection.users = USERS.slice(0, 2);
+  connection.switches[0].onStatus({ kind: 'failed', message: 'HTTP 403', route: 'users' });
+  await flush();
+  assert.equal(connection.listCalls, 2);
+  assert.equal(screen.el.all('user').length, 2);
+  assert.equal(connection.signOuts.length, 0);
 });

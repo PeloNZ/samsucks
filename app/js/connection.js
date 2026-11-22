@@ -17,7 +17,7 @@ import { realTimers } from './util/timers.js';
  *   | {kind: 'pick', servers: any[], choose: (resource: any, onStatus: OnStatus) => Flow}
  *   | {kind: 'connecting', name: string}
  *   | {kind: 'no-servers'}
- *   | {kind: 'failed', message: string}
+ *   | {kind: 'failed', message: string, route?: 'login' | 'users'}
  *   | {kind: 'done'}} Status
  */
 /** @typedef {(status: Status) => void} OnStatus */
@@ -28,6 +28,18 @@ import { realTimers } from './util/timers.js';
  * @property {{ get(key: string, fallback?: any): any, set(key: string, value: any): void }} store
  * @property {import('./util/timers.js').Timers} timers
  */
+
+// Where a failed plex.tv call sends the viewer, by the token the call carried. The call's host is
+// plex.tv: a Plex Media Server 401 is not routed here (launch.js calls `reconnect` for it).
+// 'account': a 401 means the account token is revoked: sign out. A no-Home account has one token, which
+// counts as the account token. 'user': a 401 or 403 means the user token is rejected or the user left
+// the Plex Home: pick a user again. A 429 is a rate limit and gets no route.
+/** @param {'account' | 'user'} kind */
+function routed(kind, e) {
+  if (kind === 'account' && e.status === 401) e.route = 'login';
+  else if (kind === 'user' && (e.status === 401 || e.status === 403)) e.route = 'users';
+  return e;
+}
 
 const POLL_MS = 2000;
 const RETRY_MS = 4000;
@@ -84,19 +96,20 @@ export function createConnection({ auth, store, timers }) {
       await work();
     } catch (e) {
       error('connection failed', e);
-      flow.emit({ kind: 'failed', message: e.message });
+      flow.emit({ kind: 'failed', message: e.message, route: e.route });
     }
   }
 
   // `ctx.persist` saves the server record; `ctx.activate` writes the rest of the session. Both run
   // only after the connect succeeds and only while the flow is alive.
-  /** @typedef {{ persist: boolean, activate?: () => void }} Ctx */
+  /** @typedef {{ persist: boolean, token: 'account' | 'user', activate?: () => void }} Ctx */
   // Saves the server record only when no Home user is active: a user's server token stays in memory.
   const persistNow = () => session.userId === null;
   const PERSIST = {
     get persist() {
       return persistNow();
     },
+    token: /** @type {const} */ ('account'),
   };
 
   function saveServer(resource, uri, persist) {
@@ -111,6 +124,7 @@ export function createConnection({ auth, store, timers }) {
     const uri = await auth.connect(resource);
     if (!flow.alive()) return;
     saveServer(resource, uri, ctx.persist);
+    store.set('serverId', resource.clientIdentifier);
     if (ctx.activate) ctx.activate();
     flow.emit({ kind: 'done' });
   }
@@ -118,9 +132,13 @@ export function createConnection({ auth, store, timers }) {
   /** @param {Ctx} ctx */
   async function findServers(flow, token, ctx) {
     flow.emit({ kind: 'finding-servers' });
-    const servers = await auth.getServers(token);
+    const servers = await auth.getServers(token).catch(e => {
+      throw routed(ctx.token, e);
+    });
     if (!flow.alive()) return;
+    const remembered = servers.find(s => s.clientIdentifier === store.get('serverId'));
     if (!servers.length) flow.emit({ kind: 'no-servers' });
+    else if (remembered) await connectResource(flow, remembered, ctx);
     else if (servers.length === 1) await connectResource(flow, servers[0], ctx);
     else {
       // choose() connects with the same context (user, persistence) as the flow that found the servers.
@@ -139,16 +157,27 @@ export function createConnection({ auth, store, timers }) {
      * @returns {Promise<{id: number, title: string, thumb: string, restricted: boolean, protected: boolean}[] | null>}
      */
     async listUsers() {
-      const users = await auth.homeUsers(session.accountToken);
-      return users.length ? users : null;
+      const users = await auth.homeUsers(session.accountToken).catch(e => {
+        throw routed('account', e);
+      });
+      if (!users.length) {
+        store.set('noHome', true);
+        return null;
+      }
+      // A Home account stores no user or server record: the user's token and server stay in memory.
+      store.set('noHome', undefined);
+      store.set('user', undefined);
+      store.set('server', undefined);
+      return users;
     },
 
     // Loads the account token only. The user screen picks the active user at every launch.
-    // The dev LAN shortcut (token 'lan-dev') has no Home: it keeps its saved user and server.
+    // The dev LAN shortcut (token 'lan-dev') and a no-Home account (flag `noHome`) keep their saved
+    // user and server: the account token is the user token.
     restore() {
       const token = store.get('token', null);
       session.accountToken = token;
-      if (token === 'lan-dev') {
+      if (token === 'lan-dev' || (token && store.get('noHome', false))) {
         session.token = token;
         session.user = store.get('user', null);
         useServer(store.get('server'));
@@ -164,7 +193,9 @@ export function createConnection({ auth, store, timers }) {
 
     // The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
     async reconnect() {
-      const servers = await auth.getServers(session.token);
+      const servers = await auth.getServers(session.token).catch(e => {
+        throw routed(session.userId === null ? 'account' : 'user', e);
+      });
       const current = session.server && servers.find(s => s.clientIdentifier === session.server.id);
       const resource = current || servers[0];
       if (!resource) throw new Error('No Plex servers on this account');
@@ -181,8 +212,10 @@ export function createConnection({ auth, store, timers }) {
       guard(flow, () =>
         findServers(flow, token, {
           persist: true,
+          token: 'account',
           activate() {
             session.token = token;
+            session.user = store.get('user', null);
           },
         }),
       );
@@ -217,6 +250,7 @@ export function createConnection({ auth, store, timers }) {
         if (!flow.alive()) return;
         await findServers(flow, token, {
           persist: false,
+          token: 'user',
           activate() {
             session.token = token;
             session.user = { title: user.title, thumb: user.thumb };

@@ -18,3 +18,17 @@ export function set(key, value) {
     /* quota */
   }
 }
+
+// Removes every key that starts with `prefix`.
+export function removeAll(prefix) {
+  try {
+    const hit = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf(PREFIX + prefix) === 0) hit.push(k);
+    }
+    hit.forEach(k => localStorage.removeItem(k));
+  } catch (e) {
+    /* storage unavailable */
+  }
+}

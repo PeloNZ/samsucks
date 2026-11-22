@@ -1,6 +1,6 @@
 # 06: Per-user Home cache
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 02
 Parent: `project/users-ratings/spec.md`
 
@@ -10,6 +10,6 @@ The Home cache has one entry today, keyed by server id. Key it by Home user id a
 
 ## Acceptance criteria
 
-- [ ] First write failing tests: a switch changes the cache key; the new user does not read the old user's cache; the same user reads their own cache after a second launch; sign-out clears the account token and every cache.
-- [ ] A cache written by the previous version is ignored, not shown to any user.
-- [ ] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] First write failing tests: a switch changes the cache key; the new user does not read the old user's cache; the same user reads their own cache after a second launch; sign-out clears the account token and every cache.
+- [x] A cache written by the previous version is ignored, not shown to any user.
+- [x] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.

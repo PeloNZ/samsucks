@@ -3,12 +3,13 @@ import * as router from './router.js';
 import { deviceInfo, isTizen, registerKeys } from './platform/tizen.js';
 import { session, signOut } from './session.js';
 import { connection } from './connection.js';
+import { createLaunch } from './launch.js';
 import { HomeScreen } from './screens/home.js';
 import { LoginScreen } from './screens/login.js';
 import { initHud } from './ui/hud.js';
 import { initInput } from './input.js';
 import { initClient } from './plex/client.js';
-import { initLog, log, warn } from './util/log.js';
+import { initLog, log } from './util/log.js';
 import * as nav from './nav.js';
 import * as store from './util/store.js';
 
@@ -16,36 +17,18 @@ function goHome() {
   router.reset(HomeScreen());
 }
 
-function goUsers() {
-  nav.showUsers(goHome);
-}
-
 function goLogin() {
-  router.reset(LoginScreen({ onDone: goHome }));
+  router.reset(LoginScreen({ onDone: () => launch.afterSignIn() }));
 }
 
-async function verify() {
-  // Home already painted from cache; make sure the saved connection still works.
-  try {
-    await session.server.get('/identity');
-  } catch (e) {
-    if (e.status === 401) {
-      signOut();
-      goLogin();
-      return;
-    }
-    warn('saved server unreachable, re-resolving', e.message);
-    try {
-      await connection.reconnect();
-      goHome();
-    } catch (err) {
-      if (err.status === 401) {
-        signOut();
-        goLogin();
-      }
-    }
-  }
+function goUsers() {
+  nav.showUsers(goHome, () => {
+    signOut();
+    goLogin();
+  });
 }
+
+const launch = createLaunch({ session, connection, signOut, go: { home: goHome, users: goUsers, login: goLogin } });
 
 // The UI is laid out for the TV's fixed 1920×1080 viewport. In a desktop
 // browser, zoom it to fit the window and center it. zoom (not a transform)
@@ -73,15 +56,7 @@ function start() {
     location.reload();
     return;
   }
-  if (session.token && session.server) {
-    // Only the dev LAN shortcut restores a user and a server: it has no Home.
-    goHome();
-    verify();
-  } else if (session.accountToken) {
-    goUsers();
-  } else {
-    goLogin();
-  }
+  launch.start();
 }
 
 // Order matters: logging first, the client ID before any request, the session

@@ -10,10 +10,10 @@ const LOCK =
   '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
 /**
- * @param {{ connection: ReturnType<typeof import('../connection.js').createConnection>, onDone: () => void }} options
- *   onDone runs when the switch reaches 'done'.
+ * @param {{ connection: ReturnType<typeof import('../connection.js').createConnection>, onDone: () => void, onSignOut: () => void }} options
+ *   onDone runs when the switch reaches 'done'. onSignOut runs when plex.tv rejects the account token.
  */
-export function UsersScreen({ connection, onDone }) {
+export function UsersScreen({ connection, onDone, onSignOut }) {
   const el = h('div', 'screen users');
   const FLAT = '0b0d12'; // the approved screens have a flat background
   const ambience = useAmbience({ topLeft: FLAT, topRight: FLAT, bottomLeft: FLAT, bottomRight: FLAT });
@@ -47,6 +47,13 @@ export function UsersScreen({ connection, onDone }) {
 
   function onStatus(s) {
     if (dead) return;
+    if (s.kind === 'failed' && s.route === 'login') return onSignOut();
+    // The user token was rejected or the user left the Plex Home: load the list again.
+    if (s.kind === 'failed' && s.route === 'users') {
+      pad.close();
+      padOpen = false;
+      return load();
+    }
     if (!padOpen) setText(status, statusText(s));
     else if (s.kind === 'wrong-pin') pad.reset('Wrong PIN. Try again.', true);
     else if (s.kind === 'failed') pad.reset(s.message, false);
@@ -66,6 +73,8 @@ export function UsersScreen({ connection, onDone }) {
   }
 
   function show(list) {
+    tiles.forEach(t => row.removeChild(t));
+    index = 0;
     users = list;
     tiles = users.map((u, i) => {
       const tile = h('div', 'user', row);
@@ -102,6 +111,7 @@ export function UsersScreen({ connection, onDone }) {
       },
       e => {
         if (dead) return;
+        if (e.route === 'login') return onSignOut();
         retry = load;
         setText(status, statusText(e.status === 429 ? { kind: 'failed', message: 'plex.tv is busy.' } : { kind: 'plex-unreachable' }));
       },
