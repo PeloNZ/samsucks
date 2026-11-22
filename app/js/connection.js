@@ -46,7 +46,7 @@ export function createConnection({ auth, store, timers }) {
       /** @param {Status} status */
       emit(status) {
         if (!alive) return;
-        if (status.kind === 'failed' || status.kind === 'done') alive = false;
+        if (status.kind === 'failed' || status.kind === 'done' || status.kind === 'wrong-pin') alive = false;
         onStatus(status);
       },
       alive: () => alive,
@@ -206,9 +206,14 @@ export function createConnection({ auth, store, timers }) {
         }
         flow.emit({ kind: 'switching', name: user.title });
         const token = await auth.switchUser(user.id, pin, accountToken).catch(e => {
+          if (e.status === 401) return null; // plex.tv: "Invalid PIN"
           // A rate limit is "retry later", not a wrong PIN and not a sign-out.
           throw e.status === 429 ? new Error('plex.tv is busy. Wait a moment.') : e;
         });
+        if (token === null) {
+          flow.emit({ kind: 'wrong-pin' });
+          return;
+        }
         if (!flow.alive()) return;
         await findServers(flow, token, {
           persist: false,
