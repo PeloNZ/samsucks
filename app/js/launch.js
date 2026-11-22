@@ -24,8 +24,9 @@ export function createLaunch({ session, connection, signOut, go }) {
   }
 
   // A Home that appeared since the flag was set: pick a user. An error with no route (a 429 included) keeps Home.
+  // Only a no-Home account runs it: a Home user is already picked, and the dev LAN shortcut has no account.
   async function checkHome() {
-    if (session.accountToken === 'lan-dev') return;
+    if (session.accountToken === 'lan-dev' || session.userId != null) return;
     try {
       if (await connection.listUsers()) go.users();
     } catch (e) {
