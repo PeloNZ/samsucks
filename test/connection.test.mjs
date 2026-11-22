@@ -520,3 +520,23 @@ test('several servers after a switch give a pick; its choose() then acts as the 
   assert.equal(session.server.id, 'b');
   assert.equal(t.store.get('server'), undefined);
 });
+
+test('a fresh sign-in keeps the Sign-in code token as the account token', async () => {
+  emptySession();
+  const t = setup();
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.equal(session.accountToken, 'plex-token');
+  assert.equal(session.token, 'plex-token');
+});
+
+test('signOut clears the account token and the active user', async () => {
+  const { signOut } = await import('../app/js/session.js');
+  Object.assign(session, { token: 'u', accountToken: 'acct', user: { title: 'Sam' }, userId: 12, restricted: true, protected: true });
+  signOut();
+  assert.equal(session.accountToken, null);
+  assert.equal(session.token, null);
+  assert.equal(session.userId, null);
+  assert.equal(session.restricted, false);
+  assert.equal(session.protected, false);
+});
