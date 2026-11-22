@@ -18,6 +18,7 @@ Label: `wayfinder:map`
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
 - [Plex users and rating limits: what the API needs](issues/01-plex-users-ratings-api.md): size M; the server enforces rating limits (one bypass report to test); needs a per-user token store, a picker, and a PIN pad.
+- [Music and photos: Plex API and Tizen playback limits](issues/02-music-photo-playback-tizen.md): photos M (can ship first), music L (no gapless; screen saver and background risks untested on the TV); both need the item-presentation and playback-session refactors first.
 
 ## Not yet specified
 
