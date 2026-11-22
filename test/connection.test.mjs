@@ -475,3 +475,20 @@ test('cancel() while the server connects writes nothing to session or store', as
   assert.equal(session.server, null);
   assert.equal(t.store.get('server'), undefined);
 });
+
+test('a plex.tv rate limit (429) on the switch gives a retry message and signs nobody out', async () => {
+  emptySession();
+  const t = setup({
+    async switchUser() {
+      throw Object.assign(new Error('HTTP 429 from /api/home/users/12/switch'), { status: 429 });
+    },
+  });
+  session.accountToken = 'acct';
+  session.token = 'user-token-before';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'failed']);
+  assert.match(t.statuses[1].message, /busy/i);
+  assert.equal(session.accountToken, 'acct');
+  assert.equal(session.token, 'user-token-before');
+});
