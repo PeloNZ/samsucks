@@ -222,6 +222,37 @@ test('the pad opens with focus on 1 each time', async () => {
   assert.deepEqual(focusedKey(screen), ['1']);
 });
 
+test('each digit fills a dot, shows no digit, and the fourth digit submits once with the PIN', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('enter');
+  let at = typeDigit(screen, 1);
+  at = typeDigit(screen, 2, at);
+  assert.equal(filledDots(screen), 2);
+  assert.ok(screen.el.all('pin-dot').every(d => d.textContent === ''));
+  at = typeDigit(screen, 3, at);
+  assert.equal(connection.switches.length, 0);
+  at = typeDigit(screen, 0, at);
+  assert.equal(connection.switches.length, 1);
+  assert.equal(connection.switches[0].user.title, 'Chris');
+  assert.equal(connection.switches[0].pin, '1230');
+  typeDigit(screen, 5, at); // while the switch runs, more digits do nothing
+  assert.equal(connection.switches.length, 1);
+});
+
+test('delete removes the last digit', async () => {
+  const { screen } = await open();
+  screen.onKey('enter');
+  let at = typeDigit(screen, 1);
+  at = typeDigit(screen, 2, at);
+  press(screen, 'down', 'down', 'down', 'right'); // from 2 to 0, then delete
+  press(screen, 'enter');
+  assert.equal(filledDots(screen), 1);
+  press(screen, 'enter');
+  assert.equal(filledDots(screen), 0);
+  press(screen, 'enter'); // delete on no digits does nothing
+  assert.equal(filledDots(screen), 0);
+});
+
 test('Back does nothing at launch: the screen takes the key so the router does not exit the app', async () => {
   const { screen } = await open();
   assert.equal(screen.onKey('back'), true);
