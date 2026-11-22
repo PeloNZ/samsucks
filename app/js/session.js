@@ -37,5 +37,6 @@ export function signOut() {
   store.set('token', undefined);
   store.set('user', undefined);
   store.set('server', undefined);
+  store.set('noHome', undefined);
   store.set('homeCache', undefined);
 }
