@@ -1,15 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-// plex/client.js and platform/tizen.js read these globals while they load.
-globalThis.window = {};
-const mem = new Map();
-globalThis.localStorage = {
-  getItem: k => (mem.has(k) ? mem.get(k) : null),
-  setItem: (k, v) => mem.set(k, String(v)),
-  removeItem: k => mem.delete(k),
-};
 const { Server } = await import('../app/js/plex/server.js');
+const { initClient } = await import('../app/js/plex/client.js');
+
+initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
 function fakeFetch(reply) {
   const calls = [];
