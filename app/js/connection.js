@@ -12,7 +12,7 @@ import { realTimers } from './util/timers.js';
  *   | {kind: 'plex-unreachable'}
  *   | {kind: 'switching', name: string}
  *   | {kind: 'finding-servers'}
- *   | {kind: 'pick', servers: any[]}
+ *   | {kind: 'pick', servers: any[], choose: (resource: any, onStatus: OnStatus) => Flow}
  *   | {kind: 'connecting', name: string}
  *   | {kind: 'no-servers'}
  *   | {kind: 'failed', message: string}
@@ -113,7 +113,15 @@ export function createConnection({ auth, store, timers }) {
     if (!flow.alive()) return;
     if (!servers.length) flow.emit({ kind: 'no-servers' });
     else if (servers.length === 1) await connectResource(flow, servers[0], ctx);
-    else flow.emit({ kind: 'pick', servers });
+    else {
+      // choose() connects with the same context (user, persistence) as the flow that found the servers.
+      const choose = (resource, onStatus) => {
+        const picked = newFlow(onStatus);
+        guard(picked, () => connectResource(picked, resource, ctx));
+        return picked.handle;
+      };
+      flow.emit({ kind: 'pick', servers, choose });
+    }
   }
 
   return {
