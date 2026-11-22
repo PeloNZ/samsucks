@@ -47,8 +47,18 @@ export function playItem(item, opts) {
   openRoute(entry && entry.play ? entry.play(item, opts) : null);
 }
 
+/**
+ * @param {{type: string}} section
+ * @param {import('./features/registry.js').Registry} [reg]
+ * @returns {import('./features/registry.js').Route | null}
+ */
+export function libraryRoute(section, reg = registry) {
+  const entry = reg.section(section);
+  return entry ? { screen: entry.screen, item: section } : null;
+}
+
 export function openLibrary(section) {
-  openRoute({ screen: 'library', item: section });
+  openRoute(libraryRoute(section));
 }
 
 export function openSearch() {

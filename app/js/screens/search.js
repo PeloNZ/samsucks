@@ -7,6 +7,7 @@ import { openItem, playItem } from '../nav.js';
 import { error } from '../util/log.js';
 import * as icons from '../ui/icons.js';
 import { useAmbience } from '../ui/backdrop.js';
+import { registry } from '../features/index.js';
 
 const IME_DONE = 65376;
 const IME_CANCEL = 65385;
@@ -57,7 +58,7 @@ export function SearchScreen() {
     rows = hubs.map(hub => {
       const row = new Row({
         title: hub.title,
-        kind: hub.type === 'episode' ? 'episode' : 'poster',
+        kind: (registry.type(hub.type) || {}).rowKind || 'poster',
         caption: true,
         items: hub.Metadata,
         onSelect: item => openItem(item),

@@ -5,7 +5,9 @@ const { screenFor, libraryRoute } = await import('../app/js/nav.js');
 const { createRegistry } = await import('../app/js/features/registry.js');
 
 test('a library route names the screen id of the section entry', () => {
-  const photos = createRegistry([{ id: 'photos', sections: { photo: { itemType: 13, noun: 'photos', kind: 'grid', screen: 'photo-library' } } }]);
+  const photos = createRegistry([
+    { id: 'photos', sections: { photo: { itemType: 13, noun: 'photos', kind: 'grid', screen: 'photo-library' } } },
+  ]);
   const section = { type: 'photo', key: '4' };
   const route = libraryRoute(section, photos);
   assert.equal(route.screen, 'photo-library');
