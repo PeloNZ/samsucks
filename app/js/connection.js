@@ -109,6 +109,7 @@ export function createConnection({ auth, store, timers }) {
     const uri = await auth.connect(resource);
     if (!flow.alive()) return;
     saveServer(resource, uri, ctx.persist);
+    store.set('serverId', resource.clientIdentifier);
     if (ctx.activate) ctx.activate();
     flow.emit({ kind: 'done' });
   }
