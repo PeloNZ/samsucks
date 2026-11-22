@@ -117,3 +117,51 @@ test('an approved PIN gives code, finding-servers, connecting, done', async () =
   assert.equal(t.store.get('token'), 'plex-token');
   assert.equal(t.store.get('server').id, 'a');
 });
+
+test('one server connects without a pick', async () => {
+  const t = setup();
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.equal(t.auth.calls.connect, 1);
+  assert.ok(!t.kinds().includes('pick'));
+});
+
+test('several servers give a pick, and connectTo then connects the chosen one', async () => {
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b', 'Den')];
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'pick']);
+  assert.deepEqual(
+    t.statuses[2].servers.map(s => s.clientIdentifier),
+    ['a', 'b'],
+  );
+  assert.equal(t.auth.calls.connect, 0);
+  const picked = [];
+  t.connection.connectTo('plex-token', t.statuses[2].servers[1], s => picked.push(s));
+  await t.clock.advance(0);
+  assert.deepEqual(
+    picked.map(s => s.kind),
+    ['connecting', 'done'],
+  );
+  assert.equal(picked[0].name, 'Den');
+  assert.equal(session.server.id, 'b');
+});
+
+test('no servers gives no-servers', async () => {
+  const t = setup();
+  t.auth.servers = [];
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'no-servers']);
+});
+
+test('chooseServer takes the token as a parameter', async () => {
+  const t = setup();
+  const seen = [];
+  t.auth.getServers = async token => (seen.push(token), [resource('a')]);
+  t.connection.chooseServer('other-token', t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(seen, ['other-token']);
+  assert.deepEqual(t.kinds(), ['finding-servers', 'connecting', 'done']);
+});
