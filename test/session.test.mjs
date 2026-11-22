@@ -249,6 +249,43 @@ test('the timeline stays silent when muteTimeline is true', async () => {
   assert.deepEqual(server.of('timeline'), []);
 });
 
+test('destroy in direct play sends stopped once and does not stop a transcode', async () => {
+  const { playback, player, server, clock } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  player.listener.onTime(4000);
+  playback.destroy();
+  playback.destroy();
+  const stopped = server.of('timeline').filter(c => c[1].state === 'stopped');
+  assert.equal(stopped.length, 1);
+  assert.equal(stopped[0][1].time, 4000);
+  assert.deepEqual(server.of('stopTranscode'), []);
+  assert.equal(player.of('destroy').length, 1);
+  const before = server.of('timeline').length;
+  clock.tick(30000);
+  assert.equal(server.of('timeline').length, before);
+});
+
+test('destroy in HLS stops the transcode for the session', async () => {
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 22, 'dts', { selected: true })]);
+  const { playback, server } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  playback.destroy();
+  assert.deepEqual(server.of('stopTranscode'), [['stopTranscode', 'sess-1']]);
+});
+
+test('destroy during the metadata fetch stops the start from opening the player', async () => {
+  let release;
+  const gate = new Promise(r => (release = r));
+  const item = makeItem();
+  const server = fakeServer(item, { metadata: async () => (await gate, item) });
+  const { playback, player } = setup({ server });
+  const started = playback.start({ ratingKey: '100' }, { offset: 0 });
+  playback.destroy();
+  release();
+  await started;
+  assert.deepEqual(player.of('open'), []);
+});
+
 test('a direct open that throws also falls back to HLS', async () => {
   const { playback, player, server, events } = setup();
   player.failNextPrepare = 'prepare failed';
