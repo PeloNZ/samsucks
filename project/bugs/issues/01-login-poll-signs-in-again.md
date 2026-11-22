@@ -1,6 +1,6 @@
 # Login poll signs in again after connect fails
 
-Status: needs-triage
+Status: resolved
 Source: `notes/architecture-deepening.html`, candidate 3
 
 ## Problem

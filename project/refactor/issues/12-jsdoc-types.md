@@ -1,6 +1,6 @@
 # 12: JSDoc types
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: `project/bugs/issues/01-login-poll-signs-in-again.md`, `project/bugs/issues/02-detail-stale-season-response.md`
 Parent: `project/refactor/spec.md` (slice 1)
 Design: `project/refactor/issues/07-jsdoc-types-setup.md`

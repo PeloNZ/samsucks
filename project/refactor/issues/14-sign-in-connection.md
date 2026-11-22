@@ -1,6 +1,6 @@
 # 14: Sign-in and connection
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 12, 13
 Parent: `project/refactor/spec.md` (slice 3)
 Design: `project/refactor/issues/04-sign-in-connection-interface.md`

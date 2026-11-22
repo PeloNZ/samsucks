@@ -1,6 +1,6 @@
 # 19: Playback session
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 16, 18
 Parent: `project/refactor/spec.md` (slice 7, second half)
 Design: `project/refactor/issues/08-playback-session-interface.md`

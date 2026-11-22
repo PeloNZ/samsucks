@@ -1,6 +1,6 @@
 # 17: Tile pool under Row and Grid
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 16
 Parent: `project/refactor/spec.md` (slice 6)
 Design: `project/refactor/issues/09-tile-pool-interface.md`

@@ -1,6 +1,6 @@
 # 20: Remove dead `Server.invalidate()`
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 12
 Parent: `project/refactor/spec.md` (slice 8)
 Design: `project/refactor/issues/05-screen-data-loading.md`

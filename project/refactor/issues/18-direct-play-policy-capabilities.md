@@ -1,6 +1,6 @@
 # 18: Direct-play policy and capabilities table
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 12
 Parent: `project/refactor/spec.md` (slice 7, first half)
 Design: `project/refactor/issues/08-playback-session-interface.md`, `project/refactor/issues/02-tizen4-direct-play-codecs.md`

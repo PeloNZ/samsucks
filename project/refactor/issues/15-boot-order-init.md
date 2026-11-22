@@ -1,6 +1,6 @@
 # 15: Boot order: `init()`
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 14
 Parent: `project/refactor/spec.md` (slice 4)
 Design: `project/refactor/issues/10-boot-order-init.md`
