@@ -40,6 +40,7 @@ const KEYMAP = {
   50: 'green',
   51: 'yellow',
   52: 'blue',
+  73: 'info',
 };
 
 export function actionFor(e) {
