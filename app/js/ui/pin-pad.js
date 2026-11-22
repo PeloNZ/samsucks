@@ -2,6 +2,7 @@
 import { h, setText, toggleClass } from '../util/dom.js';
 
 const COLS = 3;
+const PIN_LENGTH = 4;
 const DELETE = 'delete';
 // Row by row; null is the empty cell.
 const CELLS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', null, '0', DELETE];
@@ -31,9 +32,11 @@ export function PinPad({ onSubmit }) {
     return key;
   });
   let focus = 0;
-  void dots;
+  let digits = '';
+  let submitting = false;
 
   function render() {
+    dots.forEach((d, i) => toggleClass(d, 'filled', i < digits.length));
     keys.forEach((k, i) => k && toggleClass(k, 'focus', i === focus));
   }
 
@@ -46,6 +49,17 @@ export function PinPad({ onSubmit }) {
     render();
   }
 
+  function press() {
+    if (submitting) return;
+    if (CELLS[focus] === DELETE) digits = digits.slice(0, -1);
+    else digits += CELLS[focus];
+    render();
+    if (digits.length === PIN_LENGTH) {
+      submitting = true;
+      onSubmit(digits);
+    }
+  }
+
   return {
     el,
     /** @param {{ title: string }} user @param {number} colour */
@@ -54,6 +68,8 @@ export function PinPad({ onSubmit }) {
       setText(letter, (user.title || '?').charAt(0).toUpperCase());
       setText(name, user.title);
       focus = 0;
+      digits = '';
+      submitting = false;
       render();
       el.classList.add('open');
     },
@@ -62,7 +78,8 @@ export function PinPad({ onSubmit }) {
     },
     /** @param {string} action */
     onKey(action) {
-      if (action === 'left' || action === 'right' || action === 'up' || action === 'down') move(action);
+      if (action === 'enter') press();
+      else if (action === 'left' || action === 'right' || action === 'up' || action === 'down') move(action);
       return true;
     },
   };

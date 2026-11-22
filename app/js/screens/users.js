@@ -20,7 +20,7 @@ export function UsersScreen({ connection, onDone }) {
   h('h1', 'users-title', el).textContent = 'Who is watching?';
   const row = h('div', 'users-row', el);
   const status = h('div', 'users-status', el);
-  const pad = PinPad({ onSubmit() {} });
+  const pad = PinPad({ onSubmit: pin => startSwitch(users[index], pin) });
   el.appendChild(pad.el);
   let padOpen = false;
   /** @type {HTMLElement[]} */
@@ -52,9 +52,9 @@ export function UsersScreen({ connection, onDone }) {
     else if (s.kind === 'done') onDone();
   }
 
-  function startSwitch(user) {
+  function startSwitch(user, pin) {
     if (flow) flow.cancel();
-    flow = connection.switchUser(user, undefined, onStatus);
+    flow = connection.switchUser(user, pin, onStatus);
   }
 
   function render() {
