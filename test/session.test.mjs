@@ -297,6 +297,47 @@ test('the second Plex audio stream maps to the second player audio track', async
   assert.deepEqual(player.of('selectAudio'), [['selectAudio', 301]]);
 });
 
+function episodeServer() {
+  const ep = (key, n) => ({ ratingKey: key, type: 'episode', index: n });
+  const tree = {
+    s1: [ep('e1', 1), ep('e2', 2)],
+    s2: [ep('e3', 1), ep('e4', 2)],
+    show: [
+      { ratingKey: 'extras', type: 'collection' },
+      { ratingKey: 's1', type: 'season' },
+      { ratingKey: 's2', type: 'season' },
+    ],
+  };
+  const make = key =>
+    makeItem({ ratingKey: key, type: 'episode', parentRatingKey: key < 'e3' ? 's1' : 's2', grandparentRatingKey: 'show' });
+  const server = fakeServer(null, { children: async key => tree[key] || [] });
+  return { server, make };
+}
+
+test('next() gives the next episode in the season', async () => {
+  const { server, make } = episodeServer();
+  server.metadata = async () => make('e1');
+  const { playback } = setup({ server });
+  await playback.start({ ratingKey: 'e1' }, { offset: 0 });
+  assert.equal((await playback.next()).ratingKey, 'e2');
+});
+
+test('next() gives the first episode of the next season after the last one', async () => {
+  const { server, make } = episodeServer();
+  server.metadata = async () => make('e2');
+  const { playback } = setup({ server });
+  await playback.start({ ratingKey: 'e2' }, { offset: 0 });
+  assert.equal((await playback.next()).ratingKey, 'e3');
+});
+
+test('next() gives null after the last episode of the last season', async () => {
+  const { server, make } = episodeServer();
+  server.metadata = async () => make('e4');
+  const { playback } = setup({ server });
+  await playback.start({ ratingKey: 'e4' }, { offset: 0 });
+  assert.equal(await playback.next(), null);
+});
+
 test('a backend error after destroy is ignored', async () => {
   const { playback, player, server, events } = setup();
   await playback.start({ ratingKey: '100' }, { offset: 0 });
