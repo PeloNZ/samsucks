@@ -1,26 +1,42 @@
 // Shared request plumbing for plex.tv and Plex Media Server.
-import { deviceInfo } from '../platform/tizen.js';
-import * as store from '../util/store.js';
 import { uuid } from '../util/format.js';
 
 export const PRODUCT = 'SamSUCKS';
 
-let clientId = store.get('clientId');
-if (!clientId) {
-  clientId = uuid();
-  store.set('clientId', clientId);
-}
-export { clientId };
+/** @typedef {{ platform: string, model: string, name: string }} DeviceInfo */
+/** @typedef {{ get: (key: string, fallback?: any) => any, set: (key: string, value: any) => void }} Store */
 
-const device = deviceInfo();
+/** @type {string | null} */
+let id = null;
+/** @type {DeviceInfo | null} */
+let device = null;
+
+/**
+ * Reads the client ID from the store, or makes and saves one. Call once at boot, before any request.
+ * @param {{ store: Store, device: DeviceInfo }} deps
+ */
+export function initClient({ store, device: info }) {
+  id = store.get('clientId');
+  if (!id) {
+    id = uuid();
+    store.set('clientId', id);
+  }
+  device = info;
+}
+
+export function clientId() {
+  if (id === null) throw new Error('client not initialised');
+  return id;
+}
 
 // Identity params, also needed as query params on URLs we hand to AVPlay
 // (which can't send headers).
 export function identity() {
+  if (device === null) throw new Error('client not initialised');
   return {
     'X-Plex-Product': PRODUCT,
     'X-Plex-Version': __VERSION__,
-    'X-Plex-Client-Identifier': clientId,
+    'X-Plex-Client-Identifier': clientId(),
     'X-Plex-Platform': device.platform,
     'X-Plex-Platform-Version': '6.5',
     'X-Plex-Device': device.model,

@@ -19,7 +19,7 @@ export function authAppUrl(code) {
   return (
     'https://app.plex.tv/auth#?' +
     query({
-      clientID: clientId,
+      clientID: clientId(),
       code,
       'context[device][product]': PRODUCT,
     })
