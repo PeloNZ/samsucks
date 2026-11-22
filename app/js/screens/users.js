@@ -39,5 +39,17 @@ export function UsersScreen({ connection, onDone }) {
 
   connection.listUsers().then(show);
 
-  return { el, name: 'users', ambience };
+  return {
+    el,
+    name: 'users',
+    ambience,
+    onKey(action) {
+      if (action === 'left' || action === 'right') {
+        index = Math.max(0, Math.min(tiles.length - 1, index + (action === 'right' ? 1 : -1)));
+        render();
+        return true;
+      }
+      return false;
+    },
+  };
 }
