@@ -69,12 +69,12 @@ const buttonLabels = () => {
   return box.children.map(b => b.children[0].textContent);
 };
 
-function fakeShowServer(pending) {
+function fakeShowServer(pending, metadataQueue = []) {
   const seasons = ['s1', 's2', 's3'].map(k => ({ ratingKey: k, type: 'season', title: 'Season ' + k }));
   return {
     image: () => '',
     invalidate() {},
-    metadata: async key => ({ ratingKey: key, type: 'show', title: 'Show' }),
+    metadata: key => metadataQueue.shift() ?? Promise.resolve({ ratingKey: key, type: 'show', title: 'Show' }),
     children: key => {
       if (key === 'show') return Promise.resolve(seasons);
       const episode = { ratingKey: 'e-' + key, type: 'episode', title: 'Episode of ' + key };
@@ -119,5 +119,27 @@ test('the Play button appears when the first season request is superseded before
     buttonLabels().some(label => label.startsWith('Play')),
     buttonLabels().join('|'),
   );
+  screen.destroy();
+});
+
+test('the header keeps the newest item when overlapping reloads resolve out of order', async () => {
+  const slow = deferred();
+  const stale = { ratingKey: 'show', type: 'show', title: 'Stale' };
+  const fresh = { ratingKey: 'show', type: 'show', title: 'Fresh' };
+  const queue = [];
+  session.server = fakeShowServer({}, queue);
+  const screen = DetailScreen({ ratingKey: 'show', type: 'show' });
+  await flush();
+  screen.onShow(); // first show only marks the screen as shown
+
+  queue.push(slow.promise, Promise.resolve(fresh));
+  screen.onShow(); // reload that stays slow
+  screen.onShow(); // newer reload that answers first
+  await flush();
+  slow.resolve(stale);
+  await flush();
+
+  const title = created.filter(e => e.className === 'detail-title').pop();
+  assert.equal(title.textContent, 'Fresh');
   screen.destroy();
 });
