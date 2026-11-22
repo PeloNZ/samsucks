@@ -8,7 +8,18 @@ const GAP = 28;
 const LEFT = 96;
 const BEHIND = 2; // tiles kept to the left of focus (one is peeking on screen)
 
+/**
+ * @typedef {object} RowOptions
+ * @property {string} [title]
+ * @property {string} [kind]
+ * @property {any[]} [items]
+ * @property {boolean} [caption]
+ * @property {Function} [onFocus]
+ * @property {Function} [onSelect]
+ */
+
 export class Row {
+  /** @param {RowOptions} options */
   constructor({ title, kind = 'poster', items = [], caption = false, onFocus, onSelect }) {
     this.kind = kind;
     this.size = KINDS[kind];
@@ -18,6 +29,10 @@ export class Row {
     this.active = false;
     this.onFocus = onFocus;
     this.onSelect = onSelect;
+    /** @type {string | undefined} Set by Home to the hub's identifier. */
+    this.hubId = undefined;
+    /** @type {number | undefined} Set by Search to the row's vertical offset. */
+    this.y = undefined;
 
     this.el = h('section', 'row');
     this.titleEl = h('h2', 'row-title', this.el);

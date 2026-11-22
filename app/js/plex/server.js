@@ -12,6 +12,11 @@ export class Server {
     this.cache = new Map();
   }
 
+  /**
+   * @param {string} path
+   * @param {Record<string, any>} [params]
+   * @param {{ maxAge?: number }} [options]
+   */
   async get(path, params, { maxAge = 0 } = {}) {
     const key = withQuery(path, params);
     if (maxAge) {
@@ -64,6 +69,12 @@ export class Server {
     return (mc.Hub || []).filter(h => h.size > 0 && SUPPORTED_HUB_TYPES[h.type] && h.Metadata);
   }
 
+  /**
+   * @param {string|number} sectionId
+   * @param {number} start
+   * @param {number} size
+   * @param {{ sort?: string, type?: number|string }} [options]
+   */
   async items(sectionId, start, size, { sort = 'titleSort', type } = {}) {
     const mc = await this.get('/library/sections/' + sectionId + '/all', {
       sort,
@@ -114,8 +125,23 @@ export class Server {
     });
   }
 
-  // HLS URL for content the TV can't direct play. Video is passed through when
-  // possible; only the audio (e.g. DTS) or container gets converted.
+  /**
+   * @typedef {object} TranscodeOptions
+   * @property {string} [session]
+   * @property {number} [offsetMs]
+   * @property {number} [mediaIndex]
+   * @property {number} [maxBitrate]
+   * @property {string} [resolution]
+   * @property {string|number} [audioStreamID]
+   * @property {string|number} [subtitleStreamID]
+   */
+
+  /**
+   * HLS URL for content the TV can't direct play. Video is passed through when
+   * possible; only the audio (e.g. DTS) or container gets converted.
+   * @param {any} item
+   * @param {TranscodeOptions} [options]
+   */
   transcodeUrl(
     item,
     { session, offsetMs = 0, mediaIndex = 0, maxBitrate = 40000, resolution = '3840x2160', audioStreamID, subtitleStreamID } = {},

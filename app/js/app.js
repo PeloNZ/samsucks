@@ -47,7 +47,7 @@ function fitWindow() {
   const root = document.documentElement;
   const s = Math.min(innerWidth / 1920, innerHeight / 1080);
   root.style.position = 'relative'; // so the margins below move #app too
-  root.style.zoom = s;
+  root.style.zoom = String(s);
   root.style.marginLeft = Math.max(0, (innerWidth - 1920 * s) / 2 / s) + 'px';
   root.style.marginTop = Math.max(0, (innerHeight - 1080 * s) / 2 / s) + 'px';
 }

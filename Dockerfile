@@ -1,4 +1,4 @@
-# Ubuntu amd64 toolchain: Tizen CLI, sdb, Node (dev server, remote) and esbuild.
+# Ubuntu amd64 toolchain: Tizen CLI, sdb, Node (dev server, remote), esbuild and tsc.
 # Build and run it with scripts/dev.sh. The Tizen tools install into the home
 # volume on the first ./scripts/setup.sh.
 FROM --platform=linux/amd64 ubuntu:22.04
@@ -7,6 +7,7 @@ ARG NODE_VERSION=22.12.0
 ARG ESBUILD_VERSION=0.24.0
 ARG BIOME_VERSION=1.9.4
 ARG SHFMT_VERSION=3.10.0
+ARG TYPESCRIPT_VERSION=7.0.2
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -24,6 +25,9 @@ RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-l
       | tar -xJ -C /usr/local --strip-components=1 \
  && curl -fsSL "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-${ESBUILD_VERSION}.tgz" \
       | tar -xz -C /usr/local/bin --strip-components=2 package/bin/esbuild
+
+# tsc type-checks the JSDoc types in app/js (scripts/check.sh).
+RUN npm install -g "typescript@${TYPESCRIPT_VERSION}"
 
 # The Tizen installer refuses to run as root.
 RUN useradd -m -s /bin/bash dev
