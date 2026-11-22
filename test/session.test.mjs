@@ -413,6 +413,18 @@ test('a sidecar subtitle is fetched and drawn from the player time without a reo
   assert.equal(events.subtitle.slice(-1)[0], '');
 });
 
+test('destroy stops the sidecar subtitle timer', async () => {
+  const side = stream(3, 41, 'srt', { key: '/library/streams/41', selected: true });
+  const item = makeItem({}, [...AUDIO_PAIR.slice(0, 2), side]);
+  const { playback, player, clock, events } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  await new Promise(r => setImmediate(r));
+  playback.destroy();
+  player.clock = 1500;
+  clock.tick(240);
+  assert.equal(events.subtitle.includes('Hello'), false);
+});
+
 test('choose remaps a sidecar subtitle in HLS without a reopen', async () => {
   const side = stream(3, 41, 'srt', { key: '/library/streams/41' });
   const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'dts', { selected: true }), side]);
