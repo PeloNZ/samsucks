@@ -573,3 +573,23 @@ test('listUsers on an account with no Plex Home stores the noHome flag', async (
   assert.equal(await t.connection.listUsers(), null);
   assert.equal(t.store.get('noHome'), true);
 });
+
+test('restore with the noHome flag fills the token, user and server from the store', () => {
+  const t = setup(
+    {},
+    {
+      token: 'saved-token',
+      noHome: true,
+      user: { title: 'Sam' },
+      server: { uri: 'http://nas:32400', token: 'srv', name: 'NAS', id: 'nas' },
+    },
+  );
+  emptySession();
+  t.connection.restore();
+  assert.equal(session.accountToken, 'saved-token');
+  assert.equal(session.token, 'saved-token');
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.server.id, 'nas');
+  assert.equal(session.userId, null);
+  assert.deepEqual(t.auth.calls, { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 });
+});
