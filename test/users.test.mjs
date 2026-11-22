@@ -182,7 +182,7 @@ test('Enter on a protected user opens the PIN pad for that user and starts no sw
   assert.equal(padOpen(screen), true);
   assert.equal(connection.switches.length, 0);
   assert.equal(screen.el.find('pin').find('pin-name').textContent, 'Chris');
-  assert.equal(screen.el.find('pin').find('pin-letter').textContent, 'C');
+  assert.equal(screen.el.find('pin').find('user-letter').textContent, 'C');
 });
 
 test('Back does nothing at launch: the screen takes the key so the router does not exit the app', async () => {

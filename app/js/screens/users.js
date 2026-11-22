@@ -3,6 +3,7 @@ import { h, setText, toggleClass } from '../util/dom.js';
 import { useAmbience } from '../ui/backdrop.js';
 import * as router from '../router.js';
 import { ServerPicker, statusText } from '../ui/server-picker.js';
+import { PinPad } from '../ui/pin-pad.js';
 
 const LOCK =
   '<svg viewBox="0 0 24 24" fill="none" stroke="#fff7e6" stroke-width="2" stroke-linecap="round">' +
@@ -19,6 +20,8 @@ export function UsersScreen({ connection, onDone }) {
   h('h1', 'users-title', el).textContent = 'Who is watching?';
   const row = h('div', 'users-row', el);
   const status = h('div', 'users-status', el);
+  const pad = PinPad({ onSubmit() {} });
+  el.appendChild(pad.el);
   /** @type {HTMLElement[]} */
   let tiles = [];
   let users = [];
@@ -118,8 +121,10 @@ export function UsersScreen({ connection, onDone }) {
           retry();
           return true;
         }
-        // Protected users are not switchable here yet: they need the PIN pad.
-        if (users[index] && !users[index].protected) startSwitch(users[index]);
+        const user = users[index];
+        if (!user) return true;
+        if (user.protected) pad.open(user, index);
+        else startSwitch(user);
         return true;
       }
       return false;
