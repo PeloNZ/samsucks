@@ -36,6 +36,7 @@ const KEYMAP = {
   83: 'stop',
   70: 'ff',
   82: 'rw',
+  49: 'red',
 };
 
 export function actionFor(e) {
