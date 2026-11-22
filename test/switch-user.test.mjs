@@ -62,6 +62,13 @@ globalThis.document = {
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 
 globalThis.window = { close() {}, dispatchEvent() {} };
+// The first tests use the real connection module. No test may reach a network.
+globalThis.fetch = () => Promise.reject(new Error('no network in tests'));
+globalThis.XMLHttpRequest = class {
+  constructor() {
+    throw new Error('no network in tests');
+  }
+};
 
 const router = await import('../app/js/router.js');
 const input = await import('../app/js/input.js');
@@ -106,23 +113,35 @@ test('Back on the user list opened from Settings returns to Settings', async () 
   assert.equal(settings.el.classList.contains('hidden'), false);
 });
 
-test('done from Settings resets the stack to Home: the old screens are destroyed and Back never shows them', () => {
+test('done from Settings resets the stack to Home: Back from Home shows no earlier screen', async () => {
+  const { UsersScreen } = await import('../app/js/screens/users.js');
   const old = stub('old');
   const settings = stub('settings');
   const home = stub('home');
+  const switches = [];
+  const connection = {
+    listUsers: async () => [{ id: 12, title: 'Sam', thumb: '', restricted: false, protected: false }],
+    switchUser: (user, pin, onStatus) => {
+      switches.push(onStatus);
+      return { cancel() {} };
+    },
+    useAccount: () => ({ cancel() {} }),
+  };
   router.reset(old);
   router.push(settings);
-  nav.showUsers(
-    () => router.reset(home),
-    () => {},
-    { fromSettings: true },
-  );
-  const users = router.top();
-  router.reset(home); // what onDone does
+  const users = UsersScreen({ connection, onDone: () => router.reset(home), onSignOut() {}, canGoBack: true });
+  router.push(users);
+  await flush();
+  input.inject('enter');
+  switches[0]({ kind: 'done' });
   assert.equal(router.top(), home);
   assert.equal(old.destroyed && settings.destroyed, true);
   assert.equal(users.el.parentNode, null);
   assert.equal(home.el.classList.contains('hidden'), false);
+  // Back on the only screen exits the app (window.close here). It must not reveal an older screen.
+  input.inject('back');
+  assert.equal(router.top(), home);
+  assert.equal(old.el.classList.contains('hidden') && settings.el.classList.contains('hidden'), true);
 });
 
 test('a protected user asks for the PIN every time the user screen opens from Settings', async () => {
