@@ -90,9 +90,10 @@ export function createConnection({ auth, store, timers }) {
   // only after the connect succeeds and only while the flow is alive.
   /** @typedef {{ persist: boolean, activate?: () => void }} Ctx */
   // Saves the server record only when no Home user is active: a user's server token stays in memory.
+  const persistNow = () => session.userId === null;
   const PERSIST = {
     get persist() {
-      return session.userId === null;
+      return persistNow();
     },
   };
 
@@ -166,7 +167,7 @@ export function createConnection({ auth, store, timers }) {
       const resource = current || servers[0];
       if (!resource) throw new Error('No Plex servers on this account');
       const uri = await auth.connect(resource);
-      saveServer(resource, uri, session.userId === null);
+      saveServer(resource, uri, persistNow());
       log('reconnected', resource.name, uri);
       return session.server;
     },
