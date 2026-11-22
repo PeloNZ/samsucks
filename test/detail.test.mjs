@@ -11,7 +11,9 @@ function fakeElement(tag) {
     children: [],
     className: '',
     textContent: '',
-    innerHTML: '',
+    set innerHTML(v) {
+      this.children = [];
+    },
     classList: {
       contains: c => classes.has(c),
       toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)),
@@ -61,6 +63,12 @@ function deferred() {
 // The episode captions on screen: every non-empty row caption.
 const captions = () => created.filter(e => e.className === 'tile-cap' && e.textContent).map(e => e.textContent);
 
+// The button labels on screen, read from the newest buttons container.
+const buttonLabels = () => {
+  const box = created.filter(e => e.className === 'detail-buttons').pop();
+  return box.children.map(b => b.children[0].textContent);
+};
+
 function fakeShowServer(pending) {
   const seasons = ['s1', 's2', 's3'].map(k => ({ ratingKey: k, type: 'season', title: 'Season ' + k }));
   return {
@@ -91,5 +99,25 @@ test('the episode row shows the last season requested when responses arrive out 
   await flush();
 
   assert.deepEqual(captions(), ['Episode of s3']);
+  screen.destroy();
+});
+
+test('the Play button appears when the first season request is superseded before it resolves', async () => {
+  const pending = { s1: deferred(), s2: deferred() };
+  session.server = fakeShowServer(pending);
+  const screen = DetailScreen({ ratingKey: 'show', type: 'show' });
+  await flush();
+
+  screen.onKey('down'); // buttons -> seasons
+  screen.onKey('right'); // season 2 request supersedes the first
+  pending.s1.resolve();
+  await flush();
+  pending.s2.resolve();
+  await flush();
+
+  assert.ok(
+    buttonLabels().some(label => label.startsWith('Play')),
+    buttonLabels().join('|'),
+  );
   screen.destroy();
 });
