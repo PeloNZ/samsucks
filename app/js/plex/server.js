@@ -29,10 +29,6 @@ export class Server {
     return data;
   }
 
-  invalidate() {
-    this.cache.clear();
-  }
-
   // Posters/backdrops resized (and optionally blurred) by the server, so the TV
   // only ever downloads and decodes pixels it actually shows.
   image(path, width, height, { blur = 0, quality = 85, format = 'jpeg' } = {}) {
