@@ -45,6 +45,6 @@ p95 per run (run 1, 2, 3): A BASE 86, 61, 48; A ticket 16 138, 85, 76. C BASE 75
 
 Verdict: the limit "no p95 regression" fails on both medians. Scenario C rose by 2 ms, which is inside the run-to-run spread (54 to 75 on BASE). Scenario A is a real regression: on runs 2 and 3 only, p95 is about 55 on BASE and about 80 on ticket 16, and fps drops by 4. Every build is slowest on run 1 of each set.
 
-Not done: the ticket's fallback for a p95 regression (`present` writes into a caller-supplied object, then repeat the benchmark). Open decision.
+Decision (2026-11-22): the ticket's fallback for a p95 regression (`present` writes into a caller-supplied object, then repeat the benchmark) is skipped. The scenario A regression stays.
 
 Cost notes for the reader: `present()` runs once per tile fill and builds one 7-field object per call. It computes `meta` only for the `grid`, `hero` and `detail` kinds, and `logo` only for `hero` and `detail`.

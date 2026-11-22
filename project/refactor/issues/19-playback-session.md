@@ -43,7 +43,7 @@ Passed:
 - Seek (time base).
 - Next episode.
 
-Not run:
+Not run, and not planned (decision 2026-11-22):
 - HLS start. No transcoded title (for example one with DTS audio) was played.
 - Fallback on a file the table wrongly allows.
 - `playing after Nms` comparison with the build before. No value was recorded on either build.

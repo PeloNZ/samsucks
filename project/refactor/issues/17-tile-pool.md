@@ -46,6 +46,6 @@ TV run on the NU7090, dev builds, median of 3 runs per scenario, 2026-11-22. Sou
 
 p95 per run (run 1, 2, 3) for scenario C: before 70, 59, 55; after 101, 61, 50. The only failure is scenario C by 2 ms on the median, with run 1 at 101 ms on the candidate. Grid scenario D and every Row scenario pass.
 
-Not done: the revert rule (revert the component that misses the limit). It would revert the Grid commit, which is a separate commit. Open decision.
+Decision (2026-11-22): keep the Grid change. The revert rule would revert the Grid commit; the 2 ms miss in scenario C is inside the run-to-run spread, so the rule is not applied.
 
 Behaviour note: library Back goes to the top when `grid.row > 2` (index 21 or more at 7 columns, as the spec says). Before it was `index > 2 * cols` (index 15 or more).

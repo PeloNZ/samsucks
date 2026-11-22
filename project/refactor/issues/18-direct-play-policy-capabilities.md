@@ -36,5 +36,5 @@ Read spec section 7 for `decideMode`, `capabilitiesFor`, `deviceCapabilities` an
 TV check on the NU7090, final dev build (01384fd), 2026-11-22. Source: `build/tv-results.md`.
 - `getCapability(platform.version)` returns `4.0`, so the NU7090 gets the 4.0 row.
 - Direct play of an H.264 or HEVC title starts and plays.
-- Not run: an AV1 file plays through HLS. No AV1 file was available.
+- Not run, and not planned: an AV1 file plays through HLS. No AV1 file was available.
 - Open items from ticket 02 stay open (NU7090 tier, HLS with copied HEVC on a 2018 set).
