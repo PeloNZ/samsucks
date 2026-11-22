@@ -118,7 +118,7 @@ function fakeServer(item, extra = {}) {
   return s;
 }
 
-function setup({ item = makeItem(), caps = capabilitiesFor('6.5'), tracks, server } = {}) {
+function setup({ item = makeItem(), caps = capabilitiesFor('6.5'), tracks, server, mute = false } = {}) {
   const clock = fakeClock();
   const player = fakePlayer(tracks);
   const srv = server || fakeServer(item);
@@ -142,7 +142,7 @@ function setup({ item = makeItem(), caps = capabilitiesFor('6.5'), tracks, serve
       caps,
       timers: clock,
       id: 'sess-1',
-      muteTimeline: () => false,
+      muteTimeline: () => mute,
     },
     listener,
   );
@@ -219,6 +219,34 @@ test('seek in HLS reopens the stream at the target', async () => {
   assert.deepEqual(player.of('seek'), []);
   player.listener.onTime(5000);
   assert.equal(playback.state.position, 205000);
+});
+
+test('the timeline sends playing, paused and repeats every 10 s', async () => {
+  const { playback, player, server, clock } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  const states = () => server.of('timeline').map(c => c[1].state);
+  assert.deepEqual(states(), ['playing']);
+  const first = server.of('timeline')[0][1];
+  assert.equal(first.ratingKey, '100');
+  assert.equal(first.key, '/library/metadata/100');
+  assert.equal(first.duration, 600000);
+  assert.equal(first['X-Plex-Session-Identifier'], 'sess-1');
+  player.listener.onTime(9000);
+  clock.tick(10000);
+  assert.deepEqual(states(), ['playing', 'playing']);
+  assert.equal(server.of('timeline')[1][1].time, 9000);
+  playback.togglePause();
+  assert.deepEqual(states(), ['playing', 'playing', 'paused']);
+  clock.tick(10000);
+  assert.deepEqual(states(), ['playing', 'playing', 'paused', 'paused']);
+  clock.tick(20000);
+  assert.equal(server.of('timeline').length, 6);
+});
+
+test('the timeline stays silent when muteTimeline is true', async () => {
+  const { playback, server } = setup({ mute: true });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  assert.deepEqual(server.of('timeline'), []);
 });
 
 test('a direct open that throws also falls back to HLS', async () => {
