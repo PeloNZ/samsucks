@@ -34,3 +34,33 @@ test('two features that declare the same item type throw, naming both ids and th
 test('a feature without types builds', () => {
   assert.equal(createRegistry([{ id: 'bare' }]).type('movie'), null);
 });
+
+const withSections = { id: 'video', sections: { movie: {}, show: {} }, hubTypes: ['movie', 'mixed'] };
+
+test('acceptsSection is true for a declared section type and false for artist', () => {
+  const registry = createRegistry([withSections]);
+  assert.equal(registry.acceptsSection({ type: 'show' }), true);
+  assert.equal(registry.acceptsSection({ type: 'artist' }), false);
+});
+
+test('acceptsHub is true for a declared hub type and false for an undeclared one', () => {
+  const registry = createRegistry([withSections]);
+  assert.equal(registry.acceptsHub({ type: 'mixed' }), true);
+  assert.equal(registry.acceptsHub({ type: 'artist' }), false);
+});
+
+test('two features that declare the same section type throw, naming both ids and the type', () => {
+  const clash = { id: 'other', sections: { show: {} } };
+  assert.throws(
+    () => createRegistry([withSections, clash]),
+    e => ['video', 'other', 'show'].every(word => e.message.includes(word)),
+  );
+});
+
+test('two features that declare the same hub type throw, naming both ids and the type', () => {
+  const clash = { id: 'other', hubTypes: ['mixed'] };
+  assert.throws(
+    () => createRegistry([withSections, clash]),
+    e => ['video', 'other', 'mixed'].every(word => e.message.includes(word)),
+  );
+});
