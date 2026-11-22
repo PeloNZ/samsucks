@@ -119,3 +119,17 @@ test('after sign-in a failed Home check (429 or plex.tv down) opens the user scr
   await t.launch.afterSignIn();
   assert.deepEqual(t.log, ['listUsers', 'users']);
 });
+
+test('a Home that appears while the saved server is unreachable keeps the user screen: no Home after it, no re-saved record', async () => {
+  const t = setup({
+    session: noHomeSession,
+    listUsers: async () => [{ id: 1 }],
+    serverGet: async () => {
+      throw new Error('timeout');
+    },
+  });
+  t.launch.start();
+  await flush();
+  assert.equal(t.log.at(-1), 'users');
+  assert.equal(t.log.includes('reconnect') && t.log.lastIndexOf('home') > t.log.indexOf('users'), false);
+});
