@@ -60,6 +60,7 @@ const resource = (id, name = 'Server ' + id) => ({
 // plex.tv and the server probe are the system boundary: fake the auth adapter.
 function fakeAuth(overrides = {}) {
   const calls = { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 };
+  const tokens = [];
   const auth = {
     calls,
     approved: true,
@@ -77,13 +78,29 @@ function fakeAuth(overrides = {}) {
       calls.getUser++;
       return { title: 'Sam', uuid: 'u1', thumb: 't' };
     },
-    async getServers() {
+    async getServers(token) {
+      tokens.push(['getServers', token]);
       calls.getServers++;
       return auth.servers;
     },
     async connect(r) {
       calls.connect++;
       return 'http://10.0.0.2:32400/' + r.clientIdentifier;
+    },
+    // Every call that carries a token, in order: [name, token].
+    tokens,
+    users: [
+      { id: 11, title: 'Chris', thumb: 't1', restricted: false, protected: true },
+      { id: 12, title: 'Sam', thumb: 't2', restricted: false, protected: false },
+      { id: 13, title: 'Mia', thumb: 't3', restricted: true, protected: false },
+    ],
+    async homeUsers(token) {
+      tokens.push(['homeUsers', token]);
+      return auth.users;
+    },
+    async switchUser(id, pin, token) {
+      tokens.push(['switchUser', token]);
+      return 'user-token-' + id;
     },
     ...overrides,
   };
@@ -327,4 +344,27 @@ test('chooseServer takes the token as a parameter', async () => {
   await t.clock.advance(0);
   assert.deepEqual(seen, ['other-token']);
   assert.deepEqual(t.kinds(), ['finding-servers', 'connecting', 'done']);
+});
+
+// --- Home users ----------------------------------------------------------
+
+// The session is a shared singleton: start each Home test from an empty one.
+function emptySession() {
+  Object.assign(session, { token: null, accountToken: null, user: null, userId: null, restricted: false, protected: false, server: null });
+}
+
+test('listUsers returns the Home users with their protected and restricted flags, using the account token', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  const users = await t.connection.listUsers();
+  assert.deepEqual(
+    users.map(u => [u.title, u.protected, u.restricted]),
+    [
+      ['Chris', true, false],
+      ['Sam', false, false],
+      ['Mia', false, true],
+    ],
+  );
+  assert.deepEqual(t.auth.tokens, [['homeUsers', 'acct']]);
 });
