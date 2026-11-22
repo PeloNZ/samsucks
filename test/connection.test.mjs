@@ -606,3 +606,32 @@ test('listUsers for a Home account clears the noHome flag and removes the old us
   assert.equal(t.store.get('user'), undefined);
   assert.equal(t.store.get('server'), undefined);
 });
+
+test('a plex.tv rate limit (429) on listUsers rejects and changes neither the flag nor the records', async () => {
+  emptySession();
+  const saved = { uri: 'http://nas:32400', token: 'acct', name: 'NAS', id: 'nas' };
+  const t = setup(
+    {
+      async homeUsers() {
+        throw Object.assign(new Error('Too Many Requests'), { status: 429 });
+      },
+    },
+    { noHome: true, user: { title: 'Sam' }, server: saved },
+  );
+  session.accountToken = 'acct';
+  await assert.rejects(t.connection.listUsers(), e => e.status === 429);
+  assert.equal(t.store.get('noHome'), true);
+  assert.deepEqual(t.store.get('server'), saved);
+  assert.equal(t.store.get('user').title, 'Sam');
+  assert.equal(session.accountToken, 'acct');
+});
+
+test('useAccount sets the signed-in user from the store', async () => {
+  emptySession();
+  const t = setup({}, { user: { title: 'Sam', uuid: 'u1' } });
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(session.user.title, 'Sam');
+});
