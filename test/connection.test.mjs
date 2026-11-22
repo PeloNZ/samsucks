@@ -564,3 +564,12 @@ test('with a Home user active, reconnect, chooseServer and connectTo store no se
   await t.clock.advance(0);
   assert.equal(t.store.get('server'), undefined);
 });
+
+test('listUsers on an account with no Plex Home stores the noHome flag', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  assert.equal(await t.connection.listUsers(), null);
+  assert.equal(t.store.get('noHome'), true);
+});
