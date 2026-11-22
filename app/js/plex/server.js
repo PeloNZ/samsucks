@@ -1,7 +1,21 @@
 // Plex Media Server API, scoped to the features this client uses.
+import { registry } from '../features/index.js';
 import { request, withQuery, identity } from './client.js';
 
-const SUPPORTED_HUB_TYPES = { movie: 1, show: 1, episode: 1, season: 1, mixed: 1, clip: 1 };
+// Keep the hubs some feature declares. A mixed hub loses items whose type no feature declares; a hub left empty is dropped.
+function keepHubs(hubs) {
+  const kept = [];
+  for (const hub of hubs || []) {
+    if (!(hub.size > 0 && hub.Metadata && registry.acceptsHub(hub))) continue;
+    if (hub.type !== 'mixed') {
+      kept.push(hub);
+      continue;
+    }
+    const Metadata = hub.Metadata.filter(m => registry.type(m.type));
+    if (Metadata.length) kept.push({ ...hub, Metadata, size: Metadata.length });
+  }
+  return kept;
+}
 
 export class Server {
   constructor({ uri, token, name, id }) {
@@ -52,17 +66,17 @@ export class Server {
 
   async sections() {
     const mc = await this.get('/library/sections', null, { maxAge: 300000 });
-    return (mc.Directory || []).filter(d => d.type === 'movie' || d.type === 'show');
+    return (mc.Directory || []).filter(d => registry.acceptsSection(d));
   }
 
   async hubs() {
     const mc = await this.get('/hubs', { count: 24, includeExternalMedia: 0 });
-    return (mc.Hub || []).filter(h => h.size > 0 && SUPPORTED_HUB_TYPES[h.type] && h.Metadata);
+    return keepHubs(mc.Hub);
   }
 
   async sectionHubs(sectionId) {
     const mc = await this.get('/hubs/sections/' + sectionId, { count: 24 });
-    return (mc.Hub || []).filter(h => h.size > 0 && SUPPORTED_HUB_TYPES[h.type] && h.Metadata);
+    return keepHubs(mc.Hub);
   }
 
   /**
@@ -100,7 +114,7 @@ export class Server {
 
   async search(q) {
     const mc = await this.get('/hubs/search', { query: q, limit: 30, includeCollections: 0 });
-    return (mc.Hub || []).filter(h => h.size > 0 && SUPPORTED_HUB_TYPES[h.type] && h.Metadata);
+    return keepHubs(mc.Hub);
   }
 
   timeline(params) {

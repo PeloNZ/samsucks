@@ -13,6 +13,8 @@ const showRoutes = { open: openDetail, play: playDetail };
 /** @type {import('./registry.js').Feature} */
 export const moviesTv = {
   id: 'movies-tv',
+  sections: { movie: {}, show: {} },
+  hubTypes: ['movie', 'show', 'episode', 'season', 'mixed', 'clip'],
   types: {
     episode: {
       ...routes,
