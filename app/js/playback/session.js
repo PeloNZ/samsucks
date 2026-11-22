@@ -81,7 +81,9 @@ export function createPlayback(deps, listener) {
       state.position = base + ms;
       listener.onTime(state.position);
     },
-    onBuffering() {},
+    onBuffering(on) {
+      listener.onBuffering(on);
+    },
     onEnd() {},
     onError(msg) {
       fail(msg);
@@ -99,6 +101,7 @@ export function createPlayback(deps, listener) {
       return;
     }
     error('playback failed', msg);
+    listener.onBuffering(false);
     listener.onError(msg);
   }
 
@@ -111,6 +114,8 @@ export function createPlayback(deps, listener) {
   }
 
   async function open(atMs) {
+    state.started = false;
+    listener.onBuffering(true);
     let url;
     if (state.mode === 'direct') {
       base = 0;
@@ -130,9 +135,16 @@ export function createPlayback(deps, listener) {
     await player.prepare();
     if (state.mode === 'direct' && atMs > 0) await player.seek(atMs);
     player.play();
-    state.paused = false;
+    setPaused(false);
     state.started = true;
     state.position = atMs;
+    listener.onBuffering(false);
+  }
+
+  function setPaused(paused) {
+    if (state.paused === paused) return;
+    state.paused = paused;
+    listener.onPause(paused);
   }
 
   return {
@@ -159,6 +171,38 @@ export function createPlayback(deps, listener) {
         return;
       }
       await run(offset);
+    },
+    /** @returns {boolean} the new paused value */
+    togglePause() {
+      if (!state.started) return state.paused;
+      if (state.paused) player.play();
+      else player.pause();
+      setPaused(!state.paused);
+      return state.paused;
+    },
+
+    /**
+     * Direct: player.seek. HLS: reopen at ms. Resumes if paused.
+     * @param {number} ms
+     */
+    async seek(ms) {
+      state.position = ms;
+      if (state.mode !== 'direct') {
+        await run(ms);
+        return;
+      }
+      try {
+        listener.onBuffering(true);
+        await player.seek(ms);
+        listener.onBuffering(false);
+        if (state.paused) {
+          player.play();
+          setPaused(false);
+        }
+      } catch (e) {
+        warn('seek failed, reopening', e.message);
+        await run(ms);
+      }
     },
     state,
   };
