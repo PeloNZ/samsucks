@@ -49,3 +49,45 @@ test('sidecarText fetches the stream file as UTF-8 text', async () => {
   assert.match(calls[0], /encoding=utf-8/);
   assert.match(calls[0], /X-Plex-Token=tok/);
 });
+
+// The server's own token (a resource's accessToken) must not be confused with a plex.tv token.
+const user = new Server({ uri: 'http://pms:32400', token: 'user-srv-token', name: 'pms', id: 'm1' });
+
+function fakeFetchWithInit(reply) {
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: String(url), headers: (init && init.headers) || {} });
+    return reply(String(url));
+  };
+  return calls;
+}
+
+const empty = { ok: true, text: async () => '' };
+
+test('timeline and the other JSON requests carry the active user server token in a header', async () => {
+  const calls = fakeFetchWithInit(() => empty);
+  await user.timeline({ state: 'playing' });
+  await user.scrobble('100');
+  await user.get('/library/sections');
+  assert.equal(calls.length, 3);
+  for (const c of calls) assert.equal(c.headers['X-Plex-Token'], 'user-srv-token');
+});
+
+test('the decision call and the start.m3u8 URL both carry the active user server token in the query', async () => {
+  const calls = fakeFetchWithInit(() => decision(1000));
+  const url = await user.startTranscode(item, { session: 's1' });
+  assert.match(calls[0].url, /\/decision\?/);
+  assert.match(calls[0].url, /[?&]X-Plex-Token=user-srv-token(&|$)/);
+  assert.match(url, /[?&]X-Plex-Token=user-srv-token(&|$)/);
+});
+
+test('image and direct-play URLs carry the active user server token in the query', () => {
+  assert.match(user.image('/library/metadata/100/thumb/1', 216, 324), /[?&]X-Plex-Token=user-srv-token(&|$)/);
+  assert.match(user.url('/library/parts/9/file.mkv'), /[?&]X-Plex-Token=user-srv-token(&|$)/);
+});
+
+test('the subtitle file request carries the active user server token in the query', async () => {
+  const calls = fakeFetchWithInit(() => ({ ok: true, text: async () => 'x' }));
+  await user.sidecarText('/library/streams/41');
+  assert.match(calls[0].url, /[?&]X-Plex-Token=user-srv-token(&|$)/);
+});

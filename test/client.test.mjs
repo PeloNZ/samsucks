@@ -45,3 +45,11 @@ test('identity carries the client ID and the device', () => {
   assert.equal(id['X-Plex-Device'], 'Q60B');
   assert.equal(id['X-Plex-Device-Name'], 'Samsung TV');
 });
+
+test('a failed request names the path and status, never the token in the URL', async () => {
+  globalThis.fetch = async () => ({ ok: false, status: 401 });
+  await assert.rejects(
+    () => request('http://plex:32400/photo/:/transcode', { params: { 'X-Plex-Token': 'secret-token' } }),
+    e => e.status === 401 && !String(e.stack).includes('secret-token'),
+  );
+});

@@ -109,6 +109,7 @@ export function createConnection({ auth, store, timers }) {
     const uri = await auth.connect(resource);
     if (!flow.alive()) return;
     saveServer(resource, uri, ctx.persist);
+    store.set('serverId', resource.clientIdentifier);
     if (ctx.activate) ctx.activate();
     flow.emit({ kind: 'done' });
   }
@@ -118,7 +119,9 @@ export function createConnection({ auth, store, timers }) {
     flow.emit({ kind: 'finding-servers' });
     const servers = await auth.getServers(token);
     if (!flow.alive()) return;
+    const remembered = servers.find(s => s.clientIdentifier === store.get('serverId'));
     if (!servers.length) flow.emit({ kind: 'no-servers' });
+    else if (remembered) await connectResource(flow, remembered, ctx);
     else if (servers.length === 1) await connectResource(flow, servers[0], ctx);
     else {
       // choose() connects with the same context (user, persistence) as the flow that found the servers.

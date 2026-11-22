@@ -1,6 +1,6 @@
 # 09: Active user's token on playback, images and logs
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 02
 Parent: `project/users-ratings/spec.md`
 
@@ -10,6 +10,6 @@ Every request after a switch carries the active user's token, so the server enfo
 
 ## Acceptance criteria
 
-- [ ] First write failing tests: timeline, HLS, subtitle and image URLs carry the active user's server token; the account token appears only in `listUsers` and `switchUser`; the log output holds no token.
-- [ ] Extend `test/server.test.mjs` with a request that carries the user token.
-- [ ] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] First write failing tests: timeline, HLS, subtitle and image URLs carry the active user's server token; the account token appears only in `listUsers` and `switchUser`; the log output holds no token.
+- [x] Extend `test/server.test.mjs` with a request that carries the user token.
+- [x] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
