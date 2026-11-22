@@ -105,8 +105,8 @@ export function SearchScreen() {
   return {
     el,
     name: 'search',
+    ambience,
     onShow() {
-      ambience.restore();
       if (rowIndex < 0) setTimeout(focusInput, 50);
     },
     onHide() {
