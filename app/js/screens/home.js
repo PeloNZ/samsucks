@@ -7,6 +7,7 @@ import { session } from '../session.js';
 import { present } from '../present.js';
 import { isFast } from '../input.js';
 import * as store from '../util/store.js';
+import { cacheFits } from '../util/home-cache.js';
 import * as icons from '../ui/icons.js';
 import { openItem, playItem, openLibrary, openSearch, openSettings } from '../nav.js';
 import { error, log } from '../util/log.js';
@@ -226,7 +227,7 @@ export function HomeScreen() {
       const [sections, hubs] = await Promise.all([server.sections(), server.hubs()]);
       buildNav(sections);
       setHubs(hubs);
-      store.set('homeCache', { server: server.id, sections, hubs: hubs.map(slimHub) });
+      store.set('homeCache', { server: server.id, user: session.userId, sections, hubs: hubs.map(slimHub) });
     } catch (e) {
       error('home load failed', e);
       if (!rows.length) setText(empty, "Couldn't load from " + server.name + '. Press OK to retry.');
@@ -234,7 +235,7 @@ export function HomeScreen() {
   }
 
   const cached = store.get('homeCache');
-  if (cached && session.server && cached.server === session.server.id) {
+  if (cacheFits(cached, session)) {
     buildNav(cached.sections || []);
     setHubs(cached.hubs || []);
   } else {
