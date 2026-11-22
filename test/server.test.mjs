@@ -110,7 +110,14 @@ test('a mixed hub loses items whose type no feature declares; a hub left empty i
   fakeFetch(() =>
     json({
       Hub: [
-        { type: 'mixed', size: 2, Metadata: [{ type: 'movie', title: 'M' }, { type: 'artist', title: 'A' }] },
+        {
+          type: 'mixed',
+          size: 2,
+          Metadata: [
+            { type: 'movie', title: 'M' },
+            { type: 'artist', title: 'A' },
+          ],
+        },
         { type: 'mixed', size: 1, Metadata: [{ type: 'artist', title: 'A' }] },
         { type: 'artist', size: 1, Metadata: [{ type: 'artist', title: 'A' }] },
       ],
