@@ -368,3 +368,20 @@ test('listUsers returns the Home users with their protected and restricted flags
   );
   assert.deepEqual(t.auth.tokens, [['homeUsers', 'acct']]);
 });
+
+test('an account with no Plex Home acts as the account: listUsers gives null and useAccount connects with the account token', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  assert.equal(await t.connection.listUsers(), null);
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['finding-servers', 'connecting', 'done']);
+  assert.equal(session.token, 'acct');
+  assert.equal(session.server.id, 'a');
+  assert.deepEqual(
+    t.auth.tokens.filter(([name]) => name === 'getServers'),
+    [['getServers', 'acct']],
+  );
+});
