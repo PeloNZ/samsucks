@@ -142,6 +142,10 @@ export function createConnection({ auth, store, timers }) {
         store.set('noHome', true);
         return null;
       }
+      // A Home account keeps no user or server record: the old version saved the account's own.
+      store.set('noHome', undefined);
+      store.set('user', undefined);
+      store.set('server', undefined);
       return users;
     },
 
