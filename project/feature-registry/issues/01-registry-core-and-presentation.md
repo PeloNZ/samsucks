@@ -1,6 +1,6 @@
 # 01: Registry core and item presentation
 
-Status: claimed
+Status: resolved
 Blocked by: None (can start immediately)
 
 ## What to build
@@ -25,3 +25,7 @@ Spec: `project/feature-registry/spec.md` (registry shape, Movies & TV feature, T
 - [ ] `test/imports.test.mjs` passes (the registry builds at import with no globals).
 - [ ] `GLOSSARY.md` has the two new terms.
 - [ ] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+Built `app/js/features/registry.js` (`createRegistry`, `features`, `type()`, clash throw naming both ids), the Movies & TV module `app/js/features/movies-tv.js` and the list `app/js/features/index.js`. `present.js` reads overrides from the registry; shared pure helpers moved to `app/js/util/present-fields.js`. Glossary has Feature module and Feature registry. Commits 2a219c8..e8a4544. `check.sh` passes.

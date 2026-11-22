@@ -1,6 +1,6 @@
 # 02: Open and play routes by screen id
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 01
 
 ## What to build
