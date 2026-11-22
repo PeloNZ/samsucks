@@ -200,7 +200,6 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
     try {
       if (watched) await server.unscrobble(item.ratingKey);
       else await server.scrobble(item.ratingKey);
-      server.invalidate();
       await load();
     } catch (e) {
       error('toggle watched failed', e);
@@ -228,7 +227,6 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
     onShow() {
       // Back from the player: refresh resume points and watched state.
       if (shown) {
-        session.server.invalidate();
         load();
       }
       shown = true;
