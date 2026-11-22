@@ -1,7 +1,6 @@
 // "Who is watching?": the Home users in one row. Enter on a user switches to it.
 import { h, setText, toggleClass } from '../util/dom.js';
 import { useAmbience } from '../ui/backdrop.js';
-import * as router from '../router.js';
 import { ServerPicker, statusText } from '../ui/server-picker.js';
 import { PinPad } from '../ui/pin-pad.js';
 
@@ -10,13 +9,14 @@ const LOCK =
   '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
 /**
- * @param {{ connection: ReturnType<typeof import('../connection.js').createConnection>, onDone: () => void, onSignOut: () => void, canGoBack?: boolean }} options
+ * @param {{ connection: ReturnType<typeof import('../connection.js').createConnection>, onDone: () => void, onSignOut: () => void, canGoBack?: boolean, openPicker: (picker: any) => void }} options
  *   onDone runs when the switch reaches 'done'. onSignOut runs when plex.tv rejects the account token.
+ *   openPicker shows the server list screen (several servers after a switch).
  *   canGoBack: Back on the list leaves the screen (opened from Settings). At launch it does nothing.
  */
-export function UsersScreen({ connection, onDone, onSignOut, canGoBack = false }) {
+export function UsersScreen({ connection, onDone, onSignOut, canGoBack = false, openPicker }) {
   const el = h('div', 'screen users');
-  const FLAT = '0b0d12'; // the approved screens have a flat background
+  const FLAT = '0b0d12'; // one colour in all four corners: a flat background
   const ambience = useAmbience({ topLeft: FLAT, topRight: FLAT, bottomLeft: FLAT, bottomRight: FLAT });
   h('h1', 'users-title', el).textContent = 'Who is watching?';
   const row = h('div', 'users-row', el);
@@ -43,7 +43,7 @@ export function UsersScreen({ connection, onDone, onSignOut, canGoBack = false }
       },
       onDestroy: () => picking && picking.cancel(),
     });
-    router.push(picker);
+    openPicker(picker);
   }
 
   function onStatus(s) {
