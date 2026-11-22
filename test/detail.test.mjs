@@ -24,8 +24,7 @@ function fakeElement(tag) {
     addEventListener() {},
     setAttribute() {},
     removeAttribute() {},
-    getContext: type =>
-      type === '2d' ? { createImageData: () => ({ data: { set() {} } }), putImageData() {} } : null,
+    getContext: type => (type === '2d' ? { createImageData: () => ({ data: { set() {} } }), putImageData() {} } : null),
   };
   created.push(el);
   return el;
