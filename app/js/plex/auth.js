@@ -1,8 +1,11 @@
 // plex.tv sign-in (PIN / plex.tv/link) and server discovery.
 import { request, clientId, PRODUCT, query } from './client.js';
 import { log, warn } from '../util/log.js';
+import { rootAttributes } from './xml.js';
 
 const TV = 'https://plex.tv/api/v2';
+// The v2 switch route answers 404; only v1 switches users, and it answers XML.
+const TV_V1 = 'https://plex.tv/api/home';
 
 export async function createPin() {
   // Non-strong PINs are the 4-character codes plex.tv/link accepts.
@@ -44,6 +47,20 @@ export async function homeUsers(token) {
     restricted: !!u.restricted,
     protected: !!u.protected,
   }));
+}
+
+/**
+ * Switches to a Home user and returns that user's plex.tv token. The caller passes the account token.
+ * @param {number} id
+ * @param {string | undefined} pin  not sent yet
+ * @param {string} token  the account token
+ * @returns {Promise<string>}
+ */
+export async function switchUser(id, pin, token) {
+  const res = await request(TV_V1 + '/users/' + id + '/switch', { method: 'POST', token, raw: true });
+  const root = rootAttributes(await res.text());
+  if (!root || !root.authenticationToken) throw new Error('plex.tv sent no user token');
+  return root.authenticationToken;
 }
 
 export async function getServers(token) {
