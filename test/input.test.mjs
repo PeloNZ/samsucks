@@ -3,6 +3,7 @@ import { test } from 'node:test';
 
 // input.js and platform/tizen.js touch these browser globals at load.
 const classes = new Set();
+const listeners = {};
 globalThis.window = {};
 globalThis.document = {
   documentElement: {
@@ -11,12 +12,25 @@ globalThis.document = {
       toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)),
     },
   },
-  addEventListener() {},
+  addEventListener(type, fn) {
+    listeners[type] = fn;
+  },
   activeElement: null,
 };
 globalThis.requestAnimationFrame = () => 0;
 
-const { inject, isFast } = await import('../app/js/input.js');
+const { inject, isFast, setHandler } = await import('../app/js/input.js');
+
+// Fire a fake keydown at the listener input.js registered; return the actions
+// the handler received and whether preventDefault ran.
+function press(keyCode, mods = {}) {
+  const actions = [];
+  let prevented = false;
+  setHandler(a => actions.push(a));
+  listeners.keydown({ keyCode, metaKey: false, ctrlKey: false, repeat: false, ...mods, preventDefault: () => (prevented = true) });
+  return { actions, prevented };
+}
+
 
 test('injected direction keys pressed in quick succession count as a held key', () => {
   inject('down');
