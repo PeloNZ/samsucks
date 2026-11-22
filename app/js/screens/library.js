@@ -136,9 +136,7 @@ export function LibraryScreen(section) {
   return {
     el,
     name: 'library',
-    onShow() {
-      ambience.restore();
-    },
+    ambience,
     onKey(action) {
       switch (action) {
         case 'left':

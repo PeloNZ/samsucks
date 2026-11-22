@@ -72,7 +72,6 @@ function fakeShowServer(pending, metadataQueue = []) {
   const seasons = ['s1', 's2', 's3'].map(k => ({ ratingKey: k, type: 'season', title: 'Season ' + k }));
   return {
     image: () => '',
-    invalidate() {},
     metadata: key => metadataQueue.shift() ?? Promise.resolve({ ratingKey: key, type: 'show', title: 'Show' }),
     children: key => {
       if (key === 'show') return Promise.resolve(seasons);

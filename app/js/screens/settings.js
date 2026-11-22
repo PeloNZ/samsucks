@@ -89,9 +89,7 @@ export function SettingsScreen() {
   return {
     el,
     name: 'settings',
-    onShow() {
-      ambience.restore();
-    },
+    ambience,
     onKey(action) {
       if (action === 'up') {
         index = Math.max(0, index - 1);

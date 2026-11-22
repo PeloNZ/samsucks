@@ -97,9 +97,7 @@ export function LoginScreen({ onDone }) {
   return {
     el,
     name: 'login',
-    onShow() {
-      ambience.restore();
-    },
+    ambience,
     onKey(action) {
       if (action === 'enter') {
         start();
@@ -133,9 +131,7 @@ export function ServerPicker({ servers, onDone }) {
   return {
     el,
     name: 'picker',
-    onShow() {
-      ambience.restore();
-    },
+    ambience,
     onKey(action) {
       if (action === 'up' || action === 'down') {
         index = Math.max(0, Math.min(servers.length - 1, index + (action === 'down' ? 1 : -1)));
