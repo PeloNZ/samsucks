@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "allowJs": true,
+    "noEmit": true,
+    "strict": false,
+    "target": "ES2017",
+    "lib": ["ES2017", "DOM"],
+    "moduleResolution": "bundler",
+    "skipLibCheck": true
+  },
+  "include": ["app/js", "types"]
+}
