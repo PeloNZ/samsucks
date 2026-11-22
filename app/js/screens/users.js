@@ -22,6 +22,7 @@ export function UsersScreen({ connection, onDone }) {
   const status = h('div', 'users-status', el);
   const pad = PinPad({ onSubmit() {} });
   el.appendChild(pad.el);
+  let padOpen = false;
   /** @type {HTMLElement[]} */
   let tiles = [];
   let users = [];
@@ -110,6 +111,13 @@ export function UsersScreen({ connection, onDone }) {
     name: 'users',
     ambience,
     onKey(action) {
+      if (padOpen) {
+        if (action === 'back') {
+          pad.close();
+          padOpen = false;
+        } else pad.onKey(action);
+        return true;
+      }
       if (action === 'left' || action === 'right') {
         index = Math.max(0, Math.min(tiles.length - 1, index + (action === 'right' ? 1 : -1)));
         render();
@@ -123,8 +131,10 @@ export function UsersScreen({ connection, onDone }) {
         }
         const user = users[index];
         if (!user) return true;
-        if (user.protected) pad.open(user, index);
-        else startSwitch(user);
+        if (user.protected) {
+          pad.open(user, index);
+          padOpen = true;
+        } else startSwitch(user);
         return true;
       }
       return false;
