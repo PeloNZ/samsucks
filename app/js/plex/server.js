@@ -125,8 +125,6 @@ export class Server {
     });
   }
 
-  // HLS URL for content the TV can't direct play. Video is passed through when
-  // possible; only the audio (e.g. DTS) or container gets converted.
   /**
    * @typedef {object} TranscodeOptions
    * @property {string} [session]
@@ -139,6 +137,8 @@ export class Server {
    */
 
   /**
+   * HLS URL for content the TV can't direct play. Video is passed through when
+   * possible; only the audio (e.g. DTS) or container gets converted.
    * @param {any} item
    * @param {TranscodeOptions} [options]
    */
