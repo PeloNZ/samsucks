@@ -11,6 +11,7 @@ import * as icons from '../ui/icons.js';
 import * as router from '../router.js';
 import { deviceCapabilities } from '../platform/capabilities.js';
 import { createPlayback } from '../playback/session.js';
+import { realTimers } from '../util/timers.js';
 
 const OSD_HIDE_MS = 4000;
 const SEEK_COMMIT_MS = 900;
@@ -50,7 +51,7 @@ export function PlayerScreen(initial, { offset = null } = {}) {
   const errorEl = h('div', 'player-error hidden', el);
 
   let item = initial;
-  let begun = false;
+  let playbackStarted = false;
   let alive = true;
   let seekTarget = null;
   let seekCount = 0;
@@ -66,13 +67,7 @@ export function PlayerScreen(initial, { offset = null } = {}) {
       server: session.server,
       createPlayer: listener => createPlayer(stage, listener),
       caps: deviceCapabilities(),
-      timers: {
-        now: () => Date.now(),
-        setTimeout: (fn, ms) => setTimeout(fn, ms),
-        clearTimeout: id => clearTimeout(id),
-        setInterval: (fn, ms) => setInterval(fn, ms),
-        clearInterval: id => clearInterval(id),
-      },
+      timers: realTimers,
       id: uuid(),
       muteTimeline: () => __DEV__ && !!(window.__ss && window.__ss.muteTimeline),
       supports4K,
@@ -306,8 +301,8 @@ export function PlayerScreen(initial, { offset = null } = {}) {
       setScreenSaver(false);
       document.addEventListener('visibilitychange', onVisibility);
       renderTitles();
-      if (!begun) {
-        begun = true;
+      if (!playbackStarted) {
+        playbackStarted = true;
         playback.start(initial, { offset });
       }
     },

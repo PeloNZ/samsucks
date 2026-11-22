@@ -37,20 +37,11 @@ function cleanSubtitle(text) {
  */
 
 /**
- * @typedef {object} PlaybackTimers
- * @property {() => number} now
- * @property {(fn: () => void, ms: number) => any} setTimeout
- * @property {(id: any) => void} clearTimeout
- * @property {(fn: () => void, ms: number) => any} setInterval
- * @property {(id: any) => void} clearInterval
- */
-
-/**
  * @typedef {object} PlaybackDeps
  * @property {any} server  Plex server: metadata, url, startTranscode, sidecarText, timeline, selectStreams, stopTranscode, children.
  * @property {(listener: any) => any} createPlayer  Backend factory (platform/player.js interface).
  * @property {import('../platform/capabilities.js').Capabilities} caps
- * @property {PlaybackTimers} timers
+ * @property {import('../util/timers.js').IntervalTimers} timers
  * @property {string} id  Play session id.
  * @property {() => boolean} muteTimeline  Dev hook; false in release.
  * @property {() => boolean} [supports4K]  True on a 4K panel; opens AVPlay in 4K mode.

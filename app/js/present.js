@@ -27,7 +27,7 @@ import { duration, episodeLabel } from './util/format.js';
 const isBackdrop = kind => kind === 'hero' || kind === 'detail';
 const isLandscape = kind => kind === 'wide' || kind === 'episode';
 
-const checkIfWatched = item => (item.viewCount && !item.viewOffset ? '✓' : '');
+const watchedBadge = item => (item.viewCount && !item.viewOffset ? '✓' : '');
 const unwatchedCount = item => {
   const left = item.leafCount - (item.viewedLeafCount || 0);
   return left > 0 ? String(left) : '✓';
@@ -42,7 +42,7 @@ const DEFAULT = {
   },
   title: item => item.title || '',
   subtitle: (item, kind) => (kind === 'detail' ? item.tagline || '' : item.year ? String(item.year) : ''),
-  badge: checkIfWatched,
+  badge: watchedBadge,
 };
 
 /** @type {Record<string, TypeEntry>} */
@@ -66,7 +66,7 @@ const TYPES = {
       return item.thumb || item.parentThumb || '';
     },
     subtitle: (item, kind) => (kind === 'detail' ? item.tagline || '' : item.leafCount ? item.leafCount + ' episodes' : ''),
-    badge: item => (item.leafCount ? unwatchedCount(item) : checkIfWatched(item)),
+    badge: item => (item.leafCount ? unwatchedCount(item) : watchedBadge(item)),
   },
   show: {
     badge: item => (item.leafCount ? unwatchedCount(item) : ''),
