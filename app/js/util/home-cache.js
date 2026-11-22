@@ -19,3 +19,8 @@ export function writeHomeCache(session, data) {
   const key = keyFor(session);
   if (key) store.set(key, data);
 }
+
+// Removes every cache, including an entry the previous version wrote as `homeCache`.
+export function clearHomeCaches() {
+  store.removeAll('homeCache');
+}
