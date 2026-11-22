@@ -1,5 +1,5 @@
 // Quick browser check of one UI flow. Not a test suite: nothing runs it in check.sh.
-//   node tools/ui-check.mjs <scenario> [port]       run on the host; needs `npm install` for playwright
+//   node tools/ui-check.mjs <scenario> [port]       run on the host; needs `pnpm install` for playwright
 //   node tools/ui-check.mjs users 8091
 //
 // It builds the app (dev build, no skip-login) in the dev container, serves build/app, opens headless
@@ -27,7 +27,7 @@ const PORT = Number(portArg) || 8091;
 const ACCOUNT_TOKEN = 'ACCOUNT-TOKEN';
 const SERVER_URL = 'http://10.0.0.2:32400';
 
-// Chris, Sam, Mia, Leo as in the approved screenshots. Chris and Leo are protected; Mia and Leo restricted.
+// Chris, Sam, Mia, Leo are the four fixture users. Chris and Leo are protected; Mia and Leo restricted.
 const HOME_USERS = {
   id: 1,
   name: "example's home",

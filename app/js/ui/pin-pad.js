@@ -23,7 +23,7 @@ export function PinPad({ onSubmit }) {
   h('div', 'pin-hint', who).textContent = 'Enter your PIN';
   const entry = h('div', 'pin-entry', el);
   const dotRow = h('div', 'pin-dots', entry);
-  const dots = [0, 1, 2, 3].map(() => h('div', 'pin-dot', dotRow));
+  const dots = Array.from({ length: PIN_LENGTH }, () => h('div', 'pin-dot', dotRow));
   const message = h('div', 'pin-msg', entry);
   const grid = h('div', 'pin-grid', entry);
   const keys = CELLS.map(cell => {

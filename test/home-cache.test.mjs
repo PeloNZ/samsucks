@@ -42,9 +42,9 @@ test('a cache is never read for another server or without a server', () => {
   assert.equal(readHomeCache(sessionOf(12, null)), undefined);
 });
 
-test('a cache written by the previous version is never read', () => {
+test('an entry under the bare `homeCache` key is never read', () => {
   storage.clear();
-  // Previous shape: one entry under `homeCache`, tagged with server and user fields.
+  // The bare key has no user or server part in it, so no session maps to it.
   storage.set('ss.homeCache', JSON.stringify({ server: 'srv', user: 12, ...payload }));
   assert.equal(readHomeCache(sessionOf(12)), undefined);
   assert.equal(readHomeCache(sessionOf(null)), undefined);

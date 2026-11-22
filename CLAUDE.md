@@ -41,7 +41,7 @@ Desktop browser: unbundled `app/` does not run (it needs the build globals). Run
 
 ### Quick browser check
 
-    npm install                                   # on the host, once: installs playwright
+    pnpm install                                  # on the host, once: installs playwright
     node tools/ui-check.mjs users [port]          # build a dev build, serve it, drive headless Chromium at 1920x1080
 
 `tools/ui-check.mjs <scenario>` seeds a fake account token, answers plex.tv and the server from small inline fixtures (it aborts and reports any other request), presses keys, prints one PASS or FAIL line per expectation and saves a screenshot per state to `build/ui-check/<scenario>/`. It is not a test suite and `check.sh` does not run it. `UI_CHECK_NO_BUILD=1` skips the build.

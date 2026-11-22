@@ -1,4 +1,4 @@
-// Sign-in and connection: PIN sign-in, server pick, connect, reconnect and boot restore.
+// Sign-in and connection: sign-in code, server pick, connect, reconnect and boot restore.
 // Only this module writes `session`, except `signOut` in session.js, which clears it.
 import * as plexAuth from './plex/auth.js';
 import * as plexStore from './util/store.js';
@@ -34,8 +34,9 @@ import { realTimers } from './util/timers.js';
 // 'account': a 401 means the account token is revoked: sign out. A no-Home account has one token, which
 // counts as the account token. 'user': a 401 or 403 means the user token is rejected or the user left
 // the Plex Home: pick a user again. A 429 is a rate limit and gets no route.
+// Sets `e.route` from the failed token kind and returns `e`.
 /** @param {'account' | 'user'} kind */
-function routed(kind, e) {
+function tagRoute(kind, e) {
   if (kind === 'account' && e.status === 401) e.route = 'login';
   else if (kind === 'user' && (e.status === 401 || e.status === 403)) e.route = 'users';
   return e;
@@ -105,12 +106,7 @@ export function createConnection({ auth, store, timers }) {
   /** @typedef {{ persist: boolean, token: 'account' | 'user', activate?: () => void }} Ctx */
   // Saves the server record only when no Home user is active: a user's server token stays in memory.
   const persistNow = () => session.userId === null;
-  const PERSIST = {
-    get persist() {
-      return persistNow();
-    },
-    token: /** @type {const} */ ('account'),
-  };
+  const accountCtx = () => ({ persist: persistNow(), token: /** @type {const} */ ('account') });
 
   function saveServer(resource, uri, persist) {
     const saved = { uri, token: resource.accessToken, name: resource.name, id: resource.clientIdentifier };
@@ -133,7 +129,7 @@ export function createConnection({ auth, store, timers }) {
   async function findServers(flow, token, ctx) {
     flow.emit({ kind: 'finding-servers' });
     const servers = await auth.getServers(token).catch(e => {
-      throw routed(ctx.token, e);
+      throw tagRoute(ctx.token, e);
     });
     if (!flow.alive()) return;
     const remembered = servers.find(s => s.clientIdentifier === store.get('serverId'));
@@ -158,7 +154,7 @@ export function createConnection({ auth, store, timers }) {
      */
     async listUsers() {
       const users = await auth.homeUsers(session.accountToken).catch(e => {
-        throw routed('account', e);
+        throw tagRoute('account', e);
       });
       if (!users.length) {
         store.set('noHome', true);
@@ -194,7 +190,7 @@ export function createConnection({ auth, store, timers }) {
     // The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
     async reconnect() {
       const servers = await auth.getServers(session.token).catch(e => {
-        throw routed(session.userId === null ? 'account' : 'user', e);
+        throw tagRoute(session.userId === null ? 'account' : 'user', e);
       });
       const current = session.server && servers.find(s => s.clientIdentifier === session.server.id);
       const resource = current || servers[0];
@@ -205,7 +201,7 @@ export function createConnection({ auth, store, timers }) {
       return session.server;
     },
 
-    // No Plex Home: the account token is the user token, as before Home users.
+    // No Plex Home: the account token is the user token.
     useAccount(onStatus) {
       const flow = newFlow(onStatus);
       const token = session.accountToken;
@@ -246,7 +242,7 @@ export function createConnection({ auth, store, timers }) {
           // so a switch that sent a PIN reads 401 as a wrong PIN. Without a PIN, 401 is a revoked token.
           if (e.status === 401 && pin) return null;
           // A rate limit is "retry later", not a wrong PIN and not a sign-out.
-          throw e.status === 429 ? new Error('plex.tv is busy. Wait a moment.') : routed('account', e);
+          throw e.status === 429 ? new Error('plex.tv is busy. Wait a moment.') : tagRoute('account', e);
         });
         if (token === null) {
           flow.emit({ kind: 'wrong-pin' });
@@ -270,13 +266,13 @@ export function createConnection({ auth, store, timers }) {
 
     chooseServer(token, onStatus) {
       const flow = newFlow(onStatus);
-      guard(flow, () => findServers(flow, token, PERSIST));
+      guard(flow, () => findServers(flow, token, accountCtx()));
       return flow.handle;
     },
 
     connectTo(token, resource, onStatus) {
       const flow = newFlow(onStatus);
-      guard(flow, () => connectResource(flow, resource, PERSIST));
+      guard(flow, () => connectResource(flow, resource, accountCtx()));
       return flow.handle;
     },
 
@@ -314,7 +310,7 @@ export function createConnection({ auth, store, timers }) {
               if (!flow.alive()) return;
               writeUser(token, user);
               log('signed in as', session.user.title);
-              await findServers(flow, token, PERSIST);
+              await findServers(flow, token, accountCtx());
             });
             return;
           }
