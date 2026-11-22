@@ -1,0 +1,43 @@
+// The feature registry: built once from an ordered list of feature modules.
+// Pure: no DOM, no session, no global. A clash between two features throws at build time.
+
+/**
+ * What a feature says about one item type. Later tickets add rowKind, open and play.
+ * @typedef {object} TypeEntry
+ * @property {(item: any, kind: string) => string} [art]       Plex image path
+ * @property {(item: any, kind: string) => string} [title]
+ * @property {(item: any, kind: string) => string} [subtitle]
+ * @property {(item: any) => string} [badge]
+ */
+
+/**
+ * @typedef {object} Feature
+ * @property {string} id
+ * @property {Record<string, TypeEntry>} [types]  Item types this feature declares, by Plex item type.
+ */
+
+/**
+ * @typedef {object} Registry
+ * @property {Feature[]} features                  In list order.
+ * @property {(itemType: string) => TypeEntry | null} type
+ */
+
+/**
+ * @param {Feature[]} features
+ * @returns {Registry}
+ */
+export function createRegistry(features) {
+  /** @type {Map<string, {owner: string, entry: TypeEntry}>} */
+  const types = new Map();
+  for (const feature of features) {
+    for (const [name, entry] of Object.entries(feature.types || {})) {
+      const taken = types.get(name);
+      if (taken) throw new Error(`Item type "${name}" is declared by both "${taken.owner}" and "${feature.id}"`);
+      types.set(name, { owner: feature.id, entry });
+    }
+  }
+  return {
+    features,
+    type: itemType => (types.get(itemType) || { entry: null }).entry,
+  };
+}

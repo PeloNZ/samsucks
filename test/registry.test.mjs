@@ -25,7 +25,10 @@ test('features keep the list order', () => {
 
 test('two features that declare the same item type throw, naming both ids and the type', () => {
   const clash = { id: 'other', types: { clip: {} } };
-  assert.throws(() => createRegistry([video, clash]), /video.*other.*clip|other.*video.*clip/);
+  assert.throws(
+    () => createRegistry([video, clash]),
+    e => ['video', 'other', 'clip'].every(word => e.message.includes(word)),
+  );
 });
 
 test('a feature without types builds', () => {
