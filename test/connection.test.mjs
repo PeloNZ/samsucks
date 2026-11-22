@@ -385,3 +385,34 @@ test('an account with no Plex Home acts as the account: listUsers gives null and
     [['getServers', 'acct']],
   );
 });
+
+test('an unprotected user switches without a PIN: switching, finding-servers, connecting, done', async () => {
+  emptySession();
+  const t = setup({}, { token: 'acct', server: { uri: 'old', token: 'old', name: 'Old', id: 'old' } });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting', 'done']);
+  assert.equal(t.statuses[0].name, 'Sam');
+  assert.equal(session.token, 'user-token-12');
+  assert.equal(session.userId, 12);
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.restricted, false);
+  assert.equal(session.protected, false);
+  assert.equal(session.server.id, 'a');
+  assert.equal(session.server.uri, 'http://10.0.0.2:32400/a');
+});
+
+test('a switch writes no user token, user or server to the store', async () => {
+  emptySession();
+  const saved = { uri: 'old', token: 'old', name: 'Old', id: 'old' };
+  const t = setup({}, { token: 'acct', server: saved });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[2], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.kinds().at(-1), 'done');
+  assert.equal(session.restricted, true);
+  assert.deepEqual([...t.store.data.keys()].sort(), ['server', 'token']);
+  assert.equal(t.store.get('token'), 'acct');
+  assert.deepEqual(t.store.get('server'), saved);
+});
