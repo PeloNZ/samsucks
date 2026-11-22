@@ -5,6 +5,7 @@ import * as plexStore from './util/store.js';
 import { Server } from './plex/server.js';
 import { session } from './session.js';
 import { error, log } from './util/log.js';
+import { realTimers } from './util/timers.js';
 
 /**
  * @typedef {{kind: 'code', code: string, qrUrl: string}
@@ -18,12 +19,11 @@ import { error, log } from './util/log.js';
  */
 /** @typedef {(status: Status) => void} OnStatus */
 /** @typedef {{ cancel(): void }} Flow */
-/** @typedef {{ now(): number, setTimeout(fn: () => void, ms: number): any, clearTimeout(id: any): void }} Timers */
 /**
  * @typedef {object} Deps
  * @property {typeof plexAuth} auth  plex/auth.js shape
  * @property {{ get(key: string, fallback?: any): any, set(key: string, value: any): void }} store
- * @property {Timers} timers
+ * @property {import('./util/timers.js').Timers} timers
  */
 
 const POLL_MS = 2000;
@@ -69,9 +69,14 @@ export function createConnection({ auth, store, timers }) {
     store.set('user', session.user);
   }
 
+  // The saved shape is { uri, token, name, id }: the argument of `new Server`.
+  function useServer(saved) {
+    session.server = saved ? new Server(saved) : null;
+  }
+
   function writeServer(resource, uri) {
     const saved = { uri, token: resource.accessToken, name: resource.name, id: resource.clientIdentifier };
-    session.server = new Server(saved);
+    useServer(saved);
     store.set('server', saved);
   }
 
@@ -106,8 +111,7 @@ export function createConnection({ auth, store, timers }) {
     restore() {
       session.token = store.get('token', null);
       session.user = store.get('user', null);
-      const saved = store.get('server');
-      session.server = saved ? new Server(saved) : null;
+      useServer(store.get('server'));
     },
 
     // The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
@@ -186,5 +190,5 @@ export function createConnection({ auth, store, timers }) {
 export const connection = createConnection({
   auth: plexAuth,
   store: plexStore,
-  timers: { now: () => Date.now(), setTimeout: (fn, ms) => setTimeout(fn, ms), clearTimeout: id => clearTimeout(id) },
+  timers: realTimers,
 });

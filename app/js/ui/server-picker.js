@@ -24,9 +24,10 @@ export function statusText(status) {
 }
 
 /**
- * @param {{ servers: any[], onPick: (resource: any) => void }} options
+ * @param {{ servers: any[], onPick: (resource: any) => void, onDestroy?: () => void }} options
+ *   onDestroy runs when the router removes the screen.
  */
-export function ServerPicker({ servers, onPick }) {
+export function ServerPicker({ servers, onPick, onDestroy }) {
   const el = h('div', 'screen picker');
   const ambience = useAmbience();
   h('h1', 'picker-title', el).textContent = 'Choose a server';
@@ -61,6 +62,9 @@ export function ServerPicker({ servers, onPick }) {
         return true;
       }
       return false;
+    },
+    destroy() {
+      if (onDestroy) onDestroy();
     },
   };
 }

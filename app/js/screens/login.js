@@ -35,9 +35,9 @@ export function LoginScreen({ onDone }) {
         if (picking) picking.cancel();
         picking = connection.connectTo(session.token, resource, s => (s.kind === 'done' ? onDone() : picker.setStatus(s)));
       },
+      onDestroy: () => picking && picking.cancel(),
     });
-    const destroy = () => picking && picking.cancel();
-    router.replace(Object.assign(picker, { destroy }));
+    router.replace(picker);
   }
 
   function onStatus(s) {
