@@ -1,6 +1,6 @@
 # 03: Server keeps only registered sections and hubs
 
-Status: claimed
+Status: resolved
 Blocked by: 01
 
 ## What to build
@@ -23,3 +23,9 @@ Spec: `project/feature-registry/spec.md` (Server, Guards, Registry tests).
 - [ ] Server test with a fake `fetch`: a `mixed` hub with a movie and an `artist` item keeps only the movie; a hub left empty is dropped.
 - [ ] No fixed video type list is left in the server module.
 - [ ] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+Features declare `sections` (keyed by section type) and `hubTypes`. The registry answers `acceptsSection` and `acceptsHub` and throws on a duplicate section or hub type, naming both ids. `server.js` uses one `keepHubs` for hubs, section hubs and search: it keeps accepted hubs, removes `mixed` items with no type entry, drops empty hubs and resets `size`. Commits 35ae1d1..fbb1b93. `check.sh` passes.
+
+Note: the `/library/sections` server test passed before the change (the old fixed list gave the same result), so it is a regression guard. The Movies & TV `acceptsSection` test was the red one. The Plex spec 1.2.3 lists no section or hub type values; `artist` and `photo` are marked unofficial in the test.

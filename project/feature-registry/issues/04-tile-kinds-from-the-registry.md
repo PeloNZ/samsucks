@@ -1,6 +1,6 @@
 # 04: Tile kinds from the registry
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 01
 
 ## What to build
