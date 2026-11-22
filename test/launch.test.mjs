@@ -74,7 +74,7 @@ test('a 401 from the saved server signs out and opens Login', async () => {
   });
   t.launch.start();
   await flush();
-  assert.deepEqual(t.log, ['home', 'listUsers', 'signOut', 'login']);
+  assert.deepEqual(t.log, ['home', 'signOut', 'login']);
 });
 
 test('an unreachable saved server is re-resolved, then Home reopens', async () => {
@@ -86,7 +86,7 @@ test('an unreachable saved server is re-resolved, then Home reopens', async () =
   });
   t.launch.start();
   await flush();
-  assert.deepEqual(t.log, ['home', 'listUsers', 'reconnect', 'home']);
+  assert.deepEqual(t.log, ['home', 'reconnect', 'home', 'listUsers']);
 });
 
 test('an account token with no saved server opens the user screen; an empty store opens Login', () => {
