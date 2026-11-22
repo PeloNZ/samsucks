@@ -377,6 +377,59 @@ test('choosing an image subtitle in direct play switches to HLS and burns it in'
   assert.deepEqual(server.of('selectStreams')[0][2], { audioStreamID: 21, subtitleStreamID: 31 });
 });
 
+test('an embedded text subtitle maps to the matching player text track; Off clears it', async () => {
+  const subA = stream(3, 31, 'srt', { index: 3 });
+  const subB = stream(3, 32, 'srt', { index: 4, selected: true });
+  const item = makeItem({}, [...AUDIO_PAIR.slice(0, 2), subA, subB]);
+  const { playback, player, events } = setup({ item, tracks: { audio: [300], text: [500, 501] } });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  assert.deepEqual(player.of('selectText'), [['selectText', 501]]);
+  await playback.choose({ subtitle: null });
+  assert.deepEqual(player.of('selectText').slice(-1), [['selectText', null]]);
+  assert.equal(events.subtitle.slice(-1)[0], '');
+});
+
+test('backend subtitle text is cleaned and cleared after its duration', async () => {
+  const { playback, player, clock, events } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  player.listener.onSubtitle('{\\an8}<i>Hello</i>\\Nthere', 2000);
+  assert.deepEqual(events.subtitle.slice(-1), ['Hello\nthere']);
+  clock.tick(2000);
+  assert.deepEqual(events.subtitle.slice(-1), ['']);
+});
+
+test('a sidecar subtitle is fetched and drawn from the player time without a reopen', async () => {
+  const side = stream(3, 41, 'srt', { key: '/library/streams/41' });
+  const item = makeItem({}, [...AUDIO_PAIR.slice(0, 2), side]);
+  const { playback, player, server, clock, events } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  assert.deepEqual(server.of('sidecarText'), [['sidecarText', '/library/streams/41']]);
+  await new Promise(r => setImmediate(r));
+  player.clock = 1500;
+  clock.tick(120);
+  assert.equal(events.subtitle.slice(-1)[0], 'Hello');
+  player.clock = 5000;
+  clock.tick(120);
+  assert.equal(events.subtitle.slice(-1)[0], '');
+});
+
+test('choose remaps a sidecar subtitle in HLS without a reopen', async () => {
+  const side = stream(3, 41, 'srt', { key: '/library/streams/41' });
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'dts', { selected: true }), side]);
+  const server = fakeServer(item, { sidecarText: async () => '1\n00:01:01,000 --> 00:01:02,000\nHello\n' });
+  const { playback, player, clock, events } = setup({ item, server });
+  await playback.start({ ratingKey: '100' }, { offset: 60000 });
+  assert.equal(playback.state.mode, 'hls');
+  await playback.choose({ subtitle: side });
+  assert.equal(player.of('open').length, 1);
+  assert.equal(server.of('startTranscode').length, 1);
+  await new Promise(r => setImmediate(r));
+  // HLS player time is relative to the offset: 60000 + 1500 falls inside the cue.
+  player.clock = 1500;
+  clock.tick(120);
+  assert.equal(events.subtitle.slice(-1)[0], 'Hello');
+});
+
 test('a backend error after destroy is ignored', async () => {
   const { playback, player, server, events } = setup();
   await playback.start({ ratingKey: '100' }, { offset: 0 });
