@@ -206,7 +206,7 @@ export function createConnection({ auth, store, timers }) {
         }
         flow.emit({ kind: 'switching', name: user.title });
         const token = await auth.switchUser(user.id, pin, accountToken).catch(e => {
-          if (e.status === 401) return null; // plex.tv: "Invalid PIN"
+          if (e.status === 401 && pin) return null; // plex.tv: "Invalid PIN"
           // A rate limit is "retry later", not a wrong PIN and not a sign-out.
           throw e.status === 429 ? new Error('plex.tv is busy. Wait a moment.') : e;
         });
