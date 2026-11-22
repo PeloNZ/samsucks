@@ -141,15 +141,24 @@ export function createConnection({ auth, store, timers }) {
      */
     async listUsers() {
       const users = await auth.homeUsers(session.accountToken);
-      return users.length ? users : null;
+      if (!users.length) {
+        store.set('noHome', true);
+        return null;
+      }
+      // A Home account stores no user or server record: the user's token and server stay in memory.
+      store.set('noHome', undefined);
+      store.set('user', undefined);
+      store.set('server', undefined);
+      return users;
     },
 
     // Loads the account token only. The user screen picks the active user at every launch.
-    // The dev LAN shortcut (token 'lan-dev') has no Home: it keeps its saved user and server.
+    // The dev LAN shortcut (token 'lan-dev') and a no-Home account (flag `noHome`) keep their saved
+    // user and server: the account token is the user token.
     restore() {
       const token = store.get('token', null);
       session.accountToken = token;
-      if (token === 'lan-dev') {
+      if (token === 'lan-dev' || (token && store.get('noHome', false))) {
         session.token = token;
         session.user = store.get('user', null);
         useServer(store.get('server'));
@@ -184,6 +193,7 @@ export function createConnection({ auth, store, timers }) {
           persist: true,
           activate() {
             session.token = token;
+            session.user = store.get('user', null);
           },
         }),
       );

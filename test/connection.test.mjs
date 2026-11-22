@@ -576,6 +576,91 @@ test('with a Home user active, reconnect, chooseServer and connectTo store no se
   assert.equal(t.store.get('server'), undefined);
 });
 
+test('listUsers on an account with no Plex Home stores the noHome flag', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  assert.equal(await t.connection.listUsers(), null);
+  assert.equal(t.store.get('noHome'), true);
+});
+
+test('restore with the noHome flag fills the token, user and server from the store', () => {
+  const t = setup(
+    {},
+    {
+      token: 'saved-token',
+      noHome: true,
+      user: { title: 'Sam' },
+      server: { uri: 'http://nas:32400', token: 'srv', name: 'NAS', id: 'nas' },
+    },
+  );
+  emptySession();
+  t.connection.restore();
+  assert.equal(session.accountToken, 'saved-token');
+  assert.equal(session.token, 'saved-token');
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.server.id, 'nas');
+  assert.equal(session.userId, null);
+  assert.deepEqual(t.auth.calls, { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 });
+});
+
+test('listUsers for a Home account clears the noHome flag and removes the old user and server records', async () => {
+  emptySession();
+  const t = setup({}, { noHome: true, user: { title: 'Sam' }, server: { uri: 'http://nas:32400', token: 'acct', name: 'NAS', id: 'nas' } });
+  session.accountToken = 'acct';
+  assert.equal((await t.connection.listUsers()).length, 3);
+  assert.equal(t.store.get('noHome'), undefined);
+  assert.equal(t.store.get('user'), undefined);
+  assert.equal(t.store.get('server'), undefined);
+});
+
+test('a plex.tv rate limit (429) on listUsers rejects and changes neither the flag nor the records', async () => {
+  emptySession();
+  const saved = { uri: 'http://nas:32400', token: 'acct', name: 'NAS', id: 'nas' };
+  const t = setup(
+    {
+      async homeUsers() {
+        throw Object.assign(new Error('Too Many Requests'), { status: 429 });
+      },
+    },
+    { noHome: true, user: { title: 'Sam' }, server: saved },
+  );
+  session.accountToken = 'acct';
+  await assert.rejects(t.connection.listUsers(), e => e.status === 429);
+  assert.equal(t.store.get('noHome'), true);
+  assert.deepEqual(t.store.get('server'), saved);
+  assert.equal(t.store.get('user').title, 'Sam');
+  assert.equal(session.accountToken, 'acct');
+});
+
+test('useAccount sets the signed-in user from the store', async () => {
+  emptySession();
+  const t = setup({}, { user: { title: 'Sam', uuid: 'u1' } });
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(session.user.title, 'Sam');
+});
+
+test('signOut clears the noHome flag', async t => {
+  const { signOut } = await import('../app/js/session.js');
+  const store = await import('../app/js/util/store.js');
+  const storage = new Map([['ss.noHome', 'true']]);
+  const before = globalThis.localStorage;
+  t.after(() => {
+    globalThis.localStorage = before;
+  });
+  globalThis.localStorage = {
+    getItem: k => (storage.has(k) ? storage.get(k) : null),
+    setItem: (k, v) => storage.set(k, String(v)),
+    removeItem: k => storage.delete(k),
+  };
+  signOut();
+  assert.equal(store.get('noHome'), undefined);
+});
+
 test('a remembered machine id connects after a switch with no pick', async () => {
   emptySession();
   const t = setup(undefined, { serverId: 'b' });
