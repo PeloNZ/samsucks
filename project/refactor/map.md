@@ -20,6 +20,7 @@ Label: `wayfinder:map`
 
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
+- [Measure `tsc --checkJs` errors on current code](issues/01-measure-checkjs-errors.md): non-strict is 59 errors without vendor (TS 7.0.2 and 5.9.3 agree); strict is 613, mostly implicit any in screens; a globals `.d.ts` clears 31+; TS 7 makes `strict` default.
 - [Tizen 4 direct-play codec support](issues/02-tizen4-direct-play-codecs.md): key the capabilities table by Tizen version; `DIRECT` wrongly allows AV1 on 2018 and 2019; DTS fails on every year; audio-only and `<video>` support is untested on the NU7090.
 
 ## Not yet specified
