@@ -253,6 +253,62 @@ test('delete removes the last digit', async () => {
   assert.equal(filledDots(screen), 0);
 });
 
+// Types 1, 2, 3, 0 and returns where focus ended.
+function typePin(screen) {
+  let at = typeDigit(screen, 1);
+  at = typeDigit(screen, 2, at);
+  at = typeDigit(screen, 3, at);
+  return typeDigit(screen, 0, at);
+}
+const padMessage = screen => screen.el.find('pin-msg');
+
+test('wrong-pin clears the dots, shows "Wrong PIN. Try again." in coral, and a second PIN submits', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('enter');
+  const at = typePin(screen);
+  connection.switches[0].onStatus({ kind: 'switching', name: 'Chris' });
+  assert.equal(padMessage(screen).textContent, 'Switching to Chris…');
+  connection.switches[0].onStatus({ kind: 'wrong-pin' });
+  assert.equal(filledDots(screen), 0);
+  assert.equal(padMessage(screen).textContent, 'Wrong PIN. Try again.');
+  assert.equal(padMessage(screen).classList.contains('bad'), true);
+  assert.deepEqual(focusedKey(screen), ['0']);
+  const nodes = screen.el.count();
+  let next = typeDigit(screen, 4, at);
+  assert.equal(padMessage(screen).textContent, '');
+  assert.equal(padMessage(screen).classList.contains('bad'), false);
+  next = typeDigit(screen, 5, next);
+  next = typeDigit(screen, 6, next);
+  typeDigit(screen, 7, next);
+  assert.equal(connection.switches.length, 2);
+  assert.equal(connection.switches[1].pin, '4567');
+  assert.equal(screen.el.count(), nodes);
+});
+
+test('a plex.tv rate limit (429) on the pad shows the retry message in the pad, clears the dots, and the viewer can type again', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('enter');
+  const at = typePin(screen);
+  connection.switches[0].onStatus({ kind: 'failed', message: 'plex.tv is busy. Wait a moment.' });
+  assert.equal(padMessage(screen).textContent, 'plex.tv is busy. Wait a moment.');
+  assert.equal(padMessage(screen).classList.contains('bad'), false);
+  assert.equal(filledDots(screen), 0);
+  typeDigit(screen, 1, at);
+  assert.equal(filledDots(screen), 1);
+});
+
+test('Back on the pad cancels a running switch and returns to the user list', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('enter');
+  typePin(screen);
+  assert.equal(connection.cancels, 0);
+  assert.equal(screen.onKey('back'), true);
+  assert.equal(connection.cancels, 1);
+  assert.equal(padOpen(screen), false);
+  screen.onKey('right');
+  assert.deepEqual(focused(screen).map(nameOf), ['Sam']);
+});
+
 test('Back does nothing at launch: the screen takes the key so the router does not exit the app', async () => {
   const { screen } = await open();
   assert.equal(screen.onKey('back'), true);
