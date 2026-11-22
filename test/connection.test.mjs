@@ -596,10 +596,7 @@ test('restore with the noHome flag fills the token, user and server from the sto
 
 test('listUsers for a Home account clears the noHome flag and removes the old user and server records', async () => {
   emptySession();
-  const t = setup(
-    {},
-    { noHome: true, user: { title: 'Sam' }, server: { uri: 'http://nas:32400', token: 'acct', name: 'NAS', id: 'nas' } },
-  );
+  const t = setup({}, { noHome: true, user: { title: 'Sam' }, server: { uri: 'http://nas:32400', token: 'acct', name: 'NAS', id: 'nas' } });
   session.accountToken = 'acct';
   assert.equal((await t.connection.listUsers()).length, 3);
   assert.equal(t.store.get('noHome'), undefined);
