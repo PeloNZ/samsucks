@@ -103,10 +103,16 @@ async function open(options) {
   const connection = fakeConnection(options);
   const done = [];
   const signOuts = [];
-  const screen = UsersScreen({ connection, onDone: () => done.push(true), onSignOut: () => signOuts.push(true) });
+  const opened = [];
+  const screen = UsersScreen({
+    connection,
+    onDone: () => done.push(true),
+    onSignOut: () => signOuts.push(true),
+    openPicker: picker => opened.push(picker),
+  });
   connection.signOuts = signOuts;
   await flush();
-  return { connection, done, screen };
+  return { connection, done, screen, opened };
 }
 
 const focused = screen => screen.el.all('user').filter(u => u.classList.contains('focus'));
@@ -399,18 +405,7 @@ test('destroy() makes a late user list do nothing', async () => {
 });
 
 test('several servers after a switch open the server list; choosing one connects through choose()', async () => {
-  const router = await import('../app/js/router.js');
-  const root = {
-    appendChild(e) {
-      e.parentNode = root;
-    },
-    removeChild(e) {
-      e.parentNode = null;
-    },
-  };
-  router.init(root, null);
-  const { screen, connection, done } = await open();
-  router.reset(screen);
+  const { connection, screen, opened } = await open();
   screen.onKey('right');
   screen.onKey('enter');
   const chosen = [];
@@ -424,9 +419,10 @@ test('several servers after a switch open the server list; choosing one connects
       return { cancel() {} };
     },
   });
-  assert.equal(router.top().name, 'picker');
-  router.top().onKey('down');
-  router.top().onKey('enter');
+  assert.equal(opened.length, 1);
+  assert.equal(opened[0].name, 'picker');
+  opened[0].onKey('down');
+  opened[0].onKey('enter');
   assert.deepEqual(chosen, ['Den']);
   assert.deepEqual(done, [true]);
 });
