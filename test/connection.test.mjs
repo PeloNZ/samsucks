@@ -305,7 +305,7 @@ test('reconnect throws when the account has no servers', async () => {
   await assert.rejects(t.connection.reconnect(), /No Plex servers/);
 });
 
-test('restore fills session from the store without network calls', () => {
+test('restore loads the account token and leaves the active user and server empty, with no network calls', () => {
   const t = setup(
     {},
     {
@@ -314,22 +314,32 @@ test('restore fills session from the store without network calls', () => {
       server: { uri: 'http://nas:32400', token: 'srv', name: 'NAS', id: 'nas' },
     },
   );
-  session.token = null;
-  session.user = null;
-  session.server = null;
+  emptySession();
   t.connection.restore();
-  assert.equal(session.token, 'saved-token');
-  assert.equal(session.user.title, 'Sam');
-  assert.equal(session.server.uri, 'http://nas:32400');
-  assert.equal(session.server.id, 'nas');
+  assert.equal(session.accountToken, 'saved-token');
+  assert.equal(session.token, null);
+  assert.equal(session.user, null);
+  assert.equal(session.userId, null);
+  assert.equal(session.server, null);
   assert.deepEqual(t.auth.calls, { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 });
+});
+
+test('restore of the dev LAN shortcut token still fills user and server from the store', () => {
+  const t = setup({}, { token: 'lan-dev', user: { title: 'LAN (dev)' }, server: { uri: 'http://nas:32400', token: '', name: 'Plex (LAN dev)', id: 'lan-dev' } });
+  emptySession();
+  t.connection.restore();
+  assert.equal(session.token, 'lan-dev');
+  assert.equal(session.user.title, 'LAN (dev)');
+  assert.equal(session.server.uri, 'http://nas:32400');
 });
 
 test('restore leaves session empty when the store is empty', () => {
   const t = setup();
   session.token = 'stale';
+  session.accountToken = 'stale';
   t.connection.restore();
   assert.equal(session.token, null);
+  assert.equal(session.accountToken, null);
   assert.equal(session.server, null);
 });
 
