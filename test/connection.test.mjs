@@ -635,3 +635,16 @@ test('useAccount sets the signed-in user from the store', async () => {
   await t.clock.advance(0);
   assert.equal(session.user.title, 'Sam');
 });
+
+test('signOut clears the noHome flag', async () => {
+  const { signOut } = await import('../app/js/session.js');
+  const store = await import('../app/js/util/store.js');
+  const storage = new Map([['ss.noHome', 'true']]);
+  globalThis.localStorage = {
+    getItem: k => (storage.has(k) ? storage.get(k) : null),
+    setItem: (k, v) => storage.set(k, String(v)),
+    removeItem: k => storage.delete(k),
+  };
+  signOut();
+  assert.equal(store.get('noHome'), undefined);
+});
