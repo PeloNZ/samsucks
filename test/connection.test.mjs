@@ -420,7 +420,7 @@ test('an unprotected user switches without a PIN: switching, finding-servers, co
   assert.equal(session.server.uri, 'http://10.0.0.2:32400/a');
 });
 
-test('a switch writes no user token, user or server to the store', async () => {
+test('a switch writes no user token, user or server record to the store; it writes the machine id', async () => {
   emptySession();
   const saved = { uri: 'old', token: 'old', name: 'Old', id: 'old' };
   const t = setup({}, { token: 'acct', server: saved });
@@ -429,7 +429,7 @@ test('a switch writes no user token, user or server to the store', async () => {
   await t.clock.advance(0);
   assert.equal(t.kinds().at(-1), 'done');
   assert.equal(session.restricted, true);
-  assert.deepEqual([...t.store.data.keys()].sort(), ['server', 'token']);
+  assert.deepEqual([...t.store.data.keys()].sort(), ['server', 'serverId', 'token']);
   assert.equal(t.store.get('token'), 'acct');
   assert.deepEqual(t.store.get('server'), saved);
 });
