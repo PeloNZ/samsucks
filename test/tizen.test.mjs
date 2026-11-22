@@ -59,7 +59,7 @@ test('registerKeys registers the number keys 0 to 9 on a TV', () => {
   try {
     registerKeys();
   } finally {
-    delete globalThis.tizen;
+    globalThis.tizen = undefined;
   }
   for (let d = 0; d <= 9; d++) assert.ok(keys.includes(String(d)), `registers ${d}`);
   assert.ok(keys.includes('ColorF0Red'));
