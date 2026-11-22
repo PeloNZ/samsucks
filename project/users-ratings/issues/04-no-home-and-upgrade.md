@@ -1,6 +1,6 @@
 # 04: No-Home accounts keep today's launch, and upgrade cleanup
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 02
 Parent: `project/users-ratings/spec.md`
 
@@ -12,9 +12,17 @@ For a Home account, `restore()` deletes the old saved `server` and `user` record
 
 ## Acceptance criteria
 
-- [ ] First write failing tests at the connection seam: a no-Home account sets the flag and restores `session.user` and `session.server` from the store; a Home account restores neither; an old store written by the previous version restores with no migration; the old `server` and `user` records are removed when the user screen first shows for a Home account.
-- [ ] Boot test: a no-Home account opens Home from cache with plex.tv down.
-- [ ] A Home that appears later clears the flag and opens the user screen.
-- [ ] Sign-out clears the flag.
-- [ ] The release-over-dev wipe in boot still works.
-- [ ] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] First write failing tests at the connection seam: a no-Home account sets the flag and restores `session.user` and `session.server` from the store; a Home account restores neither; an old store written by the previous version restores with no migration; the old `server` and `user` records are removed when the user screen first shows for a Home account.
+- [x] Boot test: a no-Home account opens Home from cache with plex.tv down.
+- [x] A Home that appears later clears the flag and opens the user screen.
+- [x] Sign-out clears the flag.
+- [x] The release-over-dev wipe in boot still works.
+- [x] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Open question
+
+- No-Home answer from plex.tv: ticket 01 did not capture it. `listUsers` treats only an empty `users` list as no Home and stores the `noHome` flag then. Any other answer (an error status, a different body) rejects and changes nothing: the flag and the saved records stay. Capture the real answer from an account with no Plex Home and map it if it is not an empty list.
+- Not tried on the TV: the boot paths run only against fakes (`test/launch.test.mjs`, `test/connection.test.mjs`).
+- After sign-in, `launch.afterSignIn` calls `listUsers`, then the user screen calls it again: two plex.tv calls in a row for a Home account.
+- A failed Home check after sign-in (429 or plex.tv down) opens the user screen, which shows the error and retries on Enter. A no-Home account with plex.tv down at that moment waits there until plex.tv answers.
+- A 401 from plex.tv on the account token in the background Home check does nothing (ticket 08 owns it).
