@@ -64,3 +64,33 @@ test('two features that declare the same hub type throw, naming both ids and the
     e => ['video', 'other', 'mixed'].every(word => e.message.includes(word)),
   );
 });
+
+const albums = { id: 'music', kinds: { square: { w: 300, h: 300, columns: 5 } } };
+
+test('kinds holds the four core kinds with their sizes', () => {
+  const { kinds } = createRegistry([video]);
+  assert.deepEqual(kinds.poster, { w: 220, h: 330 });
+  assert.deepEqual(kinds.wide, { w: 400, h: 225 });
+  assert.deepEqual(kinds.grid, { w: 216, h: 324 });
+  assert.deepEqual(kinds.episode, { w: 384, h: 216 });
+});
+
+test('kinds adds a feature kind with its optional columns', () => {
+  assert.deepEqual(createRegistry([albums]).kinds.square, { w: 300, h: 300, columns: 5 });
+});
+
+test('a feature that declares a core kind throws, naming its id and the kind', () => {
+  const bad = { id: 'bad', kinds: { poster: { w: 1, h: 1 } } };
+  assert.throws(
+    () => createRegistry([bad]),
+    e => ['bad', 'poster'].every(word => e.message.includes(word)),
+  );
+});
+
+test('two features that declare the same tile kind throw, naming both ids and the kind', () => {
+  const clash = { id: 'photos', kinds: { square: { w: 200, h: 200 } } };
+  assert.throws(
+    () => createRegistry([albums, clash]),
+    e => ['music', 'photos', 'square'].every(word => e.message.includes(word)),
+  );
+});
