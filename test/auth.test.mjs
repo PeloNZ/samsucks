@@ -35,3 +35,32 @@ test('homeUsers lists Home users from the v2 route with the account token and dr
   ]);
   assert.ok(!JSON.stringify(users).includes('HASH-1'));
 });
+
+// Root <user> tag from ticket 01. Child elements hold decoy tokens that must be ignored.
+const SWITCH_XML = `<?xml version="1.0" encoding="UTF-8"?>
+<user id="13" uuid="cccc" title="Kid &amp; Co &gt;" thumb="https://plex.tv/users/cccc/avatar?c=1"
+      authenticationToken="USER-TOKEN" authToken="USER-TOKEN" restricted="1" home="1">
+  <subscription active="0"><feature id="home"/></subscription>
+  <providers><provider authenticationToken="DECOY-1"/></providers>
+  <authentication-token>DECOY-2</authentication-token>
+</user>`;
+
+test('switchUser posts to the v1 route with the account token and reads the root authenticationToken', async () => {
+  reply = xml(201, SWITCH_XML);
+  const token = await auth.switchUser(13, undefined, 'acct');
+  const call = calls.at(-1);
+  assert.equal(call.url.split('?')[0], 'https://plex.tv/api/home/users/13/switch');
+  assert.equal(call.method, 'POST');
+  assert.equal(call.token, 'acct');
+  assert.equal(token, 'USER-TOKEN');
+});
+
+test('switchUser rejects with the HTTP status when plex.tv refuses', async () => {
+  reply = xml(429, '{"errors":[{"code":1003,"status":429}]}');
+  await assert.rejects(auth.switchUser(13, undefined, 'acct'), e => e.status === 429);
+});
+
+test('switchUser rejects when the answer has no user token', async () => {
+  reply = xml(201, '<user id="13"/>');
+  await assert.rejects(auth.switchUser(13, undefined, 'acct'), /token/i);
+});
