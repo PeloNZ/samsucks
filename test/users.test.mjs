@@ -121,3 +121,19 @@ test('shows each Home user as a tile with a name, a lock on protected users and 
   assert.deepEqual(focused(screen).map(nameOf), ['Chris']);
   assert.equal(screen.el.find('users-title').textContent, 'Who is watching?');
 });
+
+test('right and left move focus one user at a time and stop at the ends, creating no DOM nodes', async () => {
+  const { screen } = await open();
+  const nodes = screen.el.count();
+  assert.equal(screen.onKey('left'), true);
+  assert.deepEqual(focused(screen).map(nameOf), ['Chris']);
+  assert.equal(screen.onKey('right'), true);
+  assert.deepEqual(focused(screen).map(nameOf), ['Sam']);
+  screen.onKey('right');
+  screen.onKey('right');
+  assert.equal(screen.onKey('right'), true);
+  assert.deepEqual(focused(screen).map(nameOf), ['Leo']);
+  screen.onKey('left');
+  assert.deepEqual(focused(screen).map(nameOf), ['Mia']);
+  assert.equal(screen.el.count(), nodes);
+});
