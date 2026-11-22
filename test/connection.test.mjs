@@ -494,6 +494,20 @@ test('a 401 on a switch that sent no PIN is a failure, not wrong-pin', async () 
   assert.deepEqual(t.kinds(), ['switching', 'failed']);
 });
 
+test('a 401 on a switch that sent no PIN means the account token is revoked: failed with route login', async () => {
+  emptySession();
+  const t = setup({
+    async switchUser() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'failed']);
+  assert.equal(t.statuses[1].route, 'login');
+});
+
 test('a switch writes no user token, user or server record to the store; it writes the machine id', async () => {
   emptySession();
   const saved = { uri: 'old', token: 'old', name: 'Old', id: 'old' };
