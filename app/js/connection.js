@@ -242,9 +242,11 @@ export function createConnection({ auth, store, timers }) {
         }
         flow.emit({ kind: 'switching', name: user.title });
         const token = await auth.switchUser(user.id, pin, accountToken).catch(e => {
-          if (e.status === 401 && pin) return null; // plex.tv: "Invalid PIN"
+          // plex.tv answers 401 "Invalid PIN" for a wrong PIN. It cannot tell that from a revoked token,
+          // so a switch that sent a PIN reads 401 as a wrong PIN. Without a PIN, 401 is a revoked token.
+          if (e.status === 401 && pin) return null;
           // A rate limit is "retry later", not a wrong PIN and not a sign-out.
-          throw e.status === 429 ? new Error('plex.tv is busy. Wait a moment.') : e;
+          throw e.status === 429 ? new Error('plex.tv is busy. Wait a moment.') : routed('account', e);
         });
         if (token === null) {
           flow.emit({ kind: 'wrong-pin' });
