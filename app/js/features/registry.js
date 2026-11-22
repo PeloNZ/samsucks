@@ -20,8 +20,25 @@
  */
 
 /**
+ * A tile size in CSS pixels; images are requested at exactly this size.
+ * @typedef {object} TileKind
+ * @property {number} w
+ * @property {number} h
+ * @property {number} [columns]  Grid columns for a grid of this kind.
+ */
+
+/** @type {Record<string, TileKind>} Fixed: a feature cannot redeclare these. */
+const CORE_KINDS = {
+  poster: { w: 220, h: 330 },
+  wide: { w: 400, h: 225 },
+  grid: { w: 216, h: 324 },
+  episode: { w: 384, h: 216 },
+};
+
+/**
  * @typedef {object} Feature
  * @property {string} id
+ * @property {Record<string, TileKind>} [kinds]   Tile kinds this feature adds, by kind name.
  * @property {Record<string, TypeEntry>} [types]  Item types this feature declares, by Plex item type.
  * @property {Record<string, object>} [sections]  Plex section types this feature shows (keys; values are reserved for section entries).
  * @property {string[]} [hubTypes]               Plex hub types this feature shows.
@@ -30,6 +47,7 @@
 /**
  * @typedef {object} Registry
  * @property {Feature[]} features                  In list order.
+ * @property {Record<string, TileKind>} kinds      Core kinds plus feature kinds.
  * @property {(itemType: string) => TypeEntry | null} type
  * @property {(dir: {type: string}) => boolean} acceptsSection
  * @property {(hub: {type: string}) => boolean} acceptsHub
@@ -57,8 +75,20 @@ export function createRegistry(features) {
     for (const name of Object.keys(feature.sections || {})) claim(sections, 'Section type', name, feature.id);
     for (const name of feature.hubTypes || []) claim(hubTypes, 'Hub type', name, feature.id);
   }
+  /** @type {Record<string, TileKind>} */
+  const kinds = { ...CORE_KINDS };
+  /** @type {Map<string, string>} */
+  const kindOwners = new Map();
+  for (const feature of features) {
+    for (const [name, size] of Object.entries(feature.kinds || {})) {
+      if (name in CORE_KINDS) throw new Error(`Tile kind "${name}" is a core kind; feature "${feature.id}" cannot declare it`);
+      claim(kindOwners, 'Tile kind', name, feature.id);
+      kinds[name] = size;
+    }
+  }
   return {
     features,
+    kinds,
     acceptsSection: dir => sections.has(dir.type),
     acceptsHub: hub => hubTypes.has(hub.type),
     type: itemType => (types.get(itemType) || { entry: null }).entry,
