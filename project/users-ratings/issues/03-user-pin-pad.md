@@ -1,6 +1,6 @@
 # 03: User PIN pad
 
-Status: ready-for-agent
+Status: ready-for-human
 Blocked by: 02
 Parent: `project/users-ratings/spec.md`
 Design: prototype board "PIN pad 1" at https://claude.ai/artifact/HPM3zTSTHXA4Riz1Aq7k8n
@@ -28,10 +28,20 @@ Rendered at 1920×1080 with the app's fonts. Keep them for the user README. Repl
 
 ## Acceptance criteria
 
-- [ ] First write failing tests, one at a time, at the connection seam: a protected user without a PIN gives `pin-needed` and sends no switch request; the right PIN reaches `done` and the request carried the PIN; a wrong PIN gives `wrong-pin`, writes nothing to the session or store, and a retry with the right PIN reaches `done`.
-- [ ] Screen tests through `onKey`: Enter on a protected user opens the pad; four digits submit once; delete removes one digit; `wrong-pin` clears the dots and shows the message; Back on the pad returns to the list.
-- [ ] The pad is a component of the user screen. It reuses pooled DOM and creates no nodes on focus moves.
-- [ ] The lockout status from ticket 01 shows a clear message.
+- [x] First write failing tests, one at a time, at the connection seam: a protected user without a PIN gives `pin-needed` and sends no switch request; the right PIN reaches `done` and the request carried the PIN; a wrong PIN gives `wrong-pin`, writes nothing to the session or store, and a retry with the right PIN reaches `done`.
+- [x] Screen tests through `onKey`: Enter on a protected user opens the pad; four digits submit once; delete removes one digit; `wrong-pin` clears the dots and shows the message; Back on the pad returns to the list.
+- [x] The pad is a component of the user screen. It reuses pooled DOM and creates no nodes on focus moves.
+- [x] The lockout status from ticket 01 shows a clear message.
 - [ ] The pad matches the prototype board.
-- [ ] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
 - [ ] Moves checked on the NU7090 feel instant.
+
+## Open question
+
+- Moves checked on the NU7090: not done. Check that pad focus moves feel instant.
+- The pad matches the prototype board: unticked. `node tools/ui-check.mjs pin` screenshots (`build/ui-check/pin/`) were compared with the approved PNGs. Visible differences: background about 3 levels darker (WebGL ambience); digit glyphs about 1px left of the PNG; backspace icon drawn with a slightly different outline. Compare with the prototype board by eye.
+- PIN lockout: unmeasured (ticket 01). The lockout box maps to the 429 message only ("plex.tv is busy. Wait a moment."), shown on the pad, never `wrong-pin`, never a sign-out. Measure the lockout on the v1 route and add a status if it differs.
+- Any 401 on a switch that sent a PIN shows "Wrong PIN". An expired account token also gives 401, so the viewer would see "Wrong PIN" until ticket 08 handles a 401 on the account token.
+- Remote digit keys: the input layer does not expose them, so the pad takes OK presses only.
+- After a failed switch the viewer types the PIN again; there is no "Press OK to retry" on the pad.
+- The PIN stays in the pad's memory until the pad opens again.
