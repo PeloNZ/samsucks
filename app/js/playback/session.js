@@ -1,6 +1,7 @@
 // Playback session: chooses direct play or HLS, opens the backend, seeks, maps
 // tracks, reports the timeline and finds the next episode. No DOM, router or screen.
 import { decideMode, streamsOf, isSidecarText } from './policy.js';
+import { warn, error } from '../util/log.js';
 
 /**
  * @typedef {object} PlaybackState
@@ -72,13 +73,42 @@ export function createPlayback(deps, listener) {
   let part = null;
   let base = 0;
 
+  let triedFallback = false;
+
   const player = deps.createPlayer({
-    onTime() {},
+    onTime(ms) {
+      if (!state.started) return;
+      state.position = base + ms;
+      listener.onTime(state.position);
+    },
     onBuffering() {},
     onEnd() {},
-    onError() {},
+    onError(msg) {
+      fail(msg);
+    },
     onSubtitle() {},
   });
+
+  async function fail(msg) {
+    if (state.mode === 'direct' && !triedFallback && media) {
+      // The file looked direct-playable but the TV choked: let Plex convert it.
+      warn('direct play failed (' + msg + '), falling back to HLS');
+      triedFallback = true;
+      state.mode = 'hls';
+      await run(state.position);
+      return;
+    }
+    error('playback failed', msg);
+    listener.onError(msg);
+  }
+
+  async function run(atMs) {
+    try {
+      await open(atMs);
+    } catch (e) {
+      await fail(e.message || String(e));
+    }
+  }
 
   async function open(atMs) {
     let url;
@@ -111,17 +141,24 @@ export function createPlayback(deps, listener) {
      * @param {{ offset: number }} options
      */
     async start(item, { offset }) {
-      const full = await server.metadata(item.ratingKey);
-      state.item = full;
-      state.duration = full.duration || 0;
-      media = (full.Media || [])[0];
-      part = media && media.Part && media.Part[0];
-      state.audioStreams = streamsOf(part, 2);
-      state.subtitleStreams = streamsOf(part, 3);
-      state.audioStream = state.audioStreams.find(s => s.selected) || state.audioStreams[0] || null;
-      state.subStream = state.subtitleStreams.find(s => s.selected) || null;
-      state.mode = decideMode({ media, audioStream: state.audioStream, subStream: state.subStream, caps });
-      await open(offset);
+      try {
+        const full = await server.metadata(item.ratingKey);
+        state.item = full;
+        state.duration = full.duration || 0;
+        media = (full.Media || [])[0];
+        part = media && media.Part && media.Part[0];
+        if (!part) throw new Error('No playable media');
+        state.audioStreams = streamsOf(part, 2);
+        state.subtitleStreams = streamsOf(part, 3);
+        state.audioStream = state.audioStreams.find(s => s.selected) || state.audioStreams[0] || null;
+        state.subStream = state.subtitleStreams.find(s => s.selected) || null;
+        state.mode = decideMode({ media, audioStream: state.audioStream, subStream: state.subStream, caps });
+        state.position = offset;
+      } catch (e) {
+        await fail(e.message || String(e));
+        return;
+      }
+      await run(offset);
     },
     state,
   };
