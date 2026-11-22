@@ -23,6 +23,7 @@ export function PinPad({ onSubmit }) {
   const entry = h('div', 'pin-entry', el);
   const dotRow = h('div', 'pin-dots', entry);
   const dots = [0, 1, 2, 3].map(() => h('div', 'pin-dot', dotRow));
+  const message = h('div', 'pin-msg', entry);
   const grid = h('div', 'pin-grid', entry);
   const keys = CELLS.map(cell => {
     if (cell === null) return null;
@@ -49,8 +50,14 @@ export function PinPad({ onSubmit }) {
     render();
   }
 
+  function say(text, bad) {
+    setText(message, text);
+    toggleClass(message, 'bad', bad);
+  }
+
   function press() {
     if (submitting) return;
+    say('', false);
     if (CELLS[focus] === DELETE) digits = digits.slice(0, -1);
     else digits += CELLS[focus];
     render();
@@ -70,8 +77,20 @@ export function PinPad({ onSubmit }) {
       focus = 0;
       digits = '';
       submitting = false;
+      say('', false);
       render();
       el.classList.add('open');
+    },
+    /** Shows progress text while a submitted PIN is checked. */
+    show(text) {
+      say(text, false);
+    },
+    /** The PIN did not work: clear the dots and let the viewer type again. */
+    reset(text, bad) {
+      digits = '';
+      submitting = false;
+      say(text, bad);
+      render();
     },
     close() {
       el.classList.remove('open');

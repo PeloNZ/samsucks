@@ -47,7 +47,10 @@ export function UsersScreen({ connection, onDone }) {
 
   function onStatus(s) {
     if (dead) return;
-    setText(status, statusText(s));
+    if (!padOpen) setText(status, statusText(s));
+    else if (s.kind === 'wrong-pin') pad.reset('Wrong PIN. Try again.', true);
+    else if (s.kind === 'failed') pad.reset(s.message, false);
+    else pad.show(statusText(s));
     if (s.kind === 'pick') showPicker(s);
     else if (s.kind === 'done') onDone();
   }
@@ -113,6 +116,7 @@ export function UsersScreen({ connection, onDone }) {
     onKey(action) {
       if (padOpen) {
         if (action === 'back') {
+          if (flow) flow.cancel();
           pad.close();
           padOpen = false;
         } else pad.onKey(action);
