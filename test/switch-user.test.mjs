@@ -94,3 +94,35 @@ test('Back on the user list opened from Settings returns to Settings', async () 
   assert.equal(router.top(), settings);
   assert.equal(settings.el.classList.contains('hidden'), false);
 });
+
+test('done from Settings resets the stack to Home: the old screens are destroyed and Back never shows them', () => {
+  const old = stub('old');
+  const settings = stub('settings');
+  const home = stub('home');
+  router.reset(old);
+  router.push(settings);
+  nav.showUsers(() => router.reset(home), () => {}, { fromSettings: true });
+  const users = router.top();
+  router.reset(home); // what onDone does
+  assert.equal(router.top(), home);
+  assert.equal(old.destroyed && settings.destroyed, true);
+  assert.equal(users.el.parentNode, null);
+  assert.equal(home.el.classList.contains('hidden'), false);
+});
+
+test('a protected user asks for the PIN every time the user screen opens from Settings', async () => {
+  const { UsersScreen } = await import('../app/js/screens/users.js');
+  for (let i = 0; i < 2; i++) {
+    const switches = [];
+    const connection = {
+      listUsers: async () => [{ id: 11, title: 'Chris', thumb: '', restricted: false, protected: true }],
+      switchUser: (user, pin) => (switches.push(pin), { cancel() {} }),
+      useAccount: () => ({ cancel() {} }),
+    };
+    const screen = UsersScreen({ connection, onDone() {}, onSignOut() {}, canGoBack: true });
+    await flush();
+    screen.onKey('enter');
+    assert.equal(screen.el.find('pin').classList.contains('open'), true);
+    assert.deepEqual(switches, []);
+  }
+});
