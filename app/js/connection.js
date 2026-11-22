@@ -89,7 +89,12 @@ export function createConnection({ auth, store, timers }) {
   // `ctx.persist` saves the server record; `ctx.activate` writes the rest of the session. Both run
   // only after the connect succeeds and only while the flow is alive.
   /** @typedef {{ persist: boolean, activate?: () => void }} Ctx */
-  const PERSIST = { persist: true };
+  // Saves the server record only when no Home user is active: a user's server token stays in memory.
+  const PERSIST = {
+    get persist() {
+      return session.userId === null;
+    },
+  };
 
   function saveServer(resource, uri, persist) {
     const saved = { uri, token: resource.accessToken, name: resource.name, id: resource.clientIdentifier };
@@ -161,7 +166,7 @@ export function createConnection({ auth, store, timers }) {
       const resource = current || servers[0];
       if (!resource) throw new Error('No Plex servers on this account');
       const uri = await auth.connect(resource);
-      saveServer(resource, uri, true);
+      saveServer(resource, uri, session.userId === null);
       log('reconnected', resource.name, uri);
       return session.server;
     },
