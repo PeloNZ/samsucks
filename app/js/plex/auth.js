@@ -52,12 +52,12 @@ export async function homeUsers(token) {
 /**
  * Switches to a Home user and returns that user's plex.tv token. The caller passes the account token.
  * @param {number} id
- * @param {string | undefined} pin  not sent yet
+ * @param {string | undefined} pin  sent in the query string when present
  * @param {string} token  the account token
  * @returns {Promise<string>}
  */
 export async function switchUser(id, pin, token) {
-  const res = await request(TV_V1 + '/users/' + id + '/switch', { method: 'POST', token, raw: true });
+  const res = await request(TV_V1 + '/users/' + id + '/switch', { method: 'POST', token, params: { pin }, raw: true });
   const root = rootAttributes(await res.text());
   if (!root || !root.authenticationToken) throw new Error('plex.tv sent no user token');
   return root.authenticationToken;
