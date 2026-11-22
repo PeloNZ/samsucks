@@ -137,3 +137,24 @@ test('right and left move focus one user at a time and stop at the ends, creatin
   assert.deepEqual(focused(screen).map(nameOf), ['Mia']);
   assert.equal(screen.el.count(), nodes);
 });
+
+test('Enter on an unprotected user starts the switch, shows its status, and opens the app on done', async () => {
+  const { screen, connection, done } = await open();
+  screen.onKey('right');
+  assert.equal(screen.onKey('enter'), true);
+  assert.equal(connection.switches.length, 1);
+  assert.equal(connection.switches[0].user.title, 'Sam');
+  connection.switches[0].onStatus({ kind: 'switching', name: 'Sam' });
+  assert.equal(screen.el.find('users-status').textContent, 'Switching to Sam…');
+  connection.switches[0].onStatus({ kind: 'connecting', name: 'Home' });
+  assert.equal(screen.el.find('users-status').textContent, 'Connecting to Home…');
+  assert.deepEqual(done, []);
+  connection.switches[0].onStatus({ kind: 'done' });
+  assert.deepEqual(done, [true]);
+});
+
+test('Enter on a protected user starts no switch', async () => {
+  const { screen, connection } = await open();
+  assert.equal(screen.onKey('enter'), true);
+  assert.equal(connection.switches.length, 0);
+});
