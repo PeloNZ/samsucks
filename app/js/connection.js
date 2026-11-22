@@ -138,7 +138,11 @@ export function createConnection({ auth, store, timers }) {
      */
     async listUsers() {
       const users = await auth.homeUsers(session.accountToken);
-      return users.length ? users : null;
+      if (!users.length) {
+        store.set('noHome', true);
+        return null;
+      }
+      return users;
     },
 
     // Loads the account token only. The user screen picks the active user at every launch.
