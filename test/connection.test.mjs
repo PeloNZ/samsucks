@@ -547,3 +547,20 @@ test('signOut clears the account token and the active user', async () => {
   assert.equal(session.restricted, false);
   assert.equal(session.protected, false);
 });
+
+test('with a Home user active, reconnect, chooseServer and connectTo store no server record', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  t.statuses.at(-1).choose(t.auth.servers[0], () => {});
+  await t.clock.advance(0);
+  assert.equal(session.userId, 12);
+  await t.connection.reconnect();
+  t.connection.chooseServer(session.token, () => {});
+  t.connection.connectTo(session.token, t.auth.servers[1], () => {});
+  await t.clock.advance(0);
+  assert.equal(t.store.get('server'), undefined);
+});
