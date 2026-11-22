@@ -18,7 +18,7 @@ Run every script in the Ubuntu amd64 dev container (`compose.yaml`). It matches 
     docker compose logs -f devserver           # TV logs from dev builds (also build/tv.log)
     npm run tizen-skills                       # on the host: install Samsung's tizen-sdk-skills for Claude Code
 
-`npm run tizen-skills` installs Samsung's Tizen skills, agents and hooks into `.claude/` (gitignored; hooks go in `.claude/settings.local.json`), pinned in `tools/install-tizen-skills.sh`. `package.json` holds scripts only; the app has no npm dependencies.
+`npm run tizen-skills` installs Samsung's Tizen skills, agents and hooks into `.claude/` (gitignored; hooks go in `.claude/settings.local.json`), pinned in `tools/install-tizen-skills.sh`. `package.json` holds scripts and one devDependency, `playwright` (exact version), for `tools/ui-check.mjs`; the app has no runtime npm dependencies.
 
 Unit tests use Node's built-in `node:test` and `node:assert` (no npm). They import app modules directly from `app/js`. Importing a module does no work: `test/imports.test.mjs` imports every module with no `window`, `document` or `localStorage`. A test that calls code touching those globals sets small fakes for them. Build globals come from `test/setup.mjs`.
 
@@ -38,6 +38,13 @@ All TV commands read `.env` (made by `./scripts/setup.sh`): `TV_IP`, `TV_SDB_POR
 A release build runs on the TV alone: it needs no dev host. Install it once from any computer with Developer Mode on the TV pointed at that computer, then turn Developer Mode off. An upgrade must use the same author certificate (the `samsucks` profile in the `samsucks-home` volume), or uninstall the app first.
 
 Desktop browser: unbundled `app/` does not run (it needs the build globals). Run `./scripts/build.sh`, then serve `build/app/` with any static server. The UI zooms the 1920×1080 layout to fit the window and uses `<video>` instead of AVPlay.
+
+### Quick browser check
+
+    npm install                                   # on the host, once: installs playwright
+    node tools/ui-check.mjs users [port]          # build a dev build, serve it, drive headless Chromium at 1920x1080
+
+`tools/ui-check.mjs <scenario>` seeds a fake account token, answers plex.tv and the server from small inline fixtures (it aborts and reports any other request), presses keys, prints one PASS or FAIL line per expectation and saves a screenshot per state to `build/ui-check/<scenario>/`. It is not a test suite and `check.sh` does not run it. `UI_CHECK_NO_BUILD=1` skips the build.
 
 ### Dev loop on the real TV
 Chrome DevTools cannot attach to a retail TV. Dev builds talk to `tools/devserver.mjs` (port 8790) on `DEV_HOST`.
@@ -61,13 +68,13 @@ Never edit `build/`. Load `app/js/dev/` only by dynamic `import()` behind `__DEV
 
 ## Architecture (app/js)
 
-- `main.js` → `app.js` `boot()`: runs `initLog()`, `initClient({ store, device })`, `connection.restore()` (session from `util/store.js`, localStorage, `ss.` prefix), `registerKeys()`, `router.init()` and `initInput({ document })` in that order. Then it fits the window, starts the HUD and the dev remote, and paints Home from cache while it verifies the server in the background. A 401 sends the user to Login.
+- `main.js` → `app.js` `boot()`: runs `initLog()`, `initClient({ store, device })`, `connection.restore()` (the account token from `util/store.js`, localStorage, `ss.` prefix), `registerKeys()`, `router.init()` and `initInput({ document })` in that order. Then it fits the window, starts the HUD and the dev remote. A restored account opens the user screen (`screens/users.js`, through `nav.showUsers`); an empty store opens Login. The dev LAN shortcut (token `lan-dev`) paints Home from cache while it verifies the server in the background. A 401 there sends the user to Login.
 - Build globals: `__DEV__`, `__DEV_HOST__`, `__DEV_PLEX_URL__` and `__VERSION__` are free globals, not imports. There is no config module. Gate dev-only code on `__DEV__` so the bundler removes it from release builds.
 - `router.js`: a screen stack. A screen is `{ el, onKey(action) -> bool?, onShow?, onHide?, destroy? }`. Screens below the top stay in the DOM, hidden, so Back is instant. Unhandled keys go to the global handler, then `back`.
 - `nav.js`: the one place that opens screens. Screens import `nav.js`, not each other.
 - `input.js`: maps keys to actions via `platform/tizen.js`. Arrow actions apply at most once per animation frame (extra presses collapse). A held key adds `.fast` to `<html>` to shorten transitions. `inject()` feeds the dev remote through the same path. It listens for keys only after `initInput({ document, raf })`; before that `isFast()` is false and `inject()` throws.
-- `session.js`: a plain `{ token, user, server }` object, empty until `boot()` calls `connection.restore()`; `signOut()` clears it.
-- `connection.js`: the only writer of `session`. PIN sign-in, server pick, connect, `reconnect()` (re-resolves the server URI from plex.tv) and `restore()`. Screens render the statuses it reports; `ui/server-picker.js` is the pure-UI server list.
+- `session.js`: a plain object, empty until `boot()` calls `connection.restore()`. `accountToken` is the full member's token (only `listUsers` and `switchUser` use it); `token`, `user`, `userId`, `restricted`, `protected` and `server` describe the active Home user and stay in memory. `signOut()` clears it.
+- `connection.js`: the only writer of `session`. PIN sign-in, `listUsers()`, `switchUser()`, `useAccount()` (an account with no Plex Home), server pick, connect, `reconnect()` (re-resolves the server URI from plex.tv) and `restore()`. A switch stores nothing but the account token. Screens render the statuses it reports; `ui/server-picker.js` is the pure-UI server list.
 - `plex/`: `client.js` (`initClient({ store, device })` sets the client ID, read through `clientId()`; before init `identity()` and `request()` throw; identity headers, also sent as query params because AVPlay cannot send headers), `auth.js` (plex.tv PIN sign-in, server discovery), `server.js` (Plex Media Server API).
 - `platform/player.js`: one player API with two backends: Samsung AVPlay on the TV, `<video>` elsewhere.
 - `ui/`: `row.js` and `grid.js` are virtualized. They reuse a fixed pool of tiles and move the track by `transform`; the focus ring stays still and content slides under it. `backdrop.js` draws the background as a 2×2 WebGL texture.

@@ -2,8 +2,11 @@
   "name": "samsucks",
   "private": true,
   "type": "module",
-  "description": "Scripts only. The app has no npm dependencies.",
+  "description": "Scripts and dev tools only. The app has no runtime npm dependencies; playwright is a devDependency for tools/ui-check.mjs.",
   "scripts": {
     "tizen-skills": "bash tools/install-tizen-skills.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }
