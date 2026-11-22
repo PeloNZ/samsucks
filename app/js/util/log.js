@@ -3,6 +3,9 @@
 const queue = [];
 let timer = 0;
 
+// A token reaches a log line in a URL query (`X-Plex-Token=...`) or a JSON header (`"X-Plex-Token":"..."`).
+const TOKEN = /(X-Plex-Token(?:=|"\s*:\s*"))[^&"\s]*/gi;
+
 function stringify(args) {
   return args
     .map(a => {
@@ -16,7 +19,8 @@ function stringify(args) {
       }
       return String(a);
     })
-    .join(' ');
+    .join(' ')
+    .replace(TOKEN, '$1***');
 }
 
 function flush() {
@@ -37,15 +41,15 @@ function emit(level, args) {
 }
 
 export const log = (...a) => {
-  console.log(...a);
+  console.log(stringify(a));
   emit('log', a);
 };
 export const warn = (...a) => {
-  console.warn(...a);
+  console.warn(stringify(a));
   emit('warn', a);
 };
 export const error = (...a) => {
-  console.error(...a);
+  console.error(stringify(a));
   emit('error', a);
 };
 export const perf = (...a) => emit('perf', a);
