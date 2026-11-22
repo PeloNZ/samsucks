@@ -1,5 +1,5 @@
 // Sign-in and connection: PIN sign-in, server pick, connect, reconnect and boot restore.
-// This is the only module that writes `session`.
+// Only this module writes `session`, except `signOut` in session.js, which clears it.
 import * as plexAuth from './plex/auth.js';
 import * as plexStore from './util/store.js';
 import { Server } from './plex/server.js';
@@ -48,6 +48,7 @@ export function createConnection({ auth, store, timers }) {
       },
       alive: () => alive,
       later(fn, ms) {
+        if (!alive) return;
         timers.clearTimeout(timer);
         timer = timers.setTimeout(fn, ms);
       },
@@ -163,7 +164,9 @@ export function createConnection({ auth, store, timers }) {
           if (!flow.alive()) return;
           if (token) {
             await guard(flow, async () => {
-              writeUser(token, await auth.getUser(token));
+              const user = await auth.getUser(token);
+              if (!flow.alive()) return;
+              writeUser(token, user);
               log('signed in as', session.user.title);
               await findServers(flow, token);
             });

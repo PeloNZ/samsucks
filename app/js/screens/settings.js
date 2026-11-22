@@ -59,17 +59,24 @@ export function SettingsScreen() {
     items.forEach((it, i) => toggleClass(it.el, 'focus', i === index));
   }
 
+  let switching = null;
+
   function switchServer() {
     const token = session.token;
-    connection.chooseServer(token, s => {
+    if (switching) switching.cancel();
+    switching = connection.chooseServer(token, s => {
       if (s.kind === 'done') restart();
-      else if (s.kind === 'failed') error('server switch failed', s.message);
+      else if (s.kind === 'failed' || s.kind === 'no-servers') error('server switch', s.kind, s.message || '');
       else if (s.kind === 'pick') {
+        let picking = null;
         const picker = ServerPicker({
           servers: s.servers,
-          onPick: resource => connection.connectTo(token, resource, st => (st.kind === 'done' ? restart() : picker.setStatus(st))),
+          onPick: resource => {
+            if (picking) picking.cancel();
+            picking = connection.connectTo(token, resource, st => (st.kind === 'done' ? restart() : picker.setStatus(st)));
+          },
         });
-        router.push(picker);
+        router.push(Object.assign(picker, { destroy: () => picking && picking.cancel() }));
       }
     });
   }

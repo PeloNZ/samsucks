@@ -24,15 +24,14 @@ export function statusText(status) {
 }
 
 /**
- * @param {{ servers: any[], onPick: (resource: any) => void, status?: import('../connection.js').Status }} options
+ * @param {{ servers: any[], onPick: (resource: any) => void }} options
  */
-export function ServerPicker({ servers, onPick, status }) {
+export function ServerPicker({ servers, onPick }) {
   const el = h('div', 'screen picker');
   const ambience = useAmbience();
   h('h1', 'picker-title', el).textContent = 'Choose a server';
   const list = h('div', 'picker-list', el);
   const statusEl = h('div', 'login-status', el);
-  if (status) setText(statusEl, statusText(status));
   const buttons = servers.map(s => {
     const b = h('div', 'btn btn-wide', list);
     h('span', '', b).textContent = s.name;
