@@ -416,3 +416,62 @@ test('a switch writes no user token, user or server to the store', async () => {
   assert.equal(t.store.get('token'), 'acct');
   assert.deepEqual(t.store.get('server'), saved);
 });
+
+test('after a switch, only listUsers and switchUser carry the account token', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  await t.connection.listUsers();
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  await t.connection.reconnect();
+  assert.deepEqual(t.auth.tokens, [
+    ['homeUsers', 'acct'],
+    ['switchUser', 'acct'],
+    ['getServers', 'user-token-12'],
+    ['getServers', 'user-token-12'],
+  ]);
+});
+
+test('cancel() while plex.tv switches writes nothing and looks up no servers', async () => {
+  emptySession();
+  let resolveSwitch;
+  const t = setup({
+    switchUser: () =>
+      new Promise(resolve => {
+        resolveSwitch = resolve;
+      }),
+  });
+  session.accountToken = 'acct';
+  const flow = t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  flow.cancel();
+  resolveSwitch('user-token-12');
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching']);
+  assert.equal(session.token, null);
+  assert.equal(session.server, null);
+  assert.equal(t.auth.calls.getServers, 0);
+});
+
+test('cancel() while the server connects writes nothing to session or store', async () => {
+  emptySession();
+  let resolveConnect;
+  const t = setup({
+    connect: () =>
+      new Promise(resolve => {
+        resolveConnect = resolve;
+      }),
+  });
+  session.accountToken = 'acct';
+  const flow = t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting']);
+  flow.cancel();
+  resolveConnect('http://10.0.0.2:32400/a');
+  await t.clock.advance(0);
+  assert.equal(session.token, null);
+  assert.equal(session.user, null);
+  assert.equal(session.server, null);
+  assert.equal(t.store.get('server'), undefined);
+});
