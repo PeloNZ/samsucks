@@ -15,8 +15,18 @@
  * @property {(item: any, kind: string) => string} [title]
  * @property {(item: any, kind: string) => string} [subtitle]
  * @property {(item: any) => string} [badge]
- * @property {(item: any) => Route | null} open           Route for Enter.
+ * @property {string} [rowKind]                         Tile kind of a search row whose hub has this type; default `poster`.
+ * @property {(item: any) => Route | null} open          Route for Enter.
  * @property {(item: any, opts?: Record<string, any>) => Route | null} [play]  Route for Play.
+ */
+
+/**
+ * What a feature says about one section type.
+ * @typedef {object} SectionEntry
+ * @property {number | null} itemType  Plex item type number sent with library queries.
+ * @property {string} noun             Count noun: "N movies".
+ * @property {string} kind             Tile kind of the library grid.
+ * @property {string} screen           Library screen id; navigation holds the table.
  */
 
 /**
@@ -40,7 +50,7 @@ const CORE_KINDS = {
  * @property {string} id
  * @property {Record<string, TileKind>} [kinds]   Tile kinds this feature adds, by kind name.
  * @property {Record<string, TypeEntry>} [types]  Item types this feature declares, by Plex item type.
- * @property {Record<string, object>} [sections]  Plex section types this feature shows (keys; values are reserved for section entries).
+ * @property {Record<string, SectionEntry>} [sections]  Plex section types this feature shows, by section type.
  * @property {string[]} [hubTypes]               Plex hub types this feature shows.
  */
 
@@ -50,6 +60,7 @@ const CORE_KINDS = {
  * @property {Record<string, TileKind>} kinds      Core kinds plus feature kinds.
  * @property {(itemType: string) => TypeEntry | null} type
  * @property {(dir: {type: string}) => boolean} acceptsSection
+ * @property {(dir: {type: string}) => SectionEntry | null} section
  * @property {(hub: {type: string}) => boolean} acceptsHub
  */
 
@@ -68,11 +79,16 @@ export function createRegistry(features) {
     }
   }
   /** @type {Map<string, string>} */
+  const sectionOwners = new Map();
+  /** @type {Map<string, SectionEntry>} */
   const sections = new Map();
   /** @type {Map<string, string>} */
   const hubTypes = new Map();
   for (const feature of features) {
-    for (const name of Object.keys(feature.sections || {})) claim(sections, 'Section type', name, feature.id);
+    for (const [name, entry] of Object.entries(feature.sections || {})) {
+      claim(sectionOwners, 'Section type', name, feature.id);
+      sections.set(name, entry);
+    }
     for (const name of feature.hubTypes || []) claim(hubTypes, 'Hub type', name, feature.id);
   }
   /** @type {Record<string, TileKind>} */
@@ -90,6 +106,7 @@ export function createRegistry(features) {
     features,
     kinds,
     acceptsSection: dir => sections.has(dir.type),
+    section: dir => sections.get(dir.type) || null,
     acceptsHub: hub => hubTypes.has(hub.type),
     type: itemType => (types.get(itemType) || { entry: null }).entry,
   };

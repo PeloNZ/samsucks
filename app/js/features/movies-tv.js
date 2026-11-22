@@ -13,11 +13,15 @@ const showRoutes = { open: openDetail, play: playDetail };
 /** @type {import('./registry.js').Feature} */
 export const moviesTv = {
   id: 'movies-tv',
-  sections: { movie: {}, show: {} },
+  sections: {
+    movie: { itemType: 1, noun: 'movies', kind: 'grid', screen: 'library' },
+    show: { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library' },
+  },
   hubTypes: ['movie', 'show', 'episode', 'season', 'mixed', 'clip'],
   types: {
     episode: {
       ...routes,
+      rowKind: 'episode',
       art(item, kind) {
         if (isBackdrop(kind)) return item.grandparentArt || item.art || '';
         if (isLandscape(kind)) return item.thumb || item.art || '';
@@ -31,6 +35,7 @@ export const moviesTv = {
     },
     season: {
       ...showRoutes,
+      rowKind: 'poster',
       art(item, kind) {
         if (isBackdrop(kind)) return item.grandparentArt || item.art || '';
         if (isLandscape(kind)) return defaultArt(item, kind);
@@ -41,9 +46,10 @@ export const moviesTv = {
     },
     show: {
       ...showRoutes,
+      rowKind: 'poster',
       badge: item => (item.leafCount ? unwatchedCount(item) : ''),
     },
-    movie: { ...routes },
-    clip: { open: item => playPlayer(item), play: playPlayer },
+    movie: { ...routes, rowKind: 'poster' },
+    clip: { rowKind: 'poster', open: item => playPlayer(item), play: playPlayer },
   },
 };
