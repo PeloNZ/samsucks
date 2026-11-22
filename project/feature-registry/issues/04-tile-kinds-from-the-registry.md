@@ -1,6 +1,6 @@
 # 04: Tile kinds from the registry
 
-Status: claimed
+Status: resolved
 Blocked by: 01
 
 ## What to build
@@ -23,3 +23,9 @@ Spec: `project/feature-registry/spec.md` (Tiles, Registry tests).
 - [ ] Core kind sizes are unchanged (poster 220x330, wide 400x225, grid 216x324, episode 384x216).
 - [ ] `GLOSSARY.md` **Tile kind** is updated.
 - [ ] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+`registry.kinds` holds the four fixed core kinds plus feature kinds (`{ w, h, cols? }`). A core-kind redeclaration or a duplicate kind throws, naming the ids and the kind. `tile.js`, `row.js` and `grid.js` read sizes from the registry; the `KINDS` table is gone. Core sizes are unchanged. Glossary **Tile kind** updated. Commits 45f5150..1c0f519 plus a rename of `columns` to `cols` to match the spec. `check.sh` passes.
+
+Note: no test covers the tile, row and grid change (they need a DOM). Nothing reads `cols` yet. `screens/library.js` still has the fixed 216x324 prefetch; ticket 05 removes it.

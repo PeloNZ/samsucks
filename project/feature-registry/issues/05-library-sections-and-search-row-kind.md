@@ -1,6 +1,6 @@
 # 05: Library sections and search row kind
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 01, 04
 
 ## What to build
