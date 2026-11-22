@@ -14,6 +14,30 @@ test('Movies & TV declares movie, show, season, episode and clip', () => {
   assert.equal(registry.type('artist'), null);
 });
 
+test('open on a clip gives the player route', () => {
+  const clip = { type: 'clip', ratingKey: '9' };
+  assert.deepEqual(registry.type('clip').open(clip), { screen: 'player', item: clip, opts: {} });
+});
+
+test('play on a show or a season gives the detail route with autoplay', () => {
+  for (const type of ['show', 'season']) {
+    const item = { type, ratingKey: '1' };
+    assert.deepEqual(registry.type(type).play(item), { screen: 'detail', item, opts: { autoplay: true } }, type);
+  }
+});
+
+test('open on a movie gives the detail route', () => {
+  const movie = { type: 'movie', ratingKey: '2' };
+  const route = registry.type('movie').open(movie);
+  assert.equal(route.screen, 'detail');
+  assert.equal(route.item, movie);
+});
+
+test('play on an episode gives the player route and passes the options', () => {
+  const ep = { type: 'episode', ratingKey: '3' };
+  assert.deepEqual(registry.type('episode').play(ep, { offset: 5000 }), { screen: 'player', item: ep, opts: { offset: 5000 } });
+});
+
 test('an episode on a poster tile shows its show title and art', () => {
   const entry = registry.type('episode');
   const item = { title: 'Pilot', grandparentTitle: 'Lost', grandparentThumb: '/show/thumb' };
