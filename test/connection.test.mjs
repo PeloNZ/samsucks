@@ -156,6 +156,76 @@ test('no servers gives no-servers', async () => {
   assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'no-servers']);
 });
 
+test('a connect error gives failed, and checkPin is not called again', async () => {
+  const t = setup({
+    async connect() {
+      throw new Error('Could not reach Server a');
+    },
+  });
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'connecting', 'failed']);
+  assert.equal(t.statuses[3].message, 'Could not reach Server a');
+  await t.clock.advance(20000);
+  assert.equal(t.auth.calls.checkPin, 1);
+  assert.equal(t.auth.calls.getUser, 1);
+  assert.equal(t.auth.calls.createPin, 1);
+  assert.equal(t.clock.count(), 0);
+});
+
+test('a failed user lookup gives failed', async () => {
+  const t = setup({
+    async getUser() {
+      throw new Error('HTTP 500');
+    },
+  });
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'failed']);
+  assert.equal(t.statuses[1].message, 'HTTP 500');
+});
+
+test('cancel() stops polling', async () => {
+  const t = setup();
+  t.auth.approved = false;
+  const flow = t.connection.signIn(t.onStatus);
+  await t.clock.advance(4000);
+  const polled = t.auth.calls.checkPin;
+  assert.equal(polled, 2);
+  flow.cancel();
+  await t.clock.advance(60000);
+  assert.equal(t.auth.calls.checkPin, polled);
+  assert.equal(t.clock.count(), 0);
+});
+
+test('an expired PIN gives a second code', async () => {
+  const t = setup();
+  t.auth.approved = false;
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(900 * 1000);
+  const codes = t.statuses.filter(s => s.kind === 'code');
+  assert.equal(codes.length, 2);
+  assert.equal(t.auth.calls.createPin, 2);
+});
+
+test('plex.tv down gives plex-unreachable, then a code once it recovers', async () => {
+  let down = true;
+  const t = setup();
+  const create = t.auth.createPin;
+  t.auth.createPin = async () => {
+    if (down) throw new Error('offline');
+    return create();
+  };
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['plex-unreachable']);
+  await t.clock.advance(4000);
+  assert.deepEqual(t.kinds(), ['plex-unreachable', 'plex-unreachable']);
+  down = false;
+  await t.clock.advance(4000);
+  assert.deepEqual(t.kinds(), ['plex-unreachable', 'plex-unreachable', 'code']);
+});
+
 test('chooseServer takes the token as a parameter', async () => {
   const t = setup();
   const seen = [];
