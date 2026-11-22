@@ -86,7 +86,7 @@ export function deviceInfo() {
   // PMS has a built-in "Tizen" profile (the official app) that rejects our
   // transcode requests with 400; "Samsung" gets the generic profile plus our
   // own X-Plex-Client-Profile-Extra.
-  return { model, name, platform: isTizen() ?'Samsung' : 'Web' };
+  return { model, name, platform: isTizen() ? 'Samsung' : 'Web' };
 }
 
 export function supports4K() {

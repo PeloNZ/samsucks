@@ -3,7 +3,7 @@ import { afterEach, test } from 'node:test';
 import { deviceInfo, isTizen } from '../app/js/platform/tizen.js';
 
 afterEach(() => {
-  delete globalThis.window;
+  globalThis.window = undefined;
 });
 
 test('isTizen reads window.tizen when it is called, not when the module loads', () => {

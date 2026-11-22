@@ -4,7 +4,7 @@ import { afterEach, test } from 'node:test';
 const { initLog } = await import('../app/js/util/log.js');
 
 afterEach(() => {
-  delete globalThis.window;
+  globalThis.window = undefined;
   globalThis.__DEV__ = false;
 });
 

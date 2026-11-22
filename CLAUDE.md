@@ -20,7 +20,7 @@ Run every script in the Ubuntu amd64 dev container (`compose.yaml`). It matches 
 
 `npm run tizen-skills` installs Samsung's Tizen skills, agents and hooks into `.claude/` (gitignored; hooks go in `.claude/settings.local.json`), pinned in `tools/install-tizen-skills.sh`. `package.json` holds scripts only; the app has no npm dependencies.
 
-Unit tests use Node's built-in `node:test` and `node:assert` (no npm). They import app modules directly from `app/js`. Modules that touch `document`, `window` or `localStorage` at load need small fakes for those globals in the test. Build globals come from `test/setup.mjs`.
+Unit tests use Node's built-in `node:test` and `node:assert` (no npm). They import app modules directly from `app/js`. Importing a module does no work: `test/imports.test.mjs` imports every module with no `window`, `document` or `localStorage`. A test that calls code touching those globals sets small fakes for them. Build globals come from `test/setup.mjs`.
 
 `dev.sh` passes the host's LAN IP as `HOST_IP`; `setup.sh` uses it instead of the container's IP. `setup.sh` logs all tool output to `build/setup.log` and keeps the installer download in `build/downloads/`.
 
@@ -61,14 +61,14 @@ Never edit `build/`. Load `app/js/dev/` only by dynamic `import()` behind `__DEV
 
 ## Architecture (app/js)
 
-- `main.js` → `app.js` `boot()`: restores the session from `util/store.js` (localStorage, `ss.` prefix), paints Home from cache, then verifies the server in the background. A 401 sends the user to Login.
+- `main.js` → `app.js` `boot()`: runs `initLog()`, `initClient({ store, device })`, `connection.restore()` (session from `util/store.js`, localStorage, `ss.` prefix), `registerKeys()`, `router.init()` and `initInput({ document })` in that order. Then it fits the window, starts the HUD and the dev remote, and paints Home from cache while it verifies the server in the background. A 401 sends the user to Login.
 - Build globals: `__DEV__`, `__DEV_HOST__`, `__DEV_PLEX_URL__` and `__VERSION__` are free globals, not imports. There is no config module. Gate dev-only code on `__DEV__` so the bundler removes it from release builds.
 - `router.js`: a screen stack. A screen is `{ el, onKey(action) -> bool?, onShow?, onHide?, destroy? }`. Screens below the top stay in the DOM, hidden, so Back is instant. Unhandled keys go to the global handler, then `back`.
 - `nav.js`: the one place that opens screens. Screens import `nav.js`, not each other.
-- `input.js`: maps keys to actions via `platform/tizen.js`. Arrow actions apply at most once per animation frame (extra presses collapse). A held key adds `.fast` to `<html>` to shorten transitions. `inject()` feeds the dev remote through the same path.
+- `input.js`: maps keys to actions via `platform/tizen.js`. Arrow actions apply at most once per animation frame (extra presses collapse). A held key adds `.fast` to `<html>` to shorten transitions. `inject()` feeds the dev remote through the same path. It listens for keys only after `initInput({ document, raf })`; before that `isFast()` is false and `inject()` throws.
 - `session.js`: a plain `{ token, user, server }` object, empty until `boot()` calls `connection.restore()`; `signOut()` clears it.
 - `connection.js`: the only writer of `session`. PIN sign-in, server pick, connect, `reconnect()` (re-resolves the server URI from plex.tv) and `restore()`. Screens render the statuses it reports; `ui/server-picker.js` is the pure-UI server list.
-- `plex/`: `client.js` (identity headers, also sent as query params because AVPlay cannot send headers), `auth.js` (plex.tv PIN sign-in, server discovery), `server.js` (Plex Media Server API).
+- `plex/`: `client.js` (`initClient({ store, device })` sets the client ID, read through `clientId()`; before init `identity()` and `request()` throw; identity headers, also sent as query params because AVPlay cannot send headers), `auth.js` (plex.tv PIN sign-in, server discovery), `server.js` (Plex Media Server API).
 - `platform/player.js`: one player API with two backends: Samsung AVPlay on the TV, `<video>` elsewhere.
 - `ui/`: `row.js` and `grid.js` are virtualized. They reuse a fixed pool of tiles and move the track by `transform`; the focus ring stays still and content slides under it. `backdrop.js` draws the background as a 2×2 WebGL texture.
 
