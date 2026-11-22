@@ -2,12 +2,21 @@
 // Pure: no DOM, no session, no global. A clash between two features throws at build time.
 
 /**
- * What a feature says about one item type. Later tickets add rowKind, open and play.
+ * @typedef {object} Route
+ * @property {string} screen   Screen id; navigation holds the table from id to screen.
+ * @property {any} item
+ * @property {Record<string, any>} [opts]
+ */
+
+/**
+ * What a feature says about one item type. Later tickets add rowKind.
  * @typedef {object} TypeEntry
  * @property {(item: any, kind: string) => string} [art]       Plex image path
  * @property {(item: any, kind: string) => string} [title]
  * @property {(item: any, kind: string) => string} [subtitle]
  * @property {(item: any) => string} [badge]
+ * @property {(item: any) => Route | null} open           Route for Enter.
+ * @property {(item: any, opts?: Record<string, any>) => Route | null} [play]  Route for Play.
  */
 
 /**

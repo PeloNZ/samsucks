@@ -2,11 +2,20 @@
 import { episodeLabel } from '../util/format.js';
 import { defaultArt, isBackdrop, isLandscape, unwatchedCount, watchedBadge } from '../util/present-fields.js';
 
+// Open goes to the detail screen; play goes to the player. A clip opens by playing.
+const openDetail = item => ({ screen: 'detail', item });
+const playPlayer = (item, opts) => ({ screen: 'player', item, opts: opts || {} });
+// Play on a show means "the next episode"; the detail screen resolves it.
+const playDetail = item => ({ screen: 'detail', item, opts: { autoplay: true } });
+const routes = { open: openDetail, play: playPlayer };
+const showRoutes = { open: openDetail, play: playDetail };
+
 /** @type {import('./registry.js').Feature} */
 export const moviesTv = {
   id: 'movies-tv',
   types: {
     episode: {
+      ...routes,
       art(item, kind) {
         if (isBackdrop(kind)) return item.grandparentArt || item.art || '';
         if (isLandscape(kind)) return item.thumb || item.art || '';
@@ -19,6 +28,7 @@ export const moviesTv = {
       },
     },
     season: {
+      ...showRoutes,
       art(item, kind) {
         if (isBackdrop(kind)) return item.grandparentArt || item.art || '';
         if (isLandscape(kind)) return defaultArt(item, kind);
@@ -28,9 +38,10 @@ export const moviesTv = {
       badge: item => (item.leafCount ? unwatchedCount(item) : watchedBadge(item)),
     },
     show: {
+      ...showRoutes,
       badge: item => (item.leafCount ? unwatchedCount(item) : ''),
     },
-    movie: {},
-    clip: {},
+    movie: { ...routes },
+    clip: { open: item => playPlayer(item), play: playPlayer },
   },
 };
