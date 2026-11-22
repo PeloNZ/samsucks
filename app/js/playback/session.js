@@ -77,6 +77,9 @@ export function createPlayback(deps, listener) {
 
   let triedFallback = false;
   let timelineTimer = 0;
+  let alive = true;
+  let playedOnce = false;
+  let stoppedSent = false;
 
   const player = deps.createPlayer({
     onTime(ms) {
@@ -134,12 +137,16 @@ export function createPlayback(deps, listener) {
         subtitleStreamID: burn ? state.subStream.id : undefined,
       });
     }
+    if (!alive) return;
     player.open(url, { uhd: media.videoResolution === '4k' && !!deps.supports4K && deps.supports4K() });
     await player.prepare();
+    if (!alive) return;
     if (state.mode === 'direct' && atMs > 0) await player.seek(atMs);
+    if (!alive) return;
     player.play();
     setPaused(false);
     state.started = true;
+    playedOnce = true;
     state.position = atMs;
     listener.onBuffering(false);
     report('playing');
@@ -156,6 +163,7 @@ export function createPlayback(deps, listener) {
 
   function report(timelineState) {
     if (!state.item.ratingKey || deps.muteTimeline()) return;
+    if (timelineState === 'stopped') stoppedSent = true;
     server.timeline({
       ratingKey: state.item.ratingKey,
       key: '/library/metadata/' + state.item.ratingKey,
@@ -174,6 +182,7 @@ export function createPlayback(deps, listener) {
     async start(item, { offset }) {
       try {
         const full = await server.metadata(item.ratingKey);
+        if (!alive) return;
         state.item = full;
         state.duration = full.duration || 0;
         media = (full.Media || [])[0];
@@ -222,6 +231,15 @@ export function createPlayback(deps, listener) {
         warn('seek failed, reopening', e.message);
         await run(ms);
       }
+    },
+    /** The stop call: reports stopped once, stops the transcode in HLS, destroys the backend. */
+    destroy() {
+      if (!alive) return;
+      alive = false;
+      if (playedOnce && !stoppedSent) report('stopped');
+      timers.clearInterval(timelineTimer);
+      player.destroy();
+      if (state.mode === 'hls') server.stopTranscode(deps.id);
     },
     state,
   };
