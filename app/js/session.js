@@ -2,6 +2,7 @@
 // connection.js writes it; connection.restore() fills it from the store at boot.
 // It is empty until boot calls restore().
 import * as store from './util/store.js';
+import { clearHomeCaches } from './util/home-cache.js';
 
 // `token` is the active user's plex.tv token. `accountToken` is the full member's token from the
 // Sign-in code; only listUsers and switchUser use it. The active user and server stay in memory.
@@ -37,6 +38,6 @@ export function signOut() {
   store.set('token', undefined);
   store.set('user', undefined);
   store.set('server', undefined);
-  store.set('homeCache', undefined);
+  clearHomeCaches();
   store.set('serverId', undefined);
 }
