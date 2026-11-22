@@ -102,6 +102,25 @@ export function createConnection({ auth, store, timers }) {
   }
 
   return {
+    restore() {
+      session.token = store.get('token', null);
+      session.user = store.get('user', null);
+      const saved = store.get('server');
+      session.server = saved ? new Server(saved) : null;
+    },
+
+    // The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
+    async reconnect() {
+      const servers = await auth.getServers(session.token);
+      const current = session.server && servers.find(s => s.clientIdentifier === session.server.id);
+      const resource = current || servers[0];
+      if (!resource) throw new Error('No Plex servers on this account');
+      const uri = await auth.connect(resource);
+      writeServer(resource, uri);
+      log('reconnected', resource.name, uri);
+      return session.server;
+    },
+
     chooseServer(token, onStatus) {
       const flow = newFlow(onStatus);
       guard(flow, () => findServers(flow, token));
