@@ -190,6 +190,7 @@ export function createConnection({ auth, store, timers }) {
           persist: true,
           activate() {
             session.token = token;
+            session.user = store.get('user', null);
           },
         }),
       );
