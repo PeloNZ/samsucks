@@ -743,3 +743,74 @@ test('a 429 or a 5xx from plex.tv on listUsers has no route', async () => {
     await assert.rejects(t.connection.listUsers(), e => e.status === status && e.route === undefined);
   }
 });
+
+test('a 401 or 403 from plex.tv for the user token on the server lookup gives failed with route users', async () => {
+  for (const status of [401, 403]) {
+    emptySession();
+    const t = setup({
+      async getServers() {
+        throw httpError(status);
+      },
+    });
+    session.accountToken = 'acct';
+    t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+    await t.clock.advance(0);
+    assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'failed']);
+    assert.equal(t.statuses[2].route, 'users');
+  }
+});
+
+test('a 401 from plex.tv for the account token on the server lookup gives failed with route login (useAccount and sign-in)', async () => {
+  emptySession();
+  const t = setup({
+    async getServers() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.statuses.at(-1).kind, 'failed');
+  assert.equal(t.statuses.at(-1).route, 'login');
+
+  const s = setup({
+    async getServers() {
+      throw httpError(401);
+    },
+  });
+  s.connection.signIn(s.onStatus);
+  await s.clock.advance(2000);
+  assert.equal(s.statuses.at(-1).kind, 'failed');
+  assert.equal(s.statuses.at(-1).route, 'login');
+});
+
+test('a 401 on the switch route is a wrong PIN, not a token 401: failed with no route, nobody signed out', async () => {
+  emptySession();
+  const t = setup({
+    async switchUser() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], '1234', t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'failed']);
+  assert.equal(t.statuses[1].route, undefined);
+  assert.equal(session.accountToken, 'acct');
+});
+
+test('reconnect routes a plex.tv 401 by the token it used: users for a Home user, login with no Home', async () => {
+  emptySession();
+  const t = setup({
+    async getServers() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  session.token = 'user-token';
+  session.userId = 12;
+  await assert.rejects(t.connection.reconnect(), e => e.route === 'users');
+  session.userId = null;
+  session.token = 'acct';
+  await assert.rejects(t.connection.reconnect(), e => e.route === 'login');
+});
