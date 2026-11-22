@@ -1,6 +1,6 @@
 # 05: Library sections and search row kind
 
-Status: claimed
+Status: resolved
 Blocked by: 01, 04
 
 ## What to build
@@ -21,3 +21,9 @@ Spec: `project/feature-registry/spec.md` (Movies & TV feature, Core changes, Mov
 - [ ] No fixed video type list is left in library or search.
 - [ ] Library count and search rows look the same as before on the desktop build.
 - [ ] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+`registry.section(dir)` returns `{ itemType, noun, kind, screen }` or `null`. Movies & TV declares `movie` (1, "movies") and `show` (2, "shows"), both `grid` and `library`, and row kinds `episode` (episode) and `poster` (movie, show, season, clip). `nav.libraryRoute` uses the section entry screen id. The library screen reads item type, noun and prefetch size from the registry; search reads `registry.type(hub.type)?.rowKind` and falls back to `poster`. Commits aa5f777..8b60f7b. `check.sh` passes.
+
+Note: no desktop check ran (`ui-check.mjs` has only `users`, `pin` and `settings` scenarios). Library and search screens have no unit test (DOM code).

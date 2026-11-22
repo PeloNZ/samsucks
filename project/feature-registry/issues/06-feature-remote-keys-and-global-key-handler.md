@@ -1,6 +1,6 @@
 # 06: Feature remote keys and global key handler
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 01
 
 ## What to build
