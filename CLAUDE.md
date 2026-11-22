@@ -10,6 +10,7 @@ Run every script in the Ubuntu amd64 dev container (`compose.yaml`). It matches 
 
     ./scripts/dev.sh                           # shell in the dev container (repo at /work); also starts devserver
     ./scripts/dev.sh <command>                 # run one command, e.g. ./scripts/dev.sh ./scripts/setup.sh
+    ./scripts/web.sh                           # dev build, serve build/app on host port 8080 (PORT=n to change), open browser
     ./scripts/dev.sh ./scripts/check.sh        # Biome lint + format, Chromium 56 syntax, shellcheck, shfmt, unit tests
     ./scripts/dev.sh ./scripts/check.sh --fix  # apply lint fixes and formatting
     ./scripts/dev.sh node --import ./test/setup.mjs --test 'test/**/*.test.mjs'                 # unit tests
