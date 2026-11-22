@@ -114,7 +114,7 @@ export function UsersScreen({ connection, onDone, onSignOut, canGoBack = false }
         if (dead) return;
         if (e.route === 'login') return onSignOut();
         retry = load;
-        setText(status, statusText(e.status === 429 ? { kind: 'failed', message: 'plex.tv is busy.' } : { kind: 'plex-unreachable' }));
+        setText(status, statusText({ kind: 'failed', message: e.status === 429 ? 'plex.tv is busy.' : "Can't reach plex.tv." }));
       },
     );
   }
