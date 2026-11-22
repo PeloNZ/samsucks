@@ -88,3 +88,20 @@ test('a failed server connect after the PIN is approved does not sign in again',
   screen.destroy();
   mock.timers.reset();
 });
+
+test('a failed server connect shows an error, and OK starts a new sign-in', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  const screen = LoginScreen({ onDone() {} });
+  await flush();
+  mock.timers.tick(2000);
+  await flush();
+  const status = screen.el.find('login-status');
+  assert.match(status.textContent, /Could not reach Home/);
+  assert.match(status.textContent, /retry/i);
+  const pinsBefore = count('POST https://plex.tv/api/v2/pins');
+  assert.equal(screen.onKey('enter'), true);
+  await flush();
+  assert.equal(count('POST https://plex.tv/api/v2/pins'), pinsBefore + 1);
+  screen.destroy();
+  mock.timers.reset();
+});
