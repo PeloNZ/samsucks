@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-const { screenFor } = await import('../app/js/nav.js');
+const { screenFor, libraryRoute } = await import('../app/js/nav.js');
+const { createRegistry } = await import('../app/js/features/registry.js');
+
+test('a library route names the screen id of the section entry', () => {
+  const photos = createRegistry([{ id: 'photos', sections: { photo: { itemType: 13, noun: 'photos', kind: 'grid', screen: 'photo-library' } } }]);
+  const section = { type: 'photo', key: '4' };
+  const route = libraryRoute(section, photos);
+  assert.equal(route.screen, 'photo-library');
+  assert.equal(route.item, section);
+});
+
+test('a section with no entry has no library route', () => {
+  assert.equal(libraryRoute({ type: 'artist' }, createRegistry([])), null);
+});
 
 test('a route builds the screen its id names, from the item and options', () => {
   const item = { type: 'show', ratingKey: '1' };
