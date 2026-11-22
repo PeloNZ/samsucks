@@ -35,6 +35,7 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
   let episodes = null;
   let zone = 'buttons';
   let alive = true;
+  let episodesRequest = 0; // newest loadEpisodes call; older responses are dropped
   let shown = false;
 
   const isShowLike = () => item.type === 'show';
@@ -135,8 +136,9 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
   }
 
   async function loadEpisodes(season) {
+    const request = ++episodesRequest;
     const kids = await session.server.children(season.ratingKey);
-    if (!alive) return;
+    if (!alive || request !== episodesRequest) return;
     if (!episodes) {
       const row = new Row({
         kind: 'episode',
