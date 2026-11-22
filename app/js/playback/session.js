@@ -348,6 +348,8 @@ export function createPlayback(deps, listener) {
       alive = false;
       if (playedOnce && !stoppedSent) report('stopped');
       timers.clearInterval(timelineTimer);
+      timers.clearInterval(cueTimer);
+      timers.clearTimeout(subTimer);
       player.destroy();
       if (state.mode === 'hls') server.stopTranscode(deps.id);
     },
