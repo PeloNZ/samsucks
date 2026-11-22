@@ -3,10 +3,26 @@
 // It is empty until boot calls restore().
 import * as store from './util/store.js';
 
-/** @type {{ token: string | null, user: { title: string, thumb?: string, uuid?: string } | null, server: import('./plex/server.js').Server | null }} */
+// `token` is the active user's plex.tv token. `accountToken` is the full member's token from the
+// Sign-in code; only listUsers and switchUser use it. The active user and server stay in memory.
+/**
+ * @type {{
+ *   token: string | null,
+ *   accountToken: string | null,
+ *   user: { title: string, thumb?: string, uuid?: string } | null,
+ *   userId: number | null,
+ *   restricted: boolean,
+ *   protected: boolean,
+ *   server: import('./plex/server.js').Server | null,
+ * }}
+ */
 export const session = {
   token: null,
+  accountToken: null,
   user: null,
+  userId: null,
+  restricted: false,
+  protected: false,
   server: null,
 };
 

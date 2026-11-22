@@ -108,6 +108,15 @@ export function createConnection({ auth, store, timers }) {
   }
 
   return {
+    /**
+     * The Home users, using the account token. Resolves null when the account has no Plex Home.
+     * @returns {Promise<{id: number, title: string, thumb: string, restricted: boolean, protected: boolean}[] | null>}
+     */
+    async listUsers() {
+      const users = await auth.homeUsers(session.accountToken);
+      return users.length ? users : null;
+    },
+
     restore() {
       session.token = store.get('token', null);
       session.user = store.get('user', null);
