@@ -156,3 +156,13 @@ test('a Home that appears while the saved server is unreachable keeps the user s
   assert.equal(t.log.at(-1), 'users');
   assert.equal(t.log.includes('reconnect') && t.log.lastIndexOf('home') > t.log.indexOf('users'), false);
 });
+
+test('a Home user with a server opens Home and runs no Home check', async () => {
+  const t = setup({
+    session: { token: 'user-token', accountToken: 'acct', userId: 7, server: true },
+    listUsers: async () => [{ id: 7 }],
+  });
+  t.launch.start();
+  await flush();
+  assert.deepEqual(t.log, ['home']);
+});
