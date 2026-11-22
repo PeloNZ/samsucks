@@ -256,3 +256,11 @@ test('several servers after a switch open the server list; choosing one connects
   assert.deepEqual(chosen, ['Den']);
   assert.deepEqual(done, [true]);
 });
+
+test('a failed no-Home connect shows the message, and Enter connects again', async () => {
+  const { screen, connection } = await open({ users: null });
+  connection.accountStatus({ kind: 'failed', message: 'Could not reach Home' });
+  assert.equal(screen.el.find('users-status').textContent, 'Could not reach Home Press OK to retry.');
+  screen.onKey('enter');
+  assert.equal(connection.accountCalls, 2);
+});
