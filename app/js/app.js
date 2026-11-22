@@ -1,14 +1,15 @@
-// Boot: restore the session and go straight to Home when we can; otherwise sign in.
+// Boot: restore the account token and show the user screen; with no token, sign in.
 import * as router from './router.js';
 import { deviceInfo, isTizen, registerKeys } from './platform/tizen.js';
 import { session, signOut } from './session.js';
 import { connection } from './connection.js';
+import { createLaunch } from './launch.js';
 import { HomeScreen } from './screens/home.js';
 import { LoginScreen } from './screens/login.js';
 import { initHud } from './ui/hud.js';
 import { initInput } from './input.js';
 import { initClient } from './plex/client.js';
-import { initLog, log, warn } from './util/log.js';
+import { initLog, log } from './util/log.js';
 import * as nav from './nav.js';
 import * as store from './util/store.js';
 
@@ -17,31 +18,22 @@ function goHome() {
 }
 
 function goLogin() {
-  router.reset(LoginScreen({ onDone: goHome }));
+  router.reset(LoginScreen({ onDone: () => launch.afterSignIn() }));
 }
 
-async function verify() {
-  // Home already painted from cache; make sure the saved connection still works.
-  try {
-    await session.server.get('/identity');
-  } catch (e) {
-    if (e.status === 401) {
+// From Settings the user screen opens over it; goHome then resets the whole stack.
+function goUsers(options) {
+  nav.showUsers(
+    goHome,
+    () => {
       signOut();
       goLogin();
-      return;
-    }
-    warn('saved server unreachable, re-resolving', e.message);
-    try {
-      await connection.reconnect();
-      goHome();
-    } catch (err) {
-      if (err.status === 401) {
-        signOut();
-        goLogin();
-      }
-    }
-  }
+    },
+    options,
+  );
 }
+
+const launch = createLaunch({ session, connection, signOut, go: { home: goHome, users: () => goUsers(), login: goLogin } });
 
 // The UI is laid out for the TV's fixed 1920×1080 viewport. In a desktop
 // browser, zoom it to fit the window and center it. zoom (not a transform)
@@ -61,7 +53,7 @@ function start() {
     signOut();
     store.set('hud', undefined);
   }
-  if (__DEV__ && __DEV_PLEX_URL__ && !session.token) {
+  if (__DEV__ && __DEV_PLEX_URL__ && !session.accountToken) {
     // Dev shortcut for servers that allow unauthenticated LAN access.
     store.set('token', 'lan-dev');
     store.set('user', { title: 'LAN (dev)' });
@@ -69,12 +61,7 @@ function start() {
     location.reload();
     return;
   }
-  if (session.token && session.server) {
-    goHome();
-    verify();
-  } else {
-    goLogin();
-  }
+  launch.start();
 }
 
 // Order matters: logging first, the client ID before any request, the session
@@ -94,6 +81,7 @@ export function boot() {
   }
   initHud(() => (router.top() && router.top().name) || '');
   window.addEventListener('samsucks:restart', start);
+  window.addEventListener('samsucks:switch-user', () => goUsers({ fromSettings: true }));
   // Dev builds only. esbuild folds __DEV__ to false in release, so the bundle holds no js/dev/ code.
   if (__DEV__ && __DEV_HOST__) import('./dev/remote.js').then(m => m.startDevRemote());
   start();

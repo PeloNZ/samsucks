@@ -21,6 +21,7 @@ Label: `wayfinder:map`
 - [Plex users and rating limits: what the API needs](issues/01-plex-users-ratings-api.md): size M; the server enforces rating limits (one bypass report to test); needs a per-user token store, a picker, and a PIN pad.
 - [Music and photos: Plex API and Tizen playback limits](issues/02-music-photo-playback-tizen.md): photos M (can ship first), music L (no gapless; screen saver and background risks untested on the TV); both need the item-presentation and playback-session refactors first.
 - [Item-presentation and playback-session refactors: scope](issues/05-refactor-scope.md): moved to the refactor map, `project/refactor/map.md`; all features wait for it.
+- [Plex Home users and rating limits](../users-ratings/spec.md): spec written; a user screen at every launch, the Account token only lists users and switches, the server enforces rating limits, the PIN is asked on every switch, no Home keeps today's launch.
 
 ## Not yet specified
 

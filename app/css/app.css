@@ -1117,6 +1117,224 @@ html.fast .nav-track {
   color: rgba(11, 13, 18, 0.65);
 }
 
+/* ---------- user screen ---------- */
+
+.users-title {
+  position: absolute;
+  left: 0;
+  top: 221px;
+  width: 1920px;
+  text-align: center;
+  font: 700 80px / 1 var(--display);
+}
+.users-row {
+  position: absolute;
+  left: 0;
+  top: 420px;
+  width: 1920px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.user {
+  position: relative;
+  width: 312px;
+  text-align: center;
+}
+.user-avatar {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  border-radius: 110px;
+  background: #3a2523;
+  will-change: transform;
+  transition: transform 0.18s var(--ease);
+}
+.user-c1 {
+  background: #1f2a3c;
+}
+.user-c2 {
+  background: #26331f;
+}
+.user-c3 {
+  background: #3a3220;
+}
+.user.focus .user-avatar {
+  transform: scale(1.055);
+}
+.user-letter {
+  display: block;
+  font: 700 110px / 220px var(--display);
+  color: var(--cream);
+}
+.user-lock {
+  position: absolute;
+  left: 160px;
+  top: 160px;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: var(--bg);
+}
+.user-lock svg {
+  width: 26px;
+  height: 26px;
+  margin: 15px;
+  display: block;
+}
+/* The coral ring is always drawn; focus fades it in, so no paint happens on a move. */
+.user-ring {
+  position: absolute;
+  left: 28px;
+  top: -18px;
+  width: 256px;
+  height: 256px;
+  border: 6px solid var(--coral);
+  border-radius: 128px;
+  box-shadow: 0 0 28px rgba(255, 76, 66, 0.35);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.18s var(--ease);
+}
+.user.focus .user-ring {
+  opacity: 1;
+}
+.user-name {
+  margin-top: 32px;
+  font: 600 30px / 40px var(--body);
+  color: var(--dim);
+}
+.user.focus .user-name {
+  color: var(--cream);
+}
+.user-tag {
+  display: inline-block;
+  margin-top: 10px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 16px;
+  background: var(--faint);
+  font: 600 18px / 32px var(--body);
+  color: var(--dim);
+}
+.users-status {
+  position: absolute;
+  left: 0;
+  bottom: 160px;
+  width: 1920px;
+  text-align: center;
+  font: 500 26px var(--body);
+  color: var(--dim);
+  min-height: 32px;
+}
+
+/* ---------- PIN pad (inside the user screen) ---------- */
+
+.pin {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  background: var(--bg);
+}
+.pin.open {
+  display: block;
+}
+.pin-who {
+  position: absolute;
+  left: 380px;
+  top: 339px;
+  width: 520px;
+  text-align: center;
+}
+.pin .user-avatar {
+  width: 260px;
+  height: 260px;
+  border-radius: 130px;
+  will-change: auto;
+}
+.pin .user-letter {
+  font-size: 130px;
+  line-height: 260px;
+}
+.pin-name {
+  margin-top: 34px;
+  font: 700 64px / 64px var(--display);
+}
+.pin-hint {
+  margin-top: 14px;
+  font: 500 26px / 32px var(--body);
+  color: var(--dim);
+}
+.pin-entry {
+  position: absolute;
+  left: 1018px;
+  top: 261px;
+  width: 444px;
+}
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  height: 28px;
+}
+.pin-dot {
+  width: 28px;
+  height: 28px;
+  margin: 0 15px;
+  border: 3px solid rgba(255, 247, 230, 0.35);
+  border-radius: 14px;
+}
+.pin-dot.filled {
+  background: var(--cream);
+  border-color: var(--cream);
+}
+.pin-msg {
+  margin: 28px 0 22px;
+  height: 32px;
+  text-align: center;
+  font: 500 26px / 32px var(--body);
+  color: var(--dim);
+}
+.pin-msg.bad {
+  color: var(--coral);
+}
+.pin-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+.pin-key,
+.pin-gap {
+  width: 136px;
+  height: 100px;
+  margin: 0 18px 18px 0;
+}
+.pin-key:nth-child(3n),
+.pin-gap:nth-child(3n) {
+  margin-right: 0;
+}
+.pin-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: rgba(255, 247, 230, 0.12);
+  font: 600 44px var(--body);
+}
+.pin-key svg {
+  width: 36px;
+  height: 36px;
+}
+.pin-key.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.pin-key.focus svg {
+  stroke: var(--bg);
+}
+
 .setting {
   display: flex;
   justify-content: space-between;
@@ -1138,6 +1356,39 @@ html.fast .nav-track {
 }
 .setting.focus .setting-value {
   color: rgba(11, 13, 18, 0.65);
+}
+.who-chip {
+  position: absolute;
+  right: 160px;
+  top: 108px;
+  height: 88px;
+  padding: 0 32px 0 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 44px;
+  background: rgba(255, 247, 230, 0.06);
+}
+.who-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+}
+.who-letter {
+  display: block;
+  font: 700 28px / 56px var(--display);
+  text-align: center;
+  color: var(--cream);
+}
+.who-text {
+  margin-left: 20px;
+}
+.who-name {
+  font: 600 28px / 32px var(--body);
+}
+.who-sub {
+  margin-top: 3px;
+  font: 500 20px / 24px var(--body);
+  color: var(--dim);
 }
 .settings-foot {
   position: absolute;

@@ -11,7 +11,9 @@ export function statusText(status) {
     case 'plex-unreachable':
       return "Can't reach plex.tv. Retrying…";
     case 'finding-servers':
-      return 'Signed in. Finding your servers…';
+      return 'Finding your servers…';
+    case 'switching':
+      return 'Switching to ' + status.name + '…';
     case 'connecting':
       return 'Connecting to ' + status.name + '…';
     case 'no-servers':

@@ -40,14 +40,19 @@ let doc = null;
 
 // Fire a fake keydown at the listener input.js registered; return the actions
 // the handler received and whether preventDefault ran.
-function press(keyCode, mods = {}) {
+// takesDigits: the handler takes digit actions, as the PIN pad does; otherwise it declines them.
+function press(keyCode, mods = {}, takesDigits = false) {
   if (!doc) {
     doc = fakeDocument();
     initInput({ document: doc, raf: () => 0 });
   }
   const actions = [];
   let prevented = false;
-  setHandler(a => actions.push(a));
+  setHandler(a => {
+    if (/^digit/.test(a) && !takesDigits) return false;
+    actions.push(a);
+    return true;
+  });
   doc.listeners.keydown({
     keyCode,
     metaKey: false,
@@ -123,4 +128,59 @@ test('with an INPUT focused, S types text and Back still sends back', () => {
 
 test('Space sends playpause', () => {
   assert.deepEqual(press(32).actions, ['playpause']);
+});
+
+test('a digit key the handler takes sends only the digit action', () => {
+  const s = press(55, {}, true);
+  assert.deepEqual(s.actions, ['digit7']);
+  assert.equal(s.prevented, true);
+});
+
+test('numpad digits send digit actions', () => {
+  assert.deepEqual(press(96, {}, true).actions, ['digit0']);
+  assert.deepEqual(press(105, {}, true).actions, ['digit9']);
+});
+
+test('desktop 1 to 4 send the digit when the handler takes it, not the colour action', () => {
+  assert.deepEqual(press(49, {}, true).actions, ['digit1']);
+  assert.deepEqual(press(52, {}, true).actions, ['digit4']);
+});
+
+test('a digit key the handler declines does nothing and is left to the browser', () => {
+  const s = press(55);
+  assert.deepEqual(s.actions, []);
+  assert.equal(s.prevented, false);
+});
+
+test('a declined 1 to 4 falls back to its colour action and prevents the default', () => {
+  const s = press(51);
+  assert.deepEqual(s.actions, ['yellow']);
+  assert.equal(s.prevented, true);
+});
+
+test('a digit with Cmd or Ctrl goes to the browser', () => {
+  for (const mods of [{ metaKey: true }, { ctrlKey: true }]) {
+    const s = press(49, mods, true);
+    assert.deepEqual(s.actions, []);
+    assert.equal(s.prevented, false);
+  }
+});
+
+test('with an INPUT focused, digits type text and send no action', () => {
+  doc.activeElement = { tagName: 'INPUT' };
+  try {
+    for (const code of [49, 55, 96]) {
+      const s = press(code, {}, true);
+      assert.deepEqual(s.actions, []);
+      assert.equal(s.prevented, false);
+    }
+  } finally {
+    doc.activeElement = null;
+  }
+});
+
+test('inject returns whether the handler took the action', () => {
+  setHandler(a => a === 'digit3');
+  assert.equal(inject('digit3'), true);
+  assert.equal(inject('digit4'), false);
 });

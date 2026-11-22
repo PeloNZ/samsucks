@@ -37,8 +37,20 @@ _Avoid_: view model
 ## Sign-in
 
 **Connection**:
-The signed-in Plex account plus the Plex Media Server the app talks to. Persisted so a restart goes straight to Home.
+The Account, the active Home user and the Plex Media Server the app talks to. Only the Account token persists; a restart shows the user screen.
 _Avoid_: session (the code name for its stored state)
+
+**Account**:
+The full Plex Home member who signed this TV in with a Sign-in code. Its token lists the Home users and switches between them; no other request uses it.
+_Avoid_: owner, admin
+
+**Home user**:
+A user in the Account's Plex Home, managed or full, that the app acts as. The user screen lists them; "profile" is fine in the UI, not in code.
+_Avoid_: profile (in code), member
+
+**User PIN**:
+The PIN of a Home user, asked on every switch to a protected user.
+_Avoid_: PIN (bare: the Plex API name for the Sign-in code)
 
 **Sign-in code**:
 The short code the user enters at plex.tv/link, or scans as a QR code, to sign this TV in. It expires and is replaced.

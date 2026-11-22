@@ -60,6 +60,8 @@ const resource = (id, name = 'Server ' + id) => ({
 // plex.tv and the server probe are the system boundary: fake the auth adapter.
 function fakeAuth(overrides = {}) {
   const calls = { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 };
+  const tokens = [];
+  const switches = [];
   const auth = {
     calls,
     approved: true,
@@ -77,13 +79,32 @@ function fakeAuth(overrides = {}) {
       calls.getUser++;
       return { title: 'Sam', uuid: 'u1', thumb: 't' };
     },
-    async getServers() {
+    async getServers(token) {
+      tokens.push(['getServers', token]);
       calls.getServers++;
       return auth.servers;
     },
     async connect(r) {
       calls.connect++;
       return 'http://10.0.0.2:32400/' + r.clientIdentifier;
+    },
+    // Every call that carries a token, in order: [name, token].
+    tokens,
+    // Every switch request that reached plex.tv: [id, pin].
+    switches,
+    users: [
+      { id: 11, title: 'Chris', thumb: 't1', restricted: false, protected: true },
+      { id: 12, title: 'Sam', thumb: 't2', restricted: false, protected: false },
+      { id: 13, title: 'Mia', thumb: 't3', restricted: true, protected: false },
+    ],
+    async homeUsers(token) {
+      tokens.push(['homeUsers', token]);
+      return auth.users;
+    },
+    async switchUser(id, pin, token) {
+      tokens.push(['switchUser', token]);
+      switches.push([id, pin]);
+      return 'user-token-' + id;
     },
     ...overrides,
   };
@@ -288,7 +309,7 @@ test('reconnect throws when the account has no servers', async () => {
   await assert.rejects(t.connection.reconnect(), /No Plex servers/);
 });
 
-test('restore fills session from the store without network calls', () => {
+test('restore loads the account token and leaves the active user and server empty, with no network calls', () => {
   const t = setup(
     {},
     {
@@ -297,22 +318,39 @@ test('restore fills session from the store without network calls', () => {
       server: { uri: 'http://nas:32400', token: 'srv', name: 'NAS', id: 'nas' },
     },
   );
-  session.token = null;
-  session.user = null;
-  session.server = null;
+  emptySession();
   t.connection.restore();
-  assert.equal(session.token, 'saved-token');
-  assert.equal(session.user.title, 'Sam');
-  assert.equal(session.server.uri, 'http://nas:32400');
-  assert.equal(session.server.id, 'nas');
+  assert.equal(session.accountToken, 'saved-token');
+  assert.equal(session.token, null);
+  assert.equal(session.user, null);
+  assert.equal(session.userId, null);
+  assert.equal(session.server, null);
   assert.deepEqual(t.auth.calls, { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 });
+});
+
+test('restore of the dev LAN shortcut token still fills user and server from the store', () => {
+  const t = setup(
+    {},
+    {
+      token: 'lan-dev',
+      user: { title: 'LAN (dev)' },
+      server: { uri: 'http://nas:32400', token: '', name: 'Plex (LAN dev)', id: 'lan-dev' },
+    },
+  );
+  emptySession();
+  t.connection.restore();
+  assert.equal(session.token, 'lan-dev');
+  assert.equal(session.user.title, 'LAN (dev)');
+  assert.equal(session.server.uri, 'http://nas:32400');
 });
 
 test('restore leaves session empty when the store is empty', () => {
   const t = setup();
   session.token = 'stale';
+  session.accountToken = 'stale';
   t.connection.restore();
   assert.equal(session.token, null);
+  assert.equal(session.accountToken, null);
   assert.equal(session.server, null);
 });
 
@@ -327,4 +365,551 @@ test('chooseServer takes the token as a parameter', async () => {
   await t.clock.advance(0);
   assert.deepEqual(seen, ['other-token']);
   assert.deepEqual(t.kinds(), ['finding-servers', 'connecting', 'done']);
+});
+
+// --- Home users ----------------------------------------------------------
+
+// The session is a shared singleton: start each Home test from an empty one.
+function emptySession() {
+  Object.assign(session, { token: null, accountToken: null, user: null, userId: null, restricted: false, protected: false, server: null });
+}
+
+test('listUsers returns the Home users with their protected and restricted flags, using the account token', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  const users = await t.connection.listUsers();
+  assert.deepEqual(
+    users.map(u => [u.title, u.protected, u.restricted]),
+    [
+      ['Chris', true, false],
+      ['Sam', false, false],
+      ['Mia', false, true],
+    ],
+  );
+  assert.deepEqual(t.auth.tokens, [['homeUsers', 'acct']]);
+});
+
+test('an account with no Plex Home acts as the account: listUsers gives null and useAccount connects with the account token', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  assert.equal(await t.connection.listUsers(), null);
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['finding-servers', 'connecting', 'done']);
+  assert.equal(session.token, 'acct');
+  assert.equal(session.server.id, 'a');
+  assert.deepEqual(
+    t.auth.tokens.filter(([name]) => name === 'getServers'),
+    [['getServers', 'acct']],
+  );
+});
+
+test('an unprotected user switches without a PIN: switching, finding-servers, connecting, done', async () => {
+  emptySession();
+  const t = setup({}, { token: 'acct', server: { uri: 'old', token: 'old', name: 'Old', id: 'old' } });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting', 'done']);
+  assert.equal(t.statuses[0].name, 'Sam');
+  assert.equal(session.token, 'user-token-12');
+  assert.equal(session.userId, 12);
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.restricted, false);
+  assert.equal(session.protected, false);
+  assert.equal(session.server.id, 'a');
+  assert.equal(session.server.uri, 'http://10.0.0.2:32400/a');
+});
+
+test('a protected user without a PIN gives pin-needed and sends no switch request', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[0], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['pin-needed']);
+  assert.deepEqual(t.auth.switches, []);
+  assert.equal(session.token, null);
+});
+
+test('the right PIN reaches done and the switch request carried the PIN', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[0], '1234', t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting', 'done']);
+  assert.deepEqual(t.auth.switches, [[11, '1234']]);
+  assert.equal(session.token, 'user-token-11');
+  assert.equal(session.protected, true);
+});
+
+test('a wrong PIN (401) gives wrong-pin and writes nothing; a retry with the right PIN reaches done', async () => {
+  emptySession();
+  const saved = { uri: 'old', token: 'old', name: 'Old', id: 'old' };
+  const t = setup(
+    {
+      async switchUser(id, pin) {
+        t.auth.switches.push([id, pin]);
+        if (pin !== '1234') throw Object.assign(new Error('HTTP 401 from /api/home/users/11/switch'), { status: 401 });
+        return 'user-token-' + id;
+      },
+    },
+    { token: 'acct', server: saved },
+  );
+  session.accountToken = 'acct';
+  session.token = 'user-token-before';
+  t.connection.switchUser(t.auth.users[0], '0000', t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'wrong-pin']);
+  assert.equal(session.token, 'user-token-before');
+  assert.equal(session.userId, null);
+  assert.equal(session.accountToken, 'acct');
+  assert.deepEqual([...t.store.data.keys()].sort(), ['server', 'token']);
+  assert.deepEqual(t.store.get('server'), saved);
+  t.statuses.length = 0;
+  t.connection.switchUser(t.auth.users[0], '1234', t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.kinds().at(-1), 'done');
+  assert.equal(session.token, 'user-token-11');
+  assert.deepEqual(t.auth.switches, [
+    [11, '0000'],
+    [11, '1234'],
+  ]);
+});
+
+test('a 401 on a switch that sent no PIN is a failure, not wrong-pin', async () => {
+  emptySession();
+  const t = setup({
+    async switchUser() {
+      throw Object.assign(new Error('HTTP 401 from /api/home/users/12/switch'), { status: 401 });
+    },
+  });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'failed']);
+});
+
+test('a 401 on a switch that sent no PIN means the account token is revoked: failed with route login', async () => {
+  emptySession();
+  const t = setup({
+    async switchUser() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'failed']);
+  assert.equal(t.statuses[1].route, 'login');
+});
+
+test('a switch writes no user token, user or server record to the store; it writes the machine id', async () => {
+  emptySession();
+  const saved = { uri: 'old', token: 'old', name: 'Old', id: 'old' };
+  const t = setup({}, { token: 'acct', server: saved });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[2], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.kinds().at(-1), 'done');
+  assert.equal(session.restricted, true);
+  assert.deepEqual([...t.store.data.keys()].sort(), ['server', 'serverId', 'token']);
+  assert.equal(t.store.get('token'), 'acct');
+  assert.deepEqual(t.store.get('server'), saved);
+});
+
+test('after a switch, only listUsers and switchUser carry the account token', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  await t.connection.listUsers();
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  await t.connection.reconnect();
+  assert.deepEqual(t.auth.tokens, [
+    ['homeUsers', 'acct'],
+    ['switchUser', 'acct'],
+    ['getServers', 'user-token-12'],
+    ['getServers', 'user-token-12'],
+  ]);
+});
+
+test('after a switch the server holds the resource access token from the user lookup, not a plex.tv token', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(session.server.token, 'tok-a');
+  assert.notEqual(session.server.token, 'acct');
+  assert.notEqual(session.server.token, session.token);
+});
+
+test('cancel() while plex.tv switches writes nothing and looks up no servers', async () => {
+  emptySession();
+  let resolveSwitch;
+  const t = setup({
+    switchUser: () =>
+      new Promise(resolve => {
+        resolveSwitch = resolve;
+      }),
+  });
+  session.accountToken = 'acct';
+  const flow = t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  flow.cancel();
+  resolveSwitch('user-token-12');
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching']);
+  assert.equal(session.token, null);
+  assert.equal(session.server, null);
+  assert.equal(t.auth.calls.getServers, 0);
+});
+
+test('cancel() while the server connects writes nothing to session or store', async () => {
+  emptySession();
+  let resolveConnect;
+  const t = setup({
+    connect: () =>
+      new Promise(resolve => {
+        resolveConnect = resolve;
+      }),
+  });
+  session.accountToken = 'acct';
+  const flow = t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting']);
+  flow.cancel();
+  resolveConnect('http://10.0.0.2:32400/a');
+  await t.clock.advance(0);
+  assert.equal(session.token, null);
+  assert.equal(session.user, null);
+  assert.equal(session.server, null);
+  assert.equal(t.store.get('server'), undefined);
+});
+
+test('a plex.tv rate limit (429) on the switch gives a retry message and signs nobody out', async () => {
+  emptySession();
+  const t = setup({
+    async switchUser() {
+      throw Object.assign(new Error('HTTP 429 from /api/home/users/12/switch'), { status: 429 });
+    },
+  });
+  session.accountToken = 'acct';
+  session.token = 'user-token-before';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'failed']);
+  assert.match(t.statuses[1].message, /busy/i);
+  assert.equal(session.accountToken, 'acct');
+  assert.equal(session.token, 'user-token-before');
+});
+
+test('several servers after a switch give a pick; its choose() then acts as the user and stores no server', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b', 'Den')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'pick']);
+  const picked = [];
+  t.statuses[2].choose(t.statuses[2].servers[1], s => picked.push(s.kind));
+  await t.clock.advance(0);
+  assert.deepEqual(picked, ['connecting', 'done']);
+  assert.equal(session.token, 'user-token-12');
+  assert.equal(session.userId, 12);
+  assert.equal(session.server.id, 'b');
+  assert.equal(t.store.get('server'), undefined);
+});
+
+test('a fresh sign-in keeps the Sign-in code token as the account token', async () => {
+  emptySession();
+  const t = setup();
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.equal(session.accountToken, 'plex-token');
+  assert.equal(session.token, 'plex-token');
+});
+
+test('signOut clears the account token and the active user', async () => {
+  const { signOut } = await import('../app/js/session.js');
+  Object.assign(session, { token: 'u', accountToken: 'acct', user: { title: 'Sam' }, userId: 12, restricted: true, protected: true });
+  signOut();
+  assert.equal(session.accountToken, null);
+  assert.equal(session.token, null);
+  assert.equal(session.userId, null);
+  assert.equal(session.restricted, false);
+  assert.equal(session.protected, false);
+});
+
+test('with a Home user active, reconnect, chooseServer and connectTo store no server record', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  t.statuses.at(-1).choose(t.auth.servers[0], () => {});
+  await t.clock.advance(0);
+  assert.equal(session.userId, 12);
+  await t.connection.reconnect();
+  t.connection.chooseServer(session.token, () => {});
+  t.connection.connectTo(session.token, t.auth.servers[1], () => {});
+  await t.clock.advance(0);
+  assert.equal(t.store.get('server'), undefined);
+});
+
+test('listUsers on an account with no Plex Home stores the noHome flag', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  assert.equal(await t.connection.listUsers(), null);
+  assert.equal(t.store.get('noHome'), true);
+});
+
+test('restore with the noHome flag fills the token, user and server from the store', () => {
+  const t = setup(
+    {},
+    {
+      token: 'saved-token',
+      noHome: true,
+      user: { title: 'Sam' },
+      server: { uri: 'http://nas:32400', token: 'srv', name: 'NAS', id: 'nas' },
+    },
+  );
+  emptySession();
+  t.connection.restore();
+  assert.equal(session.accountToken, 'saved-token');
+  assert.equal(session.token, 'saved-token');
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.server.id, 'nas');
+  assert.equal(session.userId, null);
+  assert.deepEqual(t.auth.calls, { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 });
+});
+
+test('listUsers for a Home account clears the noHome flag and removes the old user and server records', async () => {
+  emptySession();
+  const t = setup({}, { noHome: true, user: { title: 'Sam' }, server: { uri: 'http://nas:32400', token: 'acct', name: 'NAS', id: 'nas' } });
+  session.accountToken = 'acct';
+  assert.equal((await t.connection.listUsers()).length, 3);
+  assert.equal(t.store.get('noHome'), undefined);
+  assert.equal(t.store.get('user'), undefined);
+  assert.equal(t.store.get('server'), undefined);
+});
+
+test('a plex.tv rate limit (429) on listUsers rejects and changes neither the flag nor the records', async () => {
+  emptySession();
+  const saved = { uri: 'http://nas:32400', token: 'acct', name: 'NAS', id: 'nas' };
+  const t = setup(
+    {
+      async homeUsers() {
+        throw Object.assign(new Error('Too Many Requests'), { status: 429 });
+      },
+    },
+    { noHome: true, user: { title: 'Sam' }, server: saved },
+  );
+  session.accountToken = 'acct';
+  await assert.rejects(t.connection.listUsers(), e => e.status === 429);
+  assert.equal(t.store.get('noHome'), true);
+  assert.deepEqual(t.store.get('server'), saved);
+  assert.equal(t.store.get('user').title, 'Sam');
+  assert.equal(session.accountToken, 'acct');
+});
+
+test('useAccount sets the signed-in user from the store', async () => {
+  emptySession();
+  const t = setup({}, { user: { title: 'Sam', uuid: 'u1' } });
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(session.user.title, 'Sam');
+});
+
+test('useAccount clears the previous Home user: a Home that vanished leaves no stale user id, restriction or PIN flag', async () => {
+  emptySession();
+  const t = setup({}, { user: { title: 'Sam' } });
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  Object.assign(session, { userId: 13, restricted: true, protected: true });
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual([session.userId, session.restricted, session.protected], [null, false, false]);
+});
+
+test('signOut clears the noHome flag', async t => {
+  const { signOut } = await import('../app/js/session.js');
+  const store = await import('../app/js/util/store.js');
+  const storage = new Map([['ss.noHome', 'true']]);
+  const before = globalThis.localStorage;
+  t.after(() => {
+    globalThis.localStorage = before;
+  });
+  globalThis.localStorage = {
+    getItem: k => (storage.has(k) ? storage.get(k) : null),
+    setItem: (k, v) => storage.set(k, String(v)),
+    removeItem: k => storage.delete(k),
+  };
+  signOut();
+  assert.equal(store.get('noHome'), undefined);
+});
+
+test('a remembered machine id connects after a switch with no pick', async () => {
+  emptySession();
+  const t = setup(undefined, { serverId: 'b' });
+  t.auth.servers = [resource('a'), resource('b', 'Den')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting', 'done']);
+  assert.equal(session.server.id, 'b');
+});
+
+test('a successful connection stores the machine id, also for a Home user', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b', 'Den')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.store.get('serverId'), undefined);
+  t.statuses.at(-1).choose(t.auth.servers[1], () => {});
+  await t.clock.advance(0);
+  assert.equal(t.store.get('serverId'), 'b');
+});
+
+test('a remembered id that the user cannot reach gives pick when there are several servers, and connects the only server otherwise', async () => {
+  emptySession();
+  const t = setup(undefined, { serverId: 'gone' });
+  t.auth.servers = [resource('a'), resource('b')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.kinds().at(-1), 'pick');
+  const one = setup(undefined, { serverId: 'gone' });
+  one.connection.switchUser(one.auth.users[1], undefined, one.onStatus);
+  await one.clock.advance(0);
+  assert.equal(one.kinds().at(-1), 'done');
+  assert.equal(session.server.id, 'a');
+});
+
+test('signOut removes the remembered machine id', async () => {
+  const { signOut } = await import('../app/js/session.js');
+  const calls = [];
+  globalThis.localStorage = {
+    getItem: () => null,
+    setItem: () => {},
+    removeItem: k => calls.push(k),
+  };
+  try {
+    signOut();
+  } finally {
+    globalThis.localStorage = undefined;
+  }
+  assert.ok(calls.includes('ss.serverId'));
+});
+
+// 401 routing. A failed plex.tv call carries `route` when the failed token says where the viewer goes:
+// 'login' (account token rejected: sign out), 'users' (user token rejected: pick a user again).
+const httpError = status => Object.assign(new Error('HTTP ' + status), { status });
+
+test('a 401 from plex.tv for the account token on listUsers routes to login', async () => {
+  emptySession();
+  const t = setup({
+    async homeUsers() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  await assert.rejects(t.connection.listUsers(), e => e.route === 'login');
+});
+
+test('a 429 or a 5xx from plex.tv on listUsers has no route', async () => {
+  for (const status of [429, 503]) {
+    emptySession();
+    const t = setup({
+      async homeUsers() {
+        throw httpError(status);
+      },
+    });
+    session.accountToken = 'acct';
+    await assert.rejects(t.connection.listUsers(), e => e.status === status && e.route === undefined);
+  }
+});
+
+test('a 401 or 403 from plex.tv for the user token on the server lookup gives failed with route users', async () => {
+  for (const status of [401, 403]) {
+    emptySession();
+    const t = setup({
+      async getServers() {
+        throw httpError(status);
+      },
+    });
+    session.accountToken = 'acct';
+    t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+    await t.clock.advance(0);
+    assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'failed']);
+    assert.equal(t.statuses[2].route, 'users');
+  }
+});
+
+test('a 401 from plex.tv for the account token on the server lookup gives failed with route login (useAccount and sign-in)', async () => {
+  emptySession();
+  const t = setup({
+    async getServers() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.statuses.at(-1).kind, 'failed');
+  assert.equal(t.statuses.at(-1).route, 'login');
+
+  const s = setup({
+    async getServers() {
+      throw httpError(401);
+    },
+  });
+  s.connection.signIn(s.onStatus);
+  await s.clock.advance(2000);
+  assert.equal(s.statuses.at(-1).kind, 'failed');
+  assert.equal(s.statuses.at(-1).route, 'login');
+});
+
+test('a 401 on the switch route is a wrong PIN, not a token 401: wrong-pin, nobody signed out', async () => {
+  emptySession();
+  const t = setup({
+    async switchUser() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], '1234', t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'wrong-pin']);
+  assert.equal(t.statuses[1].route, undefined);
+  assert.equal(session.accountToken, 'acct');
+});
+
+test('reconnect routes a plex.tv 401 by the token it used: users for a Home user, login with no Home', async () => {
+  emptySession();
+  const t = setup({
+    async getServers() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  session.token = 'user-token';
+  session.userId = 12;
+  await assert.rejects(t.connection.reconnect(), e => e.route === 'users');
+  session.userId = null;
+  session.token = 'acct';
+  await assert.rejects(t.connection.reconnect(), e => e.route === 'login');
 });

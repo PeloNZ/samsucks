@@ -24,9 +24,13 @@ export function init(container, onGlobalKey) {
   globalKey = onGlobalKey || null;
   setHandler(action => {
     const top = stack[stack.length - 1];
-    if (top && top.onKey && top.onKey(action) === true) return;
-    if (globalKey && globalKey(action) === true) return;
-    if (action === 'back') back();
+    if (top && top.onKey && top.onKey(action) === true) return true;
+    if (globalKey && globalKey(action) === true) return true;
+    if (action === 'back') {
+      back();
+      return true;
+    }
+    return false;
   });
 }
 

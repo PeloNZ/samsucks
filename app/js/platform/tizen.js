@@ -46,10 +46,23 @@ const KEYMAP = {
   73: 'info',
 };
 
-// A key pressed with Cmd or Ctrl is a browser shortcut, not a remote key.
-export function actionFor(e) {
-  if (e.metaKey || e.ctrlKey) return null;
-  return KEYMAP[e.keyCode] || null;
+// Number keys: top row (48-57), numpad (96-105) and the TV remote (48-57).
+const DIGITMAP = {};
+for (let d = 0; d <= 9; d++) {
+  DIGITMAP[48 + d] = 'digit' + d;
+  DIGITMAP[96 + d] = 'digit' + d;
+}
+
+/**
+ * Actions for a key, in the order to offer them. A digit key gives its digit
+ * action first, then its colour action (desktop 1-4) when it has one.
+ * A key pressed with Cmd or Ctrl is a browser shortcut, not a remote key.
+ * @param {{ keyCode: number, metaKey?: boolean, ctrlKey?: boolean }} e
+ * @returns {string[]}
+ */
+export function actionsFor(e) {
+  if (e.metaKey || e.ctrlKey) return [];
+  return [DIGITMAP[e.keyCode], KEYMAP[e.keyCode]].filter(Boolean);
 }
 
 export function registerKeys() {
@@ -68,6 +81,7 @@ export function registerKeys() {
     'ColorF2Yellow',
     'ColorF3Blue',
     'Info',
+    ...'0123456789',
   ];
   for (const k of keys) {
     try {

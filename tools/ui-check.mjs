@@ -1,0 +1,397 @@
+// Quick browser check of one UI flow. Not a test suite: nothing runs it in check.sh.
+//   node tools/ui-check.mjs <scenario> [port]       run on the host; needs `pnpm install` for playwright
+//   node tools/ui-check.mjs users 8091
+//
+// It builds the app (dev build, no skip-login) in the dev container, serves build/app, opens headless
+// Chromium at 1920x1080 with a fake account token, answers plex.tv and the server from the fixtures
+// below, presses keys, and prints one PASS or FAIL line per expectation. Screenshots go to
+// build/ui-check/<scenario>/. Any request that no fixture answers is aborted and reported, so a
+// scenario can never reach the real plex.tv.
+//
+// To add a scenario, add a function to `scenarios` and, if it needs other plex.tv answers, pass
+// fixture overrides to `t.open(...)`.
+import { spawnSync } from 'node:child_process';
+import { createReadStream, existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const APP = join(ROOT, 'build/app');
+const [scenarioName, portArg] = process.argv.slice(2);
+const PORT = Number(portArg) || 8091;
+
+// --- fixtures: small copies of the shapes in project/users-ratings/issues/01-live-plex-checks.md ---
+
+const ACCOUNT_TOKEN = 'ACCOUNT-TOKEN';
+const SERVER_URL = 'http://10.0.0.2:32400';
+
+// Chris, Sam, Mia, Leo are the four fixture users. Chris and Leo are protected; Mia and Leo restricted.
+const HOME_USERS = {
+  id: 1,
+  name: "example's home",
+  users: [
+    { id: 11, title: 'Chris', thumb: '', restricted: false, protected: true, pin: 'HASH' },
+    { id: 12, title: 'Sam', thumb: '', restricted: false, protected: false },
+    { id: 13, title: 'Mia', thumb: '', restricted: true, protected: false },
+    { id: 14, title: 'Leo', thumb: '', restricted: true, protected: true, pin: 'HASH' },
+  ],
+};
+
+const PIN = '1234';
+const PROTECTED = new Set(['11', '14']);
+
+const switchXml = id =>
+  `<?xml version="1.0" encoding="UTF-8"?><user id="${id}" title="x" authenticationToken="USER-TOKEN-${id}" authToken="USER-TOKEN-${id}">` +
+  '<providers><provider authenticationToken="DECOY"/></providers></user>';
+
+const RESOURCES = [
+  {
+    name: 'Home',
+    provides: 'server',
+    clientIdentifier: 'srv1',
+    accessToken: 'SERVER-TOKEN',
+    owned: true,
+    connections: [
+      { protocol: 'http', address: '10.0.0.2', port: 32400, uri: 'https://10-0-0-2.hash.plex.direct:32400', local: true, relay: false },
+    ],
+  },
+];
+
+/** Answers for plex.tv and the server. `fixture(url, method)` returns { status, body, type } or null. */
+function defaultFixtures(overrides = {}) {
+  return (url, method) => {
+    const path = url.pathname;
+    if (overrides.homeUsers !== undefined && path === '/api/v2/home/users') return overrides.homeUsers;
+    if (path === '/api/v2/home/users') return { status: 200, body: JSON.stringify(HOME_USERS) };
+    const sw = /^\/api\/home\/users\/(\d+)\/switch$/.exec(path);
+    // The right PIN is 1234. Any other PIN on a protected user gets plex.tv's wrong-PIN answer.
+    const wrongPin = sw && PROTECTED.has(sw[1]) && url.searchParams.get('pin') !== PIN;
+    if (wrongPin && method === 'POST') {
+      return { status: 401, body: '<Response code="401" status="Invalid PIN"/>', type: 'application/xml' };
+    }
+    if (sw && method === 'POST') return { status: 201, body: switchXml(sw[1]), type: 'application/xml' };
+    if (path === '/api/v2/resources') return { status: 200, body: JSON.stringify(RESOURCES) };
+    if (url.origin === SERVER_URL) {
+      if (path === '/identity') return { status: 200, body: '{"MediaContainer":{"machineIdentifier":"srv1"}}' };
+      if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
+      if (path === '/hubs') return { status: 200, body: '{"MediaContainer":{"Hub":[]}}' };
+    }
+    return null;
+  };
+}
+
+// --- harness ---
+
+const MIME = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
+  '.xml': 'text/xml',
+};
+
+function serveApp() {
+  const server = createServer((req, res) => {
+    const rel = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+    let file = join(APP, rel);
+    if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+    if (!file.startsWith(APP) || !existsSync(file)) {
+      res.writeHead(404).end();
+      return;
+    }
+    res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
+    createReadStream(file).pipe(res);
+  });
+  return new Promise(resolve => server.listen(PORT, '127.0.0.1', () => resolve(server)));
+}
+
+function build() {
+  if (process.env.UI_CHECK_NO_BUILD === '1') return;
+  console.log('Building a dev build in the dev container (UI_CHECK_NO_BUILD=1 skips this)...');
+  // Empty values win over the env file, so the build never skips sign-in and has no dev host.
+  const r = spawnSync(
+    join(ROOT, 'scripts/dev.sh'),
+    ['env', 'DEV_SKIP_LOGIN=', 'PLEX_SERVER_URL=', 'DEV_HOST=', './scripts/build.sh', '--dev'],
+    { cwd: ROOT, stdio: 'inherit' },
+  );
+  if (r.status !== 0) {
+    console.error('Build failed.');
+    process.exit(2);
+  }
+}
+
+let failures = 0;
+
+async function main() {
+  if (!scenarios[scenarioName]) {
+    console.error('Usage: node tools/ui-check.mjs <scenario> [port]\nScenarios: ' + Object.keys(scenarios).join(', '));
+    process.exit(2);
+  }
+  build();
+  const shotDir = join(ROOT, 'build/ui-check', scenarioName);
+  rmSync(shotDir, { recursive: true, force: true });
+  mkdirSync(shotDir, { recursive: true });
+  const server = await serveApp();
+  const browser = await chromium.launch();
+  const unanswered = [];
+  let shotCount = 0;
+
+  const t = {
+    page: /** @type {import('playwright').Page} */ (null),
+    expect(name, ok) {
+      if (!ok) failures++;
+      console.log((ok ? 'PASS ' : 'FAIL ') + name);
+    },
+    /** Waits until `fn` (run in the page) is truthy, up to 3 s. Returns whether it became truthy. */
+    async until(fn, arg) {
+      try {
+        await t.page.waitForFunction(fn, arg, { timeout: 3000 });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    async text(selector) {
+      const el = await t.page.$(selector);
+      return el ? ((await el.textContent()) || '').trim() : null;
+    },
+    async press(key) {
+      await t.page.keyboard.press(key);
+    },
+    async shot(name) {
+      await t.page.evaluate(() => document.fonts.ready);
+      await t.page.waitForTimeout(300); // let the focus transition end
+      const file = join(shotDir, String(++shotCount).padStart(2, '0') + '-' + name + '.png');
+      await t.page.screenshot({ path: file });
+    },
+    /**
+     * Opens the app with an account token saved, as a restored sign-in.
+     * @param {{ homeUsers?: { status?: number, body?: string, abort?: boolean } }} [options]
+     */
+    async open(options = {}) {
+      const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      t.page = page;
+      page.on('console', m => m.type() === 'error' && console.log('  console error: ' + m.text()));
+      page.on('pageerror', e => console.log('  page error: ' + e.message));
+      await context.addInitScript(token => {
+        localStorage.setItem('ss.token', JSON.stringify(token));
+        localStorage.setItem('ss.clientId', JSON.stringify('ui-check-client'));
+        localStorage.setItem('ss.hud', 'false'); // no perf overlay in screenshots
+      }, ACCOUNT_TOKEN);
+      const fixture = defaultFixtures(options);
+      const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+      // Routes added later win, so the catch-all goes first.
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.origin === 'http://127.0.0.1:' + PORT) return route.continue();
+        unanswered.push(route.request().method() + ' ' + url.origin + url.pathname);
+        return route.abort('failed');
+      });
+      await page.route(
+        url => url.origin !== 'http://127.0.0.1:' + PORT,
+        route => {
+          const req = route.request();
+          const url = new URL(req.url());
+          if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+          const hit = fixture(url, req.method());
+          if (!hit) {
+            unanswered.push(req.method() + ' ' + url.origin + url.pathname);
+            return route.abort('failed');
+          }
+          if (hit.abort) return route.abort('failed');
+          return route.fulfill({
+            status: hit.status,
+            body: hit.body,
+            headers: { ...cors, 'content-type': hit.type || 'application/json' },
+          });
+        },
+      );
+      await page.goto('http://127.0.0.1:' + PORT + '/');
+      await t.until(() => !document.getElementById('splash'));
+    },
+  };
+
+  try {
+    await scenarios[scenarioName](t);
+  } catch (e) {
+    failures++;
+    console.log('FAIL scenario threw: ' + e.message);
+  }
+  if (unanswered.length) {
+    failures++;
+    console.log('FAIL requests no fixture answered (aborted): ' + [...new Set(unanswered)].join(', '));
+  }
+  await browser.close();
+  server.close();
+  console.log(failures ? failures + ' failed. Screenshots: ' + shotDir : 'All passed. Screenshots: ' + shotDir);
+  process.exit(failures ? 1 : 0);
+}
+
+// --- scenarios ---
+
+const focusedKey = t => t.page.evaluate(() => (document.querySelector('.pin-key.focus') || {}).textContent || null);
+const filledDots = t => t.page.evaluate(() => document.querySelectorAll('.pin-dot.filled').length);
+
+const focusedName = t => t.page.evaluate(() => (document.querySelector('.user.focus .user-name') || {}).textContent || null);
+
+const scenarios = {
+  // Ticket 02: the user screen at launch.
+  async users(t) {
+    await t.open();
+    const shown = await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    t.expect('the user screen shows four users', shown);
+    t.expect('the title is "Who is watching?"', (await t.text('.users-title')) === 'Who is watching?');
+    t.expect('the first user (Chris) has focus', (await focusedName(t)) === 'Chris');
+    await t.shot('chris-focused');
+
+    await t.press('ArrowRight');
+    t.expect(
+      'right moves focus to Sam',
+      await t.until(() => (document.querySelector('.user.focus .user-name') || {}).textContent === 'Sam'),
+    );
+    await t.shot('sam-focused');
+    await t.press('ArrowLeft');
+    t.expect(
+      'left moves focus back to Chris',
+      await t.until(() => (document.querySelector('.user.focus .user-name') || {}).textContent === 'Chris'),
+    );
+
+    await t.press('Escape');
+    await t.page.waitForTimeout(300);
+    t.expect('Back does nothing at launch', !t.page.isClosed() && (await t.page.$('.users:not(.hidden)')) !== null);
+
+    await t.press('ArrowRight');
+    await t.until(() => (document.querySelector('.user.focus .user-name') || {}).textContent === 'Sam');
+    await t.press('Enter');
+    const home = await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null);
+    t.expect('Enter on an unprotected user (Sam) opens Home', home);
+    t.expect('Home shows the connected server name', (await t.text('.topbar-who')) === 'Home');
+    await t.shot('home');
+
+    // plex.tv down: a fresh page where the user list cannot load.
+    await t.page.context().close();
+    await t.open({ homeUsers: { abort: true } });
+    const retry = await t.until(
+      () => (document.querySelector('.users-status') || {}).textContent === "Can't reach plex.tv. Press OK to retry.",
+    );
+    t.expect('plex.tv unreachable shows "Can\'t reach plex.tv. Press OK to retry."', retry);
+    await t.shot('plex-unreachable');
+  },
+
+  // Ticket 03: the PIN pad.
+  async pin(t) {
+    await t.open();
+    // Arrow presses in one animation frame collapse, so pause after each key.
+    const key = async name => {
+      await t.press(name);
+      await t.page.waitForTimeout(60);
+    };
+    const switches = [];
+    t.page.on('request', r => r.method() === 'POST' && /\/switch/.test(r.url()) && switches.push(r.url()));
+    await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    await t.press('Enter'); // Chris is protected
+    t.expect('Enter on a protected user opens the pad', await t.until(() => document.querySelector('.pin.open') !== null));
+    t.expect('the pad shows Chris', (await t.text('.pin.open .pin-name')) === 'Chris');
+    t.expect('focus starts on 1', (await focusedKey(t)) === '1');
+    await t.shot('pad');
+
+    for (let i = 0; i < 3; i++) await key('ArrowDown');
+    await key('ArrowDown');
+    t.expect(
+      'down from 7 stays on 7 (no stop on the empty cell)',
+      await t.until(() => document.querySelector('.pin-key.focus').textContent === '7'),
+    );
+    await key('ArrowRight');
+    await key('ArrowDown');
+    t.expect('down from 8 reaches 0', await t.until(() => document.querySelector('.pin-key.focus').textContent === '0'));
+    await key('ArrowLeft');
+    await t.page.waitForTimeout(100);
+    t.expect('left from 0 skips the empty cell and stays on 0', (await focusedKey(t)) === '0');
+
+    await key('ArrowUp');
+    await key('ArrowUp');
+    t.expect('up twice from 0 reaches 5', await t.until(() => document.querySelector('.pin-key.focus').textContent === '5'));
+    await key('Enter');
+    await key('Enter');
+    t.expect('two digits fill two dots', await t.until(() => document.querySelectorAll('.pin-dot.filled').length === 2));
+    t.expect('no digit shows in the dots', (await t.page.evaluate(() => document.querySelector('.pin-dots').textContent)) === '');
+    await t.shot('entering');
+
+    await key('Enter');
+    await key('Enter'); // 5555: the fourth digit submits
+    t.expect(
+      'the fourth digit shows "Wrong PIN. Try again." for a wrong PIN',
+      await t.until(() => (document.querySelector('.pin-msg') || {}).textContent === 'Wrong PIN. Try again.'),
+    );
+    t.expect('the wrong PIN cleared the dots', (await filledDots(t)) === 0);
+    t.expect('the PIN was submitted once', switches.length === 1);
+    t.expect('the request carried the PIN', switches[0] && new URL(switches[0]).searchParams.get('pin') === '5555');
+    await t.shot('wrong');
+
+    // Keyboard digits enter digits after a wrong PIN; 1 to 3 are colour keys elsewhere.
+    for (const digit of ['1', '2', '3']) await key(digit);
+    t.expect('keyboard 1, 2, 3 fill three dots', await t.until(() => document.querySelectorAll('.pin-dot.filled').length === 3));
+    t.expect('the pad kept its focus on 5', (await focusedKey(t)) === '5');
+    t.expect('three digits submit nothing yet', switches.length === 1);
+
+    await t.press('Escape');
+    t.expect(
+      'Back returns to the user list',
+      await t.until(
+        () => document.querySelector('.pin.open') === null && document.querySelector('.users:not(.hidden) .user.focus') !== null,
+      ),
+    );
+    t.expect('Chris keeps focus on the list', (await focusedName(t)) === 'Chris');
+  },
+  // Ticket 07: Settings shows the active user and switches it.
+  async settings(t) {
+    await t.open();
+    const key = async name => {
+      await t.press(name);
+      await t.page.waitForTimeout(60);
+    };
+    const onTile = name => t.until(n => (document.querySelector('.user.focus .user-name') || {}).textContent === n, name);
+    await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    await key('ArrowRight');
+    await key('ArrowRight');
+    await onTile('Mia');
+    await key('Enter');
+    await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null);
+    await t.page.evaluate(() => window.__ss.nav.openSettings());
+    t.expect('Settings opens', await t.until(() => document.querySelector('.settings:not(.hidden)') !== null));
+    t.expect('the chip shows the name Mia', (await t.text('.who-chip .who-name')) === 'Mia');
+    t.expect('the chip shows "Watching now · Restricted"', (await t.text('.who-chip .who-sub')) === 'Watching now · Restricted');
+    t.expect('"Switch user" is the first row and has focus', (await t.text('.setting.focus .setting-label')) === 'Switch user');
+    t.expect('the chip is not focusable', (await t.page.$('.who-chip.focus, .who-chip.setting')) === null);
+    await t.shot('settings');
+
+    await key('Enter');
+    t.expect('Enter opens the user list', await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4));
+    await key('Escape');
+    t.expect('Back on the list returns to Settings', await t.until(() => document.querySelector('.settings:not(.hidden)') !== null));
+    t.expect('the user list is gone', (await t.page.$('.users')) === null);
+
+    await key('Enter');
+    await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    await key('Enter'); // Chris is protected
+    t.expect('a protected user asks for the PIN', await t.until(() => document.querySelector('.pin.open') !== null));
+    await t.shot('pin');
+    await key('Escape');
+    await key('ArrowRight'); // Sam
+    await onTile('Sam');
+    await key('Enter');
+    t.expect('switching opens Home', await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null));
+    const screens = await t.page.evaluate(() => [...document.querySelectorAll('#app > .screen')].map(e => e.className));
+    t.expect('Home is the only screen left: Back cannot reach Settings or the user list', screens.length === 1 && /home/.test(screens[0]));
+    await t.page.evaluate(() => window.__ss.nav.openSettings());
+    await t.until(() => document.querySelector('.settings:not(.hidden)') !== null);
+    t.expect('Settings now shows Sam without a tag', (await t.text('.who-chip .who-sub')) === 'Watching now');
+    await t.shot('settings-sam');
+  },
+};
+
+main();

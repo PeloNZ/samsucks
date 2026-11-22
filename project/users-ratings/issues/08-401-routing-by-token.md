@@ -1,6 +1,6 @@
 # 08: 401 routing by token
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 02, 04
 Parent: `project/users-ratings/spec.md`
 
@@ -14,6 +14,11 @@ Today every 401 signs out and opens Login. Route by the token that failed:
 
 ## Acceptance criteria
 
-- [ ] First write failing tests at the connection seam, one per case above, with the fake `auth`.
-- [ ] `verify` in boot uses the new routing. A no-Home account keeps the old behaviour for its single token.
-- [ ] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] First write failing tests at the connection seam, one per case above, with the fake `auth`.
+- [x] `verify` in boot uses the new routing. A no-Home account keeps the old behaviour for its single token.
+- [x] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Notes
+
+- `connection.js` tags a failed plex.tv call with `route` (`login` or `users`) by the token it carried; `launch.js` and the user screen act on it. A server 401 in `verify` calls `reconnect`.
+- A 401 on the switch route stays a wrong PIN (no route). A 429 gets no route.

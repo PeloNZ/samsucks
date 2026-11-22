@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 const router = await import('../app/js/router.js');
+const { initInput, inject } = await import('../app/js/input.js');
 
 const log = [];
 
@@ -67,4 +68,22 @@ test('a hidden screen is not restored', () => {
   router.push(screen('b'));
   assert.deepEqual(log, ['b.restore', 'b.onShow']);
   assert.equal(a.el.classList.contains('hidden'), true);
+});
+
+// The router's key handler reports to input.js whether a screen or the global handler took the key.
+test('the key handler returns true when the top screen takes the action', () => {
+  initInput({ document: { documentElement: { classList: { contains: () => false, toggle() {} } }, addEventListener() {} }, raf: () => 0 });
+  const s = screen('a');
+  s.onKey = a => a === 'digit5';
+  router.reset(s);
+  assert.equal(inject('digit5'), true);
+  assert.equal(inject('digit6'), false);
+});
+
+test('the key handler returns true when the global handler takes the action', () => {
+  router.init(root, a => a === 'digit1');
+  router.reset(screen('a'));
+  assert.equal(inject('digit1'), true);
+  assert.equal(inject('digit2'), false);
+  router.init(root, null);
 });
