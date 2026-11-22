@@ -156,10 +156,33 @@ test('Enter on an unprotected user starts the switch, shows its status, and open
   assert.deepEqual(done, [true]);
 });
 
-test('Enter on a protected user starts no switch', async () => {
+// The PIN pad: helpers read it through the DOM, as a viewer sees it.
+const padOpen = screen => {
+  const pad = screen.el.find('pin');
+  return !!pad && pad.classList.contains('open');
+};
+const keyLabel = key => key.textContent || (key.innerHTML ? 'delete' : '');
+const focusedKey = screen => screen.el.all('pin-key').filter(k => k.classList.contains('focus')).map(keyLabel);
+const filledDots = screen => screen.el.all('pin-dot').filter(d => d.classList.contains('filled')).length;
+const press = (screen, ...actions) => actions.forEach(a => screen.onKey(a));
+// Focus starts on 1. This walks to a digit and presses it.
+const POSITION = { 1: [0, 0], 2: [0, 1], 3: [0, 2], 4: [1, 0], 5: [1, 1], 6: [1, 2], 7: [2, 0], 8: [2, 1], 9: [2, 2], 0: [3, 1] };
+function typeDigit(screen, digit, from = POSITION[1]) {
+  const [r, c] = POSITION[digit];
+  press(screen, ...Array(Math.max(0, from[0] - r)).fill('up'), ...Array(Math.max(0, r - from[0])).fill('down'));
+  press(screen, ...Array(Math.max(0, from[1] - c)).fill('left'), ...Array(Math.max(0, c - from[1])).fill('right'));
+  press(screen, 'enter');
+  return POSITION[digit];
+}
+
+test('Enter on a protected user opens the PIN pad for that user and starts no switch', async () => {
   const { screen, connection } = await open();
+  assert.equal(padOpen(screen), false);
   assert.equal(screen.onKey('enter'), true);
+  assert.equal(padOpen(screen), true);
   assert.equal(connection.switches.length, 0);
+  assert.equal(screen.el.find('pin').find('pin-name').textContent, 'Chris');
+  assert.equal(screen.el.find('pin').find('pin-letter').textContent, 'C');
 });
 
 test('Back does nothing at launch: the screen takes the key so the router does not exit the app', async () => {
