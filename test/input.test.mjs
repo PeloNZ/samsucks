@@ -72,6 +72,14 @@ test('desktop key I sends info', () => {
   assert.deepEqual(press(73).actions, ['info']);
 });
 
+test('Cmd+R and Ctrl+R go to the browser', () => {
+  for (const mods of [{ metaKey: true }, { ctrlKey: true }]) {
+    const { actions, prevented } = press(82, mods);
+    assert.deepEqual(actions, []);
+    assert.equal(prevented, false);
+  }
+});
+
 test('injected direction keys pressed in quick succession count as a held key', () => {
   inject('down');
   inject('down');
