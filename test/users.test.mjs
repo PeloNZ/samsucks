@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+// Fakes for the browser globals the user screen and its imports touch.
+class FakeEl {
+  constructor(tag) {
+    this.tag = tag;
+    this.className = '';
+    this.children = [];
+    this.textContent = '';
+    this.innerHTML = '';
+    this.style = {};
+    const classes = () => new Set(this.className.split(' ').filter(Boolean));
+    this.classList = {
+      add: c => (this.className = [...classes().add(c)].join(' ')),
+      remove: c => {
+        const s = classes();
+        s.delete(c);
+        this.className = [...s].join(' ');
+      },
+      toggle: (c, on) => (on === undefined ? !classes().has(c) : on) ? this.classList.add(c) : this.classList.remove(c),
+      contains: c => classes().has(c),
+    };
+  }
+  appendChild(c) {
+    this.children.push(c);
+    c.parentNode = this;
+    return c;
+  }
+  insertBefore(c) {
+    return this.appendChild(c);
+  }
+  getContext(kind) {
+    if (kind !== '2d') return null;
+    return { createImageData: () => ({ data: { set() {} } }), putImageData() {} };
+  }
+  all(cls, found = []) {
+    if (this.classList.contains(cls)) found.push(this);
+    for (const c of this.children) c.all(cls, found);
+    return found;
+  }
+  find(cls) {
+    return this.all(cls)[0] || null;
+  }
+  count() {
+    return 1 + this.children.reduce((n, c) => n + c.count(), 0);
+  }
+}
+globalThis.document = {
+  createElement: tag => new FakeEl(tag),
+  body: new FakeEl('body'),
+  documentElement: new FakeEl('html'),
+  addEventListener() {},
+};
+globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+
+const { UsersScreen } = await import('../app/js/screens/users.js');
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+const USERS = [
+  { id: 11, title: 'Chris', thumb: 't1', restricted: false, protected: true },
+  { id: 12, title: 'Sam', thumb: 't2', restricted: false, protected: false },
+  { id: 13, title: 'Mia', thumb: 't3', restricted: true, protected: false },
+  { id: 14, title: 'Leo', thumb: 't4', restricted: true, protected: true },
+];
+
+// The connection is a fake: this seam tests the screen, not Plex.
+function fakeConnection({ users = USERS, listError = null } = {}) {
+  const c = {
+    listCalls: 0,
+    switches: [],
+    accountCalls: 0,
+    users,
+    listError,
+    async listUsers() {
+      c.listCalls++;
+      if (c.listError) throw c.listError;
+      return c.users;
+    },
+    switchUser(user, pin, onStatus) {
+      c.switches.push({ user, pin, onStatus });
+      return { cancel() {} };
+    },
+    useAccount(onStatus) {
+      c.accountCalls++;
+      c.accountStatus = onStatus;
+      return { cancel() {} };
+    },
+  };
+  return c;
+}
+
+async function open(options) {
+  const connection = fakeConnection(options);
+  const done = [];
+  const screen = UsersScreen({ connection, onDone: () => done.push(true) });
+  await flush();
+  return { connection, done, screen };
+}
+
+const focused = screen => screen.el.all('user').filter(u => u.classList.contains('focus'));
+const nameOf = tile => tile.find('user-name').textContent;
+
+test('shows each Home user as a tile with a name, a lock on protected users and a tag on restricted users; the first is focused', async () => {
+  const { screen } = await open();
+  const tiles = screen.el.all('user');
+  assert.deepEqual(tiles.map(nameOf), ['Chris', 'Sam', 'Mia', 'Leo']);
+  assert.deepEqual(
+    tiles.map(t => t.find('user-avatar').find('user-letter').textContent),
+    ['C', 'S', 'M', 'L'],
+  );
+  assert.deepEqual(
+    tiles.map(t => !!t.find('user-lock')),
+    [true, false, false, true],
+  );
+  assert.deepEqual(
+    tiles.map(t => (t.find('user-tag') ? t.find('user-tag').textContent : null)),
+    [null, null, 'Restricted', 'Restricted'],
+  );
+  assert.deepEqual(focused(screen).map(nameOf), ['Chris']);
+  assert.equal(screen.el.find('users-title').textContent, 'Who is watching?');
+});
