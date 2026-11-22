@@ -405,7 +405,7 @@ test('destroy() makes a late user list do nothing', async () => {
 });
 
 test('several servers after a switch open the server list; choosing one connects through choose()', async () => {
-  const { connection, screen, opened } = await open();
+  const { connection, screen, opened, done } = await open();
   screen.onKey('right');
   screen.onKey('enter');
   const chosen = [];
