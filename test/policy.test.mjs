@@ -38,7 +38,7 @@ test('deviceCapabilities reads the Tizen platform version', () => {
   try {
     assert.equal(deviceCapabilities().version, '5.5');
   } finally {
-    delete globalThis.tizen;
+    globalThis.tizen = undefined;
   }
 });
 

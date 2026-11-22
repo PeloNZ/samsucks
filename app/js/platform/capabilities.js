@@ -5,11 +5,11 @@
 /**
  * @typedef {object} Capabilities
  * @property {string} version  The table row used, for example '4.0'.
- * @property {Record<string, 1>} containers  Containers AVPlay opens directly.
- * @property {Record<string, 1 | '4k'>} video  Video codecs; '4k' means 4K files only.
- * @property {Record<string, 1>} hevcContainers  Containers that carry HEVC.
- * @property {Record<string, 1>} audio  Audio codecs inside a video file.
- * @property {Record<string, 1>} audioOnly  Formats for music files (per-year support unverified).
+ * @property {Record<string, number>} containers  Containers AVPlay opens directly.
+ * @property {Record<string, number | '4k'>} video  Video codecs; '4k' means 4K files only.
+ * @property {Record<string, number>} hevcContainers  Containers that carry HEVC.
+ * @property {Record<string, number>} audio  Audio codecs inside a video file.
+ * @property {Record<string, number>} audioOnly  Formats for music files (per-year support unverified).
  */
 
 const CONTAINERS = { mp4: 1, m4v: 1, mov: 1, mkv: 1, webm: 1, ts: 1, mpegts: 1, avi: 1 };
@@ -50,10 +50,10 @@ const TABLE = [
  * @returns {Capabilities}
  */
 export function capabilitiesFor(version) {
-  const n = parseFloat(String(version));
+  const n = Number.parseFloat(String(version));
   let found = TABLE[0];
-  if (isNaN(n)) return found;
-  for (const r of TABLE) if (parseFloat(r.version) <= n) found = r;
+  if (Number.isNaN(n)) return found;
+  for (const r of TABLE) if (Number.parseFloat(r.version) <= n) found = r;
   return found;
 }
 
@@ -64,7 +64,7 @@ export function capabilitiesFor(version) {
 export function deviceCapabilities() {
   let version = null;
   try {
-    version = globalThis.tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version');
+    version = tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version');
   } catch (e) {
     // No Tizen runtime, or the capability is missing.
   }
