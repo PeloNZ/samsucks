@@ -564,3 +564,14 @@ test('with a Home user active, reconnect, chooseServer and connectTo store no se
   await t.clock.advance(0);
   assert.equal(t.store.get('server'), undefined);
 });
+
+test('a remembered machine id connects after a switch with no pick', async () => {
+  emptySession();
+  const t = setup(undefined, { serverId: 'b' });
+  t.auth.servers = [resource('a'), resource('b', 'Den')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting', 'done']);
+  assert.equal(session.server.id, 'b');
+});
