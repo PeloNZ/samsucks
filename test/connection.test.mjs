@@ -198,6 +198,41 @@ test('cancel() stops polling', async () => {
   assert.equal(t.clock.count(), 0);
 });
 
+test('cancel() during a failing createPin stops the retry timer', async () => {
+  let rejectPin;
+  const t = setup({
+    createPin: () =>
+      new Promise((_, reject) => {
+        rejectPin = reject;
+      }),
+  });
+  const flow = t.connection.signIn(t.onStatus);
+  flow.cancel();
+  rejectPin(new Error('offline'));
+  await t.clock.advance(0);
+  assert.equal(t.clock.count(), 0);
+  assert.deepEqual(t.kinds(), []);
+});
+
+test('cancel() during the user lookup writes nothing to session or store', async () => {
+  let resolveUser;
+  const t = setup({
+    getUser: () =>
+      new Promise(resolve => {
+        resolveUser = resolve;
+      }),
+  });
+  session.token = null;
+  const flow = t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  flow.cancel();
+  resolveUser({ title: 'Sam', uuid: 'u1' });
+  await t.clock.advance(0);
+  assert.equal(session.token, null);
+  assert.equal(t.store.get('token'), undefined);
+  assert.equal(t.auth.calls.getServers, 0);
+});
+
 test('an expired PIN gives a second code', async () => {
   const t = setup();
   t.auth.approved = false;
