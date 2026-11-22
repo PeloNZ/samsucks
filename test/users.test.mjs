@@ -162,7 +162,11 @@ const padOpen = screen => {
   return !!pad && pad.classList.contains('open');
 };
 const keyLabel = key => key.textContent || (key.innerHTML ? 'delete' : '');
-const focusedKey = screen => screen.el.all('pin-key').filter(k => k.classList.contains('focus')).map(keyLabel);
+const focusedKey = screen =>
+  screen.el
+    .all('pin-key')
+    .filter(k => k.classList.contains('focus'))
+    .map(keyLabel);
 const filledDots = screen => screen.el.all('pin-dot').filter(d => d.classList.contains('filled')).length;
 const press = (screen, ...actions) => actions.forEach(a => screen.onKey(a));
 // Focus starts on 1. This walks to a digit and presses it.

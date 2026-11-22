@@ -39,6 +39,9 @@ const HOME_USERS = {
   ],
 };
 
+const PIN = '1234';
+const PROTECTED = new Set(['11', '14']);
+
 const switchXml = id =>
   `<?xml version="1.0" encoding="UTF-8"?><user id="${id}" title="x" authenticationToken="USER-TOKEN-${id}" authToken="USER-TOKEN-${id}">` +
   '<providers><provider authenticationToken="DECOY"/></providers></user>';
@@ -63,6 +66,11 @@ function defaultFixtures(overrides = {}) {
     if (overrides.homeUsers !== undefined && path === '/api/v2/home/users') return overrides.homeUsers;
     if (path === '/api/v2/home/users') return { status: 200, body: JSON.stringify(HOME_USERS) };
     const sw = /^\/api\/home\/users\/(\d+)\/switch$/.exec(path);
+    // The right PIN is 1234. Any other PIN on a protected user gets plex.tv's wrong-PIN answer.
+    const wrongPin = sw && PROTECTED.has(sw[1]) && url.searchParams.get('pin') !== PIN;
+    if (wrongPin && method === 'POST') {
+      return { status: 401, body: '<Response code="401" status="Invalid PIN"/>', type: 'application/xml' };
+    }
     if (sw && method === 'POST') return { status: 201, body: switchXml(sw[1]), type: 'application/xml' };
     if (path === '/api/v2/resources') return { status: 200, body: JSON.stringify(RESOURCES) };
     if (url.origin === SERVER_URL) {
@@ -225,6 +233,9 @@ async function main() {
 
 // --- scenarios ---
 
+const focusedKey = t => t.page.evaluate(() => (document.querySelector('.pin-key.focus') || {}).textContent || null);
+const filledDots = t => t.page.evaluate(() => document.querySelectorAll('.pin-dot.filled').length);
+
 const focusedName = t => t.page.evaluate(() => (document.querySelector('.user.focus .user-name') || {}).textContent || null);
 
 const scenarios = {
@@ -267,6 +278,66 @@ const scenarios = {
     const retry = await t.until(() => (document.querySelector('.users-status') || {}).textContent === "Can't reach plex.tv. Retrying…");
     t.expect('plex.tv unreachable shows "Can\'t reach plex.tv. Retrying…"', retry);
     await t.shot('plex-unreachable');
+  },
+
+  // Ticket 03: the PIN pad.
+  async pin(t) {
+    await t.open();
+    // Arrow presses in one animation frame collapse, so pause after each key.
+    const key = async name => {
+      await t.press(name);
+      await t.page.waitForTimeout(60);
+    };
+    const switches = [];
+    t.page.on('request', r => r.method() === 'POST' && /\/switch/.test(r.url()) && switches.push(r.url()));
+    await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    await t.press('Enter'); // Chris is protected
+    t.expect('Enter on a protected user opens the pad', await t.until(() => document.querySelector('.pin.open') !== null));
+    t.expect('the pad shows Chris', (await t.text('.pin.open .pin-name')) === 'Chris');
+    t.expect('focus starts on 1', (await focusedKey(t)) === '1');
+    await t.shot('pad');
+
+    for (let i = 0; i < 3; i++) await key('ArrowDown');
+    await key('ArrowDown');
+    t.expect(
+      'down from 7 stays on 7 (no stop on the empty cell)',
+      await t.until(() => document.querySelector('.pin-key.focus').textContent === '7'),
+    );
+    await key('ArrowRight');
+    await key('ArrowDown');
+    t.expect('down from 8 reaches 0', await t.until(() => document.querySelector('.pin-key.focus').textContent === '0'));
+    await key('ArrowLeft');
+    await t.page.waitForTimeout(100);
+    t.expect('left from 0 skips the empty cell and stays on 0', (await focusedKey(t)) === '0');
+
+    await key('ArrowUp');
+    await key('ArrowUp');
+    t.expect('up twice from 0 reaches 5', await t.until(() => document.querySelector('.pin-key.focus').textContent === '5'));
+    await key('Enter');
+    await key('Enter');
+    t.expect('two digits fill two dots', await t.until(() => document.querySelectorAll('.pin-dot.filled').length === 2));
+    t.expect('no digit shows in the dots', (await t.page.evaluate(() => document.querySelector('.pin-dots').textContent)) === '');
+    await t.shot('entering');
+
+    await key('Enter');
+    await key('Enter'); // 5555: the fourth digit submits
+    t.expect(
+      'the fourth digit shows "Wrong PIN. Try again." for a wrong PIN',
+      await t.until(() => (document.querySelector('.pin-msg') || {}).textContent === 'Wrong PIN. Try again.'),
+    );
+    t.expect('the wrong PIN cleared the dots', (await filledDots(t)) === 0);
+    t.expect('the PIN was submitted once', switches.length === 1);
+    t.expect('the request carried the PIN', switches[0] && new URL(switches[0]).searchParams.get('pin') === '5555');
+    await t.shot('wrong');
+
+    await t.press('Escape');
+    t.expect(
+      'Back returns to the user list',
+      await t.until(
+        () => document.querySelector('.pin.open') === null && document.querySelector('.users:not(.hidden) .user.focus') !== null,
+      ),
+    );
+    t.expect('Chris keeps focus on the list', (await focusedName(t)) === 'Chris');
   },
 };
 
