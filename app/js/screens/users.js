@@ -1,7 +1,8 @@
 // "Who is watching?": the Home users in one row. Enter on a user switches to it.
 import { h, setText, toggleClass } from '../util/dom.js';
 import { useAmbience } from '../ui/backdrop.js';
-import { statusText } from '../ui/server-picker.js';
+import * as router from '../router.js';
+import { ServerPicker, statusText } from '../ui/server-picker.js';
 
 const LOCK =
   '<svg viewBox="0 0 24 24" fill="none" stroke="#fff7e6" stroke-width="2" stroke-linecap="round">' +
@@ -24,9 +25,26 @@ export function UsersScreen({ connection, onDone }) {
   /** @type {{ cancel(): void } | null} */
   let flow = null;
 
+  let dead = false;
+
+  function showPicker(s) {
+    let picking = null;
+    const picker = ServerPicker({
+      servers: s.servers,
+      onPick(resource) {
+        if (picking) picking.cancel();
+        picking = s.choose(resource, st => (st.kind === 'done' ? onDone() : picker.setStatus(st)));
+      },
+      onDestroy: () => picking && picking.cancel(),
+    });
+    router.push(picker);
+  }
+
   function onStatus(s) {
+    if (dead) return;
     setText(status, statusText(s));
-    if (s.kind === 'done') onDone();
+    if (s.kind === 'pick') showPicker(s);
+    else if (s.kind === 'done') onDone();
   }
 
   function startSwitch(user) {
@@ -60,8 +78,13 @@ export function UsersScreen({ connection, onDone }) {
     retryList = false;
     setText(status, '');
     connection.listUsers().then(
-      list => (list ? show(list) : (flow = connection.useAccount(onStatus))),
+      list => {
+        if (dead) return;
+        if (list) show(list);
+        else flow = connection.useAccount(onStatus);
+      },
       e => {
+        if (dead) return;
         retryList = true;
         setText(status, statusText(e.status === 429 ? { kind: 'failed', message: 'plex.tv is busy.' } : { kind: 'plex-unreachable' }));
       },
@@ -91,6 +114,10 @@ export function UsersScreen({ connection, onDone }) {
         return true;
       }
       return false;
+    },
+    destroy() {
+      dead = true;
+      if (flow) flow.cancel();
     },
   };
 }
