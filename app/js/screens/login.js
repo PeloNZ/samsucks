@@ -46,14 +46,21 @@ export function LoginScreen({ onDone }) {
           start();
           return;
         }
+        let token = null;
         try {
-          const token = await checkPin(pin.id);
-          if (token) {
-            await finish(token);
-            return;
-          }
+          token = await checkPin(pin.id);
         } catch (e) {
           error('pin poll failed', e);
+        }
+        if (token) {
+          // Outside the poll's try: a failed sign-in step must stop the poll.
+          try {
+            await finish(token);
+          } catch (e) {
+            error('sign-in failed', e);
+            setText(status, e.message + ' Press OK to retry.');
+          }
+          return;
         }
         timer = setTimeout(poll, 2000);
       };
