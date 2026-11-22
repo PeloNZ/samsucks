@@ -93,8 +93,6 @@ function stub(name) {
   };
 }
 
-const USERS = [{ id: 12, title: 'Sam', thumb: '', restricted: false, protected: false }];
-
 // The Users screen uses the real connection module here; only plex.tv would answer, so the list
 // stays loading. The tests below look at the stack, not the tiles.
 test('Back on the user list opened from Settings returns to Settings', async () => {

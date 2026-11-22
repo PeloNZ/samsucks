@@ -30,7 +30,7 @@ export function SettingsScreen() {
   function buildChip() {
     if (!session.user) return;
     const chip = h('div', 'who-chip', el);
-    const disc = h('div', 'who-avatar', chip);
+    const disc = h('div', 'who-avatar user-c2', chip);
     h('span', 'who-letter', disc).textContent = (session.user.title || '?').charAt(0).toUpperCase();
     const text = h('div', 'who-text', chip);
     h('div', 'who-name', text).textContent = session.user.title;

@@ -216,6 +216,9 @@ export function createConnection({ auth, store, timers }) {
           activate() {
             session.token = token;
             session.user = store.get('user', null);
+            session.userId = null;
+            session.restricted = false;
+            session.protected = false;
           },
         }),
       );
