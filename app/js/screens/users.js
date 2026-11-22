@@ -71,21 +71,29 @@ export function UsersScreen({ connection, onDone }) {
     render();
   }
 
-  let retryList = false;
+  /** @type {(() => void) | null} */
+  let retry = null;
+
+  function startAccount() {
+    flow = connection.useAccount(s => {
+      retry = s.kind === 'failed' ? startAccount : null;
+      onStatus(s);
+    });
+  }
 
   // No timer retries a failed list: plex.tv rate limits repeated calls. Enter asks again.
   function load() {
-    retryList = false;
+    retry = null;
     setText(status, '');
     connection.listUsers().then(
       list => {
         if (dead) return;
         if (list) show(list);
-        else flow = connection.useAccount(onStatus);
+        else startAccount();
       },
       e => {
         if (dead) return;
-        retryList = true;
+        retry = load;
         setText(status, statusText(e.status === 429 ? { kind: 'failed', message: 'plex.tv is busy.' } : { kind: 'plex-unreachable' }));
       },
     );
@@ -105,8 +113,8 @@ export function UsersScreen({ connection, onDone }) {
       }
       if (action === 'back') return true; // nothing to go back to at launch
       if (action === 'enter') {
-        if (retryList) {
-          load();
+        if (retry) {
+          retry();
           return true;
         }
         // A protected user needs the PIN pad (a later ticket); until then Enter does nothing there.
