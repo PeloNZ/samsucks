@@ -46,6 +46,10 @@ build_output_check() {
     echo "release bundle lacks version $version"
     rc=1
   }
+  [ -z "$(find "$tmp/release" "$tmp/dev" -name '*.d.ts')" ] || {
+    echo "build output holds a .d.ts file"
+    rc=1
+  }
   grep -q startDevRemote "$tmp/dev/js/main.js" || {
     echo "dev bundle lacks startDevRemote"
     rc=1

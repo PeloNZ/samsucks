@@ -52,6 +52,20 @@ export class HttpError extends Error {
   }
 }
 
+/**
+ * @typedef {object} RequestOptions
+ * @property {string} [method]
+ * @property {string} [token]
+ * @property {Record<string, any>} [params]
+ * @property {number} [timeout] Milliseconds.
+ * @property {any} [body]
+ * @property {boolean} [raw] Return the Response, not parsed JSON.
+ */
+
+/**
+ * @param {string} url
+ * @param {RequestOptions} [options]
+ */
 export async function request(url, { method = 'GET', token, params, timeout = 15000, body, raw } = {}) {
   const headers = Object.assign({ Accept: 'application/json' }, identity());
   if (token) headers['X-Plex-Token'] = token;
