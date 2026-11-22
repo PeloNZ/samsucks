@@ -126,3 +126,52 @@ test('a protected user asks for the PIN every time the user screen opens from Se
     assert.deepEqual(switches, []);
   }
 });
+
+// --- the Settings screen ---
+
+const { SettingsScreen } = await import('../app/js/screens/settings.js');
+const { session } = await import('../app/js/session.js');
+
+function openSettings(sessionFields) {
+  Object.assign(session, { token: 't', accountToken: 'a', server: null, ...sessionFields });
+  const events = [];
+  globalThis.window.dispatchEvent = e => events.push(e.type);
+  return { screen: SettingsScreen(), events };
+}
+const labels = screen => screen.el.all('setting-label').map(e => e.textContent);
+
+test('a Home user shows in a chip with an avatar letter, the name, "Watching now" and a "Restricted" tag', () => {
+  const { screen } = openSettings({ user: { title: 'Mia' }, userId: 13, restricted: true, protected: false });
+  const chip = screen.el.find('who-chip');
+  assert.equal(chip.find('who-letter').textContent, 'M');
+  assert.equal(chip.find('who-name').textContent, 'Mia');
+  assert.equal(chip.find('who-sub').textContent, 'Watching now · Restricted');
+});
+
+test('an unrestricted Home user has no "Restricted" in the chip', () => {
+  const { screen } = openSettings({ user: { title: 'Sam' }, userId: 12, restricted: false, protected: false });
+  assert.equal(screen.el.find('who-chip').find('who-sub').textContent, 'Watching now');
+});
+
+test('the chip is not a row: arrows never focus it', () => {
+  const { screen } = openSettings({ user: { title: 'Mia' }, userId: 13, restricted: true, protected: false });
+  assert.equal(screen.el.find('who-chip').classList.contains('setting'), false);
+  for (let i = 0; i < 6; i++) screen.onKey('down');
+  assert.equal(screen.el.find('who-chip').classList.contains('focus'), false);
+});
+
+test('"Switch user" is the first row and has focus; Enter asks the app to open the user screen', () => {
+  const { screen, events } = openSettings({ user: { title: 'Mia' }, userId: 13, restricted: true, protected: false });
+  assert.equal(labels(screen)[0], 'Switch user');
+  assert.equal(screen.el.all('setting')[0].classList.contains('focus'), true);
+  screen.onKey('enter');
+  assert.deepEqual(events, ['samsucks:switch-user']);
+});
+
+test('an account with no Home users has no "Switch user" row and no chip tag; the chip shows the account name', () => {
+  const { screen } = openSettings({ user: { title: 'Chris' }, userId: null, restricted: false, protected: false });
+  assert.equal(labels(screen).includes('Switch user'), false);
+  assert.equal(labels(screen)[0], 'Server');
+  assert.equal(screen.el.find('who-chip').find('who-name').textContent, 'Chris');
+  assert.equal(screen.el.find('who-chip').find('who-sub').textContent, 'Watching now');
+});
