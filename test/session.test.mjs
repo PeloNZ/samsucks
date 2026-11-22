@@ -172,3 +172,28 @@ test('an HLS start calls startTranscode with the offset and the audio stream id'
   assert.equal(playback.state.mode, 'hls');
   assert.deepEqual(player.of('seek'), []);
 });
+
+test('a direct failure falls back once at the current position; a second failure calls onError', async () => {
+  const { playback, player, server, events } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  player.listener.onTime(30000);
+  player.listener.onError('decode failed');
+  await new Promise(r => setImmediate(r));
+  assert.equal(playback.state.mode, 'hls');
+  assert.equal(server.of('startTranscode')[0][1].offsetMs, 30000);
+  assert.deepEqual(events.errors, []);
+  player.listener.onError('hls failed too');
+  await new Promise(r => setImmediate(r));
+  assert.deepEqual(events.errors, ['hls failed too']);
+  assert.equal(server.of('startTranscode').length, 1);
+});
+
+test('a direct open that throws also falls back to HLS', async () => {
+  const { playback, player, server, events } = setup();
+  player.failNextPrepare = 'prepare failed';
+  await playback.start({ ratingKey: '100' }, { offset: 12000 });
+  assert.equal(playback.state.mode, 'hls');
+  assert.equal(server.of('startTranscode')[0][1].offsetMs, 12000);
+  assert.deepEqual(events.errors, []);
+  assert.equal(playback.state.started, true);
+});
