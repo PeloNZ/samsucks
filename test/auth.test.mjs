@@ -74,6 +74,19 @@ test('switchUser posts to the v1 route with the account token and reads the root
   assert.equal(token, 'USER-TOKEN');
 });
 
+test('switchUser sends the PIN in the query string, and no PIN when there is none', async () => {
+  reply = xml(201, SWITCH_XML);
+  await auth.switchUser(13, '1234', 'acct');
+  assert.equal(new URL(calls.at(-1).url).searchParams.get('pin'), '1234');
+  await auth.switchUser(13, undefined, 'acct');
+  assert.equal(new URL(calls.at(-1).url).searchParams.has('pin'), false);
+});
+
+test('a wrong PIN (401) rejects with status 401 and the error text holds no PIN', async () => {
+  reply = xml(401, '<Response code="401" status="Invalid PIN"/>');
+  await assert.rejects(auth.switchUser(13, '9876', 'acct'), e => e.status === 401 && !e.message.includes('9876'));
+});
+
 test('switchUser rejects with the HTTP status when plex.tv refuses', async () => {
   reply = xml(429, '{"errors":[{"code":1003,"status":429}]}');
   await assert.rejects(auth.switchUser(13, undefined, 'acct'), e => e.status === 429);
