@@ -192,8 +192,12 @@ html.fast .amb-layer {
   top: 0;
   width: 1344px;
   height: 756px;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%), linear-gradient(to top, transparent 0%, #000 45%);
-  -webkit-mask-composite: source-in;
+  /* The 2018 TV draws nothing when two mask layers are combined (mask-composite).
+     Each element has one mask, so the left fade and the bottom fade intersect by nesting. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+}
+.home-art .hero-img {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 45%);
 }
 .home-art .hero-fade {
   background: linear-gradient(180deg, rgba(11, 13, 18, 0.55) 0%, transparent 22%),
@@ -205,8 +209,7 @@ html.fast .amb-layer {
   top: 0;
   width: 1920px;
   height: 1080px;
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.18) 0%, #000 62%), linear-gradient(to top, rgba(0, 0, 0, 0.1) 0%, #000 55%);
-  -webkit-mask-composite: source-in;
+  /* No mask: .hero-fade darkens the edges. Combined mask layers draw nothing on the 2018 TV (see .home-art). */
   transition: opacity 400ms ease;
   will-change: opacity;
 }
