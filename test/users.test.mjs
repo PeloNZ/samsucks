@@ -313,6 +313,17 @@ test('Back on the pad cancels a running switch and returns to the user list', as
   assert.deepEqual(focused(screen).map(nameOf), ['Sam']);
 });
 
+test('no-servers on the pad clears the dots and unlocks the keys', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('enter');
+  const at = typePin(screen);
+  connection.switches[0].onStatus({ kind: 'no-servers' });
+  assert.equal(filledDots(screen), 0);
+  assert.equal(padMessage(screen).textContent, 'No Plex Media Servers on this account.');
+  typeDigit(screen, 1, at);
+  assert.equal(filledDots(screen), 1);
+});
+
 test('Back does nothing at launch: the screen takes the key so the router does not exit the app', async () => {
   const { screen } = await open();
   assert.equal(screen.onKey('back'), true);
