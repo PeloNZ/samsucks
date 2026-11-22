@@ -399,7 +399,7 @@ test('backend subtitle text is cleaned and cleared after its duration', async ()
 });
 
 test('a sidecar subtitle is fetched and drawn from the player time without a reopen', async () => {
-  const side = stream(3, 41, 'srt', { key: '/library/streams/41' });
+  const side = stream(3, 41, 'srt', { key: '/library/streams/41', selected: true });
   const item = makeItem({}, [...AUDIO_PAIR.slice(0, 2), side]);
   const { playback, player, server, clock, events } = setup({ item });
   await playback.start({ ratingKey: '100' }, { offset: 0 });

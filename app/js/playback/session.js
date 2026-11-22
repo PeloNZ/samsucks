@@ -1,7 +1,15 @@
 // Playback session: chooses direct play or HLS, opens the backend, seeks, maps
 // tracks, reports the timeline and finds the next episode. No DOM, router or screen.
-import { decideMode, streamsOf, isSidecarText } from './policy.js';
-import { warn, error } from '../util/log.js';
+import { decideMode, streamsOf, isEmbeddedText, isSidecarText } from './policy.js';
+import { parseSubtitles, CueTrack } from '../player/subtitles.js';
+import { log, warn, error } from '../util/log.js';
+
+function cleanSubtitle(text) {
+  return String(text || '')
+    .replace(/\{\\[^}]*\}/g, '') // ASS override tags
+    .replace(/<[^>]+>/g, '') // <i>, <font> ...
+    .replace(/\\N/g, '\n');
+}
 
 /**
  * @typedef {object} PlaybackState
@@ -80,6 +88,11 @@ export function createPlayback(deps, listener) {
   let alive = true;
   let playedOnce = false;
   let stoppedSent = false;
+  let subTimer = 0;
+  let cueTrack = null;
+  let cueFor = null;
+  let cueTimer = 0;
+  let lastCue = '';
 
   const player = deps.createPlayer({
     onTime(ms) {
@@ -94,7 +107,11 @@ export function createPlayback(deps, listener) {
     onError(msg) {
       fail(msg);
     },
-    onSubtitle() {},
+    onSubtitle(text, ms) {
+      timers.clearTimeout(subTimer);
+      listener.onSubtitle(cleanSubtitle(text));
+      if (ms > 0) subTimer = timers.setTimeout(() => listener.onSubtitle(''), ms);
+    },
   });
 
   async function fail(msg) {
@@ -147,6 +164,7 @@ export function createPlayback(deps, listener) {
       if (atMs > 0) await player.seek(atMs);
     }
     if (!alive) return;
+    syncSidecar();
     player.play();
     setPaused(false);
     state.started = true;
@@ -165,6 +183,43 @@ export function createPlayback(deps, listener) {
       const pos = state.audioStreams.indexOf(state.audioStream);
       if (pos >= 0 && t.audio[pos] != null) player.selectAudio(t.audio[pos]);
     }
+    if (isEmbeddedText(state.subStream)) {
+      const pos = state.subtitleStreams.filter(isEmbeddedText).indexOf(state.subStream);
+      if (pos >= 0 && t.text[pos] != null) player.selectText(t.text[pos]);
+    } else {
+      player.selectText(null);
+      listener.onSubtitle('');
+    }
+  }
+
+  // Start or stop drawing an external subtitle file for the current selection.
+  function syncSidecar() {
+    const stream = state.subStream;
+    if (!isSidecarText(stream)) {
+      cueTrack = null;
+      cueFor = null;
+      timers.clearInterval(cueTimer);
+      return;
+    }
+    if (cueFor === stream) return;
+    cueFor = stream;
+    cueTrack = null;
+    server
+      .sidecarText(stream.key)
+      .then(text => {
+        if (cueFor !== stream || !alive) return;
+        cueTrack = new CueTrack(parseSubtitles(text, stream.codec));
+        log('subtitles loaded', stream.displayTitle, cueTrack.cues.length + ' cues');
+      })
+      .catch(e => warn('subtitle fetch failed', e.message));
+    timers.clearInterval(cueTimer);
+    cueTimer = timers.setInterval(() => {
+      if (!cueTrack || !state.started) return;
+      const text = cueTrack.at(base + player.time());
+      if (text === lastCue) return;
+      lastCue = text;
+      listener.onSubtitle(text);
+    }, 120);
   }
 
   function setPaused(paused) {
@@ -260,6 +315,11 @@ export function createPlayback(deps, listener) {
       const wanted = decideMode({ media, audioStream: state.audioStream, subStream: state.subStream, caps });
       if (wanted === 'direct' && state.mode === 'direct') {
         applyTracks();
+        syncSidecar();
+        return;
+      }
+      if (wanted === 'hls' && state.mode === 'hls' && audio === undefined && isSidecarText(state.subStream)) {
+        syncSidecar();
         return;
       }
       state.mode = wanted;
