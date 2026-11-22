@@ -1,7 +1,8 @@
 // Boot: restore the session and go straight to Home when we can; otherwise sign in.
 import * as router from './router.js';
 import { isTizen, registerKeys } from './platform/tizen.js';
-import { session, reconnect, signOut } from './session.js';
+import { session, signOut } from './session.js';
+import { connection } from './connection.js';
 import { HomeScreen } from './screens/home.js';
 import { LoginScreen } from './screens/login.js';
 import { initHud } from './ui/hud.js';
@@ -29,7 +30,7 @@ async function verify() {
     }
     warn('saved server unreachable, re-resolving', e.message);
     try {
-      await reconnect();
+      await connection.reconnect();
       goHome();
     } catch (err) {
       if (err.status === 401) {
@@ -77,6 +78,7 @@ function start() {
 export function boot() {
   if (__DEV__) window.__ss = { router, session, nav };
   log('boot', __VERSION__, navigator.userAgent);
+  connection.restore();
   registerKeys();
   if (!isTizen) {
     fitWindow();
