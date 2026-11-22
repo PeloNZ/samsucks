@@ -43,7 +43,9 @@ const KEYMAP = {
   73: 'info',
 };
 
+// A key pressed with Cmd or Ctrl is a browser shortcut, not a remote key.
 export function actionFor(e) {
+  if (e.metaKey || e.ctrlKey) return null;
   return KEYMAP[e.keyCode] || null;
 }
 
