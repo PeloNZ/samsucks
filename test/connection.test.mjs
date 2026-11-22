@@ -615,7 +615,7 @@ test('signOut removes the remembered machine id', async () => {
   try {
     signOut();
   } finally {
-    delete globalThis.localStorage;
+    globalThis.localStorage = undefined;
   }
   assert.ok(calls.includes('ss.serverId'));
 });
