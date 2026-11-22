@@ -70,7 +70,7 @@ function stream(streamType, id, codec, extra) {
   return { streamType, id, codec, ...extra };
 }
 
-function makeItem(over = {}, streams) {
+function makeItem(over, streams) {
   return {
     ratingKey: '100',
     title: 'Movie',
@@ -274,10 +274,14 @@ test('destroy in HLS stops the transcode for the session', async () => {
 });
 
 test('destroy during the metadata fetch stops the start from opening the player', async () => {
-  let release;
-  const gate = new Promise(r => (release = r));
+  const { promise: gate, resolve: release } = Promise.withResolvers();
   const item = makeItem();
-  const server = fakeServer(item, { metadata: async () => (await gate, item) });
+  const server = fakeServer(item, {
+    metadata: async () => {
+      await gate;
+      return item;
+    },
+  });
   const { playback, player } = setup({ server });
   const started = playback.start({ ratingKey: '100' }, { offset: 0 });
   playback.destroy();
@@ -287,11 +291,7 @@ test('destroy during the metadata fetch stops the start from opening the player'
 });
 
 test('the second Plex audio stream maps to the second player audio track', async () => {
-  const item = makeItem({}, [
-    stream(1, 11, 'h264'),
-    stream(2, 21, 'aac'),
-    stream(2, 22, 'ac3', { selected: true }),
-  ]);
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'aac'), stream(2, 22, 'ac3', { selected: true })]);
   const { playback, player } = setup({ item, tracks: { audio: [300, 301], text: [] } });
   await playback.start({ ratingKey: '100' }, { offset: 0 });
   assert.deepEqual(player.of('selectAudio'), [['selectAudio', 301]]);
