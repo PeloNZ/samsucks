@@ -48,12 +48,14 @@ import { warn, error } from '../util/log.js';
  * @property {() => boolean} [supports4K]  True on a 4K panel; opens AVPlay in 4K mode.
  */
 
+const TIMELINE_MS = 10000;
+
 /**
  * @param {PlaybackDeps} deps
  * @param {PlaybackListener} listener
  */
 export function createPlayback(deps, listener) {
-  const { server, caps } = deps;
+  const { server, caps, timers } = deps;
 
   /** @type {PlaybackState} */
   const state = {
@@ -74,6 +76,7 @@ export function createPlayback(deps, listener) {
   let base = 0;
 
   let triedFallback = false;
+  let timelineTimer = 0;
 
   const player = deps.createPlayer({
     onTime(ms) {
@@ -139,12 +142,28 @@ export function createPlayback(deps, listener) {
     state.started = true;
     state.position = atMs;
     listener.onBuffering(false);
+    report('playing');
+    timers.clearInterval(timelineTimer);
+    timelineTimer = timers.setInterval(() => report(state.paused ? 'paused' : 'playing'), TIMELINE_MS);
   }
 
   function setPaused(paused) {
     if (state.paused === paused) return;
     state.paused = paused;
     listener.onPause(paused);
+    report(paused ? 'paused' : 'playing');
+  }
+
+  function report(timelineState) {
+    if (!state.item.ratingKey || deps.muteTimeline()) return;
+    server.timeline({
+      ratingKey: state.item.ratingKey,
+      key: '/library/metadata/' + state.item.ratingKey,
+      state: timelineState,
+      time: Math.floor(state.position),
+      duration: Math.floor(state.duration),
+      'X-Plex-Session-Identifier': deps.id,
+    });
   }
 
   return {
