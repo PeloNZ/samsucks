@@ -108,7 +108,8 @@ export function legacyGradients() {
 }
 
 // Per-screen handle on the shared ambience: remembers the screen's colors so
-// they can be restored when the screen comes back to the top.
+// they can be restored when the screen comes back to the top. A screen returns
+// the handle as `ambience`; the router calls restore() on reveal.
 export function useAmbience(initial) {
   if (!shared) shared = new Ambience(document.body.insertBefore(document.createElement('div'), document.body.firstChild));
   let colors = initial || null;

@@ -8,7 +8,7 @@ import { prefetch } from '../ui/images.js';
 import { isFast } from '../input.js';
 import { openItem, playItem } from '../nav.js';
 import { error } from '../util/log.js';
-import { metaLine } from '../util/format.js';
+import { present } from '../present.js';
 
 const PAGE = 140;
 const SORTS = [
@@ -57,7 +57,7 @@ export function LibraryScreen(section) {
         setText(focusInfo, '');
         return;
       }
-      setText(focusInfo, item.title + '   ' + metaLine(item));
+      setText(focusInfo, item.title + '   ' + present(item, 'grid').meta);
       ambience.set(item.UltraBlurColors);
     },
     onSelect: item => openItem(item),
@@ -136,9 +136,7 @@ export function LibraryScreen(section) {
   return {
     el,
     name: 'library',
-    onShow() {
-      ambience.restore();
-    },
+    ambience,
     onKey(action) {
       switch (action) {
         case 'left':

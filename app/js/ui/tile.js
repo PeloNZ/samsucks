@@ -3,7 +3,7 @@
 import { h, setText, show, setTransform, toggleClass } from '../util/dom.js';
 import { load } from './images.js';
 import { session } from '../session.js';
-import { progress, episodeLabel } from '../util/format.js';
+import { present } from '../present.js';
 
 export const KINDS = {
   poster: { w: 220, h: 330 },
@@ -35,29 +35,6 @@ export function createTile(kind, { caption = false } = {}) {
   return { el, img, ph, badge, bar, fill, cap, sub, kind, size, item: null };
 }
 
-function artFor(item, kind) {
-  if (kind === 'wide' || kind === 'episode') {
-    if (item.type === 'episode') return item.thumb || item.art;
-    return item.art || item.thumb;
-  }
-  if (item.type === 'episode') return item.grandparentThumb || item.parentThumb || item.thumb;
-  if (item.type === 'season') return item.thumb || item.parentThumb;
-  return item.thumb;
-}
-
-function titleFor(item, kind) {
-  if (item.type === 'episode' && kind !== 'episode') return item.grandparentTitle || item.title;
-  return item.title;
-}
-
-function subFor(item, kind) {
-  if (item.type === 'episode') {
-    return kind === 'episode' ? episodeLabel(item).replace(' · ', '') + '  ' + item.title : episodeLabel(item) + '  ' + item.title;
-  }
-  if (item.type === 'season') return item.leafCount ? item.leafCount + ' episodes' : '';
-  return item.year || '';
-}
-
 export function fillTile(tile, item) {
   if (tile.item === item) return;
   tile.item = item;
@@ -74,34 +51,20 @@ export function fillTile(tile, item) {
   }
   const kind = tile.kind;
   const server = session.server;
-  const path = artFor(item, kind);
+  const p = present(item, kind);
   // The web layer is 1920x1080, so tile size is exactly the pixels we need.
-  load(tile.img, server ? server.image(path, tile.size.w, tile.size.h) : '');
-  setText(tile.ph, titleFor(item, kind));
+  load(tile.img, server ? server.image(p.art, tile.size.w, tile.size.h) : '');
+  setText(tile.ph, p.title);
 
-  const p = progress(item);
-  show(tile.bar, p > 0.01);
-  if (p > 0.01) setTransform(tile.fill, 'scaleX(' + p.toFixed(3) + ')');
+  show(tile.bar, p.progress > 0.01);
+  if (p.progress > 0.01) setTransform(tile.fill, 'scaleX(' + p.progress.toFixed(3) + ')');
 
-  // Unwatched episode count on shows/seasons, check on watched items.
-  let badge = '';
-  if ((item.type === 'show' || item.type === 'season') && item.leafCount) {
-    const left = item.leafCount - (item.viewedLeafCount || 0);
-    badge = left > 0 ? String(left) : '✓';
-  } else if (item.viewCount && !item.viewOffset && item.type !== 'show') {
-    badge = '✓';
-  }
-  show(tile.badge, !!badge);
-  setText(tile.badge, badge);
-  toggleClass(tile.badge, 'done', badge === '✓');
+  show(tile.badge, !!p.badge);
+  setText(tile.badge, p.badge);
+  toggleClass(tile.badge, 'done', p.badge === '✓');
 
   if (tile.cap) {
-    setText(tile.cap, kind === 'episode' ? item.title : titleFor(item, kind));
-    setText(
-      tile.sub,
-      kind === 'episode'
-        ? episodeLabel(item) + (item.duration ? '  ·  ' + Math.round(item.duration / 60000) + 'm' : '')
-        : subFor(item, kind),
-    );
+    setText(tile.cap, p.title);
+    setText(tile.sub, p.subtitle);
   }
 }

@@ -5,6 +5,8 @@
 
 export interface Screen {
   el: HTMLElement;
+  /** Label for the dev HUD. */
+  name?: string;
   /** The router calls restore() before onShow(). */
   ambience?: { restore(): void };
   /** Return true when the key was handled. */
