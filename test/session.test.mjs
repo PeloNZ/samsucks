@@ -188,6 +188,39 @@ test('a direct failure falls back once at the current position; a second failure
   assert.equal(server.of('startTranscode').length, 1);
 });
 
+test('seek in direct play calls player.seek without reopening', async () => {
+  const { playback, player, events } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  await playback.seek(120000);
+  assert.deepEqual(player.of('seek'), [['seek', 120000]]);
+  assert.equal(player.of('open').length, 1);
+  assert.equal(playback.state.position, 120000);
+  // The open spinner, then the seek spinner.
+  assert.deepEqual(events.buffering, [true, false, true, false]);
+});
+
+test('a direct seek while paused resumes playback', async () => {
+  const { playback, player, events } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  playback.togglePause();
+  await playback.seek(5000);
+  assert.equal(playback.state.paused, false);
+  assert.equal(player.of('play').length, 2);
+  assert.deepEqual(events.pause, [true, false]);
+});
+
+test('seek in HLS reopens the stream at the target', async () => {
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 22, 'dts', { selected: true })]);
+  const { playback, player, server } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  await playback.seek(200000);
+  assert.equal(server.of('startTranscode')[1][1].offsetMs, 200000);
+  assert.equal(player.of('open')[1][1], 'hls:200000');
+  assert.deepEqual(player.of('seek'), []);
+  player.listener.onTime(5000);
+  assert.equal(playback.state.position, 205000);
+});
+
 test('a direct open that throws also falls back to HLS', async () => {
   const { playback, player, server, events } = setup();
   player.failNextPrepare = 'prepare failed';
