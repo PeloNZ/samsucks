@@ -20,13 +20,17 @@ export function PinPad({ onSubmit }) {
   const avatar = h('div', 'user-avatar', who);
   const letter = h('span', 'user-letter', avatar);
   const name = h('div', 'pin-name', who);
+  h('div', 'pin-hint', who).textContent = 'Enter your PIN';
   const entry = h('div', 'pin-entry', el);
   const dotRow = h('div', 'pin-dots', entry);
   const dots = [0, 1, 2, 3].map(() => h('div', 'pin-dot', dotRow));
   const message = h('div', 'pin-msg', entry);
   const grid = h('div', 'pin-grid', entry);
   const keys = CELLS.map(cell => {
-    if (cell === null) return null;
+    if (cell === null) {
+      h('div', 'pin-gap', grid); // keeps 0 and delete in their columns
+      return null;
+    }
     const key = h('div', 'pin-key', grid);
     if (cell === DELETE) key.innerHTML = BACKSPACE;
     else key.textContent = cell;

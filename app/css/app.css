@@ -1229,6 +1229,112 @@ html.fast .nav-track {
   min-height: 32px;
 }
 
+/* ---------- PIN pad (inside the user screen) ---------- */
+
+.pin {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  background: var(--bg);
+}
+.pin.open {
+  display: block;
+}
+.pin-who {
+  position: absolute;
+  left: 380px;
+  top: 339px;
+  width: 520px;
+  text-align: center;
+}
+.pin .user-avatar {
+  width: 260px;
+  height: 260px;
+  border-radius: 130px;
+  will-change: auto;
+}
+.pin .user-letter {
+  font-size: 130px;
+  line-height: 260px;
+}
+.pin-name {
+  margin-top: 34px;
+  font: 700 64px / 64px var(--display);
+}
+.pin-hint {
+  margin-top: 14px;
+  font: 500 26px / 32px var(--body);
+  color: var(--dim);
+}
+.pin-entry {
+  position: absolute;
+  left: 1018px;
+  top: 261px;
+  width: 444px;
+}
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  height: 28px;
+}
+.pin-dot {
+  width: 28px;
+  height: 28px;
+  margin: 0 15px;
+  border: 3px solid rgba(255, 247, 230, 0.35);
+  border-radius: 14px;
+}
+.pin-dot.filled {
+  background: var(--cream);
+  border-color: var(--cream);
+}
+.pin-msg {
+  margin: 28px 0 22px;
+  height: 32px;
+  text-align: center;
+  font: 500 26px / 32px var(--body);
+  color: var(--dim);
+}
+.pin-msg.bad {
+  color: var(--coral);
+}
+.pin-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+.pin-key,
+.pin-gap {
+  width: 136px;
+  height: 100px;
+  margin: 0 18px 18px 0;
+}
+.pin-key:nth-child(3n),
+.pin-gap:nth-child(3n) {
+  margin-right: 0;
+}
+.pin-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: rgba(255, 247, 230, 0.12);
+  font: 600 44px var(--body);
+}
+.pin-key svg {
+  width: 36px;
+  height: 36px;
+}
+.pin-key.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.pin-key.focus svg {
+  stroke: var(--bg);
+}
+
 .setting {
   display: flex;
   justify-content: space-between;
