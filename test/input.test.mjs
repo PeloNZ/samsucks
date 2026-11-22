@@ -27,10 +27,18 @@ function press(keyCode, mods = {}) {
   const actions = [];
   let prevented = false;
   setHandler(a => actions.push(a));
-  listeners.keydown({ keyCode, metaKey: false, ctrlKey: false, repeat: false, ...mods, preventDefault: () => (prevented = true) });
+  listeners.keydown({
+    keyCode,
+    metaKey: false,
+    ctrlKey: false,
+    repeat: false,
+    ...mods,
+    preventDefault: () => {
+      prevented = true;
+    },
+  });
   return { actions, prevented };
 }
-
 
 test('desktop key P sends play', () => {
   assert.deepEqual(press(80).actions, ['play']);
