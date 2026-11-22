@@ -49,3 +49,15 @@ test('a cache written by the previous version is never read', () => {
   assert.equal(readHomeCache(sessionOf(12)), undefined);
   assert.equal(readHomeCache(sessionOf(null)), undefined);
 });
+
+test('sign-out removes the account token and every Home cache', async () => {
+  const { signOut } = await import('../app/js/session.js');
+  storage.clear();
+  storage.set('ss.token', JSON.stringify('acct'));
+  storage.set('ss.homeCache', JSON.stringify(payload));
+  writeHomeCache(sessionOf(12), payload);
+  writeHomeCache(sessionOf(13, 'other'), payload);
+  writeHomeCache(sessionOf(null), payload);
+  signOut();
+  assert.deepEqual([...storage.keys()], []);
+});
