@@ -32,3 +32,18 @@ Read spec section 7 for the interface, the listener, the view's remaining duties
 - [ ] Direct play, HLS play, audio and subtitle change, seek, and next episode work on the desktop build (`<video>` backend).
 - [ ] `tsc -p jsconfig.json` reports zero errors.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Comments
+
+TV checks not run (the dispatcher runs TV steps; no deploy from this branch):
+- AVPlay `open` and `prepare`.
+- Track index mapping (Plex stream order to AVPlay track indexes).
+- HLS start.
+- Seek time base (HLS player time is relative to the start offset).
+- Fallback on a file the table wrongly allows.
+- `playing after Nms` log comparison with the build before.
+- The value `getCapability(platform.version)` returns on the TV.
+
+Desktop build: not driven. `./scripts/build.sh` was not run and `build/app/` was not served; `check.sh` only shows that both bundles build. Real playback on the `<video>` backend was not tested, because there is no Plex server here. The session logic is covered by `test/session.test.mjs` (fake player, server and clock) and `test/server.test.mjs`.
+
+Follow-up: `Server.transcodeUrl` destructures `audioStreamID` but never adds it to the URL (older than this ticket). An HLS audio change relies on the stream choice saved by `selectStreams`.
