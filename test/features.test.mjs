@@ -44,3 +44,13 @@ test('an episode on a poster tile shows its show title and art', () => {
   assert.equal(entry.title(item, 'poster'), 'Lost');
   assert.equal(entry.art(item, 'poster'), '/show/thumb');
 });
+
+test('Movies & TV shows movie and show sections and hides artist and photo', () => {
+  for (const type of ['movie', 'show']) assert.equal(registry.acceptsSection({ type }), true, type);
+  for (const type of ['artist', 'photo']) assert.equal(registry.acceptsSection({ type }), false, type);
+});
+
+test('Movies & TV shows the six video hub types and hides artist', () => {
+  for (const type of ['movie', 'show', 'episode', 'season', 'mixed', 'clip']) assert.equal(registry.acceptsHub({ type }), true, type);
+  assert.equal(registry.acceptsHub({ type: 'artist' }), false);
+});

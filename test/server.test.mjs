@@ -91,3 +91,35 @@ test('the subtitle file request carries the active user server token in the quer
   await user.sidecarText('/library/streams/41');
   assert.match(calls[0].url, /[?&]X-Plex-Token=user-srv-token(&|$)/);
 });
+
+// Section types movie, show, artist and photo, and hub types movie, artist and mixed, are
+// values a real server sends. The spec types them as plain strings with no list: unofficial.
+const json = body => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: body }) });
+const freshServer = () => new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+
+test('sections keeps only the types a feature declares', async () => {
+  fakeFetch(() => json({ Directory: [{ type: 'movie' }, { type: 'show' }, { type: 'artist' }, { type: 'photo' }] }));
+  const found = await freshServer().sections();
+  assert.deepEqual(
+    found.map(d => d.type),
+    ['movie', 'show'],
+  );
+});
+
+test('a mixed hub loses items whose type no feature declares; a hub left empty is dropped', async () => {
+  fakeFetch(() =>
+    json({
+      Hub: [
+        { type: 'mixed', size: 2, Metadata: [{ type: 'movie', title: 'M' }, { type: 'artist', title: 'A' }] },
+        { type: 'mixed', size: 1, Metadata: [{ type: 'artist', title: 'A' }] },
+        { type: 'artist', size: 1, Metadata: [{ type: 'artist', title: 'A' }] },
+      ],
+    }),
+  );
+  const found = await freshServer().search('x');
+  assert.equal(found.length, 1);
+  assert.deepEqual(
+    found[0].Metadata.map(m => m.title),
+    ['M'],
+  );
+});
