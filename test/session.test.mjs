@@ -338,6 +338,45 @@ test('next() gives null after the last episode of the last season', async () => 
   assert.equal(await playback.next(), null);
 });
 
+const AUDIO_PAIR = [stream(1, 11, 'h264'), stream(2, 21, 'aac', { selected: true }), stream(2, 22, 'ac3')];
+
+test('choose in direct play saves the choice and remaps the audio without a reopen', async () => {
+  const item = makeItem({}, AUDIO_PAIR);
+  const { playback, player, server } = setup({ item, tracks: { audio: [300, 301], text: [] } });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  await playback.choose({ audio: playback.state.audioStreams[1] });
+  assert.deepEqual(server.of('selectStreams'), [['selectStreams', 7, { audioStreamID: 22, subtitleStreamID: 0 }]]);
+  assert.deepEqual(player.of('selectAudio').slice(-1), [['selectAudio', 301]]);
+  assert.equal(player.of('open').length, 1);
+  assert.equal(playback.state.audioStream.id, 22);
+});
+
+test('choose in HLS reopens for an audio change at the current position', async () => {
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'dts', { selected: true }), stream(2, 23, 'ac3')]);
+  const { playback, player, server } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  player.listener.onTime(8000);
+  await playback.choose({ audio: playback.state.audioStreams[1] });
+  assert.equal(player.of('open').length, 2);
+  const [, opts] = server.of('startTranscode')[1];
+  assert.equal(opts.audioStreamID, 23);
+  assert.equal(opts.offsetMs, 8000);
+});
+
+test('choosing an image subtitle in direct play switches to HLS and burns it in', async () => {
+  const pgs = stream(3, 31, 'pgs', { index: 3 });
+  const item = makeItem({}, [...AUDIO_PAIR.slice(0, 2), pgs]);
+  const { playback, player, server } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  player.listener.onTime(3000);
+  await playback.choose({ subtitle: pgs });
+  assert.equal(playback.state.mode, 'hls');
+  const [, opts] = server.of('startTranscode')[0];
+  assert.equal(opts.subtitleStreamID, 31);
+  assert.equal(opts.offsetMs, 3000);
+  assert.deepEqual(server.of('selectStreams')[0][2], { audioStreamID: 21, subtitleStreamID: 31 });
+});
+
 test('a backend error after destroy is ignored', async () => {
   const { playback, player, server, events } = setup();
   await playback.start({ ratingKey: '100' }, { offset: 0 });
