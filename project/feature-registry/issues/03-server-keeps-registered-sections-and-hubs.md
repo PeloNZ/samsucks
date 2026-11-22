@@ -1,6 +1,6 @@
 # 03: Server keeps only registered sections and hubs
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 01
 
 ## What to build

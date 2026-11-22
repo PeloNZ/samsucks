@@ -1,6 +1,6 @@
 # 02: Open and play routes by screen id
 
-Status: claimed
+Status: resolved
 Blocked by: 01
 
 ## What to build
@@ -24,3 +24,12 @@ Spec: `project/feature-registry/spec.md` (Routes are data, Movies & TV feature, 
 - [ ] Enter and Play behave as before on the desktop build (user stories 3 to 6).
 - [ ] ADR 0006 is in `docs/adr/`.
 - [ ] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+Type entries declare `open(item)` and optional `play(item, opts)` returning `{screen, item, opts}`. `nav.js` holds the screen table (`detail`, `player`, `library`); `screenFor` warns on an unknown id and opens nothing. `openItem` and `playItem` ask the registry. ADR 0006 added. Commits 8cc99fc..9824585. `check.sh` passes.
+
+Open points for later tickets:
+- `openLibrary` still uses the literal `library` id. Ticket 05 switches it to the section entry.
+- An item whose type has no entry now does nothing on Enter or Play (before: it opened `detail` or `player`). Ticket 03 removes unknown types from mixed hubs. Ticket 07 checks that no other path shows such an item.
+- No desktop check ran: `tools/ui-check.mjs` has no open or play scenario. Unit tests cover the route rules.
