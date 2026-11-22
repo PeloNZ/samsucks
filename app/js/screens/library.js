@@ -8,7 +8,7 @@ import { prefetch } from '../ui/images.js';
 import { isFast } from '../input.js';
 import { openItem, playItem } from '../nav.js';
 import { error } from '../util/log.js';
-import { metaLine } from '../util/format.js';
+import { present } from '../present.js';
 
 const PAGE = 140;
 const SORTS = [
@@ -37,27 +37,22 @@ export function LibraryScreen(section) {
 
   const type = section.type === 'show' ? 2 : 1;
 
-  // new Grid() renders at once and calls onNeed -> loadPage(0) before this
-  // assignment completes, so loadPage must handle grid === null.
-  let grid = null;
-  grid = new Grid({
+  const grid = new Grid({
     top: 200,
     height: 880,
-    total: 0,
     getItem: i => items[i],
-    onFocus: (item, index) => {
-      // Warm posters for the row just past the recycled pool.
-      if (!isFast()) {
-        const start = (Math.floor(index / grid.cols) + grid.poolRows - 1) * grid.cols;
-        for (let i = start; i < start + grid.cols; i++) {
-          if (items[i]) prefetch(session.server.image(items[i].thumb, 216, 324));
-        }
+    onWarm: (start, end) => {
+      if (isFast()) return;
+      for (let i = start; i < end; i++) {
+        if (items[i]) prefetch(session.server.image(items[i].thumb, 216, 324));
       }
+    },
+    onFocus: (item, index) => {
       if (!item) {
         setText(focusInfo, '');
         return;
       }
-      setText(focusInfo, item.title + '   ' + metaLine(item));
+      setText(focusInfo, item.title + '   ' + present(item, 'grid').meta);
       ambience.set(item.UltraBlurColors);
     },
     onSelect: item => openItem(item),
@@ -69,7 +64,7 @@ export function LibraryScreen(section) {
 
   async function loadPage(p) {
     if (pages.has(p)) return;
-    if (grid && grid.total && p * PAGE >= grid.total) return;
+    if (grid.total && p * PAGE >= grid.total) return;
     pages.set(p, 'loading');
     const gen = generation;
     try {
@@ -85,7 +80,7 @@ export function LibraryScreen(section) {
       } else {
         grid.refresh();
       }
-      if (p === 0 && res.items[0]) grid.onFocus(grid.current());
+      if (p === 0 && res.items[0]) grid.onFocus(grid.current(), grid.index);
     } catch (e) {
       pages.delete(p);
       error('library page failed', section.title, p, e);
@@ -113,9 +108,7 @@ export function LibraryScreen(section) {
     pages = new Map();
     items = [];
     setText(sortEl, 'Sorted by ' + SORTS[sortIndex].label);
-    grid.total = 0;
-    grid.index = 0;
-    grid.refresh();
+    grid.reset();
     loadPage(0);
     loadLetters();
   }
@@ -129,7 +122,7 @@ export function LibraryScreen(section) {
       grid.focusIndex(letters[li].start);
       setText(focusInfo, letters[li].title);
     } else {
-      grid.focusIndex(grid.index + dir * grid.cols * 3);
+      grid.moveRows(dir * 3);
     }
   }
 
@@ -169,7 +162,7 @@ export function LibraryScreen(section) {
           reload();
           return true;
         case 'back':
-          if (grid.index > grid.cols * 2) {
+          if (grid.row > 2) {
             grid.focusIndex(0);
             return true;
           }

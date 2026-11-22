@@ -12,31 +12,12 @@ import * as router from '../router.js';
 import { log, warn, error } from '../util/log.js';
 import { request } from '../plex/client.js';
 import { parseSubtitles, CueTrack } from '../player/subtitles.js';
-
-// What a 2022 Samsung (Tizen 6.5) decodes natively. No DTS on 2018+ models.
-const DIRECT = {
-  container: { mp4: 1, m4v: 1, mov: 1, mkv: 1, webm: 1, ts: 1, mpegts: 1, avi: 1 },
-  video: { h264: 1, hevc: 1, vp9: 1, av1: 1, mpeg4: 1, mpeg2video: 1, vc1: 1 },
-  audio: { aac: 1, ac3: 1, eac3: 1, mp3: 1, mp2: 1, flac: 1, opus: 1, vorbis: 1, pcm: 1 },
-};
-const TEXT_SUBS = { srt: 1, subrip: 1, ass: 1, ssa: 1, mov_text: 1, vtt: 1, webvtt: 1, smi: 1 };
+import { deviceCapabilities } from '../platform/capabilities.js';
+import { decideMode, streamsOf, isEmbeddedText, isSidecarText } from '../playback/policy.js';
 
 const OSD_HIDE_MS = 4000;
 const SEEK_COMMIT_MS = 900;
 const TIMELINE_MS = 10000;
-
-function streamsOf(part, type) {
-  return ((part && part.Stream) || []).filter(s => s.streamType === type);
-}
-
-function isEmbeddedText(sub) {
-  return !!sub && sub.index != null && !sub.key && !!TEXT_SUBS[sub.codec];
-}
-
-// External .srt/.ass/.vtt files: we fetch and draw these ourselves.
-function isSidecarText(sub) {
-  return !!sub && !!sub.key && !!TEXT_SUBS[sub.codec];
-}
 
 function subtitleLabel(s) {
   const title = s.displayTitle && s.displayTitle !== 'Unknown' ? s.displayTitle : s.language || '';
@@ -192,12 +173,8 @@ export function PlayerScreen(initial, { offset = null } = {}) {
 
   // --- Opening ----------------------------------------------------------
 
-  function decideMode() {
-    const directOk =
-      DIRECT.container[media.container] && DIRECT.video[media.videoCodec] && (!audioStream || DIRECT.audio[audioStream.codec]);
-    const subsOk = !subStream || isEmbeddedText(subStream) || isSidecarText(subStream);
-    return directOk && subsOk ? 'direct' : 'hls';
-  }
+  const caps = deviceCapabilities();
+  const modeNow = () => decideMode({ media, audioStream, subStream, caps });
 
   async function open(atMs) {
     const server = session.server;
@@ -300,7 +277,7 @@ export function PlayerScreen(initial, { offset = null } = {}) {
       audioStream = audios.find(s => s.selected) || audios[0] || null;
       subStream = streamsOf(part, 3).find(s => s.selected) || null;
       renderTitles();
-      mode = decideMode();
+      mode = modeNow();
       if (offset == null) offset = item.viewOffset || 0;
       position = offset;
       renderProgress(position);
@@ -435,7 +412,7 @@ export function PlayerScreen(initial, { offset = null } = {}) {
       subtitleStreamID: subStream ? subStream.id : 0,
     });
     panel.classList.add('hidden');
-    const wanted = decideMode();
+    const wanted = modeNow();
     if (wanted === 'direct' && mode === 'direct') {
       applyTracks();
       syncSidecar();
