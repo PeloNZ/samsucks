@@ -345,9 +345,9 @@ test('an account with no Plex Home acts as the account and opens the app on done
   assert.deepEqual(done, [true]);
 });
 
-test('plex.tv unreachable shows the retry text, and Enter asks again', async () => {
+test('plex.tv unreachable on the user screen says OK retries, and Enter asks again', async () => {
   const { screen, connection } = await open({ listError: new Error('offline') });
-  assert.equal(screen.el.find('users-status').textContent, "Can't reach plex.tv. Retrying…");
+  assert.equal(screen.el.find('users-status').textContent, "Can't reach plex.tv. Press OK to retry.");
   connection.listError = null;
   assert.equal(screen.onKey('enter'), true);
   await flush();
