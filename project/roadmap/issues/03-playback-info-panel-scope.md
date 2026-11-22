@@ -1,7 +1,7 @@
 # Playback info panel: scope
 
 Type: grilling
-Status: open
+Status: claimed
 Blocked by: none
 
 ## Question
