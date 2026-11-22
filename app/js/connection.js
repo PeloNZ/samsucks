@@ -65,6 +65,7 @@ export function createConnection({ auth, store, timers }) {
 
   function writeUser(token, user) {
     session.token = token;
+    session.accountToken = token;
     session.user = { title: user.title || user.username, thumb: user.thumb, uuid: user.uuid };
     store.set('token', token);
     store.set('user', session.user);

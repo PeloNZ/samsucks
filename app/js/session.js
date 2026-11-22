@@ -28,7 +28,11 @@ export const session = {
 
 export function signOut() {
   session.token = null;
+  session.accountToken = null;
   session.user = null;
+  session.userId = null;
+  session.restricted = false;
+  session.protected = false;
   session.server = null;
   store.set('token', undefined);
   store.set('user', undefined);
