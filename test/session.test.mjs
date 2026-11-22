@@ -413,6 +413,36 @@ test('a sidecar subtitle is fetched and drawn from the player time without a reo
   assert.equal(events.subtitle.slice(-1)[0], '');
 });
 
+test('HLS: turning a sidecar subtitle off clears the cue on screen', async () => {
+  const side = stream(3, 41, 'srt', { key: '/library/streams/41', selected: true });
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'dts', { selected: true }), side]);
+  const { playback, player, clock, events } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  await new Promise(r => setImmediate(r));
+  player.clock = 1500;
+  clock.tick(120);
+  assert.equal(events.subtitle.slice(-1)[0], 'Hello');
+  await playback.choose({ subtitle: null });
+  assert.equal(events.subtitle.slice(-1)[0], '');
+});
+
+test('a sidecar cue redraws after Off and the same track is chosen again', async () => {
+  const side = stream(3, 41, 'srt', { key: '/library/streams/41', selected: true });
+  const item = makeItem({}, [...AUDIO_PAIR.slice(0, 2), side]);
+  const { playback, player, clock, events } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  await new Promise(r => setImmediate(r));
+  player.clock = 1500;
+  clock.tick(120);
+  assert.equal(events.subtitle.slice(-1)[0], 'Hello');
+  await playback.choose({ subtitle: null });
+  assert.equal(events.subtitle.slice(-1)[0], '');
+  await playback.choose({ subtitle: side });
+  await new Promise(r => setImmediate(r));
+  clock.tick(120);
+  assert.equal(events.subtitle.slice(-1)[0], 'Hello');
+});
+
 test('destroy stops the sidecar subtitle timer', async () => {
   const side = stream(3, 41, 'srt', { key: '/library/streams/41', selected: true });
   const item = makeItem({}, [...AUDIO_PAIR.slice(0, 2), side]);
