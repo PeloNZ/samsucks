@@ -718,6 +718,17 @@ test('useAccount sets the signed-in user from the store', async () => {
   assert.equal(session.user.title, 'Sam');
 });
 
+test('useAccount clears the previous Home user: a Home that vanished leaves no stale user id, restriction or PIN flag', async () => {
+  emptySession();
+  const t = setup({}, { user: { title: 'Sam' } });
+  t.auth.users = [];
+  session.accountToken = 'acct';
+  Object.assign(session, { userId: 13, restricted: true, protected: true });
+  t.connection.useAccount(t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual([session.userId, session.restricted, session.protected], [null, false, false]);
+});
+
 test('signOut clears the noHome flag', async t => {
   const { signOut } = await import('../app/js/session.js');
   const store = await import('../app/js/util/store.js');
