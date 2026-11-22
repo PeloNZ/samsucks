@@ -1357,6 +1357,40 @@ html.fast .nav-track {
 .setting.focus .setting-value {
   color: rgba(11, 13, 18, 0.65);
 }
+.who-chip {
+  position: absolute;
+  right: 160px;
+  top: 108px;
+  height: 88px;
+  padding: 0 32px 0 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 44px;
+  background: rgba(255, 247, 230, 0.06);
+}
+.who-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: #26331f;
+}
+.who-letter {
+  display: block;
+  font: 700 28px / 56px var(--display);
+  text-align: center;
+  color: var(--cream);
+}
+.who-text {
+  margin-left: 20px;
+}
+.who-name {
+  font: 600 28px / 32px var(--body);
+}
+.who-sub {
+  margin-top: 3px;
+  font: 500 20px / 24px var(--body);
+  color: var(--dim);
+}
 .settings-foot {
   position: absolute;
   left: 160px;

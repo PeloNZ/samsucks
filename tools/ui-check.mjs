@@ -339,6 +339,51 @@ const scenarios = {
     );
     t.expect('Chris keeps focus on the list', (await focusedName(t)) === 'Chris');
   },
+  // Ticket 07: Settings shows the active user and switches it.
+  async settings(t) {
+    await t.open();
+    const key = async name => {
+      await t.press(name);
+      await t.page.waitForTimeout(60);
+    };
+    const onTile = name => t.until(n => (document.querySelector('.user.focus .user-name') || {}).textContent === n, name);
+    await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    await key('ArrowRight');
+    await key('ArrowRight');
+    await onTile('Mia');
+    await key('Enter');
+    await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null);
+    await t.page.evaluate(() => window.__ss.nav.openSettings());
+    t.expect('Settings opens', await t.until(() => document.querySelector('.settings:not(.hidden)') !== null));
+    t.expect('the chip shows the name Mia', (await t.text('.who-chip .who-name')) === 'Mia');
+    t.expect('the chip shows "Watching now · Restricted"', (await t.text('.who-chip .who-sub')) === 'Watching now · Restricted');
+    t.expect('"Switch user" is the first row and has focus', (await t.text('.setting.focus .setting-label')) === 'Switch user');
+    t.expect('the chip is not focusable', (await t.page.$('.who-chip.focus, .who-chip.setting')) === null);
+    await t.shot('settings');
+
+    await key('Enter');
+    t.expect('Enter opens the user list', await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4));
+    await key('Escape');
+    t.expect('Back on the list returns to Settings', await t.until(() => document.querySelector('.settings:not(.hidden)') !== null));
+    t.expect('the user list is gone', (await t.page.$('.users')) === null);
+
+    await key('Enter');
+    await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    await key('Enter'); // Chris is protected
+    t.expect('a protected user asks for the PIN', await t.until(() => document.querySelector('.pin.open') !== null));
+    await t.shot('pin');
+    await key('Escape');
+    await key('ArrowRight'); // Sam
+    await onTile('Sam');
+    await key('Enter');
+    t.expect('switching opens Home', await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null));
+    const screens = await t.page.evaluate(() => [...document.querySelectorAll('#app > .screen')].map(e => e.className));
+    t.expect('Home is the only screen left: Back cannot reach Settings or the user list', screens.length === 1 && /home/.test(screens[0]));
+    await t.page.evaluate(() => window.__ss.nav.openSettings());
+    await t.until(() => document.querySelector('.settings:not(.hidden)') !== null);
+    t.expect('Settings now shows Sam without a tag', (await t.text('.who-chip .who-sub')) === 'Watching now');
+    await t.shot('settings-sam');
+  },
 };
 
 main();

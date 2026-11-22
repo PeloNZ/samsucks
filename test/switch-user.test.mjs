@@ -76,7 +76,14 @@ input.initInput({ document: globalThis.document, raf: cb => setTimeout(cb, 0) })
 function stub(name) {
   const el = new FakeEl('div');
   el.classList.add('hidden');
-  return { el, name, destroyed: false, destroy() { this.destroyed = true; } };
+  return {
+    el,
+    name,
+    destroyed: false,
+    destroy() {
+      this.destroyed = true;
+    },
+  };
 }
 
 const USERS = [{ id: 12, title: 'Sam', thumb: '', restricted: false, protected: false }];
@@ -88,7 +95,11 @@ test('Back on the user list opened from Settings returns to Settings', async () 
   const settings = stub('settings');
   router.reset(old);
   router.push(settings);
-  nav.showUsers(() => {}, () => {}, { fromSettings: true });
+  nav.showUsers(
+    () => {},
+    () => {},
+    { fromSettings: true },
+  );
   assert.equal(router.top().name, 'users');
   input.inject('back');
   assert.equal(router.top(), settings);
@@ -101,7 +112,11 @@ test('done from Settings resets the stack to Home: the old screens are destroyed
   const home = stub('home');
   router.reset(old);
   router.push(settings);
-  nav.showUsers(() => router.reset(home), () => {}, { fromSettings: true });
+  nav.showUsers(
+    () => router.reset(home),
+    () => {},
+    { fromSettings: true },
+  );
   const users = router.top();
   router.reset(home); // what onDone does
   assert.equal(router.top(), home);
@@ -116,7 +131,10 @@ test('a protected user asks for the PIN every time the user screen opens from Se
     const switches = [];
     const connection = {
       listUsers: async () => [{ id: 11, title: 'Chris', thumb: '', restricted: false, protected: true }],
-      switchUser: (user, pin) => (switches.push(pin), { cancel() {} }),
+      switchUser: (user, pin) => {
+        switches.push(pin);
+        return { cancel() {} };
+      },
       useAccount: () => ({ cancel() {} }),
     };
     const screen = UsersScreen({ connection, onDone() {}, onSignOut() {}, canGoBack: true });

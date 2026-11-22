@@ -21,14 +21,19 @@ function goLogin() {
   router.reset(LoginScreen({ onDone: () => launch.afterSignIn() }));
 }
 
-function goUsers() {
-  nav.showUsers(goHome, () => {
-    signOut();
-    goLogin();
-  });
+// From Settings the user screen opens over it; goHome then resets the whole stack.
+function goUsers(options) {
+  nav.showUsers(
+    goHome,
+    () => {
+      signOut();
+      goLogin();
+    },
+    options,
+  );
 }
 
-const launch = createLaunch({ session, connection, signOut, go: { home: goHome, users: goUsers, login: goLogin } });
+const launch = createLaunch({ session, connection, signOut, go: { home: goHome, users: () => goUsers(), login: goLogin } });
 
 // The UI is laid out for the TV's fixed 1920×1080 viewport. In a desktop
 // browser, zoom it to fit the window and center it. zoom (not a transform)
@@ -76,6 +81,7 @@ export function boot() {
   }
   initHud(() => (router.top() && router.top().name) || '');
   window.addEventListener('samsucks:restart', start);
+  window.addEventListener('samsucks:switch-user', () => goUsers({ fromSettings: true }));
   // Dev builds only. esbuild folds __DEV__ to false in release, so the bundle holds no js/dev/ code.
   if (__DEV__ && __DEV_HOST__) import('./dev/remote.js').then(m => m.startDevRemote());
   start();
