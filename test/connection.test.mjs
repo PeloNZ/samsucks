@@ -435,6 +435,52 @@ test('a protected user without a PIN gives pin-needed and sends no switch reques
   assert.equal(session.token, null);
 });
 
+test('the right PIN reaches done and the switch request carried the PIN', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[0], '1234', t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting', 'done']);
+  assert.deepEqual(t.auth.switches, [[11, '1234']]);
+  assert.equal(session.token, 'user-token-11');
+  assert.equal(session.protected, true);
+});
+
+test('a wrong PIN (401) gives wrong-pin and writes nothing; a retry with the right PIN reaches done', async () => {
+  emptySession();
+  const saved = { uri: 'old', token: 'old', name: 'Old', id: 'old' };
+  const t = setup(
+    {
+      async switchUser(id, pin) {
+        t.auth.switches.push([id, pin]);
+        if (pin !== '1234') throw Object.assign(new Error('HTTP 401 from /api/home/users/11/switch'), { status: 401 });
+        return 'user-token-' + id;
+      },
+    },
+    { token: 'acct', server: saved },
+  );
+  session.accountToken = 'acct';
+  session.token = 'user-token-before';
+  t.connection.switchUser(t.auth.users[0], '0000', t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'wrong-pin']);
+  assert.equal(session.token, 'user-token-before');
+  assert.equal(session.userId, null);
+  assert.equal(session.accountToken, 'acct');
+  assert.deepEqual([...t.store.data.keys()].sort(), ['server', 'token']);
+  assert.deepEqual(t.store.get('server'), saved);
+  t.statuses.length = 0;
+  t.connection.switchUser(t.auth.users[0], '1234', t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.kinds().at(-1), 'done');
+  assert.equal(session.token, 'user-token-11');
+  assert.deepEqual(t.auth.switches, [
+    [11, '0000'],
+    [11, '1234'],
+  ]);
+});
+
 test('a switch writes no user token, user or server to the store', async () => {
   emptySession();
   const saved = { uri: 'old', token: 'old', name: 'Old', id: 'old' };
