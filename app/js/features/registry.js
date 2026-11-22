@@ -24,7 +24,7 @@
  * @typedef {object} TileKind
  * @property {number} w
  * @property {number} h
- * @property {number} [columns]  Grid columns for a grid of this kind.
+ * @property {number} [cols]  Grid columns for a grid of this kind.
  */
 
 /** @type {Record<string, TileKind>} Fixed: a feature cannot redeclare these. */

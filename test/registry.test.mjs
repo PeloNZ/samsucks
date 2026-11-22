@@ -65,7 +65,7 @@ test('two features that declare the same hub type throw, naming both ids and the
   );
 });
 
-const albums = { id: 'music', kinds: { square: { w: 300, h: 300, columns: 5 } } };
+const albums = { id: 'music', kinds: { square: { w: 300, h: 300, cols: 5 } } };
 
 test('kinds holds the four core kinds with their sizes', () => {
   const { kinds } = createRegistry([video]);
@@ -75,8 +75,8 @@ test('kinds holds the four core kinds with their sizes', () => {
   assert.deepEqual(kinds.episode, { w: 384, h: 216 });
 });
 
-test('kinds adds a feature kind with its optional columns', () => {
-  assert.deepEqual(createRegistry([albums]).kinds.square, { w: 300, h: 300, columns: 5 });
+test('kinds adds a feature kind with its optional cols', () => {
+  assert.deepEqual(createRegistry([albums]).kinds.square, { w: 300, h: 300, cols: 5 });
 });
 
 test('a feature that declares a core kind throws, naming its id and the kind', () => {
