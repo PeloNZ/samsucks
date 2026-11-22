@@ -224,8 +224,8 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
   return {
     el,
     name: 'detail',
+    ambience,
     onShow() {
-      ambience.restore();
       // Back from the player: refresh resume points and watched state.
       if (shown) {
         session.server.invalidate();

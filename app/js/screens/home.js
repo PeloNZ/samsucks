@@ -263,8 +263,8 @@ export function HomeScreen() {
   return {
     el,
     name: 'home',
+    ambience,
     onShow() {
-      ambience.restore();
       renderNav(); // widths can't be measured while the screen was hidden
       // Coming back from playback: progress and Continue Watching changed.
       if (Date.now() - loadedAt > 5000) load();
