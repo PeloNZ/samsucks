@@ -30,6 +30,22 @@ export async function getUser(token) {
   return request(TV + '/user', { token });
 }
 
+/**
+ * The Home users of the account, as plain objects. The `pin` hash is never copied.
+ * @param {string} token  the account token
+ * @returns {Promise<{id: number, title: string, thumb: string, restricted: boolean, protected: boolean}[]>}
+ */
+export async function homeUsers(token) {
+  const home = await request(TV + '/home/users', { token });
+  return (home.users || []).map(u => ({
+    id: u.id,
+    title: u.title,
+    thumb: u.thumb,
+    restricted: !!u.restricted,
+    protected: !!u.protected,
+  }));
+}
+
 export async function getServers(token) {
   const resources = await request(TV + '/resources', {
     token,
