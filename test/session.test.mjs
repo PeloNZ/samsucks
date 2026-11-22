@@ -286,6 +286,16 @@ test('destroy during the metadata fetch stops the start from opening the player'
   assert.deepEqual(player.of('open'), []);
 });
 
+test('a backend error after destroy is ignored', async () => {
+  const { playback, player, server, events } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  playback.destroy();
+  player.listener.onError('late');
+  await new Promise(r => setImmediate(r));
+  assert.deepEqual(events.errors, []);
+  assert.deepEqual(server.of('startTranscode'), []);
+});
+
 test('a direct open that throws also falls back to HLS', async () => {
   const { playback, player, server, events } = setup();
   player.failNextPrepare = 'prepare failed';
