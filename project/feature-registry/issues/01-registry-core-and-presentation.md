@@ -1,6 +1,6 @@
 # 01: Registry core and item presentation
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: None (can start immediately)
 
 ## What to build
