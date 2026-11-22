@@ -246,6 +246,28 @@ export function createPlayback(deps, listener) {
       }
     },
     /**
+     * Persist the selection to Plex; remap in direct play, reopen when HLS needs it.
+     * An omitted key leaves that stream as it is; `subtitle: null` turns subtitles off.
+     * @param {{ audio?: any, subtitle?: any }} choice
+     */
+    async choose({ audio, subtitle }) {
+      if (audio !== undefined) state.audioStream = audio;
+      if (subtitle !== undefined) state.subStream = subtitle;
+      server.selectStreams(part.id, {
+        audioStreamID: state.audioStream ? state.audioStream.id : undefined,
+        subtitleStreamID: state.subStream ? state.subStream.id : 0,
+      });
+      const wanted = decideMode({ media, audioStream: state.audioStream, subStream: state.subStream, caps });
+      if (wanted === 'direct' && state.mode === 'direct') {
+        applyTracks();
+        return;
+      }
+      state.mode = wanted;
+      triedFallback = false;
+      await run(state.position);
+    },
+
+    /**
      * Next episode in the season, else the first of the next season, else null.
      * @returns {Promise<any>}
      */

@@ -352,7 +352,7 @@ test('choose in direct play saves the choice and remaps the audio without a reop
 });
 
 test('choose in HLS reopens for an audio change at the current position', async () => {
-  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'dts', { selected: true }), stream(2, 23, 'ac3')]);
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'dts', { selected: true }), stream(2, 23, 'dts')]);
   const { playback, player, server } = setup({ item });
   await playback.start({ ratingKey: '100' }, { offset: 0 });
   player.listener.onTime(8000);
