@@ -185,6 +185,43 @@ test('Enter on a protected user opens the PIN pad for that user and starts no sw
   assert.equal(screen.el.find('pin').find('user-letter').textContent, 'C');
 });
 
+test('the pad shows four empty dots and the keys 1 to 9, 0 and delete, with focus on 1', async () => {
+  const { screen } = await open();
+  screen.onKey('enter');
+  assert.equal(screen.el.all('pin-dot').length, 4);
+  assert.equal(filledDots(screen), 0);
+  assert.deepEqual(screen.el.all('pin-key').map(keyLabel), ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'delete']);
+  assert.deepEqual(focusedKey(screen), ['1']);
+});
+
+test('arrows move pad focus across the grid, skip the empty cell, and create no DOM nodes', async () => {
+  const { screen } = await open();
+  screen.onKey('enter');
+  const nodes = screen.el.count();
+  press(screen, 'right', 'right', 'right');
+  assert.deepEqual(focusedKey(screen), ['3']);
+  press(screen, 'down', 'down', 'down');
+  assert.deepEqual(focusedKey(screen), ['delete']);
+  press(screen, 'left');
+  assert.deepEqual(focusedKey(screen), ['0']);
+  press(screen, 'left'); // the empty cell is not a stop
+  assert.deepEqual(focusedKey(screen), ['0']);
+  press(screen, 'up', 'up', 'up', 'up');
+  assert.deepEqual(focusedKey(screen), ['2']);
+  press(screen, 'left', 'left', 'down', 'down', 'down'); // 1, 4, 7, then the empty cell is not a stop
+  assert.deepEqual(focusedKey(screen), ['7']);
+  assert.equal(screen.el.count(), nodes);
+});
+
+test('the pad opens with focus on 1 each time', async () => {
+  const { screen } = await open();
+  screen.onKey('enter');
+  press(screen, 'right', 'down');
+  screen.onKey('back');
+  press(screen, 'enter');
+  assert.deepEqual(focusedKey(screen), ['1']);
+});
+
 test('Back does nothing at launch: the screen takes the key so the router does not exit the app', async () => {
   const { screen } = await open();
   assert.equal(screen.onKey('back'), true);
