@@ -34,17 +34,18 @@ Read spec section 6 for the interface, the files and the perf scenarios. `onFocu
 
 ## Comments
 
-Perf gate not run. The implementer did not deploy to the TV or run `__bench`; the dispatcher runs all TV benchmarks in one serialized step. No numbers exist yet.
+TV run on the NU7090, dev builds, median of 3 runs per scenario, 2026-11-22. Source: `build/tv-results.md`, written by `scripts/tv-runs.sh`. Baseline is the build after ticket 16 (fef6d43); candidate is the build after ticket 17 (cdccad6).
 
-Steps not run (NU7090, dev build, same build type before and after):
-- Baseline: the build at the merge of ticket 16 (`refactor-integration` at fef6d43). Candidate: the build with ticket 17.
-- Scenarios (keys, gap in ms), 3 runs each, record fps, p50, p95 and max, take the median:
-  - A home poster row: `right` x12, 250
-  - B home vertical: `down` x3, `up` x3, 400
-  - C library grid: `down` x15, 250
-  - D library grid: `right` x6, `down` x10, 250
-  - E held key: `right` x20, 60
-- Limit: p95 not above the baseline median; fps not more than 2 below it.
-- Revert rule: if Row or Grid misses the limit, ship the other and revert that one. The Row change and the Grid change (with its `library.js` edit) are separate commits so either reverts alone.
+| Scenario | Component | fps before | fps after | p95 before | p95 after | Limit |
+|---|---|---|---|---|---|---|
+| A home poster row, `right` x12, 250 | Row | 34 | 34 | 85 | 76 | pass |
+| B home vertical, 400 | Row | 39 | 38 | 51 | 49 | pass |
+| C library grid `down` x15, 250 | Grid | 36 | 36 | 59 | 61 | fail |
+| D library grid `right` x6, `down` x10, 250 | Grid | 38 | 38 | 48 | 46 | pass |
+| E held key `right` x20, 60 | Row | 53 | 54 | 37 | 32 | pass |
+
+p95 per run (run 1, 2, 3) for scenario C: before 70, 59, 55; after 101, 61, 50. The only failure is scenario C by 2 ms on the median, with run 1 at 101 ms on the candidate. Grid scenario D and every Row scenario pass.
+
+Not done: the revert rule (revert the component that misses the limit). It would revert the Grid commit, which is a separate commit. Open decision.
 
 Behaviour note: library Back goes to the top when `grid.row > 2` (index 21 or more at 7 columns, as the spec says). Before it was `index > 2 * cols` (index 15 or more).

@@ -32,17 +32,19 @@ Read spec section 5 for the interface, the files and the tests. One behaviour ch
 
 ## Comments
 
-Perf gate not run. No numbers recorded.
+TV run on the NU7090, dev builds, median of 3 runs per scenario, 2026-11-22. Source: `build/tv-results.md`, written by `scripts/tv-runs.sh`.
 
-The TV answered (`sdb devices` listed 192.168.0.49:26101, UA55NU7090) and the devserver ran. The ticket-16 worktree has no local env file, so `./scripts/deploy.sh --dev` cannot run there. Tickets 13, 18 and 20 run in parallel and share the one TV, so a deploy from this worktree could replace their build mid-test.
+| Build | Scenario | fps | p50 | p95 | max |
+|---|---|---|---|---|---|
+| BASE (7968845) | A home row | 38 | 17 | 61 | 124 |
+| ticket 16 (fef6d43) | A home row | 34 | 17 | 85 | 156 |
+| BASE (7968845) | C library grid | 38 | 22 | 57 | 79 |
+| ticket 16 (fef6d43) | C library grid | 36 | 22 | 59 | 79 |
 
-Steps still to run, with nothing else deploying to the TV:
+p95 per run (run 1, 2, 3): A BASE 86, 61, 48; A ticket 16 138, 85, 76. C BASE 75, 57, 54; C ticket 16 70, 59, 55.
 
-1. Build and install the baseline: `refactor-integration` at 7968845, `./scripts/deploy.sh --dev`.
-2. Home row scroll: `tools/tveval.sh '__bench(["right","right","right","right","right","right"], 250)'`. Record fps, p50, p95, max.
-3. Library grid scroll: open a library, then `__bench(["down","down","down","down","down","down"], 250)`. Record the same four numbers.
-4. Install the `ticket-16` build the same way and repeat steps 2 and 3.
-5. If p95 regresses, change `present` to write into a caller-supplied object (`present(item, kind, out)`) and repeat.
-6. Record the before and after numbers here. Ticket 17 uses the `ticket-16` build as its baseline.
+Verdict: the limit "no p95 regression" fails on both medians. Scenario C rose by 2 ms, which is inside the run-to-run spread (54 to 75 on BASE). Scenario A is a real regression: on runs 2 and 3 only, p95 is about 55 on BASE and about 80 on ticket 16, and fps drops by 4. Every build is slowest on run 1 of each set.
 
-Cost notes for the reader: `present()` runs once per tile fill. It builds one 7-field object per call and runs `metaLine` only for `grid`, `hero` and `detail` kinds.
+Not done: the ticket's fallback for a p95 regression (`present` writes into a caller-supplied object, then repeat the benchmark). Open decision.
+
+Cost notes for the reader: `present()` runs once per tile fill and builds one 7-field object per call. It computes `meta` only for the `grid`, `hero` and `detail` kinds, and `logo` only for `hero` and `detail`.
