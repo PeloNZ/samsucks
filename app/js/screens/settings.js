@@ -1,10 +1,10 @@
 // Account, server and diagnostics.
 import { h, toggleClass } from '../util/dom.js';
-import { session, signOut, useServer } from '../session.js';
-import { getServers, connect } from '../plex/auth.js';
+import { session, signOut } from '../session.js';
+import { connection } from '../connection.js';
 import { setHud, hudEnabled } from '../ui/hud.js';
 import * as router from '../router.js';
-import { ServerPicker } from './login.js';
+import { ServerPicker } from '../ui/server-picker.js';
 import { error } from '../util/log.js';
 import { useAmbience, setLegacyGradients, legacyGradients } from '../ui/backdrop.js';
 
@@ -59,19 +59,19 @@ export function SettingsScreen() {
     items.forEach((it, i) => toggleClass(it.el, 'focus', i === index));
   }
 
-  async function switchServer() {
-    try {
-      const servers = await getServers(session.token);
-      if (servers.length === 1) {
-        const uri = await connect(servers[0]);
-        useServer(servers[0], uri);
-        restart();
-        return;
+  function switchServer() {
+    const token = session.token;
+    connection.chooseServer(token, s => {
+      if (s.kind === 'done') restart();
+      else if (s.kind === 'failed') error('server switch failed', s.message);
+      else if (s.kind === 'pick') {
+        const picker = ServerPicker({
+          servers: s.servers,
+          onPick: resource => connection.connectTo(token, resource, st => (st.kind === 'done' ? restart() : picker.setStatus(st))),
+        });
+        router.push(picker);
       }
-      router.push(ServerPicker({ servers, onDone: restart }));
-    } catch (e) {
-      error('server list failed', e);
-    }
+    });
   }
 
   function doSignOut() {
