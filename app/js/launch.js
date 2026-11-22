@@ -10,39 +10,41 @@ import { warn } from './util/log.js';
  * }} deps
  */
 export function createLaunch({ session, connection, signOut, go }) {
-  // A Home that appeared since the flag was set: pick a user. Any error (a 429 included) keeps Home.
-  async function checkHome() {
-    if (session.accountToken === 'lan-dev') return;
-    try {
-      if (await connection.listUsers()) go.users();
-    } catch (e) {
-      warn('Home check failed', e.message);
-    }
-  }
-
   function loginAgain() {
     signOut();
     go.login();
   }
 
-  // Re-checks the saved connection. True when it still works or was re-resolved; false after sign-out.
+  // Sends the viewer where a failed plex.tv call's `route` says (see connection.js). False when it has none.
+  function reroute(e) {
+    if (e.route === 'login') loginAgain();
+    else if (e.route === 'users') go.users();
+    else return false;
+    return true;
+  }
+
+  // A Home that appeared since the flag was set: pick a user. An error with no route (a 429 included) keeps Home.
+  async function checkHome() {
+    if (session.accountToken === 'lan-dev') return;
+    try {
+      if (await connection.listUsers()) go.users();
+    } catch (e) {
+      if (!reroute(e)) warn('Home check failed', e.message);
+    }
+  }
+
+  // Re-checks the saved connection. A server 401 (or any failure) re-resolves the server through
+  // plex.tv. True when the connection works or was re-resolved; false when the viewer was rerouted.
   async function probe() {
     try {
       await session.server.get('/identity');
     } catch (e) {
-      if (e.status === 401) {
-        loginAgain();
-        return false;
-      }
       warn('saved server unreachable, re-resolving', e.message);
       try {
         await connection.reconnect();
         go.home();
       } catch (err) {
-        if (err.status === 401) {
-          loginAgain();
-          return false;
-        }
+        if (reroute(err)) return false;
       }
     }
     return true;
