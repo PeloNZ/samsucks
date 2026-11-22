@@ -27,6 +27,18 @@ import { realTimers } from './util/timers.js';
  * @property {import('./util/timers.js').Timers} timers
  */
 
+// Where a failed plex.tv call sends the viewer, by the token the call carried. The call's host is
+// plex.tv: a Plex Media Server 401 is not routed here (launch.js calls `reconnect` for it).
+// 'account': a 401 means the account token is revoked: sign out. A no-Home account has one token, which
+// counts as the account token. 'user': a 401 or 403 means the user token is rejected or the user left
+// the Plex Home: pick a user again. A 429 is a rate limit and gets no route.
+/** @param {'account' | 'user'} kind */
+function routed(kind, e) {
+  if (kind === 'account' && e.status === 401) e.route = 'login';
+  else if (kind === 'user' && (e.status === 401 || e.status === 403)) e.route = 'users';
+  return e;
+}
+
 const POLL_MS = 2000;
 const RETRY_MS = 4000;
 const PIN_MARGIN_MS = 5000;
@@ -140,7 +152,9 @@ export function createConnection({ auth, store, timers }) {
      * @returns {Promise<{id: number, title: string, thumb: string, restricted: boolean, protected: boolean}[] | null>}
      */
     async listUsers() {
-      const users = await auth.homeUsers(session.accountToken);
+      const users = await auth.homeUsers(session.accountToken).catch(e => {
+        throw routed('account', e);
+      });
       if (!users.length) {
         store.set('noHome', true);
         return null;
