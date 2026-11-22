@@ -442,6 +442,49 @@ test('choose remaps a sidecar subtitle in HLS without a reopen', async () => {
   assert.equal(events.subtitle.slice(-1)[0], 'Hello');
 });
 
+test('onLoaded gets the state before the player opens; a null offset resumes at viewOffset', async () => {
+  const item = makeItem({ viewOffset: 70000 });
+  const { playback, player, events } = setup({ item });
+  let openedBefore = null;
+  const loaded = events.loaded;
+  events.loaded = {
+    push: s => {
+      openedBefore = player.of('open').length;
+      loaded.push(s);
+    },
+  };
+  await playback.start({ ratingKey: '100' }, { offset: null });
+  assert.equal(openedBefore, 0);
+  assert.equal(loaded.length, 1);
+  assert.equal(loaded[0], playback.state);
+  assert.deepEqual(player.of('seek'), [['seek', 70000]]);
+});
+
+test('stream end reports stopped, closes the player and calls onEnded; destroy adds nothing', async () => {
+  const { playback, player, server, events } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  player.listener.onEnd();
+  assert.equal(events.ended, 1);
+  assert.equal(player.of('close').length, 1);
+  const stopped = () => server.of('timeline').filter(c => c[1].state === 'stopped');
+  assert.equal(stopped().length, 1);
+  assert.equal(stopped()[0][1].time, 600000);
+  playback.destroy();
+  assert.equal(stopped().length, 1);
+});
+
+test('suspend pauses and suspends the backend; resume restores it', async () => {
+  const { playback, player, events } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  playback.suspend();
+  assert.equal(playback.state.paused, true);
+  assert.equal(player.of('suspend').length, 1);
+  playback.resume();
+  assert.equal(player.of('restore').length, 1);
+  assert.equal(playback.state.paused, true);
+  assert.deepEqual(events.pause, [true]);
+});
+
 test('a backend error after destroy is ignored', async () => {
   const { playback, player, server, events } = setup();
   await playback.start({ ratingKey: '100' }, { offset: 0 });
