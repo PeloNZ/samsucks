@@ -11,6 +11,8 @@ import { realTimers } from './util/timers.js';
  * @typedef {{kind: 'code', code: string, qrUrl: string}
  *   | {kind: 'plex-unreachable'}
  *   | {kind: 'switching', name: string}
+ *   | {kind: 'pin-needed'}
+ *   | {kind: 'wrong-pin'}
  *   | {kind: 'finding-servers'}
  *   | {kind: 'pick', servers: any[], choose: (resource: any, onStatus: OnStatus) => Flow}
  *   | {kind: 'connecting', name: string}
@@ -198,6 +200,10 @@ export function createConnection({ auth, store, timers }) {
       const flow = newFlow(onStatus);
       const accountToken = session.accountToken;
       guard(flow, async () => {
+        if (user.protected && !pin) {
+          flow.emit({ kind: 'pin-needed' });
+          return;
+        }
         flow.emit({ kind: 'switching', name: user.title });
         const token = await auth.switchUser(user.id, pin, accountToken).catch(e => {
           // A rate limit is "retry later", not a wrong PIN and not a sign-out.
