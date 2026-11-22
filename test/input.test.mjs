@@ -80,6 +80,22 @@ test('Cmd+R and Ctrl+R go to the browser', () => {
   }
 });
 
+test('with an INPUT focused, S types text and Back still sends back', () => {
+  document.activeElement = { tagName: 'INPUT' };
+  try {
+    const s = press(83);
+    assert.deepEqual(s.actions, []);
+    assert.equal(s.prevented, false);
+    assert.deepEqual(press(8).actions, ['back']);
+  } finally {
+    document.activeElement = null;
+  }
+});
+
+test('Space sends playpause', () => {
+  assert.deepEqual(press(32).actions, ['playpause']);
+});
+
 test('injected direction keys pressed in quick succession count as a held key', () => {
   inject('down');
   inject('down');
