@@ -50,3 +50,6 @@ marketing/
 .claude/settings.local.json
 .claude/worktrees
 notes/
+
+# Plex API skill: local client ID
+.claude/skills/plex-api/.cache/
