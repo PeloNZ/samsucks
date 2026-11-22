@@ -42,6 +42,11 @@ test('startTranscode throws the server text when the decision code is 2000 or mo
   await assert.rejects(server.startTranscode(item, { session: 's1' }), /nope/);
 });
 
+test('sidecarText throws when the server answers with an error status', async () => {
+  fakeFetch(() => ({ ok: false, status: 404, text: async () => '<html>not found</html>' }));
+  await assert.rejects(server.sidecarText('/library/streams/41'), /404/);
+});
+
 test('sidecarText fetches the stream file as UTF-8 text', async () => {
   const calls = fakeFetch(() => ({ ok: true, text: async () => 'subtitle body' }));
   assert.equal(await server.sidecarText('/library/streams/41'), 'subtitle body');

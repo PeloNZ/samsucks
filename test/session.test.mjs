@@ -443,6 +443,34 @@ test('a sidecar cue redraws after Off and the same track is chosen again', async
   assert.equal(events.subtitle.slice(-1)[0], 'Hello');
 });
 
+test('choose does nothing when the item has no playable part', async () => {
+  const item = makeItem();
+  item.Media[0].Part = [];
+  const { playback, server, events } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  assert.deepEqual(events.errors, ['No playable media']);
+  await playback.choose({ subtitle: null });
+  assert.deepEqual(server.of('selectStreams'), []);
+});
+
+test('a failed HLS seek retries once before reporting an error', async () => {
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 22, 'dts', { selected: true })]);
+  const { playback, player, events } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  player.failNextPrepare = 'transient';
+  await playback.seek(50000);
+  assert.deepEqual(events.errors, []);
+  assert.equal(player.of('open').length, 3);
+  assert.equal(playback.state.started, true);
+});
+
+test('duration falls back to the item passed to start when metadata has none', async () => {
+  const item = makeItem({ duration: undefined });
+  const { playback } = setup({ item });
+  await playback.start({ ratingKey: '100', duration: 123000 }, { offset: 0 });
+  assert.equal(playback.state.duration, 123000);
+});
+
 test('destroy stops the sidecar subtitle timer', async () => {
   const side = stream(3, 41, 'srt', { key: '/library/streams/41', selected: true });
   const item = makeItem({}, [...AUDIO_PAIR.slice(0, 2), side]);
