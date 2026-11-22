@@ -19,3 +19,55 @@ _Avoid_: signing key, cert
 **Signing profile**:
 A named pair of the author certificate and Samsung's public distributor certificate, which the Tizen CLI uses to sign a package.
 _Avoid_: security profile
+
+## Items
+
+**Item**:
+A Plex metadata record that the app shows: movie, show, season, episode, and later track, album or photo.
+_Avoid_: media, entry
+
+**Tile kind**:
+One of the fixed tile sizes and layouts: `poster`, `wide`, `grid`, `episode`.
+_Avoid_: tile type, tile size
+
+**Presentation**:
+What a view shows for an item and a kind: art, title, subtitle, meta line, badge, progress and logo.
+_Avoid_: view model
+
+## Sign-in
+
+**Connection**:
+The signed-in Plex account plus the Plex Media Server the app talks to. Persisted so a restart goes straight to Home.
+_Avoid_: session (the code name for its stored state)
+
+**Sign-in code**:
+The short code the user enters at plex.tv/link, or scans as a QR code, to sign this TV in. It expires and is replaced.
+_Avoid_: PIN (the Plex API name)
+
+**Server pick**:
+The step where an account with several servers chooses one.
+_Avoid_: server selection
+
+## Playback
+
+**Playback session**:
+One play of one item, from opening the media to the last timeline report. It chooses the play mode, reports progress to Plex and stops cleanly.
+_Avoid_: player (the screen and the backend are separate things)
+
+**Direct play**:
+The TV decodes the original file from the server. No conversion.
+_Avoid_: native play
+
+**HLS fallback**:
+Plex converts the audio or container and the TV plays the result as an HLS stream. Used when the TV cannot decode the file, or when direct play fails once.
+_Avoid_: transcode (Plex may copy the video and convert only the audio)
+
+**Capabilities**:
+The codecs and containers a TV decodes directly, chosen by its Tizen platform version.
+_Avoid_: DIRECT table, profile
+
+## Lists
+
+**Tile pool**:
+The fixed set of tiles that a row or grid reuses as the user scrolls. Each pool slot shows one item at a time.
+_Avoid_: tile cache, virtual list
