@@ -61,6 +61,7 @@ const resource = (id, name = 'Server ' + id) => ({
 function fakeAuth(overrides = {}) {
   const calls = { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 };
   const tokens = [];
+  const switches = [];
   const auth = {
     calls,
     approved: true,
@@ -89,6 +90,8 @@ function fakeAuth(overrides = {}) {
     },
     // Every call that carries a token, in order: [name, token].
     tokens,
+    // Every switch request that reached plex.tv: [id, pin].
+    switches,
     users: [
       { id: 11, title: 'Chris', thumb: 't1', restricted: false, protected: true },
       { id: 12, title: 'Sam', thumb: 't2', restricted: false, protected: false },
@@ -100,6 +103,7 @@ function fakeAuth(overrides = {}) {
     },
     async switchUser(id, pin, token) {
       tokens.push(['switchUser', token]);
+      switches.push([id, pin]);
       return 'user-token-' + id;
     },
     ...overrides,
@@ -418,6 +422,17 @@ test('an unprotected user switches without a PIN: switching, finding-servers, co
   assert.equal(session.protected, false);
   assert.equal(session.server.id, 'a');
   assert.equal(session.server.uri, 'http://10.0.0.2:32400/a');
+});
+
+test('a protected user without a PIN gives pin-needed and sends no switch request', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[0], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['pin-needed']);
+  assert.deepEqual(t.auth.switches, []);
+  assert.equal(session.token, null);
 });
 
 test('a switch writes no user token, user or server to the store', async () => {
