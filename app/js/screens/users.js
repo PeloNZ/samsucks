@@ -50,6 +50,7 @@ export function UsersScreen({ connection, onDone }) {
     if (!padOpen) setText(status, statusText(s));
     else if (s.kind === 'wrong-pin') pad.reset('Wrong PIN. Try again.', true);
     else if (s.kind === 'failed') pad.reset(s.message, false);
+    else if (s.kind === 'no-servers' || s.kind === 'pick') pad.reset(statusText(s), false);
     else pad.show(statusText(s));
     if (s.kind === 'pick') showPicker(s);
     else if (s.kind === 'done') onDone();
