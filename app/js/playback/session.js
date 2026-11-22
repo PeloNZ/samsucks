@@ -103,7 +103,13 @@ export function createPlayback(deps, listener) {
     onBuffering(on) {
       listener.onBuffering(on);
     },
-    onEnd() {},
+    onEnd() {
+      state.position = state.duration;
+      report('stopped');
+      timers.clearInterval(timelineTimer);
+      player.close();
+      listener.onEnded();
+    },
     onError(msg) {
       fail(msg);
     },
@@ -138,6 +144,7 @@ export function createPlayback(deps, listener) {
   }
 
   async function open(atMs) {
+    const t0 = timers.now();
     state.started = false;
     listener.onBuffering(true);
     let url;
@@ -171,6 +178,7 @@ export function createPlayback(deps, listener) {
     playedOnce = true;
     state.position = atMs;
     listener.onBuffering(false);
+    log('playing after ' + (timers.now() - t0) + 'ms (' + state.mode + ')');
     report('playing');
     timers.clearInterval(timelineTimer);
     timelineTimer = timers.setInterval(() => report(state.paused ? 'paused' : 'playing'), TIMELINE_MS);
@@ -261,7 +269,9 @@ export function createPlayback(deps, listener) {
         state.audioStream = state.audioStreams.find(s => s.selected) || state.audioStreams[0] || null;
         state.subStream = state.subtitleStreams.find(s => s.selected) || null;
         state.mode = decideMode({ media, audioStream: state.audioStream, subStream: state.subStream, caps });
+        if (offset == null) offset = full.viewOffset || 0;
         state.position = offset;
+        listener.onLoaded(state);
       } catch (e) {
         await fail(e.message || String(e));
         return;
@@ -340,6 +350,19 @@ export function createPlayback(deps, listener) {
       const si = seasons.findIndex(s => s.ratingKey === item.parentRatingKey);
       if (si >= 0 && si < seasons.length - 1) return (await server.children(seasons[si + 1].ratingKey))[0] || null;
       return null;
+    },
+
+    /** Pause and release the backend while the app is hidden. */
+    suspend() {
+      if (state.started && !state.paused) {
+        player.pause();
+        setPaused(true);
+      }
+      player.suspend();
+    },
+
+    resume() {
+      player.restore();
     },
 
     /** The stop call: reports stopped once, stops the transcode in HLS, destroys the backend. */
