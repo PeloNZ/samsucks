@@ -115,8 +115,8 @@ export function createPlayback(deps, listener) {
     },
     onSubtitle(text, ms) {
       timers.clearTimeout(subTimer);
-      listener.onSubtitle(cleanSubtitle(text));
-      if (ms > 0) subTimer = timers.setTimeout(() => listener.onSubtitle(''), ms);
+      showSubtitle(cleanSubtitle(text));
+      if (ms > 0) subTimer = timers.setTimeout(() => showSubtitle(''), ms);
     },
   });
 
@@ -196,8 +196,14 @@ export function createPlayback(deps, listener) {
       if (pos >= 0 && t.text[pos] != null) player.selectText(t.text[pos]);
     } else {
       player.selectText(null);
-      listener.onSubtitle('');
+      showSubtitle('');
     }
+  }
+
+  // All subtitle output goes through here so lastCue always matches the screen.
+  function showSubtitle(text) {
+    lastCue = text;
+    listener.onSubtitle(text);
   }
 
   // Start or stop drawing an external subtitle file for the current selection.
@@ -207,6 +213,7 @@ export function createPlayback(deps, listener) {
       cueTrack = null;
       cueFor = null;
       timers.clearInterval(cueTimer);
+      if (!isEmbeddedText(stream)) showSubtitle('');
       return;
     }
     if (cueFor === stream) return;
@@ -225,8 +232,7 @@ export function createPlayback(deps, listener) {
       if (!cueTrack || !state.started) return;
       const text = cueTrack.at(base + player.time());
       if (text === lastCue) return;
-      lastCue = text;
-      listener.onSubtitle(text);
+      showSubtitle(text);
     }, 120);
   }
 
