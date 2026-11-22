@@ -2,7 +2,10 @@
 // so the UI can also be developed in Chrome.
 import { warn } from '../util/log.js';
 
-export const isTizen = typeof window.tizen !== 'undefined';
+/** True on a Samsung TV. Read at call time so importing this module needs no `window`. */
+export function isTizen() {
+  return typeof window !== 'undefined' && typeof window.tizen !== 'undefined';
+}
 
 // keyCode → action. Desktop keys mirror the remote for development in a browser.
 const KEYMAP = {
@@ -38,7 +41,7 @@ export function actionFor(e) {
 }
 
 export function registerKeys() {
-  if (!isTizen) return;
+  if (!isTizen()) return;
   const keys = [
     'MediaPlayPause',
     'MediaPlay',
@@ -83,7 +86,7 @@ export function deviceInfo() {
   // PMS has a built-in "Tizen" profile (the official app) that rejects our
   // transcode requests with 400; "Samsung" gets the generic profile plus our
   // own X-Plex-Client-Profile-Extra.
-  return { model, name, platform: isTizen ? 'Samsung' : 'Web' };
+  return { model, name, platform: isTizen() ?'Samsung' : 'Web' };
 }
 
 export function supports4K() {

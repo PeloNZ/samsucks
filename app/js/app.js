@@ -80,7 +80,7 @@ export function boot() {
   log('boot', __VERSION__, navigator.userAgent);
   connection.restore();
   registerKeys();
-  if (!isTizen) {
+  if (!isTizen()) {
     fitWindow();
     window.addEventListener('resize', fitWindow);
   }
