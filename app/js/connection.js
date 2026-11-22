@@ -10,6 +10,7 @@ import { realTimers } from './util/timers.js';
 /**
  * @typedef {{kind: 'code', code: string, qrUrl: string}
  *   | {kind: 'plex-unreachable'}
+ *   | {kind: 'switching', name: string}
  *   | {kind: 'finding-servers'}
  *   | {kind: 'pick', servers: any[]}
  *   | {kind: 'connecting', name: string}
@@ -155,6 +156,34 @@ export function createConnection({ auth, store, timers }) {
           },
         }),
       );
+      return flow.handle;
+    },
+
+    /**
+     * Switches to a Home user. The user's token and server stay in memory: nothing is stored.
+     * @param {{id: number, title: string, thumb?: string, restricted: boolean, protected: boolean}} user
+     * @param {string | undefined} pin
+     * @param {OnStatus} onStatus
+     * @returns {Flow}
+     */
+    switchUser(user, pin, onStatus) {
+      const flow = newFlow(onStatus);
+      const accountToken = session.accountToken;
+      guard(flow, async () => {
+        flow.emit({ kind: 'switching', name: user.title });
+        const token = await auth.switchUser(user.id, pin, accountToken);
+        if (!flow.alive()) return;
+        await findServers(flow, token, {
+          persist: false,
+          activate() {
+            session.token = token;
+            session.user = { title: user.title, thumb: user.thumb };
+            session.userId = user.id;
+            session.restricted = user.restricted;
+            session.protected = user.protected;
+          },
+        });
+      });
       return flow.handle;
     },
 
