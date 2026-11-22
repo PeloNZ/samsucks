@@ -74,6 +74,16 @@ export function createConnection({ auth, store, timers }) {
     store.set('server', saved);
   }
 
+  // A thrown error ends the flow with 'failed'. Nothing retries it.
+  async function guard(flow, work) {
+    try {
+      await work();
+    } catch (e) {
+      error('connection failed', e);
+      flow.emit({ kind: 'failed', message: e.message });
+    }
+  }
+
   async function connectResource(flow, resource) {
     flow.emit({ kind: 'connecting', name: resource.name });
     const uri = await auth.connect(resource);
@@ -94,13 +104,13 @@ export function createConnection({ auth, store, timers }) {
   return {
     chooseServer(token, onStatus) {
       const flow = newFlow(onStatus);
-      findServers(flow, token);
+      guard(flow, () => findServers(flow, token));
       return flow.handle;
     },
 
     connectTo(token, resource, onStatus) {
       const flow = newFlow(onStatus);
-      connectResource(flow, resource);
+      guard(flow, () => connectResource(flow, resource));
       return flow.handle;
     },
 
@@ -133,10 +143,11 @@ export function createConnection({ auth, store, timers }) {
           }
           if (!flow.alive()) return;
           if (token) {
-            const user = await auth.getUser(token);
-            writeUser(token, user);
-            log('signed in as', session.user.title);
-            await findServers(flow, token);
+            await guard(flow, async () => {
+              writeUser(token, await auth.getUser(token));
+              log('signed in as', session.user.title);
+              await findServers(flow, token);
+            });
             return;
           }
           flow.later(poll, POLL_MS);
