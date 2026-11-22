@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { deviceInfo, isTizen } from '../app/js/platform/tizen.js';
+import { actionsFor, deviceInfo, isTizen } from '../app/js/platform/tizen.js';
 
 afterEach(() => {
   globalThis.window = undefined;
@@ -22,4 +22,32 @@ test('deviceInfo reports the Samsung platform on a TV and Web elsewhere', () => 
   assert.equal(deviceInfo().platform, 'Samsung');
   globalThis.window = {};
   assert.equal(deviceInfo().platform, 'Web');
+});
+
+const key = (keyCode, mods = {}) => ({ keyCode, metaKey: false, ctrlKey: false, ...mods });
+
+test('top-row and numpad digit keyCodes give digit0 to digit9', () => {
+  for (let d = 0; d <= 9; d++) {
+    assert.equal(actionsFor(key(48 + d))[0], `digit${d}`);
+    assert.deepEqual(actionsFor(key(96 + d)), [`digit${d}`]);
+  }
+});
+
+test('digits 5 to 9 and 0 have no other action; 1 to 4 fall back to a colour action', () => {
+  for (const d of [0, 5, 6, 7, 8, 9]) assert.deepEqual(actionsFor(key(48 + d)), [`digit${d}`]);
+  assert.deepEqual(actionsFor(key(49)), ['digit1', 'red']);
+  assert.deepEqual(actionsFor(key(50)), ['digit2', 'green']);
+  assert.deepEqual(actionsFor(key(51)), ['digit3', 'yellow']);
+  assert.deepEqual(actionsFor(key(52)), ['digit4', 'blue']);
+});
+
+test('the TV colour buttons and other keys give one action and no digit', () => {
+  assert.deepEqual(actionsFor(key(403)), ['red']);
+  assert.deepEqual(actionsFor(key(13)), ['enter']);
+  assert.deepEqual(actionsFor(key(65)), []);
+});
+
+test('a digit pressed with Cmd or Ctrl gives no action', () => {
+  assert.deepEqual(actionsFor(key(49, { metaKey: true })), []);
+  assert.deepEqual(actionsFor(key(57, { ctrlKey: true })), []);
 });
