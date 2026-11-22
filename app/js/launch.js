@@ -3,7 +3,7 @@ import { warn } from './util/log.js';
 
 /**
  * @param {{
- *   session: { token: string | null, accountToken: string | null, server: { get(path: string): Promise<any> } | null },
+ *   session: { token: string | null, accountToken: string | null, userId?: number | null, server: { get(path: string): Promise<any> } | null },
  *   connection: { listUsers(): Promise<any[] | null>, reconnect(): Promise<any> },
  *   signOut: () => void,
  *   go: { home: () => void, users: () => void, login: () => void },
