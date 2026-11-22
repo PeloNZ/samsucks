@@ -70,6 +70,7 @@ function fakeConnection({ users = USERS, listError = null } = {}) {
   const c = {
     listCalls: 0,
     switches: [],
+    cancels: 0,
     accountCalls: 0,
     users,
     listError,
@@ -80,7 +81,7 @@ function fakeConnection({ users = USERS, listError = null } = {}) {
     },
     switchUser(user, pin, onStatus) {
       c.switches.push({ user, pin, onStatus });
-      return { cancel() {} };
+      return { cancel: () => c.cancels++ };
     },
     useAccount(onStatus) {
       c.accountCalls++;
@@ -201,4 +202,57 @@ test('a failed switch shows the message, and Enter retries the same user', async
   screen.onKey('enter');
   assert.equal(connection.switches.length, 2);
   assert.equal(connection.switches[1].user.title, 'Sam');
+});
+
+test('destroy() cancels the active switch', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('right');
+  screen.onKey('enter');
+  assert.equal(connection.cancels, 0);
+  screen.destroy();
+  assert.equal(connection.cancels, 1);
+});
+
+test('destroy() makes a late user list do nothing', async () => {
+  let resolveList;
+  const connection = fakeConnection();
+  connection.listUsers = () => new Promise(resolve => (resolveList = resolve));
+  const screen = UsersScreen({ connection, onDone() {} });
+  screen.destroy();
+  resolveList(null);
+  await flush();
+  assert.equal(connection.accountCalls, 0);
+});
+
+test('several servers after a switch open the server list; choosing one connects through choose()', async () => {
+  const router = await import('../app/js/router.js');
+  const root = {
+    appendChild(e) {
+      e.parentNode = root;
+    },
+    removeChild(e) {
+      e.parentNode = null;
+    },
+  };
+  router.init(root, null);
+  const { screen, connection, done } = await open();
+  router.reset(screen);
+  screen.onKey('right');
+  screen.onKey('enter');
+  const chosen = [];
+  const servers = [{ name: 'Home' }, { name: 'Den' }];
+  connection.switches[0].onStatus({
+    kind: 'pick',
+    servers,
+    choose: (resource, onStatus) => {
+      chosen.push(resource.name);
+      onStatus({ kind: 'done' });
+      return { cancel() {} };
+    },
+  });
+  assert.equal(router.top().name, 'picker');
+  router.top().onKey('down');
+  router.top().onKey('enter');
+  assert.deepEqual(chosen, ['Den']);
+  assert.deepEqual(done, [true]);
 });
