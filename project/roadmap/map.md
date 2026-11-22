@@ -17,6 +17,8 @@ Label: `wayfinder:map`
 
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
+- [Plex users and rating limits: what the API needs](issues/01-plex-users-ratings-api.md): size M; the server enforces rating limits (one bypass report to test); needs a per-user token store, a picker, and a PIN pad.
+
 ## Not yet specified
 
 - UI changes (assets, icons, fonts): the goal is unknown. It can become a prototype ticket once the feature scopes show which screens change.
