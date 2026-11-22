@@ -30,6 +30,13 @@ _Avoid_: media, entry
 One of the fixed tile sizes and layouts: `poster`, `wide`, `grid`, `episode`.
 _Avoid_: tile type, tile size
 
+**Feature module**:
+An ES module bundled at build time that describes what one kind of media adds: item types and their presentation. Movies & TV is the first. The app has no runtime plugins.
+_Avoid_: plugin, extension
+
+**Feature registry**:
+The pure lookup built from the ordered list of feature modules in `app/js/features/index.js`. Code asks the registry about an item type and never imports a feature module. It throws when two features declare the same item type.
+
 **Presentation**:
 What a view shows for an item and a kind: art, title, subtitle, meta line, badge, progress and logo.
 _Avoid_: view model
