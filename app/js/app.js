@@ -17,12 +17,15 @@ function goHome() {
   router.reset(HomeScreen());
 }
 
-function goUsers() {
-  nav.showUsers(goHome);
-}
-
 function goLogin() {
   router.reset(LoginScreen({ onDone: () => launch.afterSignIn() }));
+}
+
+function goUsers() {
+  nav.showUsers(goHome, () => {
+    signOut();
+    goLogin();
+  });
 }
 
 const launch = createLaunch({ session, connection, signOut, go: { home: goHome, users: goUsers, login: goLogin } });

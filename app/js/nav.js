@@ -38,6 +38,6 @@ export function openSettings() {
 }
 
 // The user screen replaces the whole stack: it is the first screen after launch.
-export function showUsers(onDone) {
-  router.reset(UsersScreen({ connection, onDone }));
+export function showUsers(onDone, onSignOut) {
+  router.reset(UsersScreen({ connection, onDone, onSignOut }));
 }
