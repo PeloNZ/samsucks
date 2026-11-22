@@ -275,8 +275,8 @@ const scenarios = {
     // plex.tv down: a fresh page where the user list cannot load.
     await t.page.context().close();
     await t.open({ homeUsers: { abort: true } });
-    const retry = await t.until(() => (document.querySelector('.users-status') || {}).textContent === "Can't reach plex.tv. Retrying…");
-    t.expect('plex.tv unreachable shows "Can\'t reach plex.tv. Retrying…"', retry);
+    const retry = await t.until(() => (document.querySelector('.users-status') || {}).textContent === "Can't reach plex.tv. Press OK to retry.");
+    t.expect('plex.tv unreachable shows "Can\'t reach plex.tv. Press OK to retry."', retry);
     await t.shot('plex-unreachable');
   },
 
