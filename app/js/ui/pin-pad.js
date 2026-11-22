@@ -59,11 +59,12 @@ export function PinPad({ onSubmit }) {
     toggleClass(message, 'bad', bad);
   }
 
-  function press() {
+  /** @param {string} cell  A digit or DELETE. */
+  function enter(cell) {
     if (submitting) return;
     say('', false);
-    if (CELLS[focus] === DELETE) digits = digits.slice(0, -1);
-    else digits += CELLS[focus];
+    if (cell === DELETE) digits = digits.slice(0, -1);
+    else digits += cell;
     render();
     if (digits.length === PIN_LENGTH) {
       submitting = true;
@@ -101,7 +102,8 @@ export function PinPad({ onSubmit }) {
     },
     /** @param {string} action */
     onKey(action) {
-      if (action === 'enter') press();
+      if (action === 'enter') enter(CELLS[focus]);
+      else if (/^digit\d$/.test(action)) enter(action.slice(5));
       else if (action === 'left' || action === 'right' || action === 'up' || action === 'down') move(action);
       return true;
     },
