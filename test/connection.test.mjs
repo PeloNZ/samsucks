@@ -226,6 +226,63 @@ test('plex.tv down gives plex-unreachable, then a code once it recovers', async 
   assert.deepEqual(t.kinds(), ['plex-unreachable', 'plex-unreachable', 'code']);
 });
 
+test('reconnect keeps the same server id with a fresh URI', async () => {
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b')];
+  session.token = 'plex-token';
+  session.server = { id: 'b' };
+  const server = await t.connection.reconnect();
+  assert.equal(server.id, 'b');
+  assert.equal(server.uri, 'http://10.0.0.2:32400/b');
+  assert.equal(session.server, server);
+  assert.equal(t.store.get('server').uri, 'http://10.0.0.2:32400/b');
+});
+
+test('reconnect falls back to the first server when the saved id is gone', async () => {
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b')];
+  session.token = 'plex-token';
+  session.server = { id: 'gone' };
+  const server = await t.connection.reconnect();
+  assert.equal(server.id, 'a');
+});
+
+test('reconnect throws when the account has no servers', async () => {
+  const t = setup();
+  t.auth.servers = [];
+  session.token = 'plex-token';
+  session.server = { id: 'a' };
+  await assert.rejects(t.connection.reconnect(), /No Plex servers/);
+});
+
+test('restore fills session from the store without network calls', () => {
+  const t = setup(
+    {},
+    {
+      token: 'saved-token',
+      user: { title: 'Sam' },
+      server: { uri: 'http://nas:32400', token: 'srv', name: 'NAS', id: 'nas' },
+    },
+  );
+  session.token = null;
+  session.user = null;
+  session.server = null;
+  t.connection.restore();
+  assert.equal(session.token, 'saved-token');
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.server.uri, 'http://nas:32400');
+  assert.equal(session.server.id, 'nas');
+  assert.deepEqual(t.auth.calls, { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 });
+});
+
+test('restore leaves session empty when the store is empty', () => {
+  const t = setup();
+  session.token = 'stale';
+  t.connection.restore();
+  assert.equal(session.token, null);
+  assert.equal(session.server, null);
+});
+
 test('chooseServer takes the token as a parameter', async () => {
   const t = setup();
   const seen = [];
