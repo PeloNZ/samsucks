@@ -575,3 +575,47 @@ test('a remembered machine id connects after a switch with no pick', async () =>
   assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'connecting', 'done']);
   assert.equal(session.server.id, 'b');
 });
+
+test('a successful connection stores the machine id, also for a Home user', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b', 'Den')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.store.get('serverId'), undefined);
+  t.statuses.at(-1).choose(t.auth.servers[1], () => {});
+  await t.clock.advance(0);
+  assert.equal(t.store.get('serverId'), 'b');
+});
+
+test('a remembered id that the user cannot reach gives pick when there are several servers, and connects the only server otherwise', async () => {
+  emptySession();
+  const t = setup(undefined, { serverId: 'gone' });
+  t.auth.servers = [resource('a'), resource('b')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.kinds().at(-1), 'pick');
+  const one = setup(undefined, { serverId: 'gone' });
+  one.connection.switchUser(one.auth.users[1], undefined, one.onStatus);
+  await one.clock.advance(0);
+  assert.equal(one.kinds().at(-1), 'done');
+  assert.equal(session.server.id, 'a');
+});
+
+test('signOut removes the remembered machine id', async () => {
+  const { signOut } = await import('../app/js/session.js');
+  const calls = [];
+  globalThis.localStorage = {
+    getItem: () => null,
+    setItem: () => {},
+    removeItem: k => calls.push(k),
+  };
+  try {
+    signOut();
+  } finally {
+    delete globalThis.localStorage;
+  }
+  assert.ok(calls.includes('ss.serverId'));
+});
