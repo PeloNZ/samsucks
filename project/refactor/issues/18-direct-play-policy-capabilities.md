@@ -30,3 +30,11 @@ Read spec section 7 for `decideMode`, `capabilitiesFor`, `deviceCapabilities` an
 - [ ] TV check (NU7090): record the `getCapability(platform.version)` value, and confirm an AV1 file now plays through HLS. List any step not run.
 - [ ] `tsc -p jsconfig.json` reports zero errors.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Comments
+
+TV check not run. `sdb devices` lists the NU7090 (192.168.0.49:26101) and the devserver answers on port 8790, but this worktree has no TV settings file, so `./scripts/deploy.sh --dev` stops with "Run ./scripts/setup.sh first". Steps still to do on the TV:
+- Deploy a dev build of this branch.
+- Record `tools/tveval.sh "tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version')"`. Expected a 4.0 value; not checked.
+- Play an AV1 file and confirm the `playing after Nms` log shows HLS, not direct.
+- Open items from ticket 02 stay open (NU7090 tier, HLS with copied HEVC on a 2018 set).
