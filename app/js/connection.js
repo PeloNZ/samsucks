@@ -171,7 +171,10 @@ export function createConnection({ auth, store, timers }) {
       const accountToken = session.accountToken;
       guard(flow, async () => {
         flow.emit({ kind: 'switching', name: user.title });
-        const token = await auth.switchUser(user.id, pin, accountToken);
+        const token = await auth.switchUser(user.id, pin, accountToken).catch(e => {
+          // A rate limit is "retry later", not a wrong PIN and not a sign-out.
+          throw e.status === 429 ? new Error('plex.tv is busy. Wait a moment.') : e;
+        });
         if (!flow.alive()) return;
         await findServers(flow, token, {
           persist: false,
