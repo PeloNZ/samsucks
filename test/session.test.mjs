@@ -159,3 +159,16 @@ test('a direct start opens server.url and seeks to the offset', async () => {
   assert.equal(playback.state.mode, 'direct');
   assert.equal(playback.state.started, true);
 });
+
+test('an HLS start calls startTranscode with the offset and the audio stream id', async () => {
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 22, 'dts', { selected: true })]);
+  const { playback, player, server } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 45000 });
+  const [, opts] = server.of('startTranscode')[0];
+  assert.equal(opts.offsetMs, 45000);
+  assert.equal(opts.audioStreamID, 22);
+  assert.equal(opts.session, 'sess-1');
+  assert.equal(player.of('open')[0][1], 'hls:45000');
+  assert.equal(playback.state.mode, 'hls');
+  assert.deepEqual(player.of('seek'), []);
+});
