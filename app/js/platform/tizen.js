@@ -34,6 +34,7 @@ const KEYMAP = {
   80: 'play',
   85: 'pause',
   83: 'stop',
+  70: 'ff',
 };
 
 export function actionFor(e) {
