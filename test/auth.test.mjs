@@ -83,3 +83,9 @@ test('switchUser rejects when the answer has no user token', async () => {
   reply = xml(201, '<user id="13"/>');
   await assert.rejects(auth.switchUser(13, undefined, 'acct'), /token/i);
 });
+
+test('rootAttributes reads the root element even when its tag has an attribute without a value', async () => {
+  const { rootAttributes } = await import('../app/js/plex/xml.js');
+  const root = rootAttributes('<user authenticationToken="ROOT" home><provider authenticationToken="DECOY"/></user>');
+  assert.equal(root.authenticationToken, 'ROOT');
+});
