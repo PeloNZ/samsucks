@@ -32,6 +32,10 @@ function press(keyCode, mods = {}) {
 }
 
 
+test('desktop key P sends play', () => {
+  assert.deepEqual(press(80).actions, ['play']);
+});
+
 test('injected direction keys pressed in quick succession count as a held key', () => {
   inject('down');
   inject('down');
