@@ -158,3 +158,47 @@ test('Enter on a protected user starts no switch', async () => {
   assert.equal(screen.onKey('enter'), true);
   assert.equal(connection.switches.length, 0);
 });
+
+test('Back does nothing at launch: the screen takes the key so the router does not exit the app', async () => {
+  const { screen } = await open();
+  assert.equal(screen.onKey('back'), true);
+});
+
+test('an account with no Plex Home acts as the account and opens the app on done', async () => {
+  const { screen, connection, done } = await open({ users: null });
+  assert.equal(connection.accountCalls, 1);
+  connection.accountStatus({ kind: 'finding-servers' });
+  assert.equal(screen.el.find('users-status').textContent, 'Finding your servers…');
+  connection.accountStatus({ kind: 'done' });
+  assert.deepEqual(done, [true]);
+});
+
+test('plex.tv unreachable shows the retry text, and Enter asks again', async () => {
+  const { screen, connection } = await open({ listError: new Error('offline') });
+  assert.equal(screen.el.find('users-status').textContent, "Can't reach plex.tv. Retrying…");
+  connection.listError = null;
+  assert.equal(screen.onKey('enter'), true);
+  await flush();
+  assert.equal(connection.listCalls, 2);
+  assert.equal(screen.el.all('user').length, 4);
+  assert.equal(screen.el.find('users-status').textContent, '');
+});
+
+test('a plex.tv rate limit (429) on the list says plex.tv is busy, and Enter asks again', async () => {
+  const { screen, connection } = await open({ listError: Object.assign(new Error('HTTP 429'), { status: 429 }) });
+  assert.match(screen.el.find('users-status').textContent, /busy/i);
+  await screen.onKey('enter');
+  await flush();
+  assert.equal(connection.listCalls, 2);
+});
+
+test('a failed switch shows the message, and Enter retries the same user', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('right');
+  screen.onKey('enter');
+  connection.switches[0].onStatus({ kind: 'failed', message: 'plex.tv is busy. Wait a moment.' });
+  assert.equal(screen.el.find('users-status').textContent, 'plex.tv is busy. Wait a moment. Press OK to retry.');
+  screen.onKey('enter');
+  assert.equal(connection.switches.length, 2);
+  assert.equal(connection.switches[1].user.title, 'Sam');
+});
