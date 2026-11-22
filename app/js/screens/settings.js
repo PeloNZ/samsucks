@@ -75,8 +75,9 @@ export function SettingsScreen() {
             if (picking) picking.cancel();
             picking = connection.connectTo(token, resource, st => (st.kind === 'done' ? restart() : picker.setStatus(st)));
           },
+          onDestroy: () => picking && picking.cancel(),
         });
-        router.push(Object.assign(picker, { destroy: () => picking && picking.cancel() }));
+        router.push(picker);
       }
     });
   }
