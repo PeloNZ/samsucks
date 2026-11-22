@@ -169,6 +169,30 @@ four dev builds in turn, `__bench` scenarios A to E with three runs each, and a 
 
 The UI also runs in desktop Chrome: `./scripts/build.sh` (unbundled `app/` does not run), then serve
 `build/app/` with any static server. It uses a `<video>` element instead of AVPlay there.
+
+Desktop keys:
+
+| Key | Action |
+|---|---|
+| Arrow keys | left, up, right, down |
+| Enter | enter |
+| Backspace, Esc | back |
+| Space | play/pause |
+| Page Up, Page Down | page up, page down |
+| P | play |
+| U | pause |
+| S | stop |
+| F | fast-forward |
+| R | rewind |
+| 1 | red |
+| 2 | green |
+| 3 | yellow |
+| 4 | blue |
+| I | info |
+
+A key pressed with Cmd or Ctrl goes to the browser, so Cmd+R still reloads the page. In the
+Search text field, the letter and digit keys type text; Back, up, down and Enter still leave or
+submit the field.
 </details>
 
 <details>

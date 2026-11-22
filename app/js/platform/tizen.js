@@ -34,9 +34,21 @@ const KEYMAP = {
   406: 'blue',
   457: 'info',
   10073: 'info',
+  80: 'play',
+  85: 'pause',
+  83: 'stop',
+  70: 'ff',
+  82: 'rw',
+  49: 'red',
+  50: 'green',
+  51: 'yellow',
+  52: 'blue',
+  73: 'info',
 };
 
+// A key pressed with Cmd or Ctrl is a browser shortcut, not a remote key.
 export function actionFor(e) {
+  if (e.metaKey || e.ctrlKey) return null;
   return KEYMAP[e.keyCode] || null;
 }
 
