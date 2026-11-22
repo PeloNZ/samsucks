@@ -644,10 +644,14 @@ test('useAccount sets the signed-in user from the store', async () => {
   assert.equal(session.user.title, 'Sam');
 });
 
-test('signOut clears the noHome flag', async () => {
+test('signOut clears the noHome flag', async t => {
   const { signOut } = await import('../app/js/session.js');
   const store = await import('../app/js/util/store.js');
   const storage = new Map([['ss.noHome', 'true']]);
+  const before = globalThis.localStorage;
+  t.after(() => {
+    globalThis.localStorage = before;
+  });
   globalThis.localStorage = {
     getItem: k => (storage.has(k) ? storage.get(k) : null),
     setItem: (k, v) => storage.set(k, String(v)),
