@@ -469,3 +469,47 @@ test('a switch that fails with route users loads the user list again and replace
   assert.equal(screen.el.all('user').length, 2);
   assert.equal(connection.signOuts.length, 0);
 });
+
+// Digit keys (number keys of the remote, or the keyboard) enter a digit whatever key has focus.
+test('digit actions on the open pad fill dots, submit once on the fourth, and ignore extras while the switch runs', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('enter');
+  assert.equal(screen.onKey('digit1'), true);
+  assert.equal(filledDots(screen), 1);
+  assert.deepEqual(focusedKey(screen), ['1']); // focus does not move
+  press(screen, 'down', 'digit2');
+  assert.equal(filledDots(screen), 2);
+  press(screen, 'digit3');
+  assert.equal(connection.switches.length, 0);
+  press(screen, 'digit0');
+  assert.equal(connection.switches.length, 1);
+  assert.equal(connection.switches[0].pin, '1230');
+  press(screen, 'digit9', 'digit8');
+  assert.equal(connection.switches.length, 1);
+  assert.equal(filledDots(screen), 4);
+});
+
+test('digit actions work after a wrong PIN and mix with key presses', async () => {
+  const { screen, connection } = await open();
+  screen.onKey('enter');
+  press(screen, 'digit1', 'digit2', 'digit3', 'digit4');
+  connection.switches[0].onStatus({ kind: 'wrong-pin' });
+  assert.equal(filledDots(screen), 0);
+  press(screen, 'digit5');
+  assert.equal(filledDots(screen), 1);
+  assert.equal(padMessage(screen).textContent, '');
+  press(screen, 'enter'); // focus is on 1
+  press(screen, 'digit6', 'digit7');
+  assert.equal(connection.switches.length, 2);
+  assert.equal(connection.switches[1].pin, '5167');
+});
+
+test('digit actions are not taken when the pad is closed', async () => {
+  const { screen, connection } = await open();
+  assert.equal(screen.onKey('digit1'), false);
+  assert.equal(padOpen(screen), false);
+  screen.onKey('enter');
+  screen.onKey('back');
+  assert.equal(screen.onKey('digit1'), false);
+  assert.equal(connection.switches.length, 0);
+});
