@@ -31,6 +31,7 @@ const KEYMAP = {
   406: 'blue',
   457: 'info',
   10073: 'info',
+  80: 'play',
 };
 
 export function actionFor(e) {
