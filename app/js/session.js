@@ -1,30 +1,13 @@
-// Who is signed in and which server we're talking to. Persisted so a restart
-// goes straight to the home screen.
+// Who is signed in and which server we're talking to. A plain object that
+// connection.js writes; connection.restore() fills it from the store at boot.
 import * as store from './util/store.js';
-import { Server } from './plex/server.js';
-import { getServers, connect } from './plex/auth.js';
-import { log } from './util/log.js';
 
+/** @type {{ token: string | null, user: { title: string, thumb?: string, uuid?: string } | null, server: import('./plex/server.js').Server | null }} */
 export const session = {
-  token: store.get('token'),
-  user: store.get('user'),
+  token: null,
+  user: null,
   server: null,
 };
-
-const saved = store.get('server');
-if (saved) session.server = new Server(saved);
-
-export function signIn(token, user) {
-  session.token = token;
-  session.user = { title: user.title || user.username, thumb: user.thumb, uuid: user.uuid };
-  store.set('token', token);
-  store.set('user', session.user);
-}
-
-export function useServer(resource, uri) {
-  session.server = new Server({ uri, token: resource.accessToken, name: resource.name, id: resource.clientIdentifier });
-  store.set('server', { uri, token: resource.accessToken, name: resource.name, id: resource.clientIdentifier });
-}
 
 export function signOut() {
   session.token = null;
@@ -34,16 +17,4 @@ export function signOut() {
   store.set('user', undefined);
   store.set('server', undefined);
   store.set('homeCache', undefined);
-}
-
-// The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
-export async function reconnect() {
-  const servers = await getServers(session.token);
-  const current = session.server && servers.find(s => s.clientIdentifier === session.server.id);
-  const resource = current || servers[0];
-  if (!resource) throw new Error('No Plex servers on this account');
-  const uri = await connect(resource);
-  useServer(resource, uri);
-  log('reconnected', resource.name, uri);
-  return session.server;
 }
