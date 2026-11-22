@@ -1,4 +1,4 @@
-// Boot: restore the session and go straight to Home when we can; otherwise sign in.
+// Boot: restore the account token and show the user screen; with no token, sign in.
 import * as router from './router.js';
 import { deviceInfo, isTizen, registerKeys } from './platform/tizen.js';
 import { session, signOut } from './session.js';
@@ -14,6 +14,10 @@ import * as store from './util/store.js';
 
 function goHome() {
   router.reset(HomeScreen());
+}
+
+function goUsers() {
+  nav.showUsers(goHome);
 }
 
 function goLogin() {
@@ -70,8 +74,11 @@ function start() {
     return;
   }
   if (session.token && session.server) {
+    // Only the dev LAN shortcut restores a user and a server: it has no Home.
     goHome();
     verify();
+  } else if (session.accountToken) {
+    goUsers();
   } else {
     goLogin();
   }

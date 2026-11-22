@@ -12,13 +12,15 @@ class FakeEl {
     this.style = {};
     const classes = () => new Set(this.className.split(' ').filter(Boolean));
     this.classList = {
-      add: c => (this.className = [...classes().add(c)].join(' ')),
+      add: c => {
+        this.className = [...classes().add(c)].join(' ');
+      },
       remove: c => {
         const s = classes();
         s.delete(c);
         this.className = [...s].join(' ');
       },
-      toggle: (c, on) => (on === undefined ? !classes().has(c) : on) ? this.classList.add(c) : this.classList.remove(c),
+      toggle: (c, on) => ((on === undefined ? !classes().has(c) : on) ? this.classList.add(c) : this.classList.remove(c)),
       contains: c => classes().has(c),
     };
   }
@@ -216,7 +218,10 @@ test('destroy() cancels the active switch', async () => {
 test('destroy() makes a late user list do nothing', async () => {
   let resolveList;
   const connection = fakeConnection();
-  connection.listUsers = () => new Promise(resolve => (resolveList = resolve));
+  connection.listUsers = () =>
+    new Promise(resolve => {
+      resolveList = resolve;
+    });
   const screen = UsersScreen({ connection, onDone() {} });
   screen.destroy();
   resolveList(null);

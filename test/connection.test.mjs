@@ -325,7 +325,14 @@ test('restore loads the account token and leaves the active user and server empt
 });
 
 test('restore of the dev LAN shortcut token still fills user and server from the store', () => {
-  const t = setup({}, { token: 'lan-dev', user: { title: 'LAN (dev)' }, server: { uri: 'http://nas:32400', token: '', name: 'Plex (LAN dev)', id: 'lan-dev' } });
+  const t = setup(
+    {},
+    {
+      token: 'lan-dev',
+      user: { title: 'LAN (dev)' },
+      server: { uri: 'http://nas:32400', token: '', name: 'Plex (LAN dev)', id: 'lan-dev' },
+    },
+  );
   emptySession();
   t.connection.restore();
   assert.equal(session.token, 'lan-dev');

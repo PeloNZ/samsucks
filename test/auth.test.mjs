@@ -19,8 +19,27 @@ const HOME = {
   id: 1,
   name: "example's home",
   users: [
-    { id: 11, uuid: 'aaaa', title: 'Parent', username: 'parent', thumb: 'https://plex.tv/users/aaaa/avatar?c=1', restricted: false, admin: true, protected: true, pin: 'HASH-1' },
-    { id: 13, uuid: 'cccc', title: 'Kid B', username: null, thumb: 'https://plex.tv/users/cccc/avatar?c=1', restricted: true, admin: false, protected: false },
+    {
+      id: 11,
+      uuid: 'aaaa',
+      title: 'Parent',
+      username: 'parent',
+      thumb: 'https://plex.tv/users/aaaa/avatar?c=1',
+      restricted: false,
+      admin: true,
+      protected: true,
+      pin: 'HASH-1',
+    },
+    {
+      id: 13,
+      uuid: 'cccc',
+      title: 'Kid B',
+      username: null,
+      thumb: 'https://plex.tv/users/cccc/avatar?c=1',
+      restricted: true,
+      admin: false,
+      protected: false,
+    },
   ],
 };
 

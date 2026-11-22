@@ -1,10 +1,12 @@
 // Where selecting things goes. Kept in one place so screens don't import each other.
 import * as router from './router.js';
+import { connection } from './connection.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
 import { PlayerScreen } from './screens/player.js';
 import { SearchScreen } from './screens/search.js';
 import { SettingsScreen } from './screens/settings.js';
+import { UsersScreen } from './screens/users.js';
 
 export function openItem(item) {
   if (item.type === 'clip') {
@@ -33,4 +35,9 @@ export function openSearch() {
 
 export function openSettings() {
   router.push(SettingsScreen());
+}
+
+// The user screen replaces the whole stack: it is the first screen after launch.
+export function showUsers(onDone) {
+  router.reset(UsersScreen({ connection, onDone }));
 }
