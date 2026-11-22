@@ -54,3 +54,20 @@ test('Movies & TV shows the six video hub types and hides artist', () => {
   for (const type of ['movie', 'show', 'episode', 'season', 'mixed', 'clip']) assert.equal(registry.acceptsHub({ type }), true, type);
   assert.equal(registry.acceptsHub({ type: 'artist' }), false);
 });
+
+test('section({ type: show }) gives item type 2, noun shows, kind grid, screen library', () => {
+  assert.deepEqual(registry.section({ type: 'show' }), { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library' });
+});
+
+test('section({ type: movie }) gives item type 1 and noun movies; an artist section gives null', () => {
+  const entry = registry.section({ type: 'movie' });
+  assert.equal(entry.itemType, 1);
+  assert.equal(entry.noun, 'movies');
+  assert.equal(registry.section({ type: 'artist' }), null);
+});
+
+test('the episode type has the episode row kind; movie and show have poster', () => {
+  assert.equal(registry.type('episode').rowKind, 'episode');
+  assert.equal(registry.type('movie').rowKind, 'poster');
+  assert.equal(registry.type('show').rowKind, 'poster');
+});
