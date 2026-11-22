@@ -1,7 +1,7 @@
-// Playback. Direct play whenever the TV can decode the file (hardware, zero
-// server load); otherwise ask Plex for HLS with the video passed through and
-// only the audio/container converted. Seeking previews locally and only
-// commits once the user stops pressing, because AVPlay seeks are slow.
+// Playback view: OSD, seek preview, track panel, up-next countdown and key handling.
+// The playback session (playback/session.js) decides direct play or HLS and drives the
+// player. Seeking previews locally and only commits once the user stops pressing,
+// because AVPlay seeks are slow.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPlayer } from '../platform/player.js';
 import { setScreenSaver, supports4K } from '../platform/tizen.js';
@@ -9,27 +9,16 @@ import { session } from '../session.js';
 import { clock, episodeLabel, uuid } from '../util/format.js';
 import * as icons from '../ui/icons.js';
 import * as router from '../router.js';
-import { log, warn, error } from '../util/log.js';
-import { request } from '../plex/client.js';
-import { parseSubtitles, CueTrack } from '../player/subtitles.js';
 import { deviceCapabilities } from '../platform/capabilities.js';
-import { decideMode, streamsOf, isEmbeddedText, isSidecarText } from '../playback/policy.js';
+import { createPlayback } from '../playback/session.js';
 
 const OSD_HIDE_MS = 4000;
 const SEEK_COMMIT_MS = 900;
-const TIMELINE_MS = 10000;
 
 function subtitleLabel(s) {
   const title = s.displayTitle && s.displayTitle !== 'Unknown' ? s.displayTitle : s.language || '';
   const kind = (s.codec || '').toUpperCase() + (s.key ? ' · external' : '');
   return title ? title + (s.key ? ' · external' : '') : kind || 'Subtitle';
-}
-
-function cleanSubtitle(text) {
-  return String(text || '')
-    .replace(/\{\\[^}]*\}/g, '') // ASS override tags
-    .replace(/<[^>]+>/g, '') // <i>, <font> ...
-    .replace(/\\N/g, '\n');
 }
 
 export function PlayerScreen(initial, { offset = null } = {}) {
@@ -61,58 +50,69 @@ export function PlayerScreen(initial, { offset = null } = {}) {
   const errorEl = h('div', 'player-error hidden', el);
 
   let item = initial;
-  let media = null;
-  let part = null;
-  let mode = 'direct';
-  let triedFallback = false;
-  let base = 0; // HLS restarts at an offset; AVPlay time is relative to it
-  let position = offset || 0;
-  let duration = initial.duration || 0;
-  let paused = false;
-  let started = false;
+  let begun = false;
   let alive = true;
-  let audioStream = null;
-  let subStream = null;
   let seekTarget = null;
   let seekCount = 0;
   let lastSeekAt = 0;
   let seekTimer = 0;
   let osdTimer = 0;
-  let timelineTimer = 0;
-  let subTimer = 0;
   let lastText = 0;
   let upnextTimer = 0;
   let nextItem = null;
-  let cueTrack = null;
-  let cueTimer = 0;
-  let cueFor = null;
-  const playSession = uuid();
 
-  const player = createPlayer(stage, {
-    onTime(ms) {
-      if (!started) return;
-      position = base + ms;
-      if (seekTarget == null) renderProgress(position);
+  const playback = createPlayback(
+    {
+      server: session.server,
+      createPlayer: listener => createPlayer(stage, listener),
+      caps: deviceCapabilities(),
+      timers: {
+        now: () => Date.now(),
+        setTimeout: (fn, ms) => setTimeout(fn, ms),
+        clearTimeout: id => clearTimeout(id),
+        setInterval: (fn, ms) => setInterval(fn, ms),
+        clearInterval: id => clearInterval(id),
+      },
+      id: uuid(),
+      muteTimeline: () => __DEV__ && !!(window.__ss && window.__ss.muteTimeline),
+      supports4K,
     },
-    onBuffering(on) {
-      toggleClass(spinner, 'on', on);
+    {
+      onLoaded(s) {
+        item = s.item;
+        renderTitles();
+        renderProgress(s.position);
+        showOsd();
+      },
+      onTime(position) {
+        if (seekTarget == null) renderProgress(position);
+      },
+      onBuffering(on) {
+        toggleClass(spinner, 'on', on);
+      },
+      onPause(paused) {
+        toggleClass(el, 'paused', paused);
+        showOsd(paused);
+      },
+      onSubtitle(text) {
+        setText(subs, text);
+      },
+      onEnded() {
+        finished();
+      },
+      onError(message) {
+        toggleClass(spinner, 'on', false);
+        errorEl.classList.remove('hidden');
+        setText(errorEl, 'Playback failed: ' + message);
+      },
     },
-    onEnd() {
-      finished();
-    },
-    onError(msg) {
-      failed(msg);
-    },
-    onSubtitle(text, ms) {
-      clearTimeout(subTimer);
-      setText(subs, cleanSubtitle(text));
-      if (ms > 0) subTimer = setTimeout(() => setText(subs, ''), ms);
-    },
-  });
+  );
+  const state = playback.state;
 
   // --- OSD --------------------------------------------------------------
 
   function renderProgress(ms) {
+    const duration = state.duration;
     const p = duration ? Math.max(0, Math.min(1, ms / duration)) : 0;
     setTransform(barFill, 'scaleX(' + p.toFixed(4) + ')');
     setTransform(knob, 'translateX(' + Math.round(p * 1728) + 'px)');
@@ -133,7 +133,7 @@ export function PlayerScreen(initial, { offset = null } = {}) {
   function showOsd(sticky) {
     toggleClass(el, 'osd-on', true);
     clearTimeout(osdTimer);
-    if (!sticky && !paused) osdTimer = setTimeout(() => toggleClass(el, 'osd-on', false), OSD_HIDE_MS);
+    if (!sticky && !state.paused) osdTimer = setTimeout(() => toggleClass(el, 'osd-on', false), OSD_HIDE_MS);
   }
 
   function hideOsd() {
@@ -151,184 +151,16 @@ export function PlayerScreen(initial, { offset = null } = {}) {
     }
   }
 
-  // --- Timeline ---------------------------------------------------------
-
-  function report(state) {
-    if (!item.ratingKey) return;
-    if (__DEV__ && window.__ss && window.__ss.muteTimeline) return;
-    session.server.timeline({
-      ratingKey: item.ratingKey,
-      key: '/library/metadata/' + item.ratingKey,
-      state,
-      time: Math.floor(position),
-      duration: Math.floor(duration),
-      'X-Plex-Session-Identifier': playSession,
-    });
-  }
-
-  function startTimeline() {
-    clearInterval(timelineTimer);
-    timelineTimer = setInterval(() => report(paused ? 'paused' : 'playing'), TIMELINE_MS);
-  }
-
-  // --- Opening ----------------------------------------------------------
-
-  const caps = deviceCapabilities();
-  const modeNow = () => decideMode({ media, audioStream, subStream, caps });
-
-  async function open(atMs) {
-    const server = session.server;
-    const t0 = Date.now();
-    started = false;
-    toggleClass(spinner, 'on', true);
-    let url;
-    if (mode === 'direct') {
-      base = 0;
-      url = server.url(part.key);
-    } else {
-      base = atMs;
-      // Burn in only what we can't draw ourselves (image subs, embedded text).
-      const burn = subStream && !isSidecarText(subStream);
-      url = server.transcodeUrl(item, {
-        session: playSession,
-        offsetMs: atMs,
-        audioStreamID: audioStream && audioStream.id,
-        subtitleStreamID: burn ? subStream.id : undefined,
-      });
-      // PMS 1.42+ rejects start.m3u8 unless a decision was made for the session first.
-      const decision = await request(url.replace('/start.m3u8', '/decision'));
-      const mc = decision.MediaContainer || {};
-      if (mc.generalDecisionCode && mc.generalDecisionCode >= 2000)
-        throw new Error(mc.generalDecisionText || 'Server refused to convert this file');
-    }
-    log('play', mode, item.title, media.container + '/' + media.videoCodec + '/' + (audioStream && audioStream.codec), 'at', clock(atMs));
-    player.open(url, { uhd: media.videoResolution === '4k' && supports4K() });
-    await player.prepare();
-    if (!alive) return;
-    if (mode === 'direct') {
-      applyTracks();
-      if (atMs > 0) await player.seek(atMs);
-    }
-    syncSidecar();
-    player.play();
-    paused = false;
-    started = true;
-    position = atMs;
-    toggleClass(el, 'paused', false);
-    toggleClass(spinner, 'on', false);
-    log('playing after ' + (Date.now() - t0) + 'ms (' + mode + ')');
-    report('playing');
-    startTimeline();
-  }
-
-  // Map Plex's chosen streams onto AVPlay's track list (same file order).
-  function applyTracks() {
-    const t = player.tracks();
-    if (audioStream && t.audio.length > 1) {
-      const pos = streamsOf(part, 2).indexOf(audioStream);
-      if (pos >= 0 && t.audio[pos] != null) player.selectAudio(t.audio[pos]);
-    }
-    if (isEmbeddedText(subStream)) {
-      const pos = streamsOf(part, 3).filter(isEmbeddedText).indexOf(subStream);
-      if (pos >= 0 && t.text[pos] != null) player.selectText(t.text[pos]);
-    } else {
-      player.selectText(null);
-      setText(subs, '');
-    }
-  }
-
-  // Start/stop drawing an external subtitle file for the current selection.
-  function syncSidecar() {
-    if (!isSidecarText(subStream)) {
-      cueTrack = null;
-      cueFor = null;
-      clearInterval(cueTimer);
-      if (!isEmbeddedText(subStream)) setText(subs, '');
-      return;
-    }
-    if (cueFor === subStream) return;
-    cueFor = subStream;
-    const stream = subStream;
-    cueTrack = null;
-    fetch(session.server.url(stream.key, { encoding: 'utf-8' }))
-      .then(r => r.text())
-      .then(text => {
-        if (cueFor !== stream || !alive) return;
-        cueTrack = new CueTrack(parseSubtitles(text, stream.codec));
-        log('subtitles loaded', stream.displayTitle, cueTrack.cues.length + ' cues');
-      })
-      .catch(e => warn('subtitle fetch failed', e.message));
-    clearInterval(cueTimer);
-    cueTimer = setInterval(() => {
-      if (cueTrack && started) setText(subs, cueTrack.at(base + player.time()));
-    }, 120);
-  }
-
-  async function start() {
-    try {
-      const full = await session.server.metadata(item.ratingKey);
-      if (!alive) return;
-      item = full;
-      duration = item.duration || duration;
-      media = (item.Media || [])[0];
-      part = media && media.Part && media.Part[0];
-      if (!part) throw new Error('No playable media');
-      const audios = streamsOf(part, 2);
-      audioStream = audios.find(s => s.selected) || audios[0] || null;
-      subStream = streamsOf(part, 3).find(s => s.selected) || null;
-      renderTitles();
-      mode = modeNow();
-      if (offset == null) offset = item.viewOffset || 0;
-      position = offset;
-      renderProgress(position);
-      showOsd();
-      await open(offset);
-    } catch (e) {
-      failed(e.message || String(e));
-    }
-  }
-
-  function failed(msg) {
-    if (!alive) return;
-    if (mode === 'direct' && !triedFallback && media) {
-      // The file looked direct-playable but the TV choked: let Plex convert it.
-      warn('direct play failed (' + msg + '), falling back to HLS');
-      triedFallback = true;
-      mode = 'hls';
-      open(position).catch(e => failed(e.message));
-      return;
-    }
-    error('playback failed', msg);
-    toggleClass(spinner, 'on', false);
-    errorEl.classList.remove('hidden');
-    setText(errorEl, 'Playback failed: ' + msg);
-  }
-
   // --- Controls ---------------------------------------------------------
 
-  function togglePause() {
-    if (!started) return;
-    if (paused) {
-      player.play();
-      paused = false;
-      showOsd();
-    } else {
-      player.pause();
-      paused = true;
-      showOsd(true);
-    }
-    toggleClass(el, 'paused', paused);
-    report(paused ? 'paused' : 'playing');
-  }
-
   function seekBy(dir) {
-    if (!started) return;
+    if (!state.started) return;
     const now = Date.now();
     seekCount = now - lastSeekAt < 700 ? seekCount + 1 : 0;
     lastSeekAt = now;
     const step = seekCount < 3 ? 10000 : seekCount < 8 ? 30000 : seekCount < 16 ? 60000 : 180000;
-    const from = seekTarget == null ? position : seekTarget;
-    seekTarget = Math.max(0, Math.min(duration - 3000, from + dir * step));
+    const from = seekTarget == null ? state.position : seekTarget;
+    seekTarget = Math.max(0, Math.min(state.duration - 3000, from + dir * step));
     toggleClass(el, 'seeking', true);
     setText(seekLabel, clock(seekTarget));
     renderProgress(seekTarget);
@@ -337,27 +169,14 @@ export function PlayerScreen(initial, { offset = null } = {}) {
     seekTimer = setTimeout(commitSeek, SEEK_COMMIT_MS);
   }
 
-  async function commitSeek() {
+  function commitSeek() {
     clearTimeout(seekTimer);
     if (seekTarget == null) return;
     const target = seekTarget;
     seekTarget = null;
     toggleClass(el, 'seeking', false);
     showOsd();
-    position = target;
-    try {
-      if (mode === 'direct') {
-        toggleClass(spinner, 'on', true);
-        await player.seek(target);
-        toggleClass(spinner, 'on', false);
-        if (paused) togglePause();
-      } else {
-        await open(target);
-      }
-    } catch (e) {
-      warn('seek failed, reopening', e.message);
-      open(target).catch(err => failed(err.message));
-    }
+    playback.seek(target);
   }
 
   // --- Audio / subtitle picker ------------------------------------------
@@ -367,12 +186,10 @@ export function PlayerScreen(initial, { offset = null } = {}) {
   let panelLists = [[], []];
 
   function openPanel() {
-    const audios = streamsOf(part, 2);
-    const texts = streamsOf(part, 3);
     panelLists = [
-      audios.map(s => ({ label: s.displayTitle || s.language || 'Track', stream: s, on: s === audioStream })),
-      [{ label: 'Off', stream: null, on: !subStream }].concat(
-        texts.map(s => ({ label: subtitleLabel(s), stream: s, on: s === subStream })),
+      state.audioStreams.map(s => ({ label: s.displayTitle || s.language || 'Track', stream: s, on: s === state.audioStream })),
+      [{ label: 'Off', stream: null, on: !state.subStream }].concat(
+        state.subtitleStreams.map(s => ({ label: subtitleLabel(s), stream: s, on: s === state.subStream })),
       ),
     ];
     panelIndex = panelLists.map(l =>
@@ -403,28 +220,6 @@ export function PlayerScreen(initial, { offset = null } = {}) {
     });
   }
 
-  async function choose(col, opt) {
-    const server = session.server;
-    if (col === 0) audioStream = opt.stream;
-    else subStream = opt.stream;
-    server.selectStreams(part.id, {
-      audioStreamID: audioStream ? audioStream.id : undefined,
-      subtitleStreamID: subStream ? subStream.id : 0,
-    });
-    panel.classList.add('hidden');
-    const wanted = modeNow();
-    if (wanted === 'direct' && mode === 'direct') {
-      applyTracks();
-      syncSidecar();
-    } else if (mode === 'hls' && wanted === 'hls' && col === 1 && isSidecarText(subStream)) {
-      syncSidecar();
-    } else {
-      mode = wanted;
-      triedFallback = false;
-      await open(position).catch(e => failed(e.message));
-    }
-  }
-
   function panelKey(action) {
     if (action === 'back' || (action === 'up' && panelIndex[panelCol] === 0)) {
       panel.classList.add('hidden');
@@ -435,7 +230,10 @@ export function PlayerScreen(initial, { offset = null } = {}) {
     if (action === 'down') panelIndex[panelCol] = Math.min(panelLists[panelCol].length - 1, panelIndex[panelCol] + 1);
     if (action === 'enter') {
       const opt = panelLists[panelCol][panelIndex[panelCol]];
-      if (opt) choose(panelCol, opt);
+      if (opt) {
+        panel.classList.add('hidden');
+        playback.choose(panelCol === 0 ? { audio: opt.stream } : { subtitle: opt.stream });
+      }
       return true;
     }
     renderPanel();
@@ -444,28 +242,13 @@ export function PlayerScreen(initial, { offset = null } = {}) {
 
   // --- Ending -----------------------------------------------------------
 
-  async function nextEpisode() {
-    const server = session.server;
-    const eps = await server.children(item.parentRatingKey);
-    const i = eps.findIndex(e => e.ratingKey === item.ratingKey);
-    if (i >= 0 && i < eps.length - 1) return eps[i + 1];
-    const seasons = (await server.children(item.grandparentRatingKey)).filter(s => s.type === 'season');
-    const si = seasons.findIndex(s => s.ratingKey === item.parentRatingKey);
-    if (si >= 0 && si < seasons.length - 1) return (await server.children(seasons[si + 1].ratingKey))[0] || null;
-    return null;
-  }
-
   async function finished() {
-    position = duration;
-    report('stopped');
-    clearInterval(timelineTimer);
-    player.close();
     if (item.type !== 'episode') {
       exit();
       return;
     }
     try {
-      nextItem = await nextEpisode();
+      nextItem = await playback.next();
     } catch (e) {
       nextItem = null;
     }
@@ -502,25 +285,17 @@ export function PlayerScreen(initial, { offset = null } = {}) {
   function teardown() {
     if (!alive) return;
     alive = false;
-    if (started && position < duration) report('stopped');
-    [seekTimer, osdTimer, subTimer].forEach(clearTimeout);
-    clearInterval(timelineTimer);
+    [seekTimer, osdTimer].forEach(clearTimeout);
     clearInterval(upnextTimer);
-    clearInterval(cueTimer);
-    player.destroy();
-    if (mode === 'hls') session.server.stopTranscode(playSession);
+    playback.destroy();
     document.documentElement.classList.remove('playing');
     setScreenSaver(true);
     document.removeEventListener('visibilitychange', onVisibility);
   }
 
   function onVisibility() {
-    if (document.hidden) {
-      if (started && !paused) togglePause();
-      player.suspend();
-    } else {
-      player.restore();
-    }
+    if (document.hidden) playback.suspend();
+    else playback.resume();
   }
 
   return {
@@ -531,7 +306,10 @@ export function PlayerScreen(initial, { offset = null } = {}) {
       setScreenSaver(false);
       document.addEventListener('visibilitychange', onVisibility);
       renderTitles();
-      if (!started) start();
+      if (!begun) {
+        begun = true;
+        playback.start(initial, { offset });
+      }
     },
     onKey(action) {
       if (!upnext.classList.contains('hidden')) {
@@ -549,18 +327,18 @@ export function PlayerScreen(initial, { offset = null } = {}) {
       switch (action) {
         case 'enter':
           if (seekTarget != null) commitSeek();
-          else if (el.classList.contains('osd-on') || paused) togglePause();
+          else if (el.classList.contains('osd-on') || state.paused) playback.togglePause();
           else showOsd();
           return true;
         case 'playpause':
           if (seekTarget != null) commitSeek();
-          else togglePause();
+          else playback.togglePause();
           return true;
         case 'play':
-          if (paused) togglePause();
+          if (state.paused) playback.togglePause();
           return true;
         case 'pause':
-          if (!paused) togglePause();
+          if (!state.paused) playback.togglePause();
           return true;
         case 'left':
         case 'rw':
@@ -575,7 +353,7 @@ export function PlayerScreen(initial, { offset = null } = {}) {
           showOsd();
           return true;
         case 'down':
-          if (part) openPanel();
+          if (state.item) openPanel();
           return true;
         case 'stop':
           exit();
@@ -584,11 +362,11 @@ export function PlayerScreen(initial, { offset = null } = {}) {
           if (seekTarget != null) {
             seekTarget = null;
             toggleClass(el, 'seeking', false);
-            renderProgress(position);
+            renderProgress(state.position);
             showOsd();
             return true;
           }
-          if (el.classList.contains('osd-on') && !paused) {
+          if (el.classList.contains('osd-on') && !state.paused) {
             hideOsd();
             return true;
           }
