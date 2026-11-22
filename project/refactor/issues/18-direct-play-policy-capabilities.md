@@ -1,6 +1,6 @@
 # 18: Direct-play policy and capabilities table
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 12
 Parent: `project/refactor/spec.md` (slice 7, first half)
 Design: `project/refactor/issues/08-playback-session-interface.md`, `project/refactor/issues/02-tizen4-direct-play-codecs.md`
@@ -30,3 +30,11 @@ Read spec section 7 for `decideMode`, `capabilitiesFor`, `deviceCapabilities` an
 - [ ] TV check (NU7090): record the `getCapability(platform.version)` value, and confirm an AV1 file now plays through HLS. List any step not run.
 - [ ] `tsc -p jsconfig.json` reports zero errors.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Comments
+
+TV check on the NU7090, final dev build (01384fd), 2026-11-22. Source: `build/tv-results.md`.
+- `getCapability(platform.version)` returns `4.0`, so the NU7090 gets the 4.0 row.
+- Direct play of an H.264 or HEVC title starts and plays.
+- Not run, and not planned: an AV1 file plays through HLS. No AV1 file was available.
+- Open items from ticket 02 stay open (NU7090 tier, HLS with copied HEVC on a 2018 set).

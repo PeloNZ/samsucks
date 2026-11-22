@@ -163,6 +163,10 @@ tools/tveval.sh "__css('.hero-art{display:none}')"           # A/B test a CSS ch
 With `DEV_SKIP_LOGIN=1` and `PLEX_SERVER_URL` in `.env`, dev builds skip sign-in and
 use a server that allows unauthenticated local-network access.
 
+`./scripts/tv-runs.sh` walks you through the refactor perf gates and playback checks on the TV:
+four dev builds in turn, `__bench` scenarios A to E with three runs each, and a results file at
+`build/tv-results.md`. It installs each build on the TV and leaves the last one installed.
+
 The UI also runs in desktop Chrome: `./scripts/build.sh` (unbundled `app/` does not run), then serve
 `build/app/` with any static server. It uses a `<video>` element instead of AVPlay there.
 </details>

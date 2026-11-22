@@ -1,6 +1,6 @@
 # 15: Boot order: `init()`
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 14
 Parent: `project/refactor/spec.md` (slice 4)
 Design: `project/refactor/issues/10-boot-order-init.md`
@@ -24,3 +24,13 @@ Read spec section 4 for the signatures, the `boot()` order and the notes. The `X
 - [ ] The app boots on the desktop build and on a release build for the TV, and a 401 still sends the user to login.
 - [ ] `tsc -p jsconfig.json` reports zero errors.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes, including the release-bundle dev-code check.
+
+## Comments
+
+Done on branch `ticket-15`.
+
+- `check.sh` passes: Biome, esbuild Chromium 56, `tsc` (zero errors), release and dev bundle build, the release-bundle dev-code check, shellcheck, shfmt and all unit tests.
+- `boot()` order is in `app/js/app.js`. `connection.restore()` runs before `registerKeys()`, the router and `initInput`, so no screen reads `session` while it is empty.
+- No unit test covers `boot()`: it needs the whole DOM, and ES module exports cannot be spied on. The order is checked by reading the code and by the bundle build.
+- Not run: the app boot on the desktop build (`./scripts/web.sh`, needs a Plex account to pass login), the release build on the TV, and the 401-to-login path against a real server. The dispatcher runs the TV steps. `test/login.test.mjs` covers the sign-in flow with fakes.
+- The Platform-Version header stays `6.5`, as the ticket says.

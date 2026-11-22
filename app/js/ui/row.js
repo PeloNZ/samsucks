@@ -2,14 +2,27 @@
 // slides under a stationary focus ring, so every move is one compositor-only
 // transform and the ring never repaints.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
+import { createPool } from './pool.js';
 import { createTile, fillTile, KINDS } from './tile.js';
 
 const GAP = 28;
 const LEFT = 96;
 const BEHIND = 2; // tiles kept to the left of focus (one is peeking on screen)
 
+/**
+ * @typedef {object} RowOptions
+ * @property {string} [title]
+ * @property {string} [kind]
+ * @property {any[]} [items]
+ * @property {boolean} [caption]
+ * @property {string} [hubId] Home's hub identifier.
+ * @property {(item: any, index: number) => void} [onFocus]
+ * @property {(item: any, row: Row) => void} [onSelect]
+ */
+
 export class Row {
-  constructor({ title, kind = 'poster', items = [], caption = false, onFocus, onSelect }) {
+  /** @param {RowOptions} options */
+  constructor({ title, kind = 'poster', items = [], caption = false, hubId, onFocus, onSelect }) {
     this.kind = kind;
     this.size = KINDS[kind];
     this.step = this.size.w + GAP;
@@ -18,6 +31,10 @@ export class Row {
     this.active = false;
     this.onFocus = onFocus;
     this.onSelect = onSelect;
+    /** @type {string | undefined} */
+    this.hubId = hubId;
+    /** @type {number | undefined} Set by Search to the row's vertical offset. */
+    this.y = undefined;
 
     this.el = h('section', 'row');
     this.titleEl = h('h2', 'row-title', this.el);
@@ -36,13 +53,23 @@ export class Row {
 
     const visible = Math.ceil((1920 - LEFT) / this.step);
     this.poolSize = visible + BEHIND + 2;
-    this.pool = [];
+    this.tiles = [];
     for (let i = 0; i < this.poolSize; i++) {
       const tile = createTile(kind, { caption });
-      tile.index = -1;
       this.track.appendChild(tile.el);
-      this.pool.push(tile);
+      this.tiles.push(tile);
     }
+    this.pool = createPool(this.poolSize, {
+      onAssign: (slot, index) => {
+        const tile = this.tiles[slot];
+        setTransform(tile.el, 'translateX(' + index * this.step + 'px)');
+        tile.el.style.visibility = '';
+        fillTile(tile, this.items[index]);
+      },
+      onHide: slot => {
+        this.tiles[slot].el.style.visibility = 'hidden';
+      },
+    });
     this.render();
   }
 
@@ -54,10 +81,8 @@ export class Row {
     } else {
       this.index = Math.min(this.index, Math.max(0, items.length - 1));
     }
-    for (const t of this.pool) {
-      t.index = -1;
-      t.item = undefined;
-    }
+    this.pool.invalidate();
+    for (const t of this.tiles) t.item = undefined;
     this.render();
   }
 
@@ -78,7 +103,7 @@ export class Row {
     if (!this.items.length) return;
     this.index = Math.max(0, Math.min(this.items.length - 1, i));
     this.render();
-    if (this.onFocus) this.onFocus(this.current(), this);
+    if (this.onFocus) this.onFocus(this.current(), this.index);
   }
 
   // Returns false at the edges so the parent can decide what to do.
@@ -87,7 +112,7 @@ export class Row {
     if (next < 0 || next >= this.items.length) return false;
     this.index = next;
     this.render();
-    if (this.onFocus) this.onFocus(this.current(), this);
+    if (this.onFocus) this.onFocus(this.current(), this.index);
     return true;
   }
 
@@ -97,23 +122,7 @@ export class Row {
 
   render() {
     const first = Math.max(0, this.index - BEHIND);
-    const last = Math.min(this.items.length, first + this.poolSize);
-    for (let i = first; i < last; i++) {
-      const tile = this.pool[i % this.poolSize];
-      if (tile.index !== i) {
-        tile.index = i;
-        setTransform(tile.el, 'translateX(' + i * this.step + 'px)');
-        tile.el.style.visibility = '';
-      }
-      fillTile(tile, this.items[i]);
-    }
-    // Slots not covering any item this frame.
-    for (const tile of this.pool) {
-      if (tile.index < first || tile.index >= last) {
-        tile.index = -1;
-        tile.el.style.visibility = 'hidden';
-      }
-    }
+    this.pool.show(first, Math.min(this.items.length, first + this.poolSize));
     setTransform(this.track, 'translateX(' + -this.index * this.step + 'px)');
   }
 }

@@ -4,7 +4,7 @@ import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { Row } from '../ui/row.js';
 import { useAmbience, HeroArt } from '../ui/backdrop.js';
 import { session } from '../session.js';
-import { metaLine } from '../util/format.js';
+import { present } from '../present.js';
 import { isFast } from '../input.js';
 import * as store from '../util/store.js';
 import * as icons from '../ui/icons.js';
@@ -56,16 +56,6 @@ function slimHub(hub) {
       return o;
     }),
   };
-}
-
-export function heroArtPath(item) {
-  if (item.type === 'episode' || item.type === 'season') return item.grandparentArt || item.art;
-  return item.art;
-}
-
-export function clearLogo(item) {
-  const img = (item.Image || []).find(i => i.type === 'clearLogo');
-  return img ? img.url : '';
 }
 
 export function HomeScreen() {
@@ -153,22 +143,22 @@ export function HomeScreen() {
 
   function showHero(item) {
     if (!item) return;
-    const logoPath = clearLogo(item);
+    const p = present(item, 'hero');
     const server = session.server;
-    if (logoPath && item.type !== 'episode') {
-      heroLogo.src = server.image(logoPath, 640, 200, { format: 'png' });
+    if (p.logo && item.type !== 'episode') {
+      heroLogo.src = server.image(p.logo, 640, 200, { format: 'png' });
       heroLogo.style.display = '';
       heroTitle.style.display = 'none';
     } else {
       heroLogo.style.display = 'none';
       heroTitle.style.display = '';
-      setText(heroTitle, item.type === 'episode' ? item.grandparentTitle : item.title);
+      setText(heroTitle, p.title);
     }
-    setText(heroMeta, (item.type === 'episode' ? item.title + '  ·  ' : '') + metaLine(item));
+    setText(heroMeta, (item.type === 'episode' ? item.title + '  ·  ' : '') + p.meta);
     setText(heroSummary, item.summary || '');
     ambience.set(item.UltraBlurColors);
     clearTimeout(artTimer);
-    artTimer = setTimeout(() => hero.set(server.image(heroArtPath(item), 1344, 756)), isFast() ? 350 : 120);
+    artTimer = setTimeout(() => hero.set(server.image(p.art, 1344, 756)), isFast() ? 350 : 120);
   }
 
   function onFocusItem(item) {
@@ -263,8 +253,8 @@ export function HomeScreen() {
   return {
     el,
     name: 'home',
+    ambience,
     onShow() {
-      ambience.restore();
       renderNav(); // widths can't be measured while the screen was hidden
       // Coming back from playback: progress and Continue Watching changed.
       if (Date.now() - loadedAt > 5000) load();

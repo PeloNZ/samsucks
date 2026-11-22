@@ -1,6 +1,6 @@
 # Detail screen can apply a stale season response
 
-Status: needs-triage
+Status: resolved
 Source: `notes/architecture-deepening.html`, candidate 5
 
 ## Problem

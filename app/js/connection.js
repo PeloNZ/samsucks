@@ -1,0 +1,194 @@
+// Sign-in and connection: PIN sign-in, server pick, connect, reconnect and boot restore.
+// Only this module writes `session`, except `signOut` in session.js, which clears it.
+import * as plexAuth from './plex/auth.js';
+import * as plexStore from './util/store.js';
+import { Server } from './plex/server.js';
+import { session } from './session.js';
+import { error, log } from './util/log.js';
+import { realTimers } from './util/timers.js';
+
+/**
+ * @typedef {{kind: 'code', code: string, qrUrl: string}
+ *   | {kind: 'plex-unreachable'}
+ *   | {kind: 'finding-servers'}
+ *   | {kind: 'pick', servers: any[]}
+ *   | {kind: 'connecting', name: string}
+ *   | {kind: 'no-servers'}
+ *   | {kind: 'failed', message: string}
+ *   | {kind: 'done'}} Status
+ */
+/** @typedef {(status: Status) => void} OnStatus */
+/** @typedef {{ cancel(): void }} Flow */
+/**
+ * @typedef {object} Deps
+ * @property {typeof plexAuth} auth  plex/auth.js shape
+ * @property {{ get(key: string, fallback?: any): any, set(key: string, value: any): void }} store
+ * @property {import('./util/timers.js').Timers} timers
+ */
+
+const POLL_MS = 2000;
+const RETRY_MS = 4000;
+const PIN_MARGIN_MS = 5000;
+
+/** @param {Deps} deps */
+export function createConnection({ auth, store, timers }) {
+  /**
+   * A flow reports statuses until it is cancelled or reaches 'failed' or 'done'.
+   * @param {OnStatus} onStatus
+   */
+  function newFlow(onStatus) {
+    let alive = true;
+    let timer = 0;
+    return {
+      /** @param {Status} status */
+      emit(status) {
+        if (!alive) return;
+        if (status.kind === 'failed' || status.kind === 'done') alive = false;
+        onStatus(status);
+      },
+      alive: () => alive,
+      later(fn, ms) {
+        if (!alive) return;
+        timers.clearTimeout(timer);
+        timer = timers.setTimeout(fn, ms);
+      },
+      /** @type {Flow} */
+      handle: {
+        cancel() {
+          alive = false;
+          timers.clearTimeout(timer);
+        },
+      },
+    };
+  }
+
+  function writeUser(token, user) {
+    session.token = token;
+    session.user = { title: user.title || user.username, thumb: user.thumb, uuid: user.uuid };
+    store.set('token', token);
+    store.set('user', session.user);
+  }
+
+  // The saved shape is { uri, token, name, id }: the argument of `new Server`.
+  function useServer(saved) {
+    session.server = saved ? new Server(saved) : null;
+  }
+
+  function writeServer(resource, uri) {
+    const saved = { uri, token: resource.accessToken, name: resource.name, id: resource.clientIdentifier };
+    useServer(saved);
+    store.set('server', saved);
+  }
+
+  // A thrown error ends the flow with 'failed'. Nothing retries it.
+  async function guard(flow, work) {
+    try {
+      await work();
+    } catch (e) {
+      error('connection failed', e);
+      flow.emit({ kind: 'failed', message: e.message });
+    }
+  }
+
+  async function connectResource(flow, resource) {
+    flow.emit({ kind: 'connecting', name: resource.name });
+    const uri = await auth.connect(resource);
+    if (!flow.alive()) return;
+    writeServer(resource, uri);
+    flow.emit({ kind: 'done' });
+  }
+
+  async function findServers(flow, token) {
+    flow.emit({ kind: 'finding-servers' });
+    const servers = await auth.getServers(token);
+    if (!flow.alive()) return;
+    if (!servers.length) flow.emit({ kind: 'no-servers' });
+    else if (servers.length === 1) await connectResource(flow, servers[0]);
+    else flow.emit({ kind: 'pick', servers });
+  }
+
+  return {
+    restore() {
+      session.token = store.get('token', null);
+      session.user = store.get('user', null);
+      useServer(store.get('server'));
+    },
+
+    // The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
+    async reconnect() {
+      const servers = await auth.getServers(session.token);
+      const current = session.server && servers.find(s => s.clientIdentifier === session.server.id);
+      const resource = current || servers[0];
+      if (!resource) throw new Error('No Plex servers on this account');
+      const uri = await auth.connect(resource);
+      writeServer(resource, uri);
+      log('reconnected', resource.name, uri);
+      return session.server;
+    },
+
+    chooseServer(token, onStatus) {
+      const flow = newFlow(onStatus);
+      guard(flow, () => findServers(flow, token));
+      return flow.handle;
+    },
+
+    connectTo(token, resource, onStatus) {
+      const flow = newFlow(onStatus);
+      guard(flow, () => connectResource(flow, resource));
+      return flow.handle;
+    },
+
+    signIn(onStatus) {
+      const flow = newFlow(onStatus);
+
+      async function start() {
+        let pin;
+        try {
+          pin = await auth.createPin();
+        } catch (e) {
+          error('createPin failed', e);
+          flow.emit({ kind: 'plex-unreachable' });
+          flow.later(start, RETRY_MS);
+          return;
+        }
+        if (!flow.alive()) return;
+        flow.emit({ kind: 'code', code: pin.code, qrUrl: auth.authAppUrl(pin.code) });
+        const expires = timers.now() + (pin.expiresIn || 900) * 1000 - PIN_MARGIN_MS;
+        const poll = async () => {
+          if (timers.now() > expires) {
+            start();
+            return;
+          }
+          let token = null;
+          try {
+            token = await auth.checkPin(pin.id);
+          } catch (e) {
+            error('pin poll failed', e);
+          }
+          if (!flow.alive()) return;
+          if (token) {
+            await guard(flow, async () => {
+              const user = await auth.getUser(token);
+              if (!flow.alive()) return;
+              writeUser(token, user);
+              log('signed in as', session.user.title);
+              await findServers(flow, token);
+            });
+            return;
+          }
+          flow.later(poll, POLL_MS);
+        };
+        flow.later(poll, POLL_MS);
+      }
+
+      start();
+      return flow.handle;
+    },
+  };
+}
+
+export const connection = createConnection({
+  auth: plexAuth,
+  store: plexStore,
+  timers: realTimers,
+});

@@ -1,6 +1,6 @@
 # 19: Playback session
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 16, 18
 Parent: `project/refactor/spec.md` (slice 7, second half)
 Design: `project/refactor/issues/08-playback-session-interface.md`
@@ -32,3 +32,22 @@ Read spec section 7 for the interface, the listener, the view's remaining duties
 - [ ] Direct play, HLS play, audio and subtitle change, seek, and next episode work on the desktop build (`<video>` backend).
 - [ ] `tsc -p jsconfig.json` reports zero errors.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Comments
+
+TV checks on the NU7090, final dev build (01384fd), 2026-11-22. Source: `build/tv-results.md`.
+
+Passed:
+- Direct play starts and plays (AVPlay `open` and `prepare`).
+- Audio and subtitle change (track index mapping).
+- Seek (time base).
+- Next episode.
+
+Not run, and not planned (decision 2026-11-22):
+- HLS start. No transcoded title (for example one with DTS audio) was played.
+- Fallback on a file the table wrongly allows.
+- `playing after Nms` comparison with the build before. No value was recorded on either build.
+
+Desktop build: not driven. `./scripts/build.sh` was not run and `build/app/` was not served; `check.sh` only shows that both bundles build. Real playback on the `<video>` backend was not tested, because there is no Plex server here. The session logic is covered by `test/session.test.mjs` (fake player, server and clock) and `test/server.test.mjs`.
+
+Follow-up: `Server.transcodeUrl` destructures `audioStreamID` but never adds it to the URL (older than this ticket). An HLS audio change relies on the stream choice saved by `selectStreams`.

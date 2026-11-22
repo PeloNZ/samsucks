@@ -1,0 +1,330 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+
+const { createConnection } = await import('../app/js/connection.js');
+const { session } = await import('../app/js/session.js');
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+// A clock the test moves by hand. Timers fire in order of due time.
+function fakeClock() {
+  let now = 1000000;
+  let nextId = 1;
+  const pending = new Map();
+  return {
+    now: () => now,
+    setTimeout(fn, ms) {
+      const id = nextId++;
+      pending.set(id, { at: now + ms, fn });
+      return id;
+    },
+    clearTimeout(id) {
+      pending.delete(id);
+    },
+    count: () => pending.size,
+    async advance(ms) {
+      const end = now + ms;
+      for (;;) {
+        await flush();
+        const due = [...pending.entries()].filter(([, t]) => t.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
+        if (!due) break;
+        pending.delete(due[0]);
+        now = Math.max(now, due[1].at);
+        due[1].fn();
+      }
+      now = end;
+      await flush();
+    },
+  };
+}
+
+function memoryStore(initial = {}) {
+  const data = new Map(Object.entries(initial));
+  return {
+    get: (k, fallback) => (data.has(k) ? data.get(k) : fallback),
+    set: (k, v) => (v === undefined ? data.delete(k) : data.set(k, v)),
+    data,
+  };
+}
+
+const resource = (id, name = 'Server ' + id) => ({
+  name,
+  clientIdentifier: id,
+  accessToken: 'tok-' + id,
+  provides: 'server',
+  connections: [],
+});
+
+// plex.tv and the server probe are the system boundary: fake the auth adapter.
+function fakeAuth(overrides = {}) {
+  const calls = { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 };
+  const auth = {
+    calls,
+    approved: true,
+    servers: [resource('a')],
+    async createPin() {
+      calls.createPin++;
+      return { id: calls.createPin, code: 'ABCD', expiresIn: 900 };
+    },
+    async checkPin() {
+      calls.checkPin++;
+      return auth.approved ? 'plex-token' : null;
+    },
+    authAppUrl: code => 'https://app.plex.tv/auth#?code=' + code,
+    async getUser() {
+      calls.getUser++;
+      return { title: 'Sam', uuid: 'u1', thumb: 't' };
+    },
+    async getServers() {
+      calls.getServers++;
+      return auth.servers;
+    },
+    async connect(r) {
+      calls.connect++;
+      return 'http://10.0.0.2:32400/' + r.clientIdentifier;
+    },
+    ...overrides,
+  };
+  return auth;
+}
+
+function setup(authOverrides, storeInitial) {
+  const auth = fakeAuth(authOverrides);
+  const store = memoryStore(storeInitial);
+  const clock = fakeClock();
+  const connection = createConnection({ auth, store, timers: clock });
+  const statuses = [];
+  const onStatus = s => statuses.push(s);
+  const kinds = () => statuses.map(s => s.kind);
+  return { auth, store, clock, connection, statuses, onStatus, kinds };
+}
+
+test('an approved PIN gives code, finding-servers, connecting, done', async () => {
+  const t = setup();
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.statuses[0], { kind: 'code', code: 'ABCD', qrUrl: 'https://app.plex.tv/auth#?code=ABCD' });
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'connecting', 'done']);
+  assert.equal(t.statuses[2].name, 'Server a');
+  assert.equal(session.token, 'plex-token');
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.server.uri, 'http://10.0.0.2:32400/a');
+  assert.equal(t.store.get('token'), 'plex-token');
+  assert.equal(t.store.get('server').id, 'a');
+});
+
+test('one server connects without a pick', async () => {
+  const t = setup();
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.equal(t.auth.calls.connect, 1);
+  assert.ok(!t.kinds().includes('pick'));
+});
+
+test('several servers give a pick, and connectTo then connects the chosen one', async () => {
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b', 'Den')];
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'pick']);
+  assert.deepEqual(
+    t.statuses[2].servers.map(s => s.clientIdentifier),
+    ['a', 'b'],
+  );
+  assert.equal(t.auth.calls.connect, 0);
+  const picked = [];
+  t.connection.connectTo('plex-token', t.statuses[2].servers[1], s => picked.push(s));
+  await t.clock.advance(0);
+  assert.deepEqual(
+    picked.map(s => s.kind),
+    ['connecting', 'done'],
+  );
+  assert.equal(picked[0].name, 'Den');
+  assert.equal(session.server.id, 'b');
+});
+
+test('no servers gives no-servers', async () => {
+  const t = setup();
+  t.auth.servers = [];
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'no-servers']);
+});
+
+test('a connect error gives failed, and checkPin is not called again', async () => {
+  const t = setup({
+    async connect() {
+      throw new Error('Could not reach Server a');
+    },
+  });
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'connecting', 'failed']);
+  assert.equal(t.statuses[3].message, 'Could not reach Server a');
+  await t.clock.advance(20000);
+  assert.equal(t.auth.calls.checkPin, 1);
+  assert.equal(t.auth.calls.getUser, 1);
+  assert.equal(t.auth.calls.createPin, 1);
+  assert.equal(t.clock.count(), 0);
+});
+
+test('a failed user lookup gives failed', async () => {
+  const t = setup({
+    async getUser() {
+      throw new Error('HTTP 500');
+    },
+  });
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'failed']);
+  assert.equal(t.statuses[1].message, 'HTTP 500');
+});
+
+test('cancel() stops polling', async () => {
+  const t = setup();
+  t.auth.approved = false;
+  const flow = t.connection.signIn(t.onStatus);
+  await t.clock.advance(4000);
+  const polled = t.auth.calls.checkPin;
+  assert.equal(polled, 2);
+  flow.cancel();
+  await t.clock.advance(60000);
+  assert.equal(t.auth.calls.checkPin, polled);
+  assert.equal(t.clock.count(), 0);
+});
+
+test('cancel() during a failing createPin stops the retry timer', async () => {
+  let rejectPin;
+  const t = setup({
+    createPin: () =>
+      new Promise((_, reject) => {
+        rejectPin = reject;
+      }),
+  });
+  const flow = t.connection.signIn(t.onStatus);
+  flow.cancel();
+  rejectPin(new Error('offline'));
+  await t.clock.advance(0);
+  assert.equal(t.clock.count(), 0);
+  assert.deepEqual(t.kinds(), []);
+});
+
+test('cancel() during the user lookup writes nothing to session or store', async () => {
+  let resolveUser;
+  const t = setup({
+    getUser: () =>
+      new Promise(resolve => {
+        resolveUser = resolve;
+      }),
+  });
+  session.token = null;
+  const flow = t.connection.signIn(t.onStatus);
+  await t.clock.advance(2000);
+  flow.cancel();
+  resolveUser({ title: 'Sam', uuid: 'u1' });
+  await t.clock.advance(0);
+  assert.equal(session.token, null);
+  assert.equal(t.store.get('token'), undefined);
+  assert.equal(t.auth.calls.getServers, 0);
+});
+
+test('an expired PIN gives a second code', async () => {
+  const t = setup();
+  t.auth.approved = false;
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(900 * 1000);
+  const codes = t.statuses.filter(s => s.kind === 'code');
+  assert.equal(codes.length, 2);
+  assert.equal(t.auth.calls.createPin, 2);
+});
+
+test('plex.tv down gives plex-unreachable, then a code once it recovers', async () => {
+  let down = true;
+  const t = setup();
+  const create = t.auth.createPin;
+  t.auth.createPin = async () => {
+    if (down) throw new Error('offline');
+    return create();
+  };
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['plex-unreachable']);
+  await t.clock.advance(4000);
+  assert.deepEqual(t.kinds(), ['plex-unreachable', 'plex-unreachable']);
+  down = false;
+  await t.clock.advance(4000);
+  assert.deepEqual(t.kinds(), ['plex-unreachable', 'plex-unreachable', 'code']);
+});
+
+test('reconnect keeps the same server id with a fresh URI', async () => {
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b')];
+  session.token = 'plex-token';
+  session.server = { id: 'b' };
+  const server = await t.connection.reconnect();
+  assert.equal(server.id, 'b');
+  assert.equal(server.uri, 'http://10.0.0.2:32400/b');
+  assert.equal(session.server, server);
+  assert.equal(t.store.get('server').uri, 'http://10.0.0.2:32400/b');
+});
+
+test('reconnect falls back to the first server when the saved id is gone', async () => {
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b')];
+  session.token = 'plex-token';
+  session.server = { id: 'gone' };
+  const server = await t.connection.reconnect();
+  assert.equal(server.id, 'a');
+});
+
+test('reconnect throws when the account has no servers', async () => {
+  const t = setup();
+  t.auth.servers = [];
+  session.token = 'plex-token';
+  session.server = { id: 'a' };
+  await assert.rejects(t.connection.reconnect(), /No Plex servers/);
+});
+
+test('restore fills session from the store without network calls', () => {
+  const t = setup(
+    {},
+    {
+      token: 'saved-token',
+      user: { title: 'Sam' },
+      server: { uri: 'http://nas:32400', token: 'srv', name: 'NAS', id: 'nas' },
+    },
+  );
+  session.token = null;
+  session.user = null;
+  session.server = null;
+  t.connection.restore();
+  assert.equal(session.token, 'saved-token');
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.server.uri, 'http://nas:32400');
+  assert.equal(session.server.id, 'nas');
+  assert.deepEqual(t.auth.calls, { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 });
+});
+
+test('restore leaves session empty when the store is empty', () => {
+  const t = setup();
+  session.token = 'stale';
+  t.connection.restore();
+  assert.equal(session.token, null);
+  assert.equal(session.server, null);
+});
+
+test('chooseServer takes the token as a parameter', async () => {
+  const t = setup();
+  const seen = [];
+  t.auth.getServers = async token => {
+    seen.push(token);
+    return [resource('a')];
+  };
+  t.connection.chooseServer('other-token', t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(seen, ['other-token']);
+  assert.deepEqual(t.kinds(), ['finding-servers', 'connecting', 'done']);
+});

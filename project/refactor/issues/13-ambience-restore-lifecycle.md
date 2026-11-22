@@ -1,6 +1,6 @@
 # 13: Ambience restore in the screen lifecycle
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 12
 Parent: `project/refactor/spec.md` (slice 2)
 Design: `project/refactor/issues/06-ambience-restore-lifecycle.md`

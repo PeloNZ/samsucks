@@ -20,6 +20,9 @@ step "esbuild: app/js lowers to Chromium 56 (Tizen 4.0)"
 check esbuild app/js/main.js --bundle --format=iife --target=chrome56 --log-level=warning --outfile=/dev/null \
   --define:__DEV__=false --define:__DEV_HOST__='""' --define:__DEV_PLEX_URL__='""' --define:__VERSION__='"0"'
 
+step "tsc: JSDoc types in app/js (non-strict, zero errors)"
+check tsc -p jsconfig.json --pretty false
+
 step "Build output: release bundle has no dev code, dev bundle has it"
 build_output_check() {
   local tmp rc=0 version
@@ -41,6 +44,10 @@ build_output_check() {
   }
   grep -qF "$version" "$tmp/release/js/main.js" || {
     echo "release bundle lacks version $version"
+    rc=1
+  }
+  [ -z "$(find "$tmp/release" -name '*.d.ts')" ] || {
+    echo "release build contains .d.ts files"
     rc=1
   }
   grep -q startDevRemote "$tmp/dev/js/main.js" || {

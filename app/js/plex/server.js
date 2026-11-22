@@ -12,6 +12,11 @@ export class Server {
     this.cache = new Map();
   }
 
+  /**
+   * @param {string} path
+   * @param {Record<string, any>} [params]
+   * @param {{ maxAge?: number }} [options]
+   */
   async get(path, params, { maxAge = 0 } = {}) {
     const key = withQuery(path, params);
     if (maxAge) {
@@ -22,10 +27,6 @@ export class Server {
     const data = json.MediaContainer || json;
     if (maxAge) this.cache.set(key, { t: Date.now(), data });
     return data;
-  }
-
-  invalidate() {
-    this.cache.clear();
   }
 
   // Posters/backdrops resized (and optionally blurred) by the server, so the TV
@@ -64,6 +65,12 @@ export class Server {
     return (mc.Hub || []).filter(h => h.size > 0 && SUPPORTED_HUB_TYPES[h.type] && h.Metadata);
   }
 
+  /**
+   * @param {string|number} sectionId
+   * @param {number} start
+   * @param {number} size
+   * @param {{ sort?: string, type?: number|string }} [options]
+   */
   async items(sectionId, start, size, { sort = 'titleSort', type } = {}) {
     const mc = await this.get('/library/sections/' + sectionId + '/all', {
       sort,
@@ -114,8 +121,23 @@ export class Server {
     });
   }
 
-  // HLS URL for content the TV can't direct play. Video is passed through when
-  // possible; only the audio (e.g. DTS) or container gets converted.
+  /**
+   * @typedef {object} TranscodeOptions
+   * @property {string} [session]
+   * @property {number} [offsetMs]
+   * @property {number} [mediaIndex]
+   * @property {number} [maxBitrate]
+   * @property {string} [resolution]
+   * @property {string|number} [audioStreamID]
+   * @property {string|number} [subtitleStreamID]
+   */
+
+  /**
+   * HLS URL for content the TV can't direct play. Video is passed through when
+   * possible; only the audio (e.g. DTS) or container gets converted.
+   * @param {any} item
+   * @param {TranscodeOptions} [options]
+   */
   transcodeUrl(
     item,
     { session, offsetMs = 0, mediaIndex = 0, maxBitrate = 40000, resolution = '3840x2160', audioStreamID, subtitleStreamID } = {},
@@ -150,6 +172,33 @@ export class Server {
         'X-Plex-Token': this.token,
       }),
     );
+  }
+
+  /**
+   * HLS URL ready to open. PMS 1.42+ rejects start.m3u8 unless a decision was made
+   * for the session first, so this runs /decision and throws when the server refuses.
+   * @param {any} item
+   * @param {TranscodeOptions} [options]
+   * @returns {Promise<string>}
+   */
+  async startTranscode(item, options) {
+    const url = this.transcodeUrl(item, options);
+    const decision = await request(url.replace('/start.m3u8', '/decision'));
+    const mc = decision.MediaContainer || {};
+    if (mc.generalDecisionCode && mc.generalDecisionCode >= 2000)
+      throw new Error(mc.generalDecisionText || 'Server refused to convert this file');
+    return url;
+  }
+
+  /**
+   * Text of an external subtitle file.
+   * @param {string} key  Stream key from Plex.
+   * @returns {Promise<string>}
+   */
+  async sidecarText(key) {
+    const res = await fetch(this.url(key, { encoding: 'utf-8' }));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.text();
   }
 
   // Selected audio/subtitle streams are stored per part on the server.

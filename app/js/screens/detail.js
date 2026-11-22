@@ -3,8 +3,8 @@ import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { useAmbience, HeroArt } from '../ui/backdrop.js';
 import { Row } from '../ui/row.js';
 import { session } from '../session.js';
-import { metaLine, clock, episodeLabel } from '../util/format.js';
-import { clearLogo } from './home.js';
+import { clock, episodeLabel } from '../util/format.js';
+import { present } from '../present.js';
 import * as icons from '../ui/icons.js';
 import * as router from '../router.js';
 import { playItem } from '../nav.js';
@@ -35,25 +35,26 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
   let episodes = null;
   let zone = 'buttons';
   let alive = true;
+  let loadRequest = 0; // newest load call; older responses are dropped
+  let episodesRequest = 0; // newest loadEpisodes call; older responses are dropped
   let shown = false;
 
   const isShowLike = () => item.type === 'show';
 
   function renderHeader() {
     const server = session.server;
-    const logoPath = clearLogo(item);
-    const showTitle = item.type === 'episode' ? item.grandparentTitle : item.title;
-    if (logoPath) {
-      logo.src = server.image(logoPath, 720, 240, { format: 'png' });
+    const p = present(item, 'detail');
+    if (p.logo) {
+      logo.src = server.image(p.logo, 720, 240, { format: 'png' });
       logo.style.display = '';
       title.style.display = 'none';
     } else {
       logo.style.display = 'none';
       title.style.display = '';
-      setText(title, showTitle);
+      setText(title, p.title);
     }
-    setText(sub, item.type === 'episode' ? episodeLabel(item) + '   ' + item.title : item.tagline || '');
-    setText(meta, metaLine(item));
+    setText(sub, p.subtitle);
+    setText(meta, p.meta);
     const genres = (item.Genre || []).slice(0, 3).map(g => g.tag);
     const people = (item.Director || [])
       .slice(0, 1)
@@ -71,8 +72,7 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
     setText(tags, genres.concat(people).join('   ·   '));
     setText(summary, item.summary || '');
     ambience.set(item.UltraBlurColors);
-    const artPath = item.type === 'episode' ? item.grandparentArt || item.art : item.art;
-    art.set(server.image(artPath, 1920, 1080));
+    art.set(server.image(p.art, 1920, 1080));
   }
 
   function target() {
@@ -135,8 +135,9 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
   }
 
   async function loadEpisodes(season) {
+    const request = ++episodesRequest;
     const kids = await session.server.children(season.ratingKey);
-    if (!alive) return;
+    if (!alive || request !== episodesRequest) return;
     if (!episodes) {
       const row = new Row({
         kind: 'episode',
@@ -153,10 +154,11 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
     // Land on the first unwatched episode.
     const next = kids.findIndex(k => !k.viewCount || k.viewOffset);
     episodes.row.focusIndex(next >= 0 ? next : 0);
-    renderFocus();
+    renderButtons();
   }
 
   async function load() {
+    const request = ++loadRequest;
     try {
       let key = item.ratingKey;
       let preferSeason = null;
@@ -165,17 +167,18 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
         key = item.parentRatingKey;
       }
       const full = await session.server.metadata(key);
-      if (!alive || !full) return;
+      if (!alive || !full || request !== loadRequest) return;
       item = full;
       renderHeader();
       if (isShowLike()) {
         seasons = (await session.server.children(item.ratingKey)).filter(s => s.type === 'season');
-        if (!alive) return;
+        if (!alive || request !== loadRequest) return;
         const deckSeason = item.onDeck ? seasons.findIndex(s => s.ratingKey === item.onDeck.parentRatingKey) : -1;
         const pref = preferSeason ? seasons.findIndex(s => s.ratingKey === preferSeason) : -1;
         seasonIndex = pref >= 0 ? pref : deckSeason >= 0 ? deckSeason : 0;
         renderSeasons();
         if (seasons[seasonIndex]) await loadEpisodes(seasons[seasonIndex]);
+        if (request !== loadRequest) return;
       }
       renderButtons();
       if (autoplay) {
@@ -195,7 +198,6 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
     try {
       if (watched) await server.unscrobble(item.ratingKey);
       else await server.scrobble(item.ratingKey);
-      server.invalidate();
       await load();
     } catch (e) {
       error('toggle watched failed', e);
@@ -219,11 +221,10 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
   return {
     el,
     name: 'detail',
+    ambience,
     onShow() {
-      ambience.restore();
       // Back from the player: refresh resume points and watched state.
       if (shown) {
-        session.server.invalidate();
         load();
       }
       shown = true;

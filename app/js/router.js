@@ -1,17 +1,27 @@
 // Screen stack. Screens below the top stay in the DOM but hidden, so going
 // back is instant and keeps its scroll/focus state.
 //
-// A screen is { el, onKey(action) -> bool?, onShow?(), onHide?(), destroy?() }.
+// A screen is { el, ambience?, onKey(action) -> bool?, onShow?(), onHide?(), destroy?() }.
+// The router calls ambience.restore() before onShow() whenever a screen is revealed.
 import { setHandler } from './input.js';
 import { exitApp } from './platform/tizen.js';
 
+/** @typedef {import('../../types/screen').Screen} Screen */
+
+/** @type {Screen[]} */
 const stack = [];
+/** @type {HTMLElement | null} */
 let root = null;
+/** @type {((action: string) => boolean | void) | null} */
 let globalKey = null;
 
+/**
+ * @param {HTMLElement} container
+ * @param {(action: string) => boolean | void} [onGlobalKey]
+ */
 export function init(container, onGlobalKey) {
   root = container;
-  globalKey = onGlobalKey;
+  globalKey = onGlobalKey || null;
   setHandler(action => {
     const top = stack[stack.length - 1];
     if (top && top.onKey && top.onKey(action) === true) return;
@@ -20,16 +30,20 @@ export function init(container, onGlobalKey) {
   });
 }
 
+/** @param {Screen} screen */
 function hide(screen) {
   screen.el.classList.add('hidden');
   if (screen.onHide) screen.onHide();
 }
 
+/** @param {Screen} screen */
 function reveal(screen) {
   screen.el.classList.remove('hidden');
+  if (screen.ambience) screen.ambience.restore();
   if (screen.onShow) screen.onShow();
 }
 
+/** @param {Screen} screen */
 export function push(screen) {
   const top = stack[stack.length - 1];
   if (top) hide(top);
@@ -38,6 +52,7 @@ export function push(screen) {
   reveal(screen);
 }
 
+/** @param {Screen} screen */
 export function replace(screen) {
   const top = stack.pop();
   if (top) destroy(top);
@@ -45,11 +60,13 @@ export function replace(screen) {
 }
 
 // Clear everything and start over from one screen (sign in/out, server switch).
+/** @param {Screen} screen */
 export function reset(screen) {
   while (stack.length) destroy(stack.pop());
   push(screen);
 }
 
+/** @param {Screen} screen */
 function destroy(screen) {
   if (screen.onHide) screen.onHide();
   if (screen.destroy) screen.destroy();
@@ -65,6 +82,7 @@ export function back() {
   reveal(stack[stack.length - 1]);
 }
 
+/** @returns {Screen | undefined} */
 export function top() {
   return stack[stack.length - 1];
 }

@@ -43,7 +43,7 @@ npm-debug.log*
 marketing/
 
 # Samsung tizen-sdk-skills for Claude Code: installed by `npm run tizen-skills`
-vendor/
+/vendor/
 .claude/skills/tizen-*/
 .claude/agents/tizen-*.md
 .claude/hooks/tizen-sdk-skills/

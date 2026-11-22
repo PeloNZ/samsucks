@@ -2,11 +2,11 @@
 // then pick a server.
 import qrcode from '../vendor/qrcode.js';
 import { h, setText } from '../util/dom.js';
-import { createPin, checkPin, authAppUrl, getUser, getServers, connect } from '../plex/auth.js';
-import { signIn, useServer, session } from '../session.js';
+import { connection } from '../connection.js';
+import { session } from '../session.js';
 import * as router from '../router.js';
-import { error, log } from '../util/log.js';
 import { useAmbience } from '../ui/backdrop.js';
+import { ServerPicker, statusText } from '../ui/server-picker.js';
 
 export function LoginScreen({ onDone }) {
   const el = h('div', 'screen login');
@@ -25,64 +25,38 @@ export function LoginScreen({ onDone }) {
   h('div', 'login-qr-label', qrWrap).textContent = 'or scan to sign in';
   const status = h('div', 'login-status', panel);
 
-  let timer = 0;
-  let alive = true;
+  let flow = null;
 
-  async function start() {
-    clearTimeout(timer);
-    try {
-      setText(status, '');
-      const pin = await createPin();
-      if (!alive) return;
-      setText(code, pin.code);
-      const qr = qrcode(0, 'M');
-      qr.addData(authAppUrl(pin.code));
-      qr.make();
-      qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
-      const expires = Date.now() + (pin.expiresIn || 900) * 1000 - 5000;
-      const poll = async () => {
-        if (!alive) return;
-        if (Date.now() > expires) {
-          start();
-          return;
-        }
-        try {
-          const token = await checkPin(pin.id);
-          if (token) {
-            await finish(token);
-            return;
-          }
-        } catch (e) {
-          error('pin poll failed', e);
-        }
-        timer = setTimeout(poll, 2000);
-      };
-      timer = setTimeout(poll, 2000);
-    } catch (e) {
-      error('createPin failed', e);
-      setText(status, "Can't reach plex.tv. Retrying…");
-      timer = setTimeout(start, 4000);
-    }
+  function showPicker(servers) {
+    let picking = null;
+    const picker = ServerPicker({
+      servers,
+      onPick(resource) {
+        if (picking) picking.cancel();
+        picking = connection.connectTo(session.token, resource, s => (s.kind === 'done' ? onDone() : picker.setStatus(s)));
+      },
+      onDestroy: () => picking && picking.cancel(),
+    });
+    router.replace(picker);
   }
 
-  async function finish(token) {
-    setText(status, 'Signed in. Finding your servers…');
-    const user = await getUser(token);
-    signIn(token, user);
-    log('signed in as', session.user.title);
-    const servers = await getServers(token);
-    if (!servers.length) {
-      setText(status, 'No Plex Media Servers on this account.');
-      return;
+  function onStatus(s) {
+    if (s.kind === 'code') {
+      setText(code, s.code);
+      const qr = qrcode(0, 'M');
+      qr.addData(s.qrUrl);
+      qr.make();
+      qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
     }
-    if (servers.length === 1) {
-      setText(status, 'Connecting to ' + servers[0].name + '…');
-      const uri = await connect(servers[0]);
-      useServer(servers[0], uri);
-      onDone();
-      return;
-    }
-    router.replace(ServerPicker({ servers, onDone }));
+    setText(status, statusText(s));
+    if (s.kind === 'pick') showPicker(s.servers);
+    else if (s.kind === 'done') onDone();
+  }
+
+  function start() {
+    if (flow) flow.cancel();
+    setText(status, '');
+    flow = connection.signIn(onStatus);
   }
 
   start();
@@ -90,9 +64,7 @@ export function LoginScreen({ onDone }) {
   return {
     el,
     name: 'login',
-    onShow() {
-      ambience.restore();
-    },
+    ambience,
     onKey(action) {
       if (action === 'enter') {
         start();
@@ -101,53 +73,7 @@ export function LoginScreen({ onDone }) {
       return false;
     },
     destroy() {
-      alive = false;
-      clearTimeout(timer);
-    },
-  };
-}
-
-export function ServerPicker({ servers, onDone }) {
-  const el = h('div', 'screen picker');
-  const ambience = useAmbience();
-  h('h1', 'picker-title', el).textContent = 'Choose a server';
-  const list = h('div', 'picker-list', el);
-  const status = h('div', 'login-status', el);
-  const buttons = servers.map(s => {
-    const b = h('div', 'btn btn-wide', list);
-    h('span', '', b).textContent = s.name;
-    h('small', '', b).textContent = s.owned ? 'Your server' : 'Shared by ' + (s.sourceTitle || 'a friend');
-    return b;
-  });
-  let index = 0;
-  const render = () => buttons.forEach((b, i) => b.classList.toggle('focus', i === index));
-  render();
-
-  return {
-    el,
-    name: 'picker',
-    onShow() {
-      ambience.restore();
-    },
-    onKey(action) {
-      if (action === 'up' || action === 'down') {
-        index = Math.max(0, Math.min(servers.length - 1, index + (action === 'down' ? 1 : -1)));
-        render();
-        return true;
-      }
-      if (action === 'enter') {
-        const s = servers[index];
-        setText(status, 'Connecting to ' + s.name + '…');
-        connect(s).then(
-          uri => {
-            useServer(s, uri);
-            onDone();
-          },
-          e => setText(status, e.message),
-        );
-        return true;
-      }
-      return false;
+      if (flow) flow.cancel();
     },
   };
 }

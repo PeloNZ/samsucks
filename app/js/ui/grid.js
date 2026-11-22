@@ -3,9 +3,27 @@
 // row that gets recycled with new posters. The track moves by transform; the
 // focus ring moves horizontally on its own layer.
 import { h, setTransform } from '../util/dom.js';
+import { createPool, gridMove } from './pool.js';
 import { createTile, fillTile, KINDS } from './tile.js';
 
+/**
+ * @typedef {object} GridOptions
+ * @property {number} [cols]
+ * @property {string} [kind]
+ * @property {number} [gapX]
+ * @property {number} [gapY]
+ * @property {number} [captionH]
+ * @property {number} [top]
+ * @property {number} [height]
+ * @property {(index: number) => any} getItem
+ * @property {(item: any, index: number) => void} [onFocus]
+ * @property {(item: any, index: number) => void} [onSelect]
+ * @property {(start: number, end: number) => void} [onNeed] Item range to load.
+ * @property {(start: number, end: number) => void} [onWarm] Item range just past the pool, for poster prefetch.
+ */
+
 export class Grid {
+  /** @param {GridOptions} options */
   constructor({
     cols = 7,
     kind = 'grid',
@@ -15,21 +33,22 @@ export class Grid {
     top = 0,
     height = 1080,
     getItem,
-    total = 0,
     onFocus,
     onSelect,
     onNeed,
+    onWarm,
   }) {
     this.cols = cols;
     this.size = KINDS[kind];
     this.stepX = this.size.w + gapX;
     this.stepY = this.size.h + captionH + gapY;
     this.getItem = getItem;
-    this.total = total;
     this.onFocus = onFocus;
     this.onSelect = onSelect;
     this.onNeed = onNeed;
-    this.index = 0;
+    this.onWarm = onWarm;
+    this._index = 0;
+    this._total = 0;
     this.scrollRow = 0;
 
     this.el = h('div', 'grid');
@@ -52,94 +71,114 @@ export class Grid {
         rowEl.appendChild(tile.el);
         tiles.push(tile);
       }
-      this.rows.push({ el: rowEl, tiles, row: -1 });
+      this.rows.push({ el: rowEl, tiles });
     }
-    this.render();
+    this.pool = createPool(this.poolRows, {
+      onAssign: (slot, r) => this.fillRow(this.rows[slot], r),
+      onHide: slot => {
+        this.rows[slot].el.style.visibility = 'hidden';
+      },
+    });
+    // No onNeed here: the owner may not hold the grid yet. The first fill comes
+    // from reset(), setTotal(), refresh() or focusIndex().
+    this.place();
+  }
+
+  get index() {
+    return this._index;
+  }
+
+  get total() {
+    return this._total;
+  }
+
+  /** The focused row. */
+  get row() {
+    return Math.floor(this._index / this.cols);
   }
 
   get rowCount() {
-    return Math.ceil(this.total / this.cols);
+    return Math.ceil(this._total / this.cols);
+  }
+
+  /** Total 0, index 0, repaint. */
+  reset() {
+    this._total = 0;
+    this._index = 0;
+    this.refresh();
   }
 
   setTotal(total) {
-    this.total = total;
+    this._total = total;
     this.refresh();
   }
 
   current() {
-    return this.getItem(this.index);
+    return this.getItem(this._index);
   }
 
   // Data for some rows arrived: re-fill whatever is on screen.
   refresh() {
-    for (const r of this.rows) r.row = -1;
+    this.pool.invalidate();
     this.render();
   }
 
   move(dx, dy) {
-    const col = this.index % this.cols;
-    let next = this.index;
-    if (dx) {
-      if (col + dx < 0 || col + dx >= this.cols) return false;
-      next += dx;
-    }
-    if (dy) next += dy * this.cols;
+    const next = gridMove(this._index, dx, dy, this._total, this.cols);
     if (next < 0) return false;
-    if (next >= this.total) {
-      // Moving down into a short last row lands on its last item.
-      if (dy > 0 && Math.floor(next / this.cols) < this.rowCount) next = this.total - 1;
-      else return false;
-    }
-    if (next === this.index) return false;
     this.focusIndex(next);
     return true;
   }
 
+  /** Move by n rows, clamped to the first and last item. */
+  moveRows(n) {
+    this.focusIndex(this._index + n * this.cols);
+  }
+
   focusIndex(i) {
-    this.index = Math.max(0, Math.min(this.total - 1, i));
+    this._index = Math.max(0, Math.min(this._total - 1, i));
     this.render();
-    if (this.onFocus) this.onFocus(this.current(), this.index);
+    if (this.onWarm) {
+      // The row just past the recycled pool.
+      const start = (this.row + this.poolRows - 1) * this.cols;
+      this.onWarm(start, Math.min(start + this.cols, this._total));
+    }
+    if (this.onFocus) this.onFocus(this.current(), this._index);
   }
 
   select() {
     const item = this.current();
-    if (item && this.onSelect) this.onSelect(item, this.index);
+    if (item && this.onSelect) this.onSelect(item, this._index);
+  }
+
+  fillRow(slot, r) {
+    slot.el.style.visibility = '';
+    setTransform(slot.el, 'translateY(' + r * this.stepY + 'px)');
+    for (let c = 0; c < this.cols; c++) {
+      const i = r * this.cols + c;
+      const tile = slot.tiles[c];
+      if (i < this._total) {
+        tile.el.style.visibility = '';
+        fillTile(tile, this.getItem(i) || null);
+      } else {
+        tile.el.style.visibility = 'hidden';
+      }
+    }
   }
 
   render() {
-    const focusRow = Math.floor(this.index / this.cols);
     // Keep the focused row second from the top (first row at the very top).
-    this.scrollRow = Math.max(0, focusRow - 1);
+    this.scrollRow = Math.max(0, this.row - 1);
     const firstRow = Math.max(0, this.scrollRow - 1);
     const lastRow = Math.min(this.rowCount, firstRow + this.poolRows);
-
-    for (let r = firstRow; r < lastRow; r++) {
-      const slot = this.rows[r % this.poolRows];
-      if (slot.row === r) continue;
-      slot.row = r;
-      slot.el.style.visibility = '';
-      setTransform(slot.el, 'translateY(' + r * this.stepY + 'px)');
-      for (let c = 0; c < this.cols; c++) {
-        const i = r * this.cols + c;
-        const tile = slot.tiles[c];
-        if (i < this.total) {
-          tile.el.style.visibility = '';
-          fillTile(tile, this.getItem(i) || null);
-        } else {
-          tile.el.style.visibility = 'hidden';
-        }
-      }
-    }
-    for (const slot of this.rows) {
-      if (slot.row < firstRow || slot.row >= lastRow) {
-        slot.row = -1;
-        slot.el.style.visibility = 'hidden';
-      }
-    }
+    this.pool.show(firstRow, lastRow);
     if (this.onNeed) this.onNeed(firstRow * this.cols, lastRow * this.cols + this.cols * 4);
+    this.place();
+  }
 
+  place() {
     setTransform(this.track, 'translateY(' + -this.scrollRow * this.stepY + 'px)');
-    const col = this.index % this.cols;
-    setTransform(this.ring, 'translate(' + (col * this.stepX - 8) + 'px,' + (focusRow * this.stepY - 8) + 'px)');
+    const col = this._index % this.cols;
+    setTransform(this.ring, 'translate(' + (col * this.stepX - 8) + 'px,' + (this.row * this.stepY - 8) + 'px)');
   }
 }
