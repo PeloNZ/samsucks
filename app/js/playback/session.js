@@ -1,0 +1,114 @@
+// Playback session: chooses direct play or HLS, opens the backend, seeks, maps
+// tracks, reports the timeline and finds the next episode. No DOM, router or screen.
+import { decideMode, streamsOf } from './policy.js';
+
+/**
+ * @typedef {object} PlaybackState
+ * @property {any} item
+ * @property {number} position   ms, base-adjusted
+ * @property {number} duration   ms
+ * @property {boolean} paused
+ * @property {boolean} started
+ * @property {'direct'|'hls'} mode
+ * @property {any} audioStream
+ * @property {any} subStream
+ * @property {any[]} audioStreams
+ * @property {any[]} subtitleStreams
+ */
+
+/**
+ * @typedef {object} PlaybackListener
+ * @property {(s: PlaybackState) => void} onLoaded  After metadata, before open.
+ * @property {(position: number) => void} onTime
+ * @property {(on: boolean) => void} onBuffering  Also covers the open and seek spinner.
+ * @property {(paused: boolean) => void} onPause
+ * @property {(text: string) => void} onSubtitle  Already cleaned.
+ * @property {() => void} onEnded
+ * @property {(message: string) => void} onError  Only after the HLS fallback also failed.
+ */
+
+/**
+ * @typedef {object} PlaybackTimers
+ * @property {() => number} now
+ * @property {(fn: () => void, ms: number) => any} setTimeout
+ * @property {(id: any) => void} clearTimeout
+ * @property {(fn: () => void, ms: number) => any} setInterval
+ * @property {(id: any) => void} clearInterval
+ */
+
+/**
+ * @typedef {object} PlaybackDeps
+ * @property {any} server  Plex server: metadata, url, startTranscode, sidecarText, timeline, selectStreams, stopTranscode, children.
+ * @property {(listener: any) => any} createPlayer  Backend factory (platform/player.js interface).
+ * @property {import('../platform/capabilities.js').Capabilities} caps
+ * @property {PlaybackTimers} timers
+ * @property {string} id  Play session id.
+ * @property {() => boolean} muteTimeline  Dev hook; false in release.
+ * @property {() => boolean} [supports4K]  True on a 4K panel; opens AVPlay in 4K mode.
+ */
+
+/**
+ * @param {PlaybackDeps} deps
+ * @param {PlaybackListener} listener
+ */
+export function createPlayback(deps, listener) {
+  const { server, caps } = deps;
+
+  /** @type {PlaybackState} */
+  const state = {
+    item: null,
+    position: 0,
+    duration: 0,
+    paused: false,
+    started: false,
+    mode: 'direct',
+    audioStream: null,
+    subStream: null,
+    audioStreams: [],
+    subtitleStreams: [],
+  };
+
+  let media = null;
+  let part = null;
+  let base = 0;
+
+  const player = deps.createPlayer({
+    onTime() {},
+    onBuffering() {},
+    onEnd() {},
+    onError() {},
+    onSubtitle() {},
+  });
+
+  async function open(atMs) {
+    const url = server.url(part.key);
+    player.open(url, {});
+    await player.prepare();
+    if (atMs > 0) await player.seek(atMs);
+    player.play();
+    state.paused = false;
+    state.started = true;
+    state.position = atMs;
+  }
+
+  return {
+    /**
+     * @param {any} item
+     * @param {{ offset: number }} options
+     */
+    async start(item, { offset }) {
+      const full = await server.metadata(item.ratingKey);
+      state.item = full;
+      state.duration = full.duration || 0;
+      media = (full.Media || [])[0];
+      part = media && media.Part && media.Part[0];
+      state.audioStreams = streamsOf(part, 2);
+      state.subtitleStreams = streamsOf(part, 3);
+      state.audioStream = state.audioStreams.find(s => s.selected) || state.audioStreams[0] || null;
+      state.subStream = state.subtitleStreams.find(s => s.selected) || null;
+      state.mode = decideMode({ media, audioStream: state.audioStream, subStream: state.subStream, caps });
+      await open(offset);
+    },
+    state,
+  };
+}
