@@ -180,4 +180,8 @@ export function createConnection({ auth, store, timers }) {
   };
 }
 
-export const connection = createConnection({ auth: plexAuth, store: plexStore, timers: { now: () => Date.now(), setTimeout: (fn, ms) => setTimeout(fn, ms), clearTimeout: id => clearTimeout(id) } });
+export const connection = createConnection({
+  auth: plexAuth,
+  store: plexStore,
+  timers: { now: () => Date.now(), setTimeout: (fn, ms) => setTimeout(fn, ms), clearTimeout: id => clearTimeout(id) },
+});

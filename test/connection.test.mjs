@@ -286,7 +286,10 @@ test('restore leaves session empty when the store is empty', () => {
 test('chooseServer takes the token as a parameter', async () => {
   const t = setup();
   const seen = [];
-  t.auth.getServers = async token => (seen.push(token), [resource('a')]);
+  t.auth.getServers = async token => {
+    seen.push(token);
+    return [resource('a')];
+  };
   t.connection.chooseServer('other-token', t.onStatus);
   await t.clock.advance(0);
   assert.deepEqual(seen, ['other-token']);
