@@ -1,0 +1,161 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { capabilitiesFor } from '../app/js/platform/capabilities.js';
+import { createPlayback } from '../app/js/playback/session.js';
+
+// --- fakes ---------------------------------------------------------------
+
+function fakeClock() {
+  let t = 1000;
+  let nextId = 1;
+  const timers = new Map();
+  return {
+    now: () => t,
+    setTimeout: (fn, ms) => timers.set(nextId, { fn, at: t + ms, every: 0 }) && nextId++,
+    setInterval: (fn, ms) => timers.set(nextId, { fn, at: t + ms, every: ms }) && nextId++,
+    clearTimeout: id => timers.delete(id),
+    clearInterval: id => timers.delete(id),
+    tick(ms) {
+      const end = t + ms;
+      for (;;) {
+        let due = null;
+        for (const [id, x] of timers) if (x.at <= end && (!due || x.at < due[1].at)) due = [id, x];
+        if (!due) break;
+        t = due[1].at;
+        if (due[1].every) due[1].at += due[1].every;
+        else timers.delete(due[0]);
+        due[1].fn();
+      }
+      t = end;
+    },
+  };
+}
+
+function fakePlayer(tracks) {
+  const p = {
+    calls: [],
+    clock: 0,
+    listener: null,
+    failNextPrepare: null,
+    open(url, opts) {
+      p.calls.push(['open', url, opts]);
+    },
+    async prepare() {
+      p.calls.push(['prepare']);
+      if (p.failNextPrepare) {
+        const msg = p.failNextPrepare;
+        p.failNextPrepare = null;
+        throw new Error(msg);
+      }
+    },
+    play: () => p.calls.push(['play']),
+    pause: () => p.calls.push(['pause']),
+    async seek(ms) {
+      p.calls.push(['seek', ms]);
+    },
+    time: () => p.clock,
+    tracks: () => tracks || { audio: [], text: [] },
+    selectAudio: i => p.calls.push(['selectAudio', i]),
+    selectText: i => p.calls.push(['selectText', i]),
+    close: () => p.calls.push(['close']),
+    destroy: () => p.calls.push(['destroy']),
+    suspend: () => p.calls.push(['suspend']),
+    restore: () => p.calls.push(['restore']),
+    of: name => p.calls.filter(c => c[0] === name),
+  };
+  return p;
+}
+
+function stream(streamType, id, codec, extra) {
+  return { streamType, id, codec, ...extra };
+}
+
+function makeItem(over = {}, streams) {
+  return {
+    ratingKey: '100',
+    title: 'Movie',
+    type: 'movie',
+    duration: 600000,
+    viewOffset: 0,
+    Media: [
+      {
+        container: 'mkv',
+        videoCodec: 'h264',
+        videoResolution: '1080',
+        Part: [
+          {
+            id: 7,
+            key: '/library/parts/7/file.mkv',
+            Stream: streams || [stream(1, 11, 'h264'), stream(2, 21, 'aac', { selected: true })],
+          },
+        ],
+      },
+    ],
+    ...over,
+  };
+}
+
+function fakeServer(item, extra = {}) {
+  const s = {
+    calls: [],
+    url: (path, params) => 'direct:' + path + (params ? JSON.stringify(params) : ''),
+    metadata: async () => item,
+    async startTranscode(it, opts) {
+      s.calls.push(['startTranscode', opts]);
+      return 'hls:' + opts.offsetMs;
+    },
+    sidecarText: async key => {
+      s.calls.push(['sidecarText', key]);
+      return '1\n00:00:01,000 --> 00:00:02,000\nHello\n';
+    },
+    timeline: p => s.calls.push(['timeline', p]),
+    selectStreams: (partId, o) => s.calls.push(['selectStreams', partId, o]),
+    stopTranscode: id => s.calls.push(['stopTranscode', id]),
+    children: async () => [],
+    of: name => s.calls.filter(c => c[0] === name),
+    ...extra,
+  };
+  return s;
+}
+
+function setup({ item = makeItem(), caps = capabilitiesFor('6.5'), tracks, server } = {}) {
+  const clock = fakeClock();
+  const player = fakePlayer(tracks);
+  const srv = server || fakeServer(item);
+  const events = { time: [], buffering: [], pause: [], subtitle: [], ended: 0, errors: [], loaded: [] };
+  const listener = {
+    onLoaded: s => events.loaded.push(s),
+    onTime: p => events.time.push(p),
+    onBuffering: on => events.buffering.push(on),
+    onPause: p => events.pause.push(p),
+    onSubtitle: t => events.subtitle.push(t),
+    onEnded: () => events.ended++,
+    onError: m => events.errors.push(m),
+  };
+  const playback = createPlayback(
+    {
+      server: srv,
+      createPlayer: l => {
+        player.listener = l;
+        return player;
+      },
+      caps,
+      timers: clock,
+      id: 'sess-1',
+      muteTimeline: () => false,
+    },
+    listener,
+  );
+  return { playback, player, server: srv, clock, events, item };
+}
+
+// --- tests ---------------------------------------------------------------
+
+test('a direct start opens server.url and seeks to the offset', async () => {
+  const { playback, player } = setup();
+  await playback.start({ ratingKey: '100' }, { offset: 90000 });
+  assert.deepEqual(player.of('open')[0].slice(0, 2), ['open', 'direct:/library/parts/7/file.mkv']);
+  assert.deepEqual(player.of('seek'), [['seek', 90000]]);
+  assert.equal(playback.state.mode, 'direct');
+  assert.equal(playback.state.started, true);
+});
