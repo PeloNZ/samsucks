@@ -142,7 +142,10 @@ export function createPlayback(deps, listener) {
     player.open(url, { uhd: media.videoResolution === '4k' && !!deps.supports4K && deps.supports4K() });
     await player.prepare();
     if (!alive) return;
-    if (state.mode === 'direct' && atMs > 0) await player.seek(atMs);
+    if (state.mode === 'direct') {
+      applyTracks();
+      if (atMs > 0) await player.seek(atMs);
+    }
     if (!alive) return;
     player.play();
     setPaused(false);
@@ -153,6 +156,15 @@ export function createPlayback(deps, listener) {
     report('playing');
     timers.clearInterval(timelineTimer);
     timelineTimer = timers.setInterval(() => report(state.paused ? 'paused' : 'playing'), TIMELINE_MS);
+  }
+
+  // Map Plex's chosen streams onto the backend's track list (same file order).
+  function applyTracks() {
+    const t = player.tracks();
+    if (state.audioStream && t.audio.length > 1) {
+      const pos = state.audioStreams.indexOf(state.audioStream);
+      if (pos >= 0 && t.audio[pos] != null) player.selectAudio(t.audio[pos]);
+    }
   }
 
   function setPaused(paused) {
