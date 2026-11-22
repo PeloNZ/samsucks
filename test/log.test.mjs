@@ -54,19 +54,25 @@ async function captureOutput(write) {
 }
 
 test('a URL with a token in a logged string is cleaned', async () => {
-  const out = await captureOutput(() => log('play', 'http://pms:32400/video/:/transcode/universal/start.m3u8?session=s1&X-Plex-Token=secret-1&path=%2Flibrary'));
+  const out = await captureOutput(() =>
+    log('play', 'http://pms:32400/video/:/transcode/universal/start.m3u8?session=s1&X-Plex-Token=secret-1&path=%2Flibrary'),
+  );
   assert.ok(out.includes('start.m3u8'), 'the line is still logged');
   assert.ok(!out.includes('secret-1'), out);
 });
 
 test('a token in an Error message or stack is cleaned', async () => {
-  const out = await captureOutput(() => error('playback failed', new Error('open http://pms:32400/library/parts/9/file.mkv?X-Plex-Token=secret-2 failed')));
+  const out = await captureOutput(() =>
+    error('playback failed', new Error('open http://pms:32400/library/parts/9/file.mkv?X-Plex-Token=secret-2 failed')),
+  );
   assert.ok(out.includes('playback failed'));
   assert.ok(!out.includes('secret-2'), out);
 });
 
 test('a token inside a logged object is cleaned', async () => {
-  const out = await captureOutput(() => warn('request', { url: 'http://pms/photo?width=1&X-Plex-Token=secret-3', headers: { 'X-Plex-Token': 'secret-4' } }));
+  const out = await captureOutput(() =>
+    warn('request', { url: 'http://pms/photo?width=1&X-Plex-Token=secret-3', headers: { 'X-Plex-Token': 'secret-4' } }),
+  );
   assert.ok(out.includes('request'));
   assert.ok(!out.includes('secret-3') && !out.includes('secret-4'), out);
 });
