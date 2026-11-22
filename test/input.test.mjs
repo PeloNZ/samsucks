@@ -48,6 +48,10 @@ test('desktop key F sends ff', () => {
   assert.deepEqual(press(70).actions, ['ff']);
 });
 
+test('desktop key R sends rw', () => {
+  assert.deepEqual(press(82).actions, ['rw']);
+});
+
 test('injected direction keys pressed in quick succession count as a held key', () => {
   inject('down');
   inject('down');
