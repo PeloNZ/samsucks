@@ -65,7 +65,7 @@ function start() {
     signOut();
     store.set('hud', undefined);
   }
-  if (__DEV__ && __DEV_PLEX_URL__ && !session.token) {
+  if (__DEV__ && __DEV_PLEX_URL__ && !session.accountToken) {
     // Dev shortcut for servers that allow unauthenticated LAN access.
     store.set('token', 'lan-dev');
     store.set('user', { title: 'LAN (dev)' });

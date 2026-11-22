@@ -5,5 +5,7 @@
  * @param {{ server: { id: string } | null, userId: number | null }} session
  */
 export function cacheFits(cached, session) {
-  return !!cached && !!session.server && cached.server === session.server.id && (cached.user == null ? null : cached.user) === session.userId;
+  return (
+    !!cached && !!session.server && cached.server === session.server.id && (cached.user == null ? null : cached.user) === session.userId
+  );
 }

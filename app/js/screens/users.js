@@ -118,7 +118,7 @@ export function UsersScreen({ connection, onDone }) {
           retry();
           return true;
         }
-        // A protected user needs the PIN pad (a later ticket); until then Enter does nothing there.
+        // Protected users are not switchable here yet: they need the PIN pad.
         if (users[index] && !users[index].protected) startSwitch(users[index]);
         return true;
       }

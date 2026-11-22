@@ -14,7 +14,8 @@ function decode(s) {
  * @returns {Record<string, string> | null}
  */
 export function rootAttributes(xml) {
-  const open = /<([A-Za-z][\w:.-]*)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*\/?>/.exec(xml);
+  // The first element start tag, with quoted values skipped so a '>' inside one does not end the tag.
+  const open = /<([A-Za-z][\w:.-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/.exec(xml);
   if (!open) return null;
   const attrs = {};
   const pair = /([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
