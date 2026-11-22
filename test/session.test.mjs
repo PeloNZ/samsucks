@@ -286,6 +286,17 @@ test('destroy during the metadata fetch stops the start from opening the player'
   assert.deepEqual(player.of('open'), []);
 });
 
+test('the second Plex audio stream maps to the second player audio track', async () => {
+  const item = makeItem({}, [
+    stream(1, 11, 'h264'),
+    stream(2, 21, 'aac'),
+    stream(2, 22, 'ac3', { selected: true }),
+  ]);
+  const { playback, player } = setup({ item, tracks: { audio: [300, 301], text: [] } });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  assert.deepEqual(player.of('selectAudio'), [['selectAudio', 301]]);
+});
+
 test('a backend error after destroy is ignored', async () => {
   const { playback, player, server, events } = setup();
   await playback.start({ ratingKey: '100' }, { offset: 0 });
