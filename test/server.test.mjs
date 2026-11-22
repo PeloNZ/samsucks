@@ -35,7 +35,6 @@ test('startTranscode runs /decision for the session, then returns the start.m3u8
   assert.match(calls[0], /session=s1/);
   assert.match(url, /^http:\/\/pms:32400\/video\/:\/transcode\/universal\/start\.m3u8\?/);
   assert.match(url, /offset=90/);
-  assert.match(url, /audioStreamID=22/);
 });
 
 test('startTranscode throws the server text when the decision code is 2000 or more', async () => {

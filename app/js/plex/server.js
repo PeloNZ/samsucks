@@ -174,6 +174,32 @@ export class Server {
     );
   }
 
+  /**
+   * HLS URL ready to open. PMS 1.42+ rejects start.m3u8 unless a decision was made
+   * for the session first, so this runs /decision and throws when the server refuses.
+   * @param {any} item
+   * @param {TranscodeOptions} [options]
+   * @returns {Promise<string>}
+   */
+  async startTranscode(item, options) {
+    const url = this.transcodeUrl(item, options);
+    const decision = await request(url.replace('/start.m3u8', '/decision'));
+    const mc = decision.MediaContainer || {};
+    if (mc.generalDecisionCode && mc.generalDecisionCode >= 2000)
+      throw new Error(mc.generalDecisionText || 'Server refused to convert this file');
+    return url;
+  }
+
+  /**
+   * Text of an external subtitle file.
+   * @param {string} key  Stream key from Plex.
+   * @returns {Promise<string>}
+   */
+  async sidecarText(key) {
+    const res = await fetch(this.url(key, { encoding: 'utf-8' }));
+    return res.text();
+  }
+
   // Selected audio/subtitle streams are stored per part on the server.
   selectStreams(partId, { audioStreamID, subtitleStreamID }) {
     return request(this.uri + '/library/parts/' + partId, {
