@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { actionsFor, deviceInfo, isTizen } from '../app/js/platform/tizen.js';
+import { actionsFor, deviceInfo, isTizen, registerKeys } from '../app/js/platform/tizen.js';
 
 afterEach(() => {
   globalThis.window = undefined;
@@ -50,4 +50,17 @@ test('the TV colour buttons and other keys give one action and no digit', () => 
 test('a digit pressed with Cmd or Ctrl gives no action', () => {
   assert.deepEqual(actionsFor(key(49, { metaKey: true })), []);
   assert.deepEqual(actionsFor(key(57, { ctrlKey: true })), []);
+});
+
+test('registerKeys registers the number keys 0 to 9 on a TV', () => {
+  const keys = [];
+  globalThis.window = { tizen: { tvinputdevice: { registerKey: k => keys.push(k) } } };
+  globalThis.tizen = globalThis.window.tizen;
+  try {
+    registerKeys();
+  } finally {
+    delete globalThis.tizen;
+  }
+  for (let d = 0; d <= 9; d++) assert.ok(keys.includes(String(d)), `registers ${d}`);
+  assert.ok(keys.includes('ColorF0Red'));
 });
