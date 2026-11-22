@@ -35,6 +35,7 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
   let episodes = null;
   let zone = 'buttons';
   let alive = true;
+  let loadRequest = 0; // newest load call; older responses are dropped
   let episodesRequest = 0; // newest loadEpisodes call; older responses are dropped
   let shown = false;
 
@@ -159,6 +160,7 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
   }
 
   async function load() {
+    const request = ++loadRequest;
     try {
       let key = item.ratingKey;
       let preferSeason = null;
@@ -167,17 +169,18 @@ export function DetailScreen(initial, { autoplay = false } = {}) {
         key = item.parentRatingKey;
       }
       const full = await session.server.metadata(key);
-      if (!alive || !full) return;
+      if (!alive || !full || request !== loadRequest) return;
       item = full;
       renderHeader();
       if (isShowLike()) {
         seasons = (await session.server.children(item.ratingKey)).filter(s => s.type === 'season');
-        if (!alive) return;
+        if (!alive || request !== loadRequest) return;
         const deckSeason = item.onDeck ? seasons.findIndex(s => s.ratingKey === item.onDeck.parentRatingKey) : -1;
         const pref = preferSeason ? seasons.findIndex(s => s.ratingKey === preferSeason) : -1;
         seasonIndex = pref >= 0 ? pref : deckSeason >= 0 ? deckSeason : 0;
         renderSeasons();
         if (seasons[seasonIndex]) await loadEpisodes(seasons[seasonIndex]);
+        if (request !== loadRequest) return;
       }
       renderButtons();
       if (autoplay) {
