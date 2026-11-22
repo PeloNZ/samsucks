@@ -11,7 +11,10 @@ let pending = null;
 let scheduled = false;
 let fastTimer = 0;
 let lastNavAt = 0;
-const root = document.documentElement;
+/** @type {HTMLElement | null} */
+let root = null;
+/** @type {(cb: FrameRequestCallback) => number} */
+let raf = cb => requestAnimationFrame(cb);
 
 export const stats = { keyAt: 0, latency: 0 };
 
@@ -20,6 +23,7 @@ export function setHandler(fn) {
 }
 
 function setFast(on) {
+  if (!root) return;
   if (root.classList.contains('fast') !== on) root.classList.toggle('fast', on);
 }
 
@@ -49,36 +53,45 @@ function dispatch(action, repeat) {
   pending = action;
   if (!scheduled) {
     scheduled = true;
-    requestAnimationFrame(flush);
+    raf(flush);
     // rAF pauses when the page is occluded; never let input stall on it.
     setTimeout(flush, 50);
   }
 }
 
-document.addEventListener(
-  'keydown',
-  e => {
-    const action = actionFor(e);
-    if (!action) return;
-    // Let text inputs (search) handle their own keys except navigation out.
-    const tag = document.activeElement && document.activeElement.tagName;
-    if (tag === 'INPUT' && action !== 'back' && action !== 'down' && action !== 'up' && action !== 'enter') return;
-    e.preventDefault();
-    dispatch(action, e.repeat);
-  },
-  true,
-);
+/**
+ * Starts listening for keys. Call after the handler is set, so no key arrives early.
+ * @param {{ document: Document, raf?: (cb: FrameRequestCallback) => number }} deps
+ */
+export function initInput({ document, raf: rafFn }) {
+  root = document.documentElement;
+  if (rafFn) raf = rafFn;
+  document.addEventListener(
+    'keydown',
+    e => {
+      const action = actionFor(e);
+      if (!action) return;
+      // Let text inputs (search) handle their own keys except navigation out.
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' && action !== 'back' && action !== 'down' && action !== 'up' && action !== 'enter') return;
+      e.preventDefault();
+      dispatch(action, e.repeat);
+    },
+    true,
+  );
+
+  document.addEventListener('keyup', () => {
+    clearTimeout(fastTimer);
+    fastTimer = setTimeout(() => setFast(false), 60);
+  });
+}
 
 // Feed an action through the same path as a real key press (dev remote).
 export function inject(action) {
+  if (!root) throw new Error('input not initialised');
   dispatch(action, false);
 }
 
-document.addEventListener('keyup', () => {
-  clearTimeout(fastTimer);
-  fastTimer = setTimeout(() => setFast(false), 60);
-});
-
 export function isFast() {
-  return root.classList.contains('fast');
+  return root !== null && root.classList.contains('fast');
 }

@@ -2,10 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-// Browser globals that images.js, input.js and platform/tizen.js touch.
+// images.js needs only an Image class. Input comes from input.js with a fake document.
 const classes = new Set();
-globalThis.window = {};
-globalThis.document = {
+const fakeDocument = {
   documentElement: {
     classList: {
       contains: c => classes.has(c),
@@ -15,7 +14,6 @@ globalThis.document = {
   addEventListener() {},
   activeElement: null,
 };
-globalThis.requestAnimationFrame = () => 0;
 const started = [];
 globalThis.Image = class {
   set src(url) {
@@ -24,8 +22,9 @@ globalThis.Image = class {
 };
 const fakeImg = () => ({ classList: { add() {}, remove() {} }, removeAttribute() {} });
 
-const { inject } = await import('../app/js/input.js');
+const { initInput, inject } = await import('../app/js/input.js');
 const { load } = await import('../app/js/ui/images.js');
+initInput({ document: fakeDocument, raf: () => 0 });
 
 test('poster downloads wait while a direction key is held, then start', async () => {
   inject('down');

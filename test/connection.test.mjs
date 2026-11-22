@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-// plex/client.js and platform/tizen.js read `window` while they load.
-globalThis.window = {};
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 
 const { createConnection } = await import('../app/js/connection.js');

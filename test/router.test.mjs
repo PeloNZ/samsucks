@@ -1,15 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-// router.js imports input.js and platform/tizen.js, which touch these globals at load.
-globalThis.window = {};
-globalThis.document = {
-  documentElement: { classList: { contains: () => false, toggle() {} } },
-  addEventListener() {},
-  activeElement: null,
-};
-globalThis.requestAnimationFrame = () => 0;
-
 const router = await import('../app/js/router.js');
 
 const log = [];

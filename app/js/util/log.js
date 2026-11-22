@@ -50,7 +50,9 @@ export const error = (...a) => {
 };
 export const perf = (...a) => emit('perf', a);
 
-if (__DEV__) {
+/** Dev builds: log uncaught errors and unhandled rejections. Release builds: does nothing. */
+export function initLog() {
+  if (!__DEV__) return;
   window.addEventListener('error', e => error('uncaught', e.message, (e.filename || '') + ':' + e.lineno, e.error || ''));
   window.addEventListener('unhandledrejection', e => error('unhandled rejection', e.reason));
 }
