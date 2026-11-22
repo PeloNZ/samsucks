@@ -81,6 +81,7 @@ export function registerKeys() {
     'ColorF2Yellow',
     'ColorF3Blue',
     'Info',
+    ...'0123456789',
   ];
   for (const k of keys) {
     try {
