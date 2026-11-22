@@ -46,11 +46,6 @@ const KEYMAP = {
   73: 'info',
 };
 
-export function actionFor(e) {
-  if (e.metaKey || e.ctrlKey) return null;
-  return KEYMAP[e.keyCode] || null;
-}
-
 // Number keys: top row (48-57), numpad (96-105) and the TV remote (48-57).
 const DIGITMAP = {};
 for (let d = 0; d <= 9; d++) {
