@@ -715,3 +715,31 @@ test('signOut removes the remembered machine id', async () => {
   }
   assert.ok(calls.includes('ss.serverId'));
 });
+
+// 401 routing. A failed plex.tv call carries `route` when the failed token says where the viewer goes:
+// 'login' (account token rejected: sign out), 'users' (user token rejected: pick a user again).
+const httpError = status => Object.assign(new Error('HTTP ' + status), { status });
+
+test('a 401 from plex.tv for the account token on listUsers routes to login', async () => {
+  emptySession();
+  const t = setup({
+    async homeUsers() {
+      throw httpError(401);
+    },
+  });
+  session.accountToken = 'acct';
+  await assert.rejects(t.connection.listUsers(), e => e.route === 'login');
+});
+
+test('a 429 or a 5xx from plex.tv on listUsers has no route', async () => {
+  for (const status of [429, 503]) {
+    emptySession();
+    const t = setup({
+      async homeUsers() {
+        throw httpError(status);
+      },
+    });
+    session.accountToken = 'acct';
+    await assert.rejects(t.connection.listUsers(), e => e.status === status && e.route === undefined);
+  }
+});
