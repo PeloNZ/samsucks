@@ -1,0 +1,6 @@
+--container-architecture linux/arm64
+-P ubuntu-latest=samsucks-act-runner
+--pull=false
+--bind
+--env RUNNER_TEMP=/tmp
+--container-options --user 1001:1001 --group-add 0 -e HOME=/home/runner -v /tmp:/tmp
