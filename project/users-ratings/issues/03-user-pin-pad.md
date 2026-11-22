@@ -24,7 +24,7 @@ Rendered at 1920×1080 with the app's fonts. Keep them for the user README. Repl
 - Focused key: cream fill, dark text, as the app's buttons. Unfocused: 12% cream fill.
 - Dots: empty ring, filled when entered. Never show the digits.
 - Focus starts on key 1 each time the pad opens.
-- Optional: remote digit keys enter digits when the input layer exposes them.
+- Digit keys 0-9 (remote number keys, keyboard top row and numpad) enter that digit on the open pad, whatever key has focus.
 
 ## Acceptance criteria
 
@@ -42,6 +42,6 @@ Rendered at 1920×1080 with the app's fonts. Keep them for the user README. Repl
 - The pad matches the prototype board: unticked. `node tools/ui-check.mjs pin` screenshots (`build/ui-check/pin/`) were compared with the approved PNGs. Visible differences: background about 3 levels darker (WebGL ambience); digit glyphs about 1px left of the PNG; backspace icon drawn with a slightly different outline. Compare with the prototype board by eye.
 - PIN lockout: unmeasured (ticket 01). The lockout box maps to the 429 message only ("plex.tv is busy. Wait a moment."), shown on the pad, never `wrong-pin`, never a sign-out. Measure the lockout on the v1 route and add a status if it differs.
 - Any 401 on a switch that sent a PIN shows "Wrong PIN". An expired account token also gives 401, so the viewer would see "Wrong PIN" until ticket 08 handles a 401 on the account token.
-- Remote digit keys: the input layer does not expose them, so the pad takes OK presses only.
+- Remote digit keys: `registerKeys()` registers the TV number keys and the pad takes `digit0` to `digit9`. Checked in unit tests and in Chromium (`node tools/ui-check.mjs pin`); not checked on the TV.
 - After a failed switch the viewer types the PIN again; there is no "Press OK to retry" on the pad.
 - The PIN stays in the pad's memory until the pad opens again.

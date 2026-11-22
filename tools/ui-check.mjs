@@ -332,6 +332,12 @@ const scenarios = {
     t.expect('the request carried the PIN', switches[0] && new URL(switches[0]).searchParams.get('pin') === '5555');
     await t.shot('wrong');
 
+    // Keyboard digits enter digits after a wrong PIN; 1 to 3 are colour keys elsewhere.
+    for (const digit of ['1', '2', '3']) await key(digit);
+    t.expect('keyboard 1, 2, 3 fill three dots', await t.until(() => document.querySelectorAll('.pin-dot.filled').length === 3));
+    t.expect('the pad kept its focus on 5', (await focusedKey(t)) === '5');
+    t.expect('three digits submit nothing yet', switches.length === 1);
+
     await t.press('Escape');
     t.expect(
       'Back returns to the user list',

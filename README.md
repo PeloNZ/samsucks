@@ -189,10 +189,14 @@ Desktop keys:
 | 3 | yellow |
 | 4 | blue |
 | I | info |
+| 0-9 (top row and numpad) | digit 0-9, on the PIN pad only |
 
-A key pressed with Cmd or Ctrl goes to the browser, so Cmd+R still reloads the page. In the
-Search text field, the letter and digit keys type text; Back, up, down and Enter still leave or
-submit the field.
+On the PIN pad the digit keys 0-9 enter that digit, so 1-4 type digits there instead of sending a
+colour action. On every other screen 1-4 stay colour keys and 0 and 5-9 do nothing. On the TV the
+remote's number keys work the same way, and the real colour buttons never type digits. A key
+pressed with Cmd or Ctrl goes to the browser, so Cmd+R still reloads the page. In the Search text
+field, the letter and digit keys type text; Back, up, down and Enter still leave or submit the
+field.
 </details>
 
 <details>
