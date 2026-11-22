@@ -65,16 +65,39 @@ test('the dev LAN shortcut makes no Home check', async () => {
   assert.deepEqual(t.log, ['home']);
 });
 
-test('a 401 from the saved server signs out and opens Login', async () => {
-  const t = setup({
-    session: noHomeSession,
-    serverGet: async () => {
-      throw Object.assign(new Error('unauthorized'), { status: 401 });
-    },
-  });
+const unauthorized = () => {
+  throw Object.assign(new Error('unauthorized'), { status: 401 });
+};
+const routeError = route => () => {
+  throw Object.assign(new Error('rejected'), { status: 401, route });
+};
+
+test('a 401 from the saved server calls reconnect, then Home reopens; nobody is signed out', async () => {
+  const t = setup({ session: noHomeSession, serverGet: unauthorized });
   t.launch.start();
   await flush();
-  assert.deepEqual(t.log, ['home', 'signOut', 'login']);
+  assert.deepEqual(t.log, ['home', 'reconnect', 'home', 'listUsers']);
+});
+
+test('a 401 from the saved server, then a reconnect that plex.tv rejects for the account token, signs out and opens Login', async () => {
+  const t = setup({ session: noHomeSession, serverGet: unauthorized, reconnect: routeError('login') });
+  t.launch.start();
+  await flush();
+  assert.deepEqual(t.log, ['home', 'reconnect', 'signOut', 'login']);
+});
+
+test('a 401 from the saved server, then a reconnect that plex.tv rejects for the user token, opens the user screen', async () => {
+  const t = setup({ session: noHomeSession, serverGet: unauthorized, reconnect: routeError('users') });
+  t.launch.start();
+  await flush();
+  assert.deepEqual(t.log, ['home', 'reconnect', 'users']);
+});
+
+test('a 401 from plex.tv for the account token in the background Home check signs out and opens Login', async () => {
+  const t = setup({ session: noHomeSession, listUsers: routeError('login') });
+  t.launch.start();
+  await flush();
+  assert.deepEqual(t.log, ['home', 'listUsers', 'signOut', 'login']);
 });
 
 test('an unreachable saved server is re-resolved, then Home reopens', async () => {
