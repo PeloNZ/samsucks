@@ -450,6 +450,17 @@ test('after a switch, only listUsers and switchUser carry the account token', as
   ]);
 });
 
+test('after a switch the server holds the resource access token from the user lookup, not a plex.tv token', async () => {
+  emptySession();
+  const t = setup();
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(session.server.token, 'tok-a');
+  assert.notEqual(session.server.token, 'acct');
+  assert.notEqual(session.server.token, session.token);
+});
+
 test('cancel() while plex.tv switches writes nothing and looks up no servers', async () => {
   emptySession();
   let resolveSwitch;
