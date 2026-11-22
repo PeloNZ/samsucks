@@ -34,11 +34,11 @@ Rendered at 1920×1080 with the app's fonts. Keep them for the user README. Repl
 - [x] The lockout status from ticket 01 shows a clear message.
 - [ ] The pad matches the prototype board.
 - [x] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
-- [ ] Moves checked on the NU7090 feel instant.
+- [x] Moves checked on the NU7090 feel instant.
 
 ## Open question
 
-- Moves checked on the NU7090: not done. Check that pad focus moves feel instant.
+- Moves checked on the NU7090: done by the owner on 2026-11-22. Pad focus moves feel instant.
 - The pad matches the prototype board: unticked. `node tools/ui-check.mjs pin` screenshots (`build/ui-check/pin/`) were compared with the approved PNGs. Visible differences: background about 3 levels darker (WebGL ambience); digit glyphs about 1px left of the PNG; backspace icon drawn with a slightly different outline. Compare with the prototype board by eye.
 - PIN lockout: unmeasured (ticket 01). The lockout box maps to the 429 message only ("plex.tv is busy. Wait a moment."), shown on the pad, never `wrong-pin`, never a sign-out. Measure the lockout on the v1 route and add a status if it differs.
 - Any 401 on a switch that sent a PIN shows "Wrong PIN". An expired account token also gives 401, so the viewer would see "Wrong PIN" until ticket 08 handles a 401 on the account token.

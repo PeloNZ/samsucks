@@ -24,7 +24,7 @@ Rendered at 1920×1080 with the app's fonts. Keep it for the user README. Replac
 
 ## Open question
 
-- Moves checked on the NU7090: not done. Check that Settings focus moves and the switch (Settings, user list, Back, Home) feel instant.
+- Moves checked on the NU7090: done by the owner on 2026-11-22. Settings focus moves and the switch (Settings, user list, Back, Home) feel instant.
 - The Settings screen matches the prototype board: unticked. `node tools/ui-check.mjs settings 8907` screenshots (`build/ui-check/settings/`) were compared with `06-settings-switch-user.png`. The chip (position, disc, text, spacing) looks the same by eye at 1920x1080 after one font-size fix; no pixel diff was run. Visible differences:
   - Background: the app's WebGL ambience gradient (blue top, dark red bottom); the PNG is flat `0b0d12`. This is the existing Settings background; the user and pad screens use a flat one.
   - The disc is always green (class `user-c2`). The user list colours a disc by list position, and Settings does not know the position.

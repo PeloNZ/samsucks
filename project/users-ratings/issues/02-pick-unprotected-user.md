@@ -37,11 +37,11 @@ Rendered at 1920×1080 with the app's fonts. Keep them for the user README. Repl
 - [ ] The screen matches the prototype board.
 - [x] `test/imports.test.mjs` passes with the new modules.
 - [x] `tsc` reports zero errors. `./scripts/dev.sh ./scripts/check.sh` passes.
-- [ ] Moves checked on the NU7090 feel instant.
+- [x] Moves checked on the NU7090 feel instant.
 
 ## Open question
 
-- Moves checked on the NU7090: not done. Check that focus moves on the user screen feel instant.
+- Moves checked on the NU7090: done by the owner on 2026-11-22. Focus moves on the user screen feel instant.
 - The screen matches the prototype board: unticked. `node tools/ui-check.mjs users` screenshots (1920x1080, in `build/ui-check/users/`) differ from the approved PNGs only in: background about 3 levels darker than the PNG (the app's WebGL ambience draws `0b0d12` darker); the "Restricted" tag is about 2px narrower; the tag text is slightly dimmer. Compare against the prototype board by eye.
 - Fresh sign-in: Login still ends at Home as the account, not at the user screen. The user screen shows from the next launch. Decide if Login `onDone` should open the user screen.
 - No-Home answer: ticket 01 did not capture what plex.tv answers for an account with no Plex Home. `listUsers` treats only an empty list as no Home. Any error shows the "Can't reach plex.tv" text.
