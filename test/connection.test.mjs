@@ -492,3 +492,21 @@ test('a plex.tv rate limit (429) on the switch gives a retry message and signs n
   assert.equal(session.accountToken, 'acct');
   assert.equal(session.token, 'user-token-before');
 });
+
+test('several servers after a switch give a pick; its choose() then acts as the user and stores no server', async () => {
+  emptySession();
+  const t = setup();
+  t.auth.servers = [resource('a'), resource('b', 'Den')];
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'finding-servers', 'pick']);
+  const picked = [];
+  t.statuses[2].choose(t.statuses[2].servers[1], s => picked.push(s.kind));
+  await t.clock.advance(0);
+  assert.deepEqual(picked, ['connecting', 'done']);
+  assert.equal(session.token, 'user-token-12');
+  assert.equal(session.userId, 12);
+  assert.equal(session.server.id, 'b');
+  assert.equal(t.store.get('server'), undefined);
+});
