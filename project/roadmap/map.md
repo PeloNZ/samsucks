@@ -11,6 +11,7 @@ Label: `wayfinder:map`
 - Rank by value to the household (a family with kids). Users + ratings is the stated top need.
 - The fork is the main line. Nothing goes upstream.
 - Read `GLOSSARY.md`, ADR 0001, 0003 and 0004 before any ticket. Grilling tickets also use the grilling and domain-modeling skills.
+- All features wait for the refactor map, `project/refactor/map.md`. Ranking starts after its ticket 11 resolves and reads sizes from `project/refactor/spec.md`.
 - Each feature gets its own Plex API research. There is no general "explore the Plex API" item.
 
 ## Decisions so far
@@ -19,6 +20,7 @@ Label: `wayfinder:map`
 
 - [Plex users and rating limits: what the API needs](issues/01-plex-users-ratings-api.md): size M; the server enforces rating limits (one bypass report to test); needs a per-user token store, a picker, and a PIN pad.
 - [Music and photos: Plex API and Tizen playback limits](issues/02-music-photo-playback-tizen.md): photos M (can ship first), music L (no gapless; screen saver and background risks untested on the TV); both need the item-presentation and playback-session refactors first.
+- [Item-presentation and playback-session refactors: scope](issues/05-refactor-scope.md): moved to the refactor map, `project/refactor/map.md`; all features wait for it.
 
 ## Not yet specified
 
