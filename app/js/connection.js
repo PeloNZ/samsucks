@@ -74,12 +74,6 @@ export function createConnection({ auth, store, timers }) {
     session.server = saved ? new Server(saved) : null;
   }
 
-  function writeServer(resource, uri) {
-    const saved = { uri, token: resource.accessToken, name: resource.name, id: resource.clientIdentifier };
-    useServer(saved);
-    store.set('server', saved);
-  }
-
   // A thrown error ends the flow with 'failed'. Nothing retries it.
   async function guard(flow, work) {
     try {
@@ -90,20 +84,34 @@ export function createConnection({ auth, store, timers }) {
     }
   }
 
-  async function connectResource(flow, resource) {
+  // `ctx.persist` saves the server record; `ctx.activate` writes the rest of the session. Both run
+  // only after the connect succeeds and only while the flow is alive.
+  /** @typedef {{ persist: boolean, activate?: () => void }} Ctx */
+  const PERSIST = { persist: true };
+
+  function saveServer(resource, uri, persist) {
+    const saved = { uri, token: resource.accessToken, name: resource.name, id: resource.clientIdentifier };
+    useServer(saved);
+    if (persist) store.set('server', saved);
+  }
+
+  /** @param {Ctx} ctx */
+  async function connectResource(flow, resource, ctx) {
     flow.emit({ kind: 'connecting', name: resource.name });
     const uri = await auth.connect(resource);
     if (!flow.alive()) return;
-    writeServer(resource, uri);
+    saveServer(resource, uri, ctx.persist);
+    if (ctx.activate) ctx.activate();
     flow.emit({ kind: 'done' });
   }
 
-  async function findServers(flow, token) {
+  /** @param {Ctx} ctx */
+  async function findServers(flow, token, ctx) {
     flow.emit({ kind: 'finding-servers' });
     const servers = await auth.getServers(token);
     if (!flow.alive()) return;
     if (!servers.length) flow.emit({ kind: 'no-servers' });
-    else if (servers.length === 1) await connectResource(flow, servers[0]);
+    else if (servers.length === 1) await connectResource(flow, servers[0], ctx);
     else flow.emit({ kind: 'pick', servers });
   }
 
@@ -130,20 +138,35 @@ export function createConnection({ auth, store, timers }) {
       const resource = current || servers[0];
       if (!resource) throw new Error('No Plex servers on this account');
       const uri = await auth.connect(resource);
-      writeServer(resource, uri);
+      saveServer(resource, uri, true);
       log('reconnected', resource.name, uri);
       return session.server;
     },
 
+    // No Plex Home: the account token is the user token, as before Home users.
+    useAccount(onStatus) {
+      const flow = newFlow(onStatus);
+      const token = session.accountToken;
+      guard(flow, () =>
+        findServers(flow, token, {
+          persist: true,
+          activate() {
+            session.token = token;
+          },
+        }),
+      );
+      return flow.handle;
+    },
+
     chooseServer(token, onStatus) {
       const flow = newFlow(onStatus);
-      guard(flow, () => findServers(flow, token));
+      guard(flow, () => findServers(flow, token, PERSIST));
       return flow.handle;
     },
 
     connectTo(token, resource, onStatus) {
       const flow = newFlow(onStatus);
-      guard(flow, () => connectResource(flow, resource));
+      guard(flow, () => connectResource(flow, resource, PERSIST));
       return flow.handle;
     },
 
@@ -181,7 +204,7 @@ export function createConnection({ auth, store, timers }) {
               if (!flow.alive()) return;
               writeUser(token, user);
               log('signed in as', session.user.title);
-              await findServers(flow, token);
+              await findServers(flow, token, PERSIST);
             });
             return;
           }
