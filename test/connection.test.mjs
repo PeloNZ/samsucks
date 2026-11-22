@@ -1,0 +1,119 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+// plex/client.js and platform/tizen.js read `window` while they load.
+globalThis.window = {};
+globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+
+const { createConnection } = await import('../app/js/connection.js');
+const { session } = await import('../app/js/session.js');
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+// A clock the test moves by hand. Timers fire in order of due time.
+function fakeClock() {
+  let now = 1000000;
+  let nextId = 1;
+  const pending = new Map();
+  return {
+    now: () => now,
+    setTimeout(fn, ms) {
+      const id = nextId++;
+      pending.set(id, { at: now + ms, fn });
+      return id;
+    },
+    clearTimeout(id) {
+      pending.delete(id);
+    },
+    count: () => pending.size,
+    async advance(ms) {
+      const end = now + ms;
+      for (;;) {
+        await flush();
+        const due = [...pending.entries()].filter(([, t]) => t.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
+        if (!due) break;
+        pending.delete(due[0]);
+        now = Math.max(now, due[1].at);
+        due[1].fn();
+      }
+      now = end;
+      await flush();
+    },
+  };
+}
+
+function memoryStore(initial = {}) {
+  const data = new Map(Object.entries(initial));
+  return {
+    get: (k, fallback) => (data.has(k) ? data.get(k) : fallback),
+    set: (k, v) => (v === undefined ? data.delete(k) : data.set(k, v)),
+    data,
+  };
+}
+
+const resource = (id, name = 'Server ' + id) => ({
+  name,
+  clientIdentifier: id,
+  accessToken: 'tok-' + id,
+  provides: 'server',
+  connections: [],
+});
+
+// plex.tv and the server probe are the system boundary: fake the auth adapter.
+function fakeAuth(overrides = {}) {
+  const calls = { createPin: 0, checkPin: 0, getUser: 0, getServers: 0, connect: 0 };
+  const auth = {
+    calls,
+    approved: true,
+    servers: [resource('a')],
+    async createPin() {
+      calls.createPin++;
+      return { id: calls.createPin, code: 'ABCD', expiresIn: 900 };
+    },
+    async checkPin() {
+      calls.checkPin++;
+      return auth.approved ? 'plex-token' : null;
+    },
+    authAppUrl: code => 'https://app.plex.tv/auth#?code=' + code,
+    async getUser() {
+      calls.getUser++;
+      return { title: 'Sam', uuid: 'u1', thumb: 't' };
+    },
+    async getServers() {
+      calls.getServers++;
+      return auth.servers;
+    },
+    async connect(r) {
+      calls.connect++;
+      return 'http://10.0.0.2:32400/' + r.clientIdentifier;
+    },
+    ...overrides,
+  };
+  return auth;
+}
+
+function setup(authOverrides, storeInitial) {
+  const auth = fakeAuth(authOverrides);
+  const store = memoryStore(storeInitial);
+  const clock = fakeClock();
+  const connection = createConnection({ auth, store, timers: clock });
+  const statuses = [];
+  const onStatus = s => statuses.push(s);
+  const kinds = () => statuses.map(s => s.kind);
+  return { auth, store, clock, connection, statuses, onStatus, kinds };
+}
+
+test('an approved PIN gives code, finding-servers, connecting, done', async () => {
+  const t = setup();
+  t.connection.signIn(t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.statuses[0], { kind: 'code', code: 'ABCD', qrUrl: 'https://app.plex.tv/auth#?code=ABCD' });
+  await t.clock.advance(2000);
+  assert.deepEqual(t.kinds(), ['code', 'finding-servers', 'connecting', 'done']);
+  assert.equal(t.statuses[2].name, 'Server a');
+  assert.equal(session.token, 'plex-token');
+  assert.equal(session.user.title, 'Sam');
+  assert.equal(session.server.uri, 'http://10.0.0.2:32400/a');
+  assert.equal(t.store.get('token'), 'plex-token');
+  assert.equal(t.store.get('server').id, 'a');
+});
