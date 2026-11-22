@@ -86,10 +86,24 @@ export function createConnection({ auth, store, timers }) {
     flow.emit({ kind: 'finding-servers' });
     const servers = await auth.getServers(token);
     if (!flow.alive()) return;
-    await connectResource(flow, servers[0]);
+    if (!servers.length) flow.emit({ kind: 'no-servers' });
+    else if (servers.length === 1) await connectResource(flow, servers[0]);
+    else flow.emit({ kind: 'pick', servers });
   }
 
   return {
+    chooseServer(token, onStatus) {
+      const flow = newFlow(onStatus);
+      findServers(flow, token);
+      return flow.handle;
+    },
+
+    connectTo(token, resource, onStatus) {
+      const flow = newFlow(onStatus);
+      connectResource(flow, resource);
+      return flow.handle;
+    },
+
     signIn(onStatus) {
       const flow = newFlow(onStatus);
 
