@@ -37,7 +37,10 @@ export function openSettings() {
   router.push(SettingsScreen());
 }
 
-// The user screen replaces the whole stack: it is the first screen after launch.
-export function showUsers(onDone, onSignOut) {
-  router.reset(UsersScreen({ connection, onDone, onSignOut }));
+// At launch the user screen replaces the whole stack. From Settings (`fromSettings`) it goes on top,
+// so Back returns to Settings. The caller's onDone resets the stack when the switch finishes.
+export function showUsers(onDone, onSignOut, { fromSettings = false } = {}) {
+  const screen = UsersScreen({ connection, onDone, onSignOut, canGoBack: fromSettings });
+  if (fromSettings) router.push(screen);
+  else router.reset(screen);
 }

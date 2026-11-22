@@ -10,10 +10,11 @@ const LOCK =
   '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
 /**
- * @param {{ connection: ReturnType<typeof import('../connection.js').createConnection>, onDone: () => void, onSignOut: () => void }} options
+ * @param {{ connection: ReturnType<typeof import('../connection.js').createConnection>, onDone: () => void, onSignOut: () => void, canGoBack?: boolean }} options
  *   onDone runs when the switch reaches 'done'. onSignOut runs when plex.tv rejects the account token.
+ *   canGoBack: Back on the list leaves the screen (opened from Settings). At launch it does nothing.
  */
-export function UsersScreen({ connection, onDone, onSignOut }) {
+export function UsersScreen({ connection, onDone, onSignOut, canGoBack = false }) {
   const el = h('div', 'screen users');
   const FLAT = '0b0d12'; // the approved screens have a flat background
   const ambience = useAmbience({ topLeft: FLAT, topRight: FLAT, bottomLeft: FLAT, bottomRight: FLAT });
@@ -138,7 +139,7 @@ export function UsersScreen({ connection, onDone, onSignOut }) {
         render();
         return true;
       }
-      if (action === 'back') return true; // nothing to go back to at launch
+      if (action === 'back') return !canGoBack; // at launch there is nothing to go back to
       if (action === 'enter') {
         if (retry) {
           retry();
