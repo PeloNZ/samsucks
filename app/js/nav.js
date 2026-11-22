@@ -1,6 +1,8 @@
 // Where selecting things goes. Kept in one place so screens don't import each other.
 import * as router from './router.js';
 import { connection } from './connection.js';
+import { registry } from './features/index.js';
+import { warn } from './util/log.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
 import { PlayerScreen } from './screens/player.js';
@@ -8,25 +10,45 @@ import { SearchScreen } from './screens/search.js';
 import { SettingsScreen } from './screens/settings.js';
 import { UsersScreen } from './screens/users.js';
 
-export function openItem(item) {
-  if (item.type === 'clip') {
-    playItem(item);
-    return;
+// The one table from screen id to screen constructor. A route from a feature names a screen by id.
+const SCREENS = {
+  detail: DetailScreen,
+  player: PlayerScreen,
+  library: LibraryScreen,
+};
+
+/**
+ * @param {import('./features/registry.js').Route | null} route
+ * @param {Record<string, (item: any, opts?: any) => any>} [table]
+ */
+export function screenFor(route, table = SCREENS) {
+  if (!route) return null;
+  const build = table[route.screen];
+  if (!build) {
+    warn('unknown screen id', route.screen);
+    return null;
   }
-  router.push(DetailScreen(item));
+  return build(route.item, route.opts);
+}
+
+/** @param {import('./features/registry.js').Route | null} route */
+function openRoute(route) {
+  const screen = screenFor(route);
+  if (screen) router.push(screen);
+}
+
+export function openItem(item) {
+  const entry = registry.type(item.type);
+  openRoute(entry && entry.open(item));
 }
 
 export function playItem(item, opts) {
-  if (item.type === 'show' || item.type === 'season') {
-    // Play on a show means "the next episode"; the detail screen resolves it.
-    router.push(DetailScreen(item, { autoplay: true }));
-    return;
-  }
-  router.push(PlayerScreen(item, opts || {}));
+  const entry = registry.type(item.type);
+  openRoute(entry && entry.play ? entry.play(item, opts) : null);
 }
 
 export function openLibrary(section) {
-  router.push(LibraryScreen(section));
+  openRoute({ screen: 'library', item: section });
 }
 
 export function openSearch() {

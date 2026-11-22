@@ -1,0 +1,3 @@
+# Feature routes name screens by id; navigation owns the screen table
+
+A feature module says what Enter and Play do for an item type by returning a route: a screen id, the item and options. It does not import a screen. `nav.js` holds the one table from screen id to screen constructor, builds the screen and pushes it. A feature descriptor stays pure data and pure functions, so it has no import cycle with the screens and tests run it in plain Node. Navigation stays the only place that opens screens and keeps no item type check. An unknown screen id logs a warning and opens nothing. This follows ADR 0003: the registry exists now because a second feature is next, and its route shape comes from the Movies & TV rules.
