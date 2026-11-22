@@ -122,7 +122,7 @@ export function createPlayback(deps, listener) {
 
   async function fail(msg) {
     if (!alive) return;
-    if (state.mode === 'direct' && !triedFallback && media) {
+    if (state.mode === 'direct' && !triedFallback && part) {
       // The file looked direct-playable but the TV choked: let Plex convert it.
       warn('direct play failed (' + msg + '), falling back to HLS');
       triedFallback = true;
@@ -163,6 +163,14 @@ export function createPlayback(deps, listener) {
       });
     }
     if (!alive) return;
+    log(
+      'play',
+      state.mode,
+      state.item.title,
+      media.container + '/' + media.videoCodec + '/' + (state.audioStream && state.audioStream.codec),
+      'at',
+      Math.floor(atMs / 1000) + 's',
+    );
     player.open(url, { uhd: media.videoResolution === '4k' && !!deps.supports4K && deps.supports4K() });
     await player.prepare();
     if (!alive) return;
@@ -266,7 +274,7 @@ export function createPlayback(deps, listener) {
         const full = await server.metadata(item.ratingKey);
         if (!alive) return;
         state.item = full;
-        state.duration = full.duration || 0;
+        state.duration = full.duration || item.duration || 0;
         media = (full.Media || [])[0];
         part = media && media.Part && media.Part[0];
         if (!part) throw new Error('No playable media');
@@ -299,11 +307,11 @@ export function createPlayback(deps, listener) {
      */
     async seek(ms) {
       state.position = ms;
-      if (state.mode !== 'direct') {
-        await run(ms);
-        return;
-      }
       try {
+        if (state.mode !== 'direct') {
+          await open(ms);
+          return;
+        }
         listener.onBuffering(true);
         await player.seek(ms);
         listener.onBuffering(false);
@@ -322,6 +330,7 @@ export function createPlayback(deps, listener) {
      * @param {{ audio?: any, subtitle?: any }} choice
      */
     async choose({ audio, subtitle }) {
+      if (!part) return;
       if (audio !== undefined) state.audioStream = audio;
       if (subtitle !== undefined) state.subStream = subtitle;
       server.selectStreams(part.id, {

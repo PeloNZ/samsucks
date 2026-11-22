@@ -197,6 +197,7 @@ export class Server {
    */
   async sidecarText(key) {
     const res = await fetch(this.url(key, { encoding: 'utf-8' }));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.text();
   }
 
