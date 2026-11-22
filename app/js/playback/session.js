@@ -98,6 +98,7 @@ export function createPlayback(deps, listener) {
   });
 
   async function fail(msg) {
+    if (!alive) return;
     if (state.mode === 'direct' && !triedFallback && media) {
       // The file looked direct-playable but the TV choked: let Plex convert it.
       warn('direct play failed (' + msg + '), falling back to HLS');
