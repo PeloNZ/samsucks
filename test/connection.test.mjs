@@ -481,6 +481,19 @@ test('a wrong PIN (401) gives wrong-pin and writes nothing; a retry with the rig
   ]);
 });
 
+test('a 401 on a switch that sent no PIN is a failure, not wrong-pin', async () => {
+  emptySession();
+  const t = setup({
+    async switchUser() {
+      throw Object.assign(new Error('HTTP 401 from /api/home/users/12/switch'), { status: 401 });
+    },
+  });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.deepEqual(t.kinds(), ['switching', 'failed']);
+});
+
 test('a switch writes no user token, user or server to the store', async () => {
   emptySession();
   const saved = { uri: 'old', token: 'old', name: 'Old', id: 'old' };
