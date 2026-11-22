@@ -245,6 +245,21 @@ export function createPlayback(deps, listener) {
         await run(ms);
       }
     },
+    /**
+     * Next episode in the season, else the first of the next season, else null.
+     * @returns {Promise<any>}
+     */
+    async next() {
+      const item = state.item;
+      const eps = await server.children(item.parentRatingKey);
+      const i = eps.findIndex(e => e.ratingKey === item.ratingKey);
+      if (i >= 0 && i < eps.length - 1) return eps[i + 1];
+      const seasons = (await server.children(item.grandparentRatingKey)).filter(s => s.type === 'season');
+      const si = seasons.findIndex(s => s.ratingKey === item.parentRatingKey);
+      if (si >= 0 && si < seasons.length - 1) return (await server.children(seasons[si + 1].ratingKey))[0] || null;
+      return null;
+    },
+
     /** The stop call: reports stopped once, stops the transcode in HLS, destroys the backend. */
     destroy() {
       if (!alive) return;
