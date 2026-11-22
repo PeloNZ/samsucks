@@ -134,10 +134,23 @@ export function createConnection({ auth, store, timers }) {
       return users.length ? users : null;
     },
 
+    // Loads the account token only. The user screen picks the active user at every launch.
+    // The dev LAN shortcut (token 'lan-dev') has no Home: it keeps its saved user and server.
     restore() {
-      session.token = store.get('token', null);
-      session.user = store.get('user', null);
-      useServer(store.get('server'));
+      const token = store.get('token', null);
+      session.accountToken = token;
+      if (token === 'lan-dev') {
+        session.token = token;
+        session.user = store.get('user', null);
+        useServer(store.get('server'));
+      } else {
+        session.token = null;
+        session.user = null;
+        useServer(null);
+      }
+      session.userId = null;
+      session.restricted = false;
+      session.protected = false;
     },
 
     // The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
