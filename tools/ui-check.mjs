@@ -466,6 +466,23 @@ const scenarios = {
     );
     t.expect('the header lists the two filters left', await active('Comedy · Test Collection A'));
     await t.shot('rating-removed');
+
+    // Ticket 06: leaving and re-opening the library applies the saved state on the first request.
+    await t.press('Escape'); // Back leaves the library
+    await t.until(() => document.querySelector('.library:not(.hidden)') === null);
+    const before = items().length;
+    await t.page.evaluate(() => window.__ss.nav.openLibrary({ key: '1', title: 'Movies', type: 'movie' }));
+    t.expect('the re-opened header shows "Release date ▼"', await header('Release date ▼'));
+    t.expect('the re-opened header lists the two filters', await active('Comedy · Test Collection A'));
+    const first = new URL('http://x' + items()[before]);
+    t.expect(
+      'the first items request of the re-opened library carries the saved sort and filters',
+      items().length > before &&
+        first.searchParams.get('sort') === 'originallyAvailableAt:desc' &&
+        first.searchParams.get('genre') === '11' &&
+        first.searchParams.get('collection') === '31',
+    );
+    await t.shot('reopened');
   },
 
   // Ticket 03: the PIN pad.
