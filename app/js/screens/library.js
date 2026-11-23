@@ -222,8 +222,10 @@ export function LibraryScreen(section) {
   async function loadLetters() {
     letters = [];
     if (!canJumpByLetter(view)) return;
+    const gen = generation;
     try {
       const mc = await session.server.get('/library/sections/' + section.key + '/firstCharacter', { type });
+      if (gen !== generation) return;
       let start = 0;
       letters = (mc.Directory || []).map(d => {
         const l = { title: d.title, start };

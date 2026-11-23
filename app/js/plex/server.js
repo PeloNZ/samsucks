@@ -83,7 +83,7 @@ export class Server {
    * @param {string|number} sectionId
    * @param {number} start
    * @param {number} size
-   * @param {{ sort?: string, type?: number|string }} [options]
+   * @param {{ sort?: string, type?: number|string, [filter: string]: string|number|boolean|undefined }} [options]  `sort`, `type`, then any query filters
    */
   async items(sectionId, start, size, { sort = 'titleSort', type, ...filters } = {}) {
     const mc = await this.get('/library/sections/' + sectionId + '/all', {
