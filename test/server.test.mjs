@@ -150,9 +150,15 @@ test('filterValues asks the section route of the filter with the active token an
   const calls = fakeFetch(() =>
     json({ MediaContainer: { size: 2, Directory: [{ key: '11', title: 'Comedy', fastKey: '/x' }, { key: '12', title: 'Drama' }] } }),
   );
+  let headers;
+  const inner = globalThis.fetch;
+  globalThis.fetch = (url, init) => {
+    headers = init.headers;
+    return inner(url);
+  };
   const values = await freshServer().filterValues('1', 'contentRating');
-  assert.match(calls[0], /^http:\/\/pms:32400\/library\/sections\/1\/contentRating\?/);
-  assert.match(calls[0], /X-Plex-Token=tok/);
+  assert.match(calls[0], /^http:\/\/pms:32400\/library\/sections\/1\/contentRating(\?|$)/);
+  assert.equal(headers['X-Plex-Token'], 'tok');
   assert.deepEqual(values, [
     { key: '11', title: 'Comedy' },
     { key: '12', title: 'Drama' },
