@@ -210,3 +210,22 @@ test('CH jumps by letter for A–Z ascending and by page for every other order',
   screen.onKey('pagedown');
   assert.match(focus(), /^Movie 22 /);
 });
+
+const panelOpen = screen => screen.el.find('lib-panel').classList.contains('open');
+
+test('blue opens the filter panel; Enter toggles Unwatched only; Back closes it and one items request carries unwatched=1', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  const calls = server.itemCalls.length;
+  assert.equal(screen.onKey('blue'), true);
+  assert.equal(panelOpen(screen), true);
+  assert.equal(screen.el.find('lib-panel').all('lib-row')[0].textContent, 'Unwatched only');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(server.itemCalls.length, calls, 'no request while the panel is open');
+  assert.equal(screen.onKey('back'), true);
+  await flush();
+  assert.equal(panelOpen(screen), false);
+  assert.equal(server.itemCalls.length, calls + 1);
+  assert.equal(last(server).options.unwatched, '1');
+});
