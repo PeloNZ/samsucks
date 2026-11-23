@@ -32,8 +32,8 @@ const showFilters = filters.map(f => (f.id === 'unwatched' ? { ...f, label: 'Unw
 export const moviesTv = {
   id: 'movies-tv',
   sections: {
-    movie: { itemType: 1, noun: 'movies', kind: 'grid', screen: 'library', sorts, filters },
-    show: { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library', sorts, filters: showFilters },
+    movie: { itemType: 1, noun: 'movies', nounOne: 'movie', kind: 'grid', screen: 'library', sorts, filters },
+    show: { itemType: 2, noun: 'shows', nounOne: 'show', kind: 'grid', screen: 'library', sorts, filters: showFilters },
   },
   hubTypes: ['movie', 'show', 'episode', 'season', 'mixed', 'clip'],
   types: {

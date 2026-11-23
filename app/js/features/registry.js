@@ -26,7 +26,8 @@
  * What a feature says about one section type.
  * @typedef {object} SectionEntry
  * @property {number | null} itemType  Plex item type number sent with library queries.
- * @property {string} noun             Count noun: "N movies".
+ * @property {string} noun             Plural count noun: "N movies".
+ * @property {string} nounOne          Singular count noun, used when N is 1: "1 movie".
  * @property {string} kind             Tile kind of the library grid.
  * @property {string} screen           Library screen id; navigation holds the table.
  * @property {SortEntry[]} [sorts]     Sorts the library offers, in cycle order.

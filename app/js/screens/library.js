@@ -206,7 +206,7 @@ export function LibraryScreen(section) {
         grid.el.classList.toggle('hidden', showEmpty);
         if (showEmpty) setText(focusInfo, '');
       }
-      setText(count, res.total + ' ' + entry.noun);
+      setText(count, res.total + ' ' + (res.total === 1 ? entry.nounOne : entry.noun));
       if (grid.total !== res.total) {
         grid.setTotal(res.total);
       } else {
