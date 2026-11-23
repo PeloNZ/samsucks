@@ -53,3 +53,50 @@ export function viewLabels(view, reg = registry) {
 export function viewKey({ userId, serverId, sectionKey }) {
   return `${VIEW_KEY_PREFIX}${userId}.${serverId}.${sectionKey}`;
 }
+
+/** The view with the direction reversed. */
+export function flipDirection(view) {
+  return { ...view, desc: !view.desc };
+}
+
+/** The view on the next sort, in that sort's natural direction. The last sort wraps to the first. */
+export function cycleSort(view, reg = registry) {
+  const sorts = sortsOf(view.type, reg);
+  if (!sorts.length) return view;
+  const next = sorts[(sorts.findIndex(s => s.key === view.sort) + 1) % sorts.length];
+  return { ...view, sort: next.key, desc: next.natural === 'desc' };
+}
+
+/** The view with one filter set to a value (or `true` for a flag); `null` or `false` clears it. */
+export function setFilter(view, id, value) {
+  const filters = { ...view.filters };
+  if (value) filters[id] = value;
+  else delete filters[id];
+  return { ...view, filters };
+}
+
+/** The view with every filter off. */
+export function clearFilters(view) {
+  return { ...view, filters: {} };
+}
+
+/** True when CH jumps by letter: A–Z ascending with no filter on. Every other state jumps by page. */
+export function canJumpByLetter(view, reg = registry) {
+  const first = sortsOf(view.type, reg)[0];
+  return !!first && view.sort === first.key && !view.desc && first.natural === 'asc' && !Object.keys(view.filters).length;
+}
+
+/**
+ * The view without the saved values that a server list no longer holds.
+ * @param {View} view
+ * @param {Record<string, FilterValue[]>} lists  Server value list by filter id; a filter with no list stays.
+ */
+export function dropMissing(view, lists) {
+  const filters = {};
+  for (const [id, value] of Object.entries(view.filters)) {
+    const list = lists[id];
+    if (value !== true && list && !list.some(v => v.key === value.key)) continue;
+    filters[id] = value;
+  }
+  return { ...view, filters };
+}
