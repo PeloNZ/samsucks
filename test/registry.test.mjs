@@ -147,7 +147,7 @@ test('movie and show sections declare four sorts and four filters', async () => 
     assert.deepEqual(
       entry.filters.map(f => [f.id, f.label, f.kind]),
       [
-        ['unwatched', 'Unwatched only', 'flag'],
+        ['unwatched', type === 'show' ? 'Unwatched episodes left' : 'Unwatched only', 'flag'],
         ['genre', 'Genre', 'value'],
         ['contentRating', 'Content rating', 'value'],
         ['collection', 'Collection', 'value'],
