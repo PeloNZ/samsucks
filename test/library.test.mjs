@@ -79,10 +79,31 @@ const MOVIES = Array.from({ length: 30 }, (_, i) => movie(i + 1));
 
 // The server is a fake: this seam tests the screen, not Plex.
 // `reply(call)` may return a promise; the default answers every items call at once.
-function fakeServer({ reply = () => ({ total: MOVIES.length, items: MOVIES }), letters = [] } = {}) {
+const LISTS = {
+  genre: [
+    { key: '11', title: 'Comedy' },
+    { key: '12', title: 'Drama' },
+  ],
+  contentRating: [
+    { key: 'G', title: 'G' },
+    { key: 'PG', title: 'PG' },
+  ],
+  collection: [{ key: '31', title: 'Disney' }],
+};
+function fakeServer({ reply = () => ({ total: MOVIES.length, items: MOVIES }), letters = [], values = call => LISTS[call.filterId] } = {}) {
   const s = {
     itemCalls: [],
     getCalls: [],
+    valueCalls: [],
+    filterValues(sectionId, filterId) {
+      const call = { sectionId, filterId };
+      s.valueCalls.push(call);
+      try {
+        return Promise.resolve(values(call));
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    },
     image: path => 'img:' + path,
     items(sectionId, start, size, options) {
       const call = { sectionId, start, size, options };
@@ -353,4 +374,27 @@ test('the empty state clears the focus line and hides the grid', async () => {
   screen.onKey('enter');
   await flush();
   assert.equal(screen.el.find('grid').classList.contains('hidden'), false);
+});
+
+const rowTexts = screen => screen.el.find('lib-panel').all('lib-row').map(r => r.textContent);
+
+test('opening the panel asks for one value list per filter, and the rows fill when the answers arrive', async () => {
+  const pending = {};
+  const server = fakeServer({ values: call => new Promise(resolve => (pending[call.filterId] = resolve)) });
+  const screen = await open(server);
+  assert.equal(server.valueCalls.length, 0, 'the library does not load lists');
+  screen.onKey('blue');
+  assert.deepEqual(
+    server.valueCalls.map(c => [c.sectionId, c.filterId]),
+    [
+      ['1', 'genre'],
+      ['1', 'contentRating'],
+      ['1', 'collection'],
+    ],
+  );
+  assert.equal(panelOpen(screen), true);
+  assert.deepEqual(rowTexts(screen), ['Unwatched only', 'Genre', 'Content rating', 'Collection', 'Clear filters']);
+  for (const id of Object.keys(pending)) pending[id](LISTS[id]);
+  await flush();
+  assert.deepEqual(rowTexts(screen), ['Unwatched only', 'Genre: Any', 'Content rating: Any', 'Collection: Any', 'Clear filters']);
 });
