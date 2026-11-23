@@ -220,13 +220,15 @@ export function HomeScreen() {
   }
 
   async function load() {
+    // The user and server the load starts with own its cache entry, even if a switch lands first.
     const server = session.server;
+    const owner = { userId: session.userId, server };
     loadedAt = Date.now();
     try {
       const [sections, hubs] = await Promise.all([server.sections(), server.hubs()]);
       buildNav(sections);
       setHubs(hubs);
-      writeHomeCache(session, { sections, hubs: hubs.map(slimHub) });
+      writeHomeCache(owner, { sections, hubs: hubs.map(slimHub) });
     } catch (e) {
       error('home load failed', e);
       if (!rows.length) setText(empty, "Couldn't load from " + server.name + '. Press OK to retry.');
