@@ -227,11 +227,14 @@ export function HomeScreen() {
     loadedAt = Date.now();
     try {
       const [sections, hubs] = await Promise.all([server.sections(), server.hubs()]);
+      // A destroyed screen (sign-out, exit) does nothing. After a switch the answer belongs to
+      // the old user: it still fills that user's cache entry, but paints nothing.
+      if (gone) return;
+      if (session.server === server && session.userId === owner.userId) {
+        buildNav(sections);
+        setHubs(hubs);
+      }
       writeHomeCache(owner, { sections, hubs: hubs.map(slimHub) });
-      // After a switch this answer belongs to the old user: keep the cache entry, paint nothing.
-      if (gone || session.server !== server || session.userId !== owner.userId) return;
-      buildNav(sections);
-      setHubs(hubs);
     } catch (e) {
       error('home load failed', e);
       if (!rows.length) setText(empty, "Couldn't load from " + server.name + '. Press OK to retry.');

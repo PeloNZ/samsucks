@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 
 // Fakes for the browser globals the Home screen and its imports touch.
 class FakeEl {
@@ -164,14 +164,33 @@ test('leaving the screen cancels the hero art that was waiting to load', async (
   // The item has its own art path, so a hero request differs from the tile's poster request.
   const withArt = { ...hub, Metadata: [{ ...hub.Metadata[0], art: '/a/1' }] };
   session.server = fakeServer('srvA', Promise.resolve([withArt]));
+  mock.timers.enable({ apis: ['setTimeout'] });
   const screen = HomeScreen();
   await flush();
   screen.destroy();
-  await new Promise(resolve => setTimeout(resolve, 250));
+  mock.timers.tick(1000);
+  mock.timers.reset();
   assert.deepEqual(
     requestedArt.filter(url => url.includes('/a/1')),
     [],
   );
+});
+
+test('a load that ends after the screen is destroyed writes no cache entry', async () => {
+  memory.clear();
+  let answer;
+  session.userId = 1;
+  session.server = fakeServer(
+    'srvA',
+    new Promise(resolve => {
+      answer = resolve;
+    }),
+  );
+  const screen = HomeScreen();
+  screen.destroy();
+  answer([hub]);
+  await flush();
+  assert.equal(memory.has(cacheKey(1, 'srvA')), false);
 });
 
 test('a load with no switch writes its own entry', async () => {
