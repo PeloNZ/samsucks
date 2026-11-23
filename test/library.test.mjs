@@ -100,7 +100,12 @@ const LISTS = {
   ],
   collection: [{ key: '31', title: 'Disney' }],
 };
-function fakeServer({ reply = () => ({ total: MOVIES.length, items: MOVIES }), letters = [], letterReply = null, values = call => LISTS[call.filterId] } = {}) {
+function fakeServer({
+  reply = () => ({ total: MOVIES.length, items: MOVIES }),
+  letters = [],
+  letterReply = null,
+  values = call => LISTS[call.filterId],
+} = {}) {
   const s = {
     itemCalls: [],
     getCalls: [],
@@ -253,7 +258,12 @@ test('a letters answer that arrives after the sort changed is ignored', async ()
   const screen = await open(server);
   screen.onKey('green'); // A–Z descending: jumps by page
   await flush();
-  pending[0]({ Directory: [{ size: 10, key: 'A', title: 'A' }, { size: 10, key: 'B', title: 'B' }] });
+  pending[0]({
+    Directory: [
+      { size: 10, key: 'A', title: 'A' },
+      { size: 10, key: 'B', title: 'B' },
+    ],
+  });
   await flush();
   screen.onKey('pagedown');
   assert.match(screen.el.find('lib-focus').textContent, /^Movie 22 /);
@@ -267,7 +277,12 @@ test('a letters answer that arrives after a filter change is ignored', async () 
   screen.onKey('enter'); // Unwatched only
   screen.onKey('back');
   await flush();
-  pending[0]({ Directory: [{ size: 10, key: 'A', title: 'A' }, { size: 10, key: 'B', title: 'B' }] });
+  pending[0]({
+    Directory: [
+      { size: 10, key: 'A', title: 'A' },
+      { size: 10, key: 'B', title: 'B' },
+    ],
+  });
   await flush();
   screen.onKey('pagedown');
   assert.match(screen.el.find('lib-focus').textContent, /^Movie 22 /);
