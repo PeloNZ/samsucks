@@ -149,13 +149,13 @@ export function createPlayback(deps, listener) {
       base = atMs;
       // Burn in only what the app cannot draw itself (image subs, embedded text).
       const burn = state.subStream && !isSidecarText(state.subStream);
-      burned = !!burn;
       url = await server.startTranscode(state.item, {
         session: deps.id,
         offsetMs: atMs,
         audioStreamID: state.audioStream && state.audioStream.id,
         subtitleStreamID: burn ? state.subStream.id : undefined,
       });
+      burned = !!burn;
     }
     if (!alive) return;
     log(

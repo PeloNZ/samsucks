@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-// Fakes for the browser globals the library screen and its imports touch.
+// Fakes for the browser globals the Home screen and its imports touch.
 class FakeEl {
   constructor(tag) {
     this.tag = tag;
@@ -98,13 +98,19 @@ function fakeServer(id, answer) {
 
 test('a load that ends after a user switch writes under the user it started with', async () => {
   memory.clear();
+  let answer;
   session.userId = 1;
-  session.server = fakeServer('srvA', new Promise(resolve => setImmediate(() => resolve([hub]))));
+  session.server = fakeServer(
+    'srvA',
+    new Promise(resolve => {
+      answer = resolve;
+    }),
+  );
   HomeScreen();
-  // The switch lands while the load waits.
+  // The switch lands while the load waits, then the answer arrives.
   session.userId = 2;
   session.server = fakeServer('srvB', Promise.resolve([]));
-  await flush();
+  answer([hub]);
   await flush();
   assert.equal(memory.has(cacheKey(2, 'srvB')), false);
   assert.equal(JSON.parse(memory.get(cacheKey(1, 'srvA'))).hubs[0].Metadata[0].title, 'Alien');

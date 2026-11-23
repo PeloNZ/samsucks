@@ -4,19 +4,20 @@ import * as store from './store.js';
 
 const PREFIX = 'homeCache.';
 
-function keyFor(session) {
-  if (!session.server) return null;
-  return PREFIX + (session.userId == null ? 'none' : session.userId) + '.' + session.server.id;
+// `owner` is `{ userId, server }`: the session, or a copy of it taken when a load started.
+function keyFor(owner) {
+  if (!owner.server) return null;
+  return PREFIX + (owner.userId == null ? 'none' : owner.userId) + '.' + owner.server.id;
 }
 
 /** @returns {{ sections: object[], hubs: object[] } | undefined} */
-export function readHomeCache(session) {
-  const key = keyFor(session);
+export function readHomeCache(owner) {
+  const key = keyFor(owner);
   return key ? store.get(key) : undefined;
 }
 
-export function writeHomeCache(session, data) {
-  const key = keyFor(session);
+export function writeHomeCache(owner, data) {
+  const key = keyFor(owner);
   if (key) store.set(key, data);
 }
 
