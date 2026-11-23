@@ -8,6 +8,7 @@ import {
   defaultView,
   dropMissing,
   flipDirection,
+  sameFilters,
   setFilter,
   viewKey,
   viewLabels,
@@ -148,4 +149,14 @@ test('dropMissing drops a saved value that the list no longer holds and keeps th
     contentRating: { key: 'PG', title: 'PG' },
     collection: { key: '31', title: 'Disney' },
   });
+});
+
+test('sameFilters ignores key order and tells a changed value, a missing id and an extra id apart', () => {
+  const drama = { key: '12', title: 'Drama' };
+  assert.equal(sameFilters({ unwatched: true, genre: drama }, { genre: { key: '12', title: 'Drama' }, unwatched: true }), true);
+  assert.equal(sameFilters({}, {}), true);
+  assert.equal(sameFilters({ genre: drama }, { genre: { key: '11', title: 'Comedy' } }), false);
+  assert.equal(sameFilters({ genre: drama }, { unwatched: true }), false);
+  assert.equal(sameFilters({ genre: drama }, { genre: drama, unwatched: true }), false);
+  assert.equal(sameFilters({ unwatched: true }, {}), false);
 });
