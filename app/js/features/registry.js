@@ -9,7 +9,7 @@
  */
 
 /**
- * What a feature says about one item type. Later tickets add rowKind.
+ * What a feature says about one item type.
  * @typedef {object} TypeEntry
  * @property {(item: any, kind: string) => string} [art]       Plex image path
  * @property {(item: any, kind: string) => string} [title]
@@ -83,13 +83,14 @@ const CORE_KINDS = {
  * @returns {Registry}
  */
 export function createRegistry(features) {
-  /** @type {Map<string, {owner: string, entry: TypeEntry}>} */
+  /** @type {Map<string, string>} */
+  const typeOwners = new Map();
+  /** @type {Map<string, TypeEntry>} */
   const types = new Map();
   for (const feature of features) {
     for (const [name, entry] of Object.entries(feature.types || {})) {
-      const taken = types.get(name);
-      if (taken) throw new Error(`Item type "${name}" is declared by both "${taken.owner}" and "${feature.id}"`);
-      types.set(name, { owner: feature.id, entry });
+      claim(typeOwners, 'Item type', name, feature.id);
+      types.set(name, entry);
     }
   }
   /** @type {Map<string, string>} */
@@ -127,7 +128,7 @@ export function createRegistry(features) {
     acceptsSection: dir => sections.has(dir.type),
     section: dir => sections.get(dir.type) || null,
     acceptsHub: hub => hubTypes.has(hub.type),
-    type: itemType => (types.get(itemType) || { entry: null }).entry,
+    type: itemType => types.get(itemType) || null,
   };
 }
 
