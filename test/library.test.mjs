@@ -514,3 +514,37 @@ test('a change is written under the key for the active user, server and section'
   await flush();
   assert.deepEqual(JSON.parse(memory.get('ss.lib.7.srv.1')), { v: 1, sort: 'titleSort', desc: true, filters: {} });
 });
+
+test('re-opening the library applies the saved sort, direction and filters on the first items request', async () => {
+  const first = await open(fakeServer());
+  first.onKey('yellow'); // Recently added
+  first.onKey('green'); // ascending
+  first.onKey('blue');
+  await flush();
+  first.onKey('down'); // Genre row
+  first.onKey('right'); // Comedy
+  first.onKey('back');
+  await flush();
+
+  const server = fakeServer();
+  const second = await open(server, undefined, { keep: true });
+  assert.equal(server.itemCalls[0].options.sort, 'addedAt');
+  assert.equal(server.itemCalls[0].options.genre, '11');
+  assert.equal(header(second), 'Recently added ▲');
+});
+
+test('a second Home user reads their own state, and a user with none gets the default', async () => {
+  const one = await open(fakeServer());
+  one.onKey('green');
+  await flush();
+  const server = fakeServer();
+  session.userId = 8;
+  session.server = Object.assign(server, { id: 'srv' });
+  const two = LibraryScreen({ key: '1', title: 'Movies', type: 'movie' });
+  await flush();
+  assert.equal(server.itemCalls[0].options.sort, 'titleSort');
+  assert.equal(header(two), 'A–Z ▲');
+  const back = fakeServer();
+  await open(back, undefined, { keep: true });
+  assert.equal(back.itemCalls[0].options.sort, 'titleSort:desc');
+});
