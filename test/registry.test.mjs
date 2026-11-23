@@ -130,3 +130,41 @@ test('onKey returns false when no handler returns true and when no feature has a
   assert.equal(createRegistry([{ id: 'a', onKey: () => false }]).onKey('next'), false);
   assert.equal(createRegistry([{ id: 'bare' }]).onKey('next'), false);
 });
+
+test('movie and show sections declare four sorts and four filters', async () => {
+  const { registry } = await import('../app/js/features/index.js');
+  for (const type of ['movie', 'show']) {
+    const entry = registry.section({ type });
+    assert.deepEqual(
+      entry.sorts.map(s => [s.key, s.label, s.natural]),
+      [
+        ['titleSort', 'A–Z', 'asc'],
+        ['addedAt', 'Recently added', 'desc'],
+        ['originallyAvailableAt', 'Release date', 'desc'],
+        ['rating', 'Rating', 'desc'],
+      ],
+    );
+    assert.deepEqual(
+      entry.filters.map(f => [f.id, f.label, f.kind]),
+      [
+        ['unwatched', 'Unwatched only', 'flag'],
+        ['genre', 'Genre', 'value'],
+        ['contentRating', 'Content rating', 'value'],
+        ['collection', 'Collection', 'value'],
+      ],
+    );
+  }
+});
+
+test('a section that declares the same sort key or filter id twice throws', () => {
+  const sort = { key: 'titleSort', label: 'A', natural: 'asc' };
+  const filter = { id: 'genre', label: 'Genre', kind: 'value' };
+  assert.throws(
+    () => createRegistry([{ id: 'x', sections: { movie: { sorts: [sort, sort] } } }]),
+    e => ['x', 'movie', 'titleSort'].every(w => e.message.includes(w)),
+  );
+  assert.throws(
+    () => createRegistry([{ id: 'x', sections: { movie: { filters: [filter, filter] } } }]),
+    e => ['x', 'movie', 'genre'].every(w => e.message.includes(w)),
+  );
+});
