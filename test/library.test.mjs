@@ -60,6 +60,12 @@ globalThis.document = {
   documentElement: new FakeEl('html'),
   addEventListener() {},
 };
+// Posters never finish loading here: the tests look at items and text, not pictures.
+globalThis.Image = class {
+  decode() {
+    return new Promise(() => {});
+  }
+};
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 
 const { LibraryScreen } = await import('../app/js/screens/library.js');
@@ -131,4 +137,76 @@ test('yellow cycles the field and resets the direction to the field natural one'
   await flush();
   assert.equal(header(screen), 'A–Z ▲');
   assert.equal(last(server).options.sort, 'titleSort');
+});
+
+test('a response that arrives for an old sort is ignored', async () => {
+  const pending = [];
+  const server = fakeServer({
+    reply: call => new Promise(resolve => pending.push({ call, resolve })),
+  });
+  const screen = await open(server);
+  screen.onKey('green');
+  await flush();
+  assert.equal(pending.length, 2);
+  const fresh = [{ ...movie(1), title: 'Fresh' }];
+  const stale = [{ ...movie(1), title: 'Stale' }];
+  pending[1].resolve({ total: 1, items: fresh });
+  await flush();
+  pending[0].resolve({ total: 99, items: stale });
+  await flush();
+  assert.match(screen.el.find('lib-focus').textContent, /^Fresh/);
+  assert.match(screen.el.find('lib-count').textContent, /^1 /);
+});
+
+test('a reload returns focus to the first item', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  for (const k of ['right', 'right', 'down']) screen.onKey(k);
+  assert.match(screen.el.find('lib-focus').textContent, /^Movie 10/);
+  screen.onKey('green');
+  await flush();
+  assert.match(screen.el.find('lib-focus').textContent, /^Movie 1 /);
+});
+
+test('a reload creates no DOM node', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  const before = created;
+  const calls = server.itemCalls.length;
+  screen.onKey('green');
+  await flush();
+  screen.onKey('yellow');
+  await flush();
+  assert.equal(server.itemCalls.length, calls + 2, 'each key reloaded the grid');
+  assert.equal(created, before);
+});
+
+test('CH jumps by letter for A–Z ascending and by page for every other order', async () => {
+  const letters = [
+    { size: 10, key: 'A', title: 'A' },
+    { size: 10, key: 'B', title: 'B' },
+    { size: 10, key: 'T', title: 'T' },
+  ];
+  const server = fakeServer({ letters });
+  const screen = await open(server);
+  const focus = () => screen.el.find('lib-focus').textContent;
+  screen.onKey('pagedown');
+  assert.equal(focus(), 'B');
+  screen.onKey('pageup');
+  assert.equal(focus(), 'A');
+
+  screen.onKey('green'); // A–Z descending: by page, three rows of seven
+  await flush();
+  screen.onKey('pagedown');
+  assert.match(focus(), /^Movie 22 /);
+
+  screen.onKey('green'); // ascending again: the letters work again
+  await flush();
+  screen.onKey('pagedown');
+  assert.equal(focus(), 'B');
+
+  screen.onKey('yellow'); // Recently added: by page
+  await flush();
+  screen.onKey('pagedown');
+  assert.match(focus(), /^Movie 22 /);
 });
