@@ -83,7 +83,12 @@ const { HomeScreen } = await import('../app/js/screens/home.js');
 const { session } = await import('../app/js/session.js');
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
-const hub = { hubIdentifier: 'home.movies', title: 'Movies', type: 'movie', Metadata: [{ ratingKey: '1', type: 'movie', title: 'Alien', thumb: '/t/1' }] };
+const hub = {
+  hubIdentifier: 'home.movies',
+  title: 'Movies',
+  type: 'movie',
+  Metadata: [{ ratingKey: '1', type: 'movie', title: 'Alien', thumb: '/t/1' }],
+};
 const cacheKey = (userId, serverId) => 'ss.homeCache.' + userId + '.' + serverId;
 
 // The server is a fake: this seam tests the screen, not Plex.
