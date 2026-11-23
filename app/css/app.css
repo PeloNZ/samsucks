@@ -636,6 +636,7 @@ html.fast .nav-track {
   width: 640px;
   height: 1080px;
   padding: 110px 72px;
+  z-index: 20;
   background: rgba(11, 13, 18, 0.94);
   opacity: 0;
   transform: translateX(100%);

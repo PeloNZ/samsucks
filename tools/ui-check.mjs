@@ -365,6 +365,22 @@ const scenarios = {
       'blue opens the filter panel',
       await t.until(() => document.querySelector('.library:not(.hidden) .lib-panel').classList.contains('open')),
     );
+    await t.page.waitForTimeout(400);
+    t.expect(
+      'every panel row is on top of the grid',
+      await t.page.evaluate(() => {
+        // The panel has pointer-events: none; elementFromPoint skips it unless that is lifted.
+        const panel = document.querySelector('.library:not(.hidden) .lib-panel');
+        panel.style.pointerEvents = 'auto';
+        const ok = [...panel.querySelectorAll('.lib-row')].every(r => {
+          const b = r.getBoundingClientRect();
+          const top = document.elementFromPoint(b.left + 20, b.top + b.height / 2);
+          return !!top && !!top.closest('.lib-panel');
+        });
+        panel.style.pointerEvents = '';
+        return ok;
+      }),
+    );
     await t.shot('panel-open');
     await t.press('Enter');
     await settle();
