@@ -15,6 +15,8 @@
  * @property {(item: any, kind: string) => string} [title]
  * @property {(item: any, kind: string) => string} [subtitle]
  * @property {(item: any) => string} [badge]
+ * @property {(item: any) => Array<string|number>} [metaLead]  Leading parts of the meta line; default is the year.
+ * @property {(item: any) => string} [metaExtent]  Size part of the meta line, such as "6 seasons"; default is the duration.
  * @property {string} [rowKind]                         Tile kind of a search row whose hub has this type; default `poster`.
  * @property {(item: any) => Route | null} open          Route for Enter.
  * @property {(item: any, opts?: Record<string, any>) => Route | null} [play]  Route for Play.

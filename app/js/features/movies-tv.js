@@ -22,6 +22,11 @@ export const moviesTv = {
     episode: {
       ...routes,
       rowKind: 'episode',
+      metaLead(item) {
+        const parts = [episodeLabel(item)];
+        if (item.originallyAvailableAt) parts.push(item.originallyAvailableAt.slice(0, 4));
+        return parts;
+      },
       art(item, kind) {
         if (isBackdrop(kind)) return item.grandparentArt || item.art || '';
         if (isLandscape(kind)) return item.thumb || item.art || '';
@@ -47,6 +52,7 @@ export const moviesTv = {
     show: {
       ...showRoutes,
       rowKind: 'poster',
+      metaExtent: item => (item.childCount ? item.childCount + (item.childCount === 1 ? ' season' : ' seasons') : ''),
       badge: item => (item.leafCount ? unwatchedCount(item) : ''),
     },
     movie: { ...routes, rowKind: 'poster' },

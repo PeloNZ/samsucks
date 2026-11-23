@@ -2,7 +2,7 @@
 // Pure: no DOM, no session. art and logo are Plex image paths; screens pick pixel sizes.
 // Per-type overrides come from the feature registry; a feature module declares them.
 import { registry } from './features/index.js';
-import { duration, episodeLabel } from './util/format.js';
+import { duration } from './util/format.js';
 import { defaultArt, isBackdrop, watchedBadge } from './util/present-fields.js';
 
 /** @typedef {'poster'|'wide'|'grid'|'episode'|'hero'|'detail'} PresentKind */
@@ -26,17 +26,11 @@ const DEFAULT = {
   badge: watchedBadge,
 };
 
-function metaLine(item) {
-  const parts = [];
-  if (item.type === 'episode') {
-    parts.push(episodeLabel(item));
-    if (item.originallyAvailableAt) parts.push(item.originallyAvailableAt.slice(0, 4));
-  } else if (item.year) {
-    parts.push(item.year);
-  }
+function metaLine(item, type) {
+  const parts = type.metaLead ? type.metaLead(item) : item.year ? [item.year] : [];
   if (item.contentRating) parts.push(item.contentRating);
-  if (item.type === 'show' && item.childCount) parts.push(item.childCount + (item.childCount === 1 ? ' season' : ' seasons'));
-  else if (item.duration) parts.push(duration(item.duration));
+  const extent = (type.metaExtent && type.metaExtent(item)) || (item.duration ? duration(item.duration) : '');
+  if (extent) parts.push(extent);
   if (item.audienceRating) parts.push('★ ' + Number(item.audienceRating).toFixed(1));
   return parts.join('  ·  ');
 }
@@ -61,7 +55,7 @@ export function present(item, kind) {
     logo: backdrop ? clearLogo(item) : '',
     title: field('title'),
     subtitle: field('subtitle'),
-    meta: backdrop || kind === 'grid' ? metaLine(item) : '',
+    meta: backdrop || kind === 'grid' ? metaLine(item, type) : '',
     badge: onTile ? field('badge') : '',
     progress: onTile && item.viewOffset && item.duration ? Math.min(1, item.viewOffset / item.duration) : 0,
   };
