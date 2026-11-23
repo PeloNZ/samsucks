@@ -64,6 +64,7 @@ const RESOURCES = [
 
 /** Answers for plex.tv and the server. `fixture(url, method)` returns { status, body, type } or null. */
 function defaultFixtures(overrides = {}) {
+  let genreFailures = 1; // The first genre list request fails: the library scenario checks the retry.
   return (url, method) => {
     const path = url.pathname;
     if (overrides.homeUsers !== undefined && path === '/api/v2/home/users') return overrides.homeUsers;
@@ -87,6 +88,12 @@ function defaultFixtures(overrides = {}) {
       }
       if (path === '/library/sections/1/firstCharacter') {
         return { status: 200, body: readFileSync(join(ROOT, 'test/fixtures/library-filters/first-characters.json'), 'utf8') };
+      }
+      const list = /^\/library\/sections\/1\/(genre|contentRating|collection)$/.exec(path);
+      if (list) {
+        if (list[1] === 'genre' && genreFailures-- > 0) return { status: 500, body: '{}' };
+        const file = { genre: 'genre-list.json', contentRating: 'content-rating-list.json', collection: 'collection-list.json' }[list[1]];
+        return { status: 200, body: readFileSync(join(ROOT, 'test/fixtures/library-filters', file), 'utf8') };
       }
       if (path === '/photo/:/transcode') return { status: 200, body: PNG, type: 'image/png' };
     }
@@ -363,6 +370,30 @@ const scenarios = {
     await settle();
     t.expect('toggling sends no request while the panel is open', items().length === sent);
     await t.shot('panel-unwatched-on');
+    // Ticket 05: the value rows. The first genre list request fails.
+    const rowText = i => t.page.evaluate(n => document.querySelectorAll('.library:not(.hidden) .lib-row')[n].textContent, i);
+    const key = async name => {
+      await t.press(name);
+      await t.page.waitForTimeout(60);
+    };
+    t.expect(
+      'the panel rows list Unwatched only, Genre, Content rating, Collection and Clear filters',
+      (await t.page.evaluate(() => [...document.querySelectorAll('.library:not(.hidden) .lib-row')].map(r => r.textContent.split(':')[0]))).join('|') ===
+        'Unwatched only|Genre|Content rating|Collection|Clear filters',
+    );
+    t.expect(
+      'the lists were asked for once each when the panel opened',
+      ['genre', 'contentRating', 'collection'].every(f => seen.filter(u => u.startsWith('/library/sections/1/' + f)).length === 1),
+    );
+    await t.until(() => /Content rating: Any/.test(document.querySelectorAll('.library:not(.hidden) .lib-row')[2].textContent));
+    t.expect('the filled rows read "Any"', (await rowText(2)) === 'Content rating: Any' && (await rowText(3)) === 'Collection: Any');
+    t.expect('the failed genre list shows a message on its row', /^Genre: Could not load/.test(await rowText(1)));
+    await t.shot('panel-list-failed');
+    await key('ArrowDown');
+    await key('Enter'); // retry
+    t.expect('Enter retries the genre list', await t.until(() => /Genre: Any/.test(document.querySelectorAll('.library:not(.hidden) .lib-row')[1].textContent)));
+    await t.shot('panel-lists-filled');
+    await key('ArrowUp');
     await t.press('Escape');
     t.expect(
       'Back closes the panel',
@@ -386,6 +417,43 @@ const scenarios = {
       await t.until(() => document.querySelector('.library:not(.hidden) .lib-empty').classList.contains('hidden')),
     );
     await t.shot('recovered');
+
+    // Ticket 05: genre, rating and collection close into one items request.
+    const sent2 = items().length;
+    await t.press('4');
+    await t.until(() => /Collection: Any/.test(document.querySelectorAll('.library:not(.hidden) .lib-row')[3].textContent));
+    for (let i = 1; i <= 3; i++) {
+      await key('ArrowDown');
+      await key('ArrowRight');
+    }
+    t.expect('the rows show the chosen values', (await rowText(1)) === 'Genre: Comedy' && (await rowText(2)) === 'Content rating: G' && (await rowText(3)) === 'Collection: Test Collection A');
+    await t.shot('panel-chosen');
+    await settle();
+    t.expect('no request while the panel is open', items().length === sent2);
+    await t.press('Escape');
+    await settle();
+    t.expect(
+      'Back sends one items request with genre, contentRating and collection',
+      items().length === sent2 + 1 && lastParam('genre') === '11' && lastParam('contentRating') === 'G' && lastParam('collection') === '31',
+    );
+    t.expect('the header lists the three filters', await active('Comedy · G · Test Collection A'));
+    await t.shot('three-filters');
+
+    await t.press('4');
+    await t.until(() => /Collection: Test Collection A/.test(document.querySelectorAll('.library:not(.hidden) .lib-row')[3].textContent));
+    await key('ArrowDown');
+    await key('ArrowDown'); // Content rating
+    await key('ArrowLeft'); // G -> Any
+    t.expect('Left on the rating returns it to "Any"', (await rowText(2)) === 'Content rating: Any');
+    await t.shot('panel-rating-any');
+    await t.press('Escape');
+    await settle();
+    t.expect(
+      '"Any" removes the rating and keeps genre and collection',
+      items().length === sent2 + 2 && lastParam('contentRating') === null && lastParam('genre') === '11' && lastParam('collection') === '31',
+    );
+    t.expect('the header lists the two filters left', await active('Comedy · Test Collection A'));
+    await t.shot('rating-removed');
   },
 
   // Ticket 03: the PIN pad.
