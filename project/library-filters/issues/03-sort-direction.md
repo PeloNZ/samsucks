@@ -1,6 +1,6 @@
 # 03: Sort direction in the library
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 02
 Parent: `project/library-filters/spec.md`
 
@@ -23,3 +23,9 @@ Perf: the reload reuses the tile pool and creates no tiles.
 - [ ] Server test: the items request has the sort with the direction, in the form ticket 01 recorded.
 - [ ] No DOM node is created while the grid reloads.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+Green flips the direction; yellow cycles the field and resets it; the header shows e.g. "Rating ▼". `library.js` reads sorts from the registry through `app/js/library-view.js`. Rating now sends `rating:desc` (was `audienceRating:desc`). Tests: `test/library.test.mjs` (6), `test/server.test.mjs` (1), `ui-check library` (11 PASS). Branch `dev-lf-03-sort-direction`, tip f0887b9.
+
+Not tested: the hint bar hiding keys for a section with no sorts (only movie and show exist). The screen still calls `/firstCharacter`; ticket 01 did not check it.
