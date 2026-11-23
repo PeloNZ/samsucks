@@ -90,3 +90,7 @@ _Avoid_: DIRECT table, profile
 **Tile pool**:
 The fixed set of tiles that a row or grid reuses as the user scrolls. Each pool slot shows one item at a time.
 _Avoid_: tile cache, virtual list
+
+**Library view**:
+The sort and filter state of one library: sort field, direction and filter values. It is saved per user, server and library.
+_Avoid_: library state, library settings

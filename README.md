@@ -117,6 +117,10 @@ grids, search with the TV keyboard, movie and show pages with seasons and episod
 resume and mark watched, audio and subtitle picker (including external `.srt` files),
 up-next autoplay, and watch progress synced back to Plex.
 
+Library sort and filters (unwatched, genre, content rating, collection) use the server's own
+data, so a wrong genre is fixed in Plex. A Plex server setting can let LAN clients skip rating
+limits.
+
 ## Why it's fast
 
 Samsung TVs only run web apps, but there's nothing slow about the web engine
