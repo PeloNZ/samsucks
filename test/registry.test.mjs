@@ -44,7 +44,7 @@ test('acceptsSection is true for a declared section type and false for artist', 
 });
 
 test('section() returns the declared entry for a section type and null for an undeclared one', () => {
-  const entry = { itemType: 9, noun: 'photos', kind: 'grid', screen: 'photos' };
+  const entry = { itemType: 9, noun: 'photos', nounOne: 'photo', kind: 'grid', screen: 'photos' };
   const registry = createRegistry([{ id: 'photos', sections: { photo: entry } }]);
   assert.equal(registry.section({ type: 'photo' }), entry);
   assert.equal(registry.section({ type: 'artist' }), null);

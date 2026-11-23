@@ -6,7 +6,7 @@ const { createRegistry } = await import('../app/js/features/registry.js');
 
 test('a library route names the screen id of the section entry', () => {
   const photos = createRegistry([
-    { id: 'photos', sections: { photo: { itemType: 13, noun: 'photos', kind: 'grid', screen: 'photo-library' } } },
+    { id: 'photos', sections: { photo: { itemType: 13, noun: 'photos', nounOne: 'photo', kind: 'grid', screen: 'photo-library' } } },
   ]);
   const section = { type: 'photo', key: '4' };
   const route = libraryRoute(section, photos);
