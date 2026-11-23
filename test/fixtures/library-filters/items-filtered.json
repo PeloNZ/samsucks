@@ -1,0 +1,4 @@
+{"MediaContainer":{"size":2,"totalSize":2,"offset":0,"identifier":"com.plexapp.plugins.library","Metadata":[
+{"ratingKey":"1001","key":"/library/metadata/1001","type":"movie","title":"Test Movie One","titleSort":"Test Movie One","year":2001,"contentRating":"PG","rating":7.5,"addedAt":1700000000,"originallyAvailableAt":"2001-05-04","thumb":"/library/metadata/1001/thumb/1","Genre":[{"tag":"Comedy"}]},
+{"ratingKey":"1002","key":"/library/metadata/1002","type":"movie","title":"Test Movie Two","titleSort":"Test Movie Two","year":2005,"contentRating":"PG","rating":6.1,"addedAt":1700100000,"originallyAvailableAt":"2005-07-01","thumb":"/library/metadata/1002/thumb/1","Genre":[{"tag":"Comedy"}]}
+]}}

@@ -1,0 +1,6 @@
+{"MediaContainer":{"size":1,"Directory":[{"key":"/library/sections/1/all?type=1","title":"Movies","type":"1","Filter":[
+{"filter":"genre","filterType":"string","key":"/library/sections/1/genre","title":"Genre","type":"filter"},
+{"filter":"contentRating","filterType":"string","key":"/library/sections/1/contentRating","title":"Content Rating","type":"filter"},
+{"filter":"collection","filterType":"string","key":"/library/sections/1/collection","title":"Collection","type":"filter"},
+{"filter":"unwatched","filterType":"boolean","key":"/library/sections/1/unwatched","title":"Unwatched","type":"filter"}
+]}]}}
