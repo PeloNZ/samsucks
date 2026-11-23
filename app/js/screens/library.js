@@ -29,7 +29,8 @@ export function LibraryScreen(section) {
 
   const entry = registry.section(section);
   const hasSorts = !!(entry.sorts && entry.sorts.length);
-  hint.innerHTML = (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') + 'CH ▲▼ Jump';
+  hint.innerHTML =
+    (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') + 'CH ▲▼ Jump';
   let view = defaultView(section.type);
   const type = entry.itemType;
   const tile = registry.kinds[entry.kind];

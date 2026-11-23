@@ -11,7 +11,7 @@
 // To add a scenario, add a function to `scenarios` and, if it needs other plex.tv answers, pass
 // fixture overrides to `t.open(...)`.
 import { spawnSync } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,6 +38,9 @@ const HOME_USERS = {
     { id: 14, title: 'Leo', thumb: '', restricted: true, protected: true, pin: 'HASH' },
   ],
 };
+
+// A 1x1 PNG for every poster request.
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 
 const PIN = '1234';
 const PROTECTED = new Set(['11', '14']);
@@ -77,6 +80,12 @@ function defaultFixtures(overrides = {}) {
       if (path === '/identity') return { status: 200, body: '{"MediaContainer":{"machineIdentifier":"srv1"}}' };
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
       if (path === '/hubs') return { status: 200, body: '{"MediaContainer":{"Hub":[]}}' };
+      if (path === '/library/sections/1/all')
+        return { status: 200, body: readFileSync(join(ROOT, 'test/fixtures/library-filters/items-filtered.json'), 'utf8') };
+      if (path === '/library/sections/1/firstCharacter') {
+        return { status: 200, body: readFileSync(join(ROOT, 'test/fixtures/library-filters/first-characters.json'), 'utf8') };
+      }
+      if (path === '/photo/:/transcode') return { status: 200, body: PNG, type: 'image/png' };
     }
     return null;
   };
@@ -160,6 +169,15 @@ async function main() {
     },
     async press(key) {
       await t.page.keyboard.press(key);
+    },
+    /** Records the path and query of every request the app sends to the server. */
+    watchServer() {
+      const seen = [];
+      t.page.on('request', r => {
+        const u = new URL(r.url());
+        if (u.origin === SERVER_URL) seen.push(u.pathname + u.search);
+      });
+      return seen;
     },
     async shot(name) {
       await t.page.evaluate(() => document.fonts.ready);
@@ -280,6 +298,52 @@ const scenarios = {
     );
     t.expect('plex.tv unreachable shows "Can\'t reach plex.tv. Press OK to retry."', retry);
     await t.shot('plex-unreachable');
+  },
+
+  // Library-filters ticket 03: sort field and direction in a library.
+  async library(t) {
+    await t.open();
+    await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    await t.press('ArrowRight'); // Sam is not protected
+    await t.until(() => (document.querySelector('.user.focus .user-name') || {}).textContent === 'Sam');
+    await t.press('Enter');
+    await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null);
+    await t.until(() => window.__ss.session.server);
+    const seen = t.watchServer();
+    await t.page.evaluate(() => window.__ss.nav.openLibrary({ key: '1', title: 'Movies', type: 'movie' }));
+    const items = () => seen.filter(u => u.startsWith('/library/sections/1/all?'));
+    const lastSort = () => new URL('http://x' + items()[items().length - 1]).searchParams.get('sort');
+    const header = want => t.until(w => (document.querySelector('.library:not(.hidden) .lib-sort') || {}).textContent === w, want);
+    const settle = () => t.page.waitForTimeout(200);
+
+    t.expect('the header shows "A–Z ▲"', await header('A–Z ▲'));
+    t.expect('the first items request sorts by titleSort', lastSort() === 'titleSort');
+    t.expect(
+      'the hint names Sort, Direction and Jump',
+      /Sort[\s\S]*Direction[\s\S]*CH ▲▼ Jump/.test((await t.text('.library:not(.hidden) .lib-hint')) || ''),
+    );
+    await t.shot('az-ascending');
+
+    await t.press('2'); // desktop green
+    t.expect('green flips the header to "A–Z ▼"', await header('A–Z ▼'));
+    await settle();
+    t.expect('the next items request carries titleSort:desc', lastSort() === 'titleSort:desc');
+    await t.shot('az-descending');
+
+    await t.press('3'); // desktop yellow
+    t.expect('yellow cycles to "Recently added ▼"', await header('Recently added ▼'));
+    await settle();
+    t.expect('the next items request carries addedAt:desc', lastSort() === 'addedAt:desc');
+
+    await t.press('2');
+    t.expect('green flips to "Recently added ▲"', await header('Recently added ▲'));
+    await settle();
+    t.expect('ascending sends the bare addedAt', lastSort() === 'addedAt');
+    await t.press('3');
+    t.expect('yellow resets the direction to "Release date ▼"', await header('Release date ▼'));
+    await settle();
+    t.expect('the next items request carries originallyAvailableAt:desc', lastSort() === 'originallyAvailableAt:desc');
+    await t.shot('release-date');
   },
 
   // Ticket 03: the PIN pad.
