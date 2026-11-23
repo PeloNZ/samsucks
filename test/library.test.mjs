@@ -111,3 +111,24 @@ test('the header shows the field and direction; green flips it and the next item
   assert.equal(last(server).options.sort, 'titleSort:desc');
   assert.equal(last(server).start, 0);
 });
+
+test('yellow cycles the field and resets the direction to the field natural one', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  screen.onKey('green'); // A–Z descending
+  await flush();
+  screen.onKey('yellow'); // Recently added: natural direction is descending
+  await flush();
+  assert.equal(header(screen), 'Recently added ▼');
+  assert.equal(last(server).options.sort, 'addedAt:desc');
+  screen.onKey('green');
+  await flush();
+  assert.equal(header(screen), 'Recently added ▲');
+  assert.equal(last(server).options.sort, 'addedAt');
+  screen.onKey('yellow');
+  screen.onKey('yellow');
+  screen.onKey('yellow'); // wraps to A–Z: natural direction is ascending
+  await flush();
+  assert.equal(header(screen), 'A–Z ▲');
+  assert.equal(last(server).options.sort, 'titleSort');
+});
