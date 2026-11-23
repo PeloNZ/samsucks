@@ -85,10 +85,11 @@ export class Server {
    * @param {number} size
    * @param {{ sort?: string, type?: number|string }} [options]
    */
-  async items(sectionId, start, size, { sort = 'titleSort', type } = {}) {
+  async items(sectionId, start, size, { sort = 'titleSort', type, ...filters } = {}) {
     const mc = await this.get('/library/sections/' + sectionId + '/all', {
       sort,
       type,
+      ...filters,
       'X-Plex-Container-Start': start,
       'X-Plex-Container-Size': size,
       // Grid pages skip what tiles never show: 288 KB -> 171 KB per 140 movies,
