@@ -70,6 +70,7 @@ globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} }
 
 const { LibraryScreen } = await import('../app/js/screens/library.js');
 const { session } = await import('../app/js/session.js');
+const { registry } = await import('../app/js/features/index.js');
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const movie = n => ({ ratingKey: String(n), type: 'movie', title: 'Movie ' + n, thumb: '/t/' + n });
@@ -228,4 +229,115 @@ test('blue opens the filter panel; Enter toggles Unwatched only; Back closes it 
   assert.equal(panelOpen(screen), false);
   assert.equal(server.itemCalls.length, calls + 1);
   assert.equal(last(server).options.unwatched, '1');
+});
+
+const filterOn = async (screen, key = 'enter') => {
+  screen.onKey('blue');
+  screen.onKey(key);
+  screen.onKey('back');
+  await flush();
+};
+const EMPTY = { total: 0, items: [] };
+
+test('the header lists the active filter; Clear filters removes it and reloads', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  assert.equal(screen.el.find('lib-active').textContent, '');
+  await filterOn(screen);
+  assert.equal(screen.el.find('lib-active').textContent, 'Unwatched only');
+  const calls = server.itemCalls.length;
+  screen.onKey('blue');
+  screen.onKey('down');
+  screen.onKey('enter'); // Clear filters
+  screen.onKey('blue');
+  await flush();
+  assert.equal(screen.el.find('lib-active').textContent, '');
+  assert.equal(server.itemCalls.length, calls + 1);
+  assert.equal(last(server).options.unwatched, undefined);
+});
+
+test('a TV section names the filter "Unwatched episodes left"', async () => {
+  const screen = await open(fakeServer(), { key: '2', title: 'TV Shows', type: 'show' });
+  assert.equal(screen.el.find('lib-panel').all('lib-row')[0].textContent, 'Unwatched episodes left');
+  await filterOn(screen);
+  assert.equal(screen.el.find('lib-active').textContent, 'Unwatched episodes left');
+});
+
+test('an empty result with a filter shows "Nothing matches" and the filters; Enter on Clear filters recovers', async () => {
+  const server = fakeServer({ reply: call => (call.options.unwatched ? EMPTY : { total: MOVIES.length, items: MOVIES }) });
+  const screen = await open(server);
+  const empty = screen.el.find('lib-empty');
+  assert.equal(empty.classList.contains('hidden'), true);
+  await filterOn(screen);
+  assert.equal(empty.classList.contains('hidden'), false);
+  assert.match(empty.find('lib-empty-title').textContent, /Nothing matches/);
+  assert.match(empty.find('lib-empty-filters').textContent, /Unwatched only/);
+  assert.equal(empty.find('lib-empty-clear').textContent, 'Clear filters');
+  assert.equal(screen.onKey('enter'), true);
+  await flush();
+  assert.equal(empty.classList.contains('hidden'), true);
+  assert.equal(last(server).options.unwatched, undefined);
+  assert.match(screen.el.find('lib-focus').textContent, /^Movie 1 /);
+});
+
+test('a total with no items counts as empty', async () => {
+  const server = fakeServer({ reply: call => (call.options.unwatched ? { total: 5, items: [] } : { total: 30, items: MOVIES }) });
+  const screen = await open(server);
+  await filterOn(screen);
+  assert.equal(screen.el.find('lib-empty').classList.contains('hidden'), false);
+});
+
+test('an empty library with no filter keeps today behaviour: no empty state', async () => {
+  const screen = await open(fakeServer({ reply: () => EMPTY }));
+  assert.equal(screen.el.find('lib-empty').classList.contains('hidden'), true);
+  assert.equal(screen.el.find('lib-count').textContent, '0 movies');
+});
+
+test('the hint names blue Filters, and hides it for a section that declares no filters', async () => {
+  const withFilters = await open(fakeServer());
+  assert.match(withFilters.el.find('lib-hint').innerHTML, /key-blue[\s\S]*Filters/);
+  const entry = registry.section({ type: 'show' });
+  const saved = entry.filters;
+  entry.filters = [];
+  try {
+    const none = await open(fakeServer(), { key: '2', title: 'TV Shows', type: 'show' });
+    assert.doesNotMatch(none.el.find('lib-hint').innerHTML, /key-blue/);
+    assert.equal(none.onKey('blue'), false);
+  } finally {
+    entry.filters = saved;
+  }
+});
+
+test('moving in the panel and toggling a filter creates no DOM node', async () => {
+  const screen = await open(fakeServer());
+  screen.onKey('blue');
+  const before = created;
+  for (const k of ['down', 'up', 'down', 'enter', 'up', 'enter']) screen.onKey(k);
+  assert.equal(created, before);
+});
+
+test('a response for an old filter state is ignored', async () => {
+  const pending = [];
+  const server = fakeServer({ reply: call => new Promise(resolve => pending.push({ call, resolve })) });
+  const screen = await open(server);
+  await filterOn(screen);
+  assert.equal(pending.length, 2);
+  pending[1].resolve({ total: 1, items: [{ ...movie(1), title: 'Fresh' }] });
+  await flush();
+  pending[0].resolve({ total: 99, items: [{ ...movie(1), title: 'Stale' }] });
+  await flush();
+  assert.match(screen.el.find('lib-focus').textContent, /^Fresh/);
+  assert.match(screen.el.find('lib-count').textContent, /^1 /);
+});
+
+test('closing the panel with no change makes no request', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  const calls = server.itemCalls.length;
+  screen.onKey('blue');
+  screen.onKey('enter');
+  screen.onKey('enter'); // on, then off: the state is as it was
+  screen.onKey('blue');
+  await flush();
+  assert.equal(server.itemCalls.length, calls);
 });
