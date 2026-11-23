@@ -80,8 +80,11 @@ function defaultFixtures(overrides = {}) {
       if (path === '/identity') return { status: 200, body: '{"MediaContainer":{"machineIdentifier":"srv1"}}' };
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
       if (path === '/hubs') return { status: 200, body: '{"MediaContainer":{"Hub":[]}}' };
-      if (path === '/library/sections/1/all')
-        return { status: 200, body: readFileSync(join(ROOT, 'test/fixtures/library-filters/items-filtered.json'), 'utf8') };
+      if (path === '/library/sections/1/all') {
+        // Unwatched only matches nothing in this fake library.
+        const file = url.searchParams.get('unwatched') === '1' ? 'items-empty.json' : 'items-filtered.json';
+        return { status: 200, body: readFileSync(join(ROOT, 'test/fixtures/library-filters', file), 'utf8') };
+      }
       if (path === '/library/sections/1/firstCharacter') {
         return { status: 200, body: readFileSync(join(ROOT, 'test/fixtures/library-filters/first-characters.json'), 'utf8') };
       }
@@ -344,6 +347,39 @@ const scenarios = {
     await settle();
     t.expect('the next items request carries originallyAvailableAt:desc', lastSort() === 'originallyAvailableAt:desc');
     await t.shot('release-date');
+
+    // Ticket 04: the filter panel and the empty state.
+    const lastParam = name => new URL('http://x' + items()[items().length - 1]).searchParams.get(name);
+    const active = want => t.until(w => (document.querySelector('.library:not(.hidden) .lib-active') || {}).textContent === w, want);
+    const emptyShown = () => t.until(() => !document.querySelector('.library:not(.hidden) .lib-empty').classList.contains('hidden'));
+    const sent = items().length;
+    await t.press('4'); // desktop blue
+    t.expect(
+      'blue opens the filter panel',
+      await t.until(() => document.querySelector('.library:not(.hidden) .lib-panel').classList.contains('open')),
+    );
+    await t.shot('panel-open');
+    await t.press('Enter');
+    await settle();
+    t.expect('toggling sends no request while the panel is open', items().length === sent);
+    await t.shot('panel-unwatched-on');
+    await t.press('Escape');
+    t.expect('Back closes the panel', await t.until(() => !document.querySelector('.library:not(.hidden) .lib-panel').classList.contains('open')));
+    await settle();
+    t.expect('one items request follows, with unwatched=1', items().length === sent + 1 && lastParam('unwatched') === '1');
+    t.expect('the header lists "Unwatched only"', await active('Unwatched only'));
+    t.expect('the empty state shows "Nothing matches"', await emptyShown());
+    t.expect(
+      'the empty state lists the filter',
+      /Nothing matches[\s\S]*Unwatched only[\s\S]*Clear filters/.test((await t.text('.library:not(.hidden) .lib-empty')) || ''),
+    );
+    await t.shot('empty-state');
+    await t.press('Enter'); // Clear filters
+    await settle();
+    t.expect('Enter on Clear filters sends one request without unwatched', items().length === sent + 2 && lastParam('unwatched') === null);
+    t.expect('the header drops the filter', await active(''));
+    t.expect('the empty state is gone', await t.until(() => document.querySelector('.library:not(.hidden) .lib-empty').classList.contains('hidden')));
+    await t.shot('recovered');
   },
 
   // Ticket 03: the PIN pad.
