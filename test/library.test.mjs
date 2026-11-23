@@ -398,3 +398,30 @@ test('opening the panel asks for one value list per filter, and the rows fill wh
   await flush();
   assert.deepEqual(rowTexts(screen), ['Unwatched only', 'Genre: Any', 'Content rating: Any', 'Collection: Any', 'Clear filters']);
 });
+
+// Moves the panel focus to the row at `index`, from the first row.
+const chooseOnRow = (screen, index, presses) => {
+  for (let i = 0; i < index; i++) screen.onKey('down');
+  for (let i = 0; i < presses; i++) screen.onKey('right');
+  for (let i = 0; i < index; i++) screen.onKey('up');
+};
+
+test('choosing a genre, a rating and a collection closes into one items request with all three', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  const calls = server.itemCalls.length;
+  screen.onKey('blue');
+  await flush();
+  chooseOnRow(screen, 1, 2); // Drama
+  chooseOnRow(screen, 2, 2); // PG
+  chooseOnRow(screen, 3, 1); // Disney
+  assert.deepEqual(rowTexts(screen), ['Unwatched only', 'Genre: Drama', 'Content rating: PG', 'Collection: Disney', 'Clear filters']);
+  assert.equal(server.itemCalls.length, calls, 'no request while the panel is open');
+  screen.onKey('back');
+  await flush();
+  assert.equal(server.itemCalls.length, calls + 1);
+  assert.equal(last(server).options.genre, '12');
+  assert.equal(last(server).options.contentRating, 'PG');
+  assert.equal(last(server).options.collection, '31');
+  assert.equal(screen.el.find('lib-active').textContent, 'Drama · PG · Disney');
+});
