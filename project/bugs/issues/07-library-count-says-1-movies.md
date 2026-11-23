@@ -1,6 +1,6 @@
 # Library count reads "1 movies" and "1 shows"
 
-Status: ready-for-agent
+Status: resolved
 Category: bug
 Source: manual TV test of `dev-library-filters` (dev build 0.1.0, real Plex server)
 

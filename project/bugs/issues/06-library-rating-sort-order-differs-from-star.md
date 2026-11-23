@@ -1,6 +1,6 @@
 # Library Rating sort order does not match the ★ on the tiles
 
-Status: ready-for-agent
+Status: resolved
 Category: bug
 Source: manual TV test of `dev-library-filters` (dev build 0.1.0, real Plex server)
 
