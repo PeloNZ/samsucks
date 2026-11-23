@@ -16,7 +16,7 @@ const sorts = [
   { key: 'titleSort', label: 'A–Z', natural: 'asc' },
   { key: 'addedAt', label: 'Recently added', natural: 'desc' },
   { key: 'originallyAvailableAt', label: 'Release date', natural: 'desc' },
-  { key: 'rating', label: 'Rating', natural: 'desc' },
+  { key: 'rating', label: 'Critic rating', natural: 'desc' },
 ];
 /** @type {import("./registry.js").FilterEntry[]} */
 const filters = [
