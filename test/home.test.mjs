@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+// Fakes for the browser globals the library screen and its imports touch.
+class FakeEl {
+  constructor(tag) {
+    this.tag = tag;
+    this.className = '';
+    this.children = [];
+    this.textContent = '';
+    this.innerHTML = '';
+    this.style = {};
+    const classes = () => new Set(this.className.split(' ').filter(Boolean));
+    this.classList = {
+      add: c => {
+        this.className = [...classes().add(c)].join(' ');
+      },
+      remove: c => {
+        const s = classes();
+        s.delete(c);
+        this.className = [...s].join(' ');
+      },
+      toggle: (c, on) => ((on === undefined ? !classes().has(c) : on) ? this.classList.add(c) : this.classList.remove(c)),
+      contains: c => classes().has(c),
+    };
+  }
+  removeAttribute() {}
+  appendChild(c) {
+    this.children.push(c);
+    c.parentNode = this;
+    return c;
+  }
+  removeChild(c) {
+    this.children = this.children.filter(x => x !== c);
+    c.parentNode = null;
+    return c;
+  }
+  insertBefore(c) {
+    return this.appendChild(c);
+  }
+  getContext(kind) {
+    if (kind !== '2d') return null;
+    return { createImageData: () => ({ data: { set() {} } }), putImageData() {} };
+  }
+  all(cls, found = []) {
+    if (this.classList.contains(cls)) found.push(this);
+    for (const c of this.children) c.all(cls, found);
+    return found;
+  }
+  find(cls) {
+    return this.all(cls)[0] || null;
+  }
+}
+let created = 0;
+globalThis.document = {
+  createElement: tag => {
+    created++;
+    return new FakeEl(tag);
+  },
+  body: new FakeEl('body'),
+  documentElement: new FakeEl('html'),
+  addEventListener() {},
+};
+// Posters never finish loading here: the tests look at items and text, not pictures.
+globalThis.Image = class {
+  decode() {
+    return new Promise(() => {});
+  }
+};
+// In-memory storage; `open` empties it unless a test keeps it to re-open a library.
+const memory = new Map();
+globalThis.localStorage = {
+  getItem: k => (memory.has(k) ? memory.get(k) : null),
+  setItem: (k, v) => void memory.set(k, String(v)),
+  removeItem: k => void memory.delete(k),
+  key: i => [...memory.keys()][i] ?? null,
+  get length() {
+    return memory.size;
+  },
+};
+
+const { HomeScreen } = await import('../app/js/screens/home.js');
+const { session } = await import('../app/js/session.js');
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const hub = { hubIdentifier: 'home.movies', title: 'Movies', type: 'movie', Metadata: [{ ratingKey: '1', type: 'movie', title: 'Alien', thumb: '/t/1' }] };
+const cacheKey = (userId, serverId) => 'ss.homeCache.' + userId + '.' + serverId;
+
+// The server is a fake: this seam tests the screen, not Plex.
+function fakeServer(id, answer) {
+  return { id, name: id, image: path => 'img:' + path, sections: () => Promise.resolve([]), hubs: () => answer };
+}
+
+test('a load that ends after a user switch writes under the user it started with', async () => {
+  memory.clear();
+  session.userId = 1;
+  session.server = fakeServer('srvA', new Promise(resolve => setImmediate(() => resolve([hub]))));
+  HomeScreen();
+  // The switch lands while the load waits.
+  session.userId = 2;
+  session.server = fakeServer('srvB', Promise.resolve([]));
+  await flush();
+  await flush();
+  assert.equal(memory.has(cacheKey(2, 'srvB')), false);
+  assert.equal(JSON.parse(memory.get(cacheKey(1, 'srvA'))).hubs[0].Metadata[0].title, 'Alien');
+});
+
+test('a load with no switch writes its own entry', async () => {
+  memory.clear();
+  session.userId = 1;
+  session.server = fakeServer('srvA', Promise.resolve([hub]));
+  HomeScreen();
+  await flush();
+  assert.equal(JSON.parse(memory.get(cacheKey(1, 'srvA'))).hubs[0].title, 'Movies');
+});
