@@ -1,6 +1,6 @@
 # 06: Feature remote keys and global key handler
 
-Status: claimed
+Status: resolved
 Blocked by: 01
 
 ## What to build
@@ -21,3 +21,9 @@ Spec: `project/feature-registry/spec.md` (Keys, Registry tests, user stories 24 
 - [ ] The router global key handler calls `registry.onKey`; a key the top screen handles never reaches it.
 - [ ] With Movies & TV alone, key behaviour is unchanged.
 - [ ] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+Features may declare `keys` (`{ name, code, action }`) and `onKey`. `registry.keys` keeps list order; `registry.onKey(action)` runs handlers in list order, first true wins, else false. `registerKeys(extra)` in `platform/tizen.js` maps and registers the extra keys; `boot()` calls `registerKeys(registry.keys)` and `router.init(el, registry.onKey)`. Commits cbe71ef..8672608. `check.sh` passes.
+
+Note: the router test passed on first run (the router already supported a global handler), so it pins the rule that the top screen wins. The `boot()` wiring has no unit test (needs a DOM).

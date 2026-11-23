@@ -1,6 +1,6 @@
 # 07: Close-out: CLAUDE.md, done-when sweep and TV perf gate
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 02, 03, 05, 06
 
 ## What to build
