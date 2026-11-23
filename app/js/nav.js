@@ -1,6 +1,8 @@
 // Where selecting things goes. Kept in one place so screens don't import each other.
 import * as router from './router.js';
 import { connection } from './connection.js';
+import { registry } from './features/index.js';
+import { warn } from './util/log.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
 import { PlayerScreen } from './screens/player.js';
@@ -8,25 +10,71 @@ import { SearchScreen } from './screens/search.js';
 import { SettingsScreen } from './screens/settings.js';
 import { UsersScreen } from './screens/users.js';
 
-export function openItem(item) {
-  if (item.type === 'clip') {
-    playItem(item);
-    return;
+// The one table from screen id to screen constructor. A route from a feature names a screen by id.
+const SCREENS = {
+  detail: DetailScreen,
+  player: PlayerScreen,
+  library: LibraryScreen,
+};
+
+/**
+ * @param {import('./features/registry.js').Route | null} route
+ * @param {Record<string, (item: any, opts?: any) => any>} [table]
+ */
+export function screenFor(route, table = SCREENS) {
+  if (!route) return null;
+  const build = table[route.screen];
+  if (!build) {
+    warn('unknown screen id', route.screen);
+    return null;
   }
-  router.push(DetailScreen(item));
+  return build(route.item, route.opts);
+}
+
+/** @param {import('./features/registry.js').Route | null} route */
+function openRoute(route) {
+  const screen = screenFor(route);
+  if (screen) router.push(screen);
+}
+
+/**
+ * The route for an item: what its type entry gives for Enter (`open`) or Play (`play`).
+ * Warns, and gives no route, when the type has no entry or no `play`.
+ * @param {{type: string}} item
+ * @param {'open' | 'play'} how
+ * @param {Record<string, any>} [opts]  Options for Play.
+ * @param {import('./features/registry.js').Registry} [reg]
+ * @returns {import('./features/registry.js').Route | null}
+ */
+export function itemRoute(item, how, opts, reg = registry) {
+  const entry = reg.type(item.type);
+  if (!entry || (how === 'play' && !entry.play)) {
+    warn(`no ${how} for item type`, item.type);
+    return null;
+  }
+  return how === 'play' ? entry.play(item, opts) : entry.open(item);
+}
+
+export function openItem(item) {
+  openRoute(itemRoute(item, 'open'));
 }
 
 export function playItem(item, opts) {
-  if (item.type === 'show' || item.type === 'season') {
-    // Play on a show means "the next episode"; the detail screen resolves it.
-    router.push(DetailScreen(item, { autoplay: true }));
-    return;
-  }
-  router.push(PlayerScreen(item, opts || {}));
+  openRoute(itemRoute(item, 'play', opts));
+}
+
+/**
+ * @param {{type: string}} section
+ * @param {import('./features/registry.js').Registry} [reg]
+ * @returns {import('./features/registry.js').Route | null}
+ */
+export function libraryRoute(section, reg = registry) {
+  const entry = reg.section(section);
+  return entry ? { screen: entry.screen, item: section } : null;
 }
 
 export function openLibrary(section) {
-  router.push(LibraryScreen(section));
+  openRoute(libraryRoute(section));
 }
 
 export function openSearch() {

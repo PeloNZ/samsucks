@@ -9,6 +9,7 @@ import { isFast } from '../input.js';
 import { openItem, playItem } from '../nav.js';
 import { error } from '../util/log.js';
 import { present } from '../present.js';
+import { registry } from '../features/index.js';
 
 const PAGE = 140;
 const SORTS = [
@@ -35,7 +36,9 @@ export function LibraryScreen(section) {
   let letters = []; // [{ title: 'A', start: 0 }]
   let generation = 0;
 
-  const type = section.type === 'show' ? 2 : 1;
+  const entry = registry.section(section);
+  const type = entry.itemType;
+  const tile = registry.kinds[entry.kind];
 
   const grid = new Grid({
     top: 200,
@@ -44,7 +47,7 @@ export function LibraryScreen(section) {
     onWarm: (start, end) => {
       if (isFast()) return;
       for (let i = start; i < end; i++) {
-        if (items[i]) prefetch(session.server.image(items[i].thumb, 216, 324));
+        if (items[i]) prefetch(session.server.image(items[i].thumb, tile.w, tile.h));
       }
     },
     onFocus: (item, index) => {
@@ -76,7 +79,7 @@ export function LibraryScreen(section) {
       pages.set(p, true);
       if (grid.total !== res.total) {
         grid.setTotal(res.total);
-        setText(count, res.total + (section.type === 'show' ? ' shows' : ' movies'));
+        setText(count, res.total + ' ' + entry.noun);
       } else {
         grid.refresh();
       }

@@ -27,8 +27,15 @@ A Plex metadata record that the app shows: movie, show, season, episode, and lat
 _Avoid_: media, entry
 
 **Tile kind**:
-One of the fixed tile sizes and layouts: `poster`, `wide`, `grid`, `episode`.
+A named tile size (width, height, optional grid columns) in the registry. The core kinds are fixed: `poster`, `wide`, `grid`, `episode`. A feature may add kinds; it cannot redeclare a core kind, and two features cannot declare the same kind.
 _Avoid_: tile type, tile size
+
+**Feature module**:
+An ES module bundled at build time that describes what one kind of media adds: item types and their presentation. Movies & TV is the first. The app has no runtime plugins.
+_Avoid_: plugin, extension
+
+**Feature registry**:
+The pure lookup built from the ordered list of feature modules in `app/js/features/index.js`. Code asks the registry about an item type and never imports a feature module. It throws when two features declare the same item type, section type, hub type or tile kind.
 
 **Presentation**:
 What a view shows for an item and a kind: art, title, subtitle, meta line, badge, progress and logo.

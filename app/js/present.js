@@ -1,7 +1,9 @@
 // What a view shows for a Plex item: art, logo, title, subtitle, meta, badge, progress.
 // Pure: no DOM, no session. art and logo are Plex image paths; screens pick pixel sizes.
-// A new item type (track, album, photo) adds one entry to TYPES.
-import { duration, episodeLabel } from './util/format.js';
+// Per-type overrides come from the feature registry; a feature module declares them.
+import { registry } from './features/index.js';
+import { duration } from './util/format.js';
+import { defaultArt, isBackdrop, watchedBadge } from './util/present-fields.js';
 
 /** @typedef {'poster'|'wide'|'grid'|'episode'|'hero'|'detail'} PresentKind */
 
@@ -16,75 +18,19 @@ import { duration, episodeLabel } from './util/format.js';
  * @property {number} progress  0 to 1
  */
 
-/**
- * @typedef {object} TypeEntry
- * @property {(item: any, kind: PresentKind) => string} [art]
- * @property {(item: any, kind: PresentKind) => string} [title]
- * @property {(item: any, kind: PresentKind) => string} [subtitle]
- * @property {(item: any) => string} [badge]
- */
-
-const isBackdrop = kind => kind === 'hero' || kind === 'detail';
-const isLandscape = kind => kind === 'wide' || kind === 'episode';
-
-const watchedBadge = item => (item.viewCount && !item.viewOffset ? '✓' : '');
-const unwatchedCount = item => {
-  const left = item.leafCount - (item.viewedLeafCount || 0);
-  return left > 0 ? String(left) : '✓';
-};
-
-/** @type {Required<TypeEntry>} */
+/** @type {Required<Pick<import('./features/registry.js').TypeEntry, 'art' | 'title' | 'subtitle' | 'badge'>>} */
 const DEFAULT = {
-  art(item, kind) {
-    if (isBackdrop(kind)) return item.art || '';
-    if (isLandscape(kind)) return item.art || item.thumb || '';
-    return item.thumb || '';
-  },
+  art: defaultArt,
   title: item => item.title || '',
   subtitle: (item, kind) => (kind === 'detail' ? item.tagline || '' : item.year ? String(item.year) : ''),
   badge: watchedBadge,
 };
 
-/** @type {Record<string, TypeEntry>} */
-const TYPES = {
-  episode: {
-    art(item, kind) {
-      if (isBackdrop(kind)) return item.grandparentArt || item.art || '';
-      if (isLandscape(kind)) return item.thumb || item.art || '';
-      return item.grandparentThumb || item.parentThumb || item.thumb || '';
-    },
-    title: (item, kind) => (kind === 'episode' ? item.title : item.grandparentTitle || item.title),
-    subtitle(item, kind) {
-      if (kind === 'episode') return episodeLabel(item) + (item.duration ? '  ·  ' + Math.round(item.duration / 60000) + 'm' : '');
-      return episodeLabel(item) + (kind === 'detail' ? '   ' : '  ') + item.title;
-    },
-  },
-  season: {
-    art(item, kind) {
-      if (isBackdrop(kind)) return item.grandparentArt || item.art || '';
-      if (isLandscape(kind)) return DEFAULT.art(item, kind);
-      return item.thumb || item.parentThumb || '';
-    },
-    subtitle: (item, kind) => (kind === 'detail' ? item.tagline || '' : item.leafCount ? item.leafCount + ' episodes' : ''),
-    badge: item => (item.leafCount ? unwatchedCount(item) : watchedBadge(item)),
-  },
-  show: {
-    badge: item => (item.leafCount ? unwatchedCount(item) : ''),
-  },
-  movie: {},
-};
-
-function metaLine(item) {
-  const parts = [];
-  if (item.type === 'episode') {
-    parts.push(episodeLabel(item));
-    if (item.originallyAvailableAt) parts.push(item.originallyAvailableAt.slice(0, 4));
-  } else if (item.year) {
-    parts.push(item.year);
-  }
+function metaLine(item, type) {
+  const parts = type.metaLead ? type.metaLead(item) : item.year ? [item.year] : [];
   if (item.contentRating) parts.push(item.contentRating);
-  if (item.type === 'show' && item.childCount) parts.push(item.childCount + (item.childCount === 1 ? ' season' : ' seasons'));
-  else if (item.duration) parts.push(duration(item.duration));
+  const extent = (type.metaExtent && type.metaExtent(item)) || (item.duration ? duration(item.duration) : '');
+  if (extent) parts.push(extent);
   if (item.audienceRating) parts.push('★ ' + Number(item.audienceRating).toFixed(1));
   return parts.join('  ·  ');
 }
@@ -100,7 +46,7 @@ function clearLogo(item) {
  * @returns {Presentation}
  */
 export function present(item, kind) {
-  const type = TYPES[item.type] || {};
+  const type = registry.type(item.type) || {};
   const field = name => (type[name] || DEFAULT[name])(item, kind);
   const backdrop = isBackdrop(kind);
   const onTile = !backdrop;
@@ -109,7 +55,7 @@ export function present(item, kind) {
     logo: backdrop ? clearLogo(item) : '',
     title: field('title'),
     subtitle: field('subtitle'),
-    meta: backdrop || kind === 'grid' ? metaLine(item) : '',
+    meta: backdrop || kind === 'grid' ? metaLine(item, type) : '',
     badge: onTile ? field('badge') : '',
     progress: onTile && item.viewOffset && item.duration ? Math.min(1, item.viewOffset / item.duration) : 0,
   };

@@ -87,3 +87,19 @@ test('the key handler returns true when the global handler takes the action', ()
   assert.equal(inject('digit2'), false);
   router.init(root, null);
 });
+
+test('a key the top screen takes never reaches the global handler', () => {
+  const seen = [];
+  router.init(root, a => {
+    seen.push(a);
+    return true;
+  });
+  const s = screen('a');
+  s.onKey = a => a === 'digit5';
+  router.reset(s);
+  assert.equal(inject('digit5'), true);
+  assert.deepEqual(seen, []);
+  assert.equal(inject('digit6'), true);
+  assert.deepEqual(seen, ['digit6']);
+  router.init(root, null);
+});

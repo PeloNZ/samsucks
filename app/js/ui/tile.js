@@ -4,16 +4,10 @@ import { h, setText, show, setTransform, toggleClass } from '../util/dom.js';
 import { load } from './images.js';
 import { session } from '../session.js';
 import { present } from '../present.js';
-
-export const KINDS = {
-  poster: { w: 220, h: 330 },
-  wide: { w: 400, h: 225 },
-  grid: { w: 216, h: 324 },
-  episode: { w: 384, h: 216 },
-};
+import { registry } from '../features/index.js';
 
 export function createTile(kind, { caption = false } = {}) {
-  const size = KINDS[kind];
+  const size = registry.kinds[kind];
   const el = h('div', 'tile tile-' + kind);
   const frame = h('div', 'tile-frame', el);
   frame.style.width = size.w + 'px';

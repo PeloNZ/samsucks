@@ -6,6 +6,10 @@ afterEach(() => {
   globalThis.window = undefined;
 });
 
+// KEYMAP is module state and has no reset. A key code with no action gives no action.
+const EXTRA_CODE = 10232;
+afterEach(() => registerKeys([{ name: 'Extra', code: EXTRA_CODE, action: undefined }]));
+
 test('isTizen reads window.tizen when it is called, not when the module loads', () => {
   globalThis.window = {};
   assert.equal(isTizen(), false);
@@ -63,4 +67,23 @@ test('registerKeys registers the number keys 0 to 9 on a TV', () => {
   }
   for (let d = 0; d <= 9; d++) assert.ok(keys.includes(String(d)), `registers ${d}`);
   assert.ok(keys.includes('ColorF0Red'));
+});
+
+test('registerKeys registers extra key names on a TV', () => {
+  const keys = [];
+  globalThis.window = { tizen: { tvinputdevice: { registerKey: k => keys.push(k) } } };
+  globalThis.tizen = globalThis.window.tizen;
+  try {
+    registerKeys([{ name: 'MediaTrackNext', code: EXTRA_CODE, action: 'next' }]);
+  } finally {
+    globalThis.tizen = undefined;
+  }
+  assert.ok(keys.includes('MediaTrackNext'));
+  assert.ok(keys.includes('ColorF0Red'));
+});
+
+test('registerKeys maps extra key codes to their actions, on a TV or not', () => {
+  assert.deepEqual(actionsFor(key(EXTRA_CODE)), []);
+  registerKeys([{ name: 'MediaTrackPrevious', code: EXTRA_CODE, action: 'prev' }]);
+  assert.deepEqual(actionsFor(key(EXTRA_CODE)), ['prev']);
 });
