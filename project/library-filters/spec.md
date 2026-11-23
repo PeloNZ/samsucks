@@ -13,7 +13,7 @@ There is no way to narrow the grid. A child cannot see only the films they have 
 
 ## Solution
 
-The library header shows the sort field and its direction, for example "Rating ▼". Yellow cycles the field, as today. Green flips the direction.
+The library header shows the sort field and its direction, for example "Critic rating ▼". Yellow cycles the field, as today. Green flips the direction.
 
 Blue opens a filter panel with four choices: Unwatched only, one genre, one content rating and one collection. The choices combine: the grid shows only items that match all of them. The grid reloads when the viewer closes the panel. A "Clear filters" row resets the choices.
 
@@ -76,14 +76,14 @@ The Plex Media Server still enforces a managed user's content-rating limit. The 
 
 - a default state for a section;
 - a function from state to the Plex query parameters for an items request;
-- a function from state to the header label (for example "Rating ▼") and the list of active filter labels;
+- a function from state to the header label (for example "Critic rating ▼") and the list of active filter labels;
 - a function that flips the direction, one that cycles the field and one that sets or clears a filter;
 - a function that drops a saved value the server no longer lists;
 - the store key for a Home user, server and section.
 
 It touches no DOM, no storage and no network. The library screen calls it and owns the I/O.
 
-**Sort fields and direction.** The four fields stay: A–Z, Recently added, Release date and Rating. Each field has a natural first direction (A–Z ascending, the others descending). Cycling the field resets the direction to its natural one. Green then flips it. The Plex `sort` parameter carries the direction as `field:asc` or `field:desc`. Plex's exact accepted form is confirmed in ticket 01.
+**Sort fields and direction.** The four fields stay: A–Z, Recently added, Release date and Critic rating. Each field has a natural first direction (A–Z ascending, the others descending). Cycling the field resets the direction to its natural one. Green then flips it. The Plex `sort` parameter carries the direction as `field:asc` or `field:desc`. Plex's exact accepted form is confirmed in ticket 01.
 
 **Letter jump.** The jump by letter runs only for A–Z ascending, because the first-character list is in that order. Every other state jumps by page.
 

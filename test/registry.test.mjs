@@ -141,7 +141,7 @@ test('movie and show sections declare four sorts and four filters', async () => 
         ['titleSort', 'A–Z', 'asc'],
         ['addedAt', 'Recently added', 'desc'],
         ['originallyAvailableAt', 'Release date', 'desc'],
-        ['rating', 'Rating', 'desc'],
+        ['rating', 'Critic rating', 'desc'],
       ],
     );
     assert.deepEqual(
