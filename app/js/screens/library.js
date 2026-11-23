@@ -10,7 +10,7 @@ import { openItem, playItem } from '../nav.js';
 import { error } from '../util/log.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
-import { defaultView, viewParams, viewLabels, flipDirection, cycleSort, canJumpByLetter } from '../library-view.js';
+import { defaultView, viewParams, viewLabels, flipDirection, cycleSort, setFilter, clearFilters, canJumpByLetter } from '../library-view.js';
 
 const PAGE = 140;
 export function LibraryScreen(section) {
@@ -32,6 +32,50 @@ export function LibraryScreen(section) {
   hint.innerHTML =
     (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') + 'CH ▲▼ Jump';
   let view = defaultView(section.type);
+  const filterRows = (entry.filters || []).filter(f => f.kind === 'flag');
+
+  // Filter panel: rows are made once; moving only changes classes.
+  const panel = h('div', 'lib-panel', el);
+  const rows = filterRows.map(f => {
+    const row = h('div', 'lib-row', panel);
+    row.textContent = f.label;
+    return row;
+  });
+  const clearRow = h('div', 'lib-row', panel);
+  clearRow.textContent = 'Clear filters';
+  rows.push(clearRow);
+  let panelIndex = 0;
+  let viewAtOpen = null;
+  const isOpen = () => panel.classList.contains('open');
+  function renderPanel() {
+    rows.forEach((row, i) => {
+      row.classList.toggle('focus', i === panelIndex);
+      if (i < filterRows.length) row.classList.toggle('on', !!view.filters[filterRows[i].id]);
+    });
+  }
+  function openPanel() {
+    viewAtOpen = view;
+    panelIndex = 0;
+    renderPanel();
+    panel.classList.add('open');
+  }
+  function closePanel() {
+    panel.classList.remove('open');
+    if (JSON.stringify(view.filters) !== JSON.stringify(viewAtOpen.filters)) reload();
+  }
+  function panelKey(action) {
+    if (action === 'back' || action === 'blue') closePanel();
+    else if (action === 'up') panelIndex = Math.max(0, panelIndex - 1);
+    else if (action === 'down') panelIndex = Math.min(rows.length - 1, panelIndex + 1);
+    else if (action === 'enter') {
+      if (panelIndex < filterRows.length) {
+        const id = filterRows[panelIndex].id;
+        view = setFilter(view, id, view.filters[id] ? null : true);
+      } else view = clearFilters(view);
+    }
+    if (isOpen()) renderPanel();
+    return true;
+  }
   const type = entry.itemType;
   const tile = registry.kinds[entry.kind];
 
@@ -129,6 +173,7 @@ export function LibraryScreen(section) {
     name: 'library',
     ambience,
     onKey(action) {
+      if (isOpen()) return panelKey(action);
       switch (action) {
         case 'left':
           grid.move(-1, 0);
@@ -164,6 +209,10 @@ export function LibraryScreen(section) {
           if (!hasSorts) return false;
           view = flipDirection(view);
           reload();
+          return true;
+        case 'blue':
+          if (!filterRows.length) return false;
+          openPanel();
           return true;
         case 'back':
           if (grid.row > 2) {
