@@ -1,6 +1,6 @@
 # 04: Filter panel with Unwatched only
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 03
 Parent: `project/library-filters/spec.md`
 
@@ -24,3 +24,9 @@ The hint bar adds blue Filters, and hides it for a section that declares no filt
 - [ ] The hint bar hides blue for a section with no filters.
 - [ ] No DOM node is created while the viewer moves in the panel.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+Blue opens a panel in `app/js/screens/library.js` with Unwatched only and Clear filters. Back or blue closes it and the grid reloads once, only if the state changed. The header lists the filter. An empty page with a filter shows "Nothing matches"; Enter on Clear filters recovers. A show section reads "Unwatched episodes left". The blue hint hides for a section with no filters. `server.items` now forwards filter params (it dropped them before). Tests: `test/library.test.mjs` (10 new), `test/server.test.mjs`, `test/registry.test.mjs`; `ui-check library` 21 PASS. Branch `dev-lf-04-filter-panel`, tip d58557b.
+
+Not proven red: stale response, no request on unchanged close, no DOM in the panel (the ticket 03 design already met them). Panel CSS not measured on the TV.
