@@ -97,6 +97,7 @@ export function HomeScreen() {
   let heroTimer = 0;
   let artTimer = 0;
   let reportedPaint = false;
+  let gone = false;
 
   function buildNav(sections) {
     navTrack.innerHTML = '';
@@ -220,13 +221,20 @@ export function HomeScreen() {
   }
 
   async function load() {
+    // The user and server the load starts with own its cache entry, even if a switch lands first.
     const server = session.server;
+    const owner = { userId: session.userId, server };
     loadedAt = Date.now();
     try {
       const [sections, hubs] = await Promise.all([server.sections(), server.hubs()]);
-      buildNav(sections);
-      setHubs(hubs);
-      writeHomeCache(session, { sections, hubs: hubs.map(slimHub) });
+      // A destroyed screen (sign-out, exit) does nothing. After a switch the answer belongs to
+      // the old user: it still fills that user's cache entry, but paints nothing.
+      if (gone) return;
+      if (session.server === server && session.userId === owner.userId) {
+        buildNav(sections);
+        setHubs(hubs);
+      }
+      writeHomeCache(owner, { sections, hubs: hubs.map(slimHub) });
     } catch (e) {
       error('home load failed', e);
       if (!rows.length) setText(empty, "Couldn't load from " + server.name + '. Press OK to retry.');
@@ -254,6 +262,11 @@ export function HomeScreen() {
     el,
     name: 'home',
     ambience,
+    destroy() {
+      gone = true;
+      clearTimeout(heroTimer);
+      clearTimeout(artTimer);
+    },
     onShow() {
       renderNav(); // widths can't be measured while the screen was hidden
       // Coming back from playback: progress and Continue Watching changed.

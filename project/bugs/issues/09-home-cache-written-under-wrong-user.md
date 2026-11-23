@@ -1,6 +1,6 @@
 # A slow Home load can write one user's titles into another user's Home cache
 
-Status: ready-for-agent
+Status: resolved
 Category: bug
 Source: `/code-review medium` of branch `dev-filter-order-bug` (2026-11-24); confirmed by reading the code, not reproduced
 
@@ -21,3 +21,9 @@ Source: `/code-review medium` of branch `dev-filter-order-bug` (2026-11-24); con
 - If the Home screen has a `destroy` hook, check whether the late `buildNav` and `setHubs` run on a screen that has left the stack. Note the result in the ticket's Answer. Do not widen the fix unless the check shows a bug.
 - `tsc -p jsconfig.json` reports zero errors.
 - `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+`load()` in `app/js/screens/home.js` copies `{ userId: session.userId, server }` before its awaits and passes that to `writeHomeCache`, so a late load writes under the user and server it started with. `home-cache.js` takes an `owner` (`{ userId, server }`); its logic is unchanged. Test: `test/home.test.mjs`.
+
+`destroy` hook check: `HomeScreen` has no `destroy` or `onHide` hook, so `router.destroy` only removes the element. A late load still runs `buildNav` and `setHubs` on a screen that has left the stack. The DOM writes go to a detached element. Two side effects are real: `showHero` sets the shared ambience colours from the old user's hub, and it builds image URLs from the new `session.server`. Not fixed here; see ticket 11.

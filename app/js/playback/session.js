@@ -73,6 +73,8 @@ export function createPlayback(deps, listener) {
   let media = null;
   let part = null;
   let base = 0;
+  // True while the running HLS transcode has a subtitle burned into the video.
+  let burned = false;
 
   let triedFallback = false;
   let timelineTimer = 0;
@@ -141,6 +143,7 @@ export function createPlayback(deps, listener) {
     let url;
     if (state.mode === 'direct') {
       base = 0;
+      burned = false;
       url = server.url(part.key);
     } else {
       base = atMs;
@@ -152,6 +155,7 @@ export function createPlayback(deps, listener) {
         audioStreamID: state.audioStream && state.audioStream.id,
         subtitleStreamID: burn ? state.subStream.id : undefined,
       });
+      burned = !!burn;
     }
     if (!alive) return;
     log(
@@ -334,7 +338,7 @@ export function createPlayback(deps, listener) {
         syncSidecar();
         return;
       }
-      if (wanted === 'hls' && state.mode === 'hls' && audio === undefined && isSidecarText(state.subStream)) {
+      if (wanted === 'hls' && state.mode === 'hls' && audio === undefined && !burned && isSidecarText(state.subStream)) {
         syncSidecar();
         return;
       }
