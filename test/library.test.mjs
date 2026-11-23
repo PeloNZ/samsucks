@@ -24,6 +24,7 @@ class FakeEl {
       contains: c => classes().has(c),
     };
   }
+  removeAttribute() {}
   appendChild(c) {
     this.children.push(c);
     c.parentNode = this;

@@ -20,6 +20,7 @@ export function LibraryScreen(section) {
   h('h1', 'lib-title', head).textContent = section.title;
   const count = h('div', 'lib-count', head);
   const sortEl = h('div', 'lib-sort', head);
+  const activeEl = h('div', 'lib-active', head);
   const focusInfo = h('div', 'lib-focus', el);
   const hint = h('div', 'lib-hint', el);
   let pages = new Map(); // page -> 'loading' | true
@@ -29,10 +30,20 @@ export function LibraryScreen(section) {
 
   const entry = registry.section(section);
   const hasSorts = !!(entry.sorts && entry.sorts.length);
+  const hasFilters = !!(entry.filters && entry.filters.length);
   hint.innerHTML =
-    (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') + 'CH ▲▼ Jump';
+    (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') +
+    (hasFilters ? '<i class="key-blue"></i> Filters &nbsp;&nbsp; ' : '') +
+    'CH ▲▼ Jump';
   let view = defaultView(section.type);
   const filterRows = (entry.filters || []).filter(f => f.kind === 'flag');
+
+  // Empty state: shown when the first page has no item and a filter is on.
+  const emptyEl = h('div', 'lib-empty hidden', el);
+  h('div', 'lib-empty-title', emptyEl).textContent = 'Nothing matches';
+  const emptyFilters = h('div', 'lib-empty-filters', emptyEl);
+  const emptyClear = h('div', 'lib-empty-clear focus', emptyEl);
+  emptyClear.textContent = 'Clear filters';
 
   // Filter panel: rows are made once; moving only changes classes.
   const panel = h('div', 'lib-panel', el);
@@ -116,9 +127,13 @@ export function LibraryScreen(section) {
         items[p * PAGE + i] = it;
       });
       pages.set(p, true);
+      if (p === 0) {
+        const none = !res.items.length;
+        emptyEl.classList.toggle('hidden', !(none && viewLabels(view).filters.length));
+      }
+      setText(count, res.total + ' ' + entry.noun);
       if (grid.total !== res.total) {
         grid.setTotal(res.total);
-        setText(count, res.total + ' ' + entry.noun);
       } else {
         grid.refresh();
       }
@@ -149,7 +164,11 @@ export function LibraryScreen(section) {
     generation++;
     pages = new Map();
     items = [];
-    setText(sortEl, viewLabels(view).sort);
+    const labels = viewLabels(view);
+    setText(sortEl, labels.sort);
+    setText(activeEl, labels.filters.join(' · '));
+    setText(emptyFilters, labels.filters.join(' · '));
+    emptyEl.classList.add('hidden');
     grid.reset();
     loadPage(0);
     loadLetters();
@@ -194,7 +213,10 @@ export function LibraryScreen(section) {
           jump(1);
           return true;
         case 'enter':
-          grid.select();
+          if (!emptyEl.classList.contains('hidden')) {
+            view = clearFilters(view);
+            reload();
+          } else grid.select();
           return true;
         case 'play':
         case 'playpause':

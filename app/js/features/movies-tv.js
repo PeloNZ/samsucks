@@ -25,13 +25,15 @@ const filters = [
   { id: 'contentRating', label: 'Content rating', kind: 'value' },
   { id: 'collection', label: 'Collection', kind: 'value' },
 ];
+// For a show, Plex's unwatched filter keeps the shows with an episode left to watch.
+const showFilters = filters.map(f => (f.id === 'unwatched' ? { ...f, label: 'Unwatched episodes left' } : f));
 
 /** @type {import('./registry.js').Feature} */
 export const moviesTv = {
   id: 'movies-tv',
   sections: {
     movie: { itemType: 1, noun: 'movies', kind: 'grid', screen: 'library', sorts, filters },
-    show: { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library', sorts, filters },
+    show: { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library', sorts, filters: showFilters },
   },
   hubTypes: ['movie', 'show', 'episode', 'season', 'mixed', 'clip'],
   types: {

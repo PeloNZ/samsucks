@@ -609,7 +609,8 @@ html.fast .nav-track {
   color: var(--dim);
 }
 .key-yellow,
-.key-green {
+.key-green,
+.key-blue {
   display: inline-block;
   width: 18px;
   height: 18px;
@@ -619,6 +620,69 @@ html.fast .nav-track {
 }
 .key-green {
   background: #3fb950;
+}
+.key-blue {
+  background: #3b82f6;
+}
+.lib-active {
+  margin-left: 24px;
+  font: 500 24px var(--body);
+  color: var(--coral);
+}
+.lib-panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 640px;
+  height: 1080px;
+  padding: 110px 72px;
+  background: rgba(11, 13, 18, 0.94);
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+  pointer-events: none;
+}
+.lib-panel.open {
+  opacity: 1;
+  transform: none;
+}
+.lib-row {
+  padding: 16px 22px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  font: 500 25px var(--body);
+  color: rgba(255, 247, 230, 0.75);
+}
+.lib-row.on::before {
+  content: "✓  ";
+  color: var(--coral);
+}
+.lib-row.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.lib-empty {
+  position: absolute;
+  top: 420px;
+  left: 96px;
+  right: 96px;
+  text-align: center;
+}
+.lib-empty-title {
+  font: 700 56px / 1 var(--display);
+}
+.lib-empty-filters {
+  margin: 20px 0 36px;
+  font: 500 26px var(--body);
+  color: var(--dim);
+}
+.lib-empty-clear {
+  display: inline-block;
+  padding: 16px 40px;
+  border-radius: 14px;
+  font: 500 25px var(--body);
+  background: var(--cream);
+  color: var(--bg);
 }
 
 .grid {
