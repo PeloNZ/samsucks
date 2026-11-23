@@ -52,6 +52,16 @@ const CORE_KINDS = {
  * @property {Record<string, TypeEntry>} [types]  Item types this feature declares, by Plex item type.
  * @property {Record<string, SectionEntry>} [sections]  Plex section types this feature shows, by section type.
  * @property {string[]} [hubTypes]               Plex hub types this feature shows.
+ * @property {RemoteKey[]} [keys]                Extra remote keys to register and map.
+ * @property {(action: string) => boolean} [onKey]  Global key handler; runs when the top screen does not take the key. Return true when it took the key.
+ */
+
+/**
+ * An extra remote key.
+ * @typedef {object} RemoteKey
+ * @property {string} name    Tizen key name, as `tvinputdevice.registerKey` takes it.
+ * @property {number} code    keyCode the key sends.
+ * @property {string} action  Action the key maps to.
  */
 
 /**
@@ -62,6 +72,8 @@ const CORE_KINDS = {
  * @property {(dir: {type: string}) => boolean} acceptsSection
  * @property {(dir: {type: string}) => SectionEntry | null} section
  * @property {(hub: {type: string}) => boolean} acceptsHub
+ * @property {RemoteKey[]} keys                    All features' extra remote keys, in list order.
+ * @property {(action: string) => boolean} onKey   Feature handlers in list order; the first true wins.
  */
 
 /**
@@ -102,9 +114,12 @@ export function createRegistry(features) {
       kinds[name] = size;
     }
   }
+  const keys = features.flatMap(feature => feature.keys || []);
   return {
     features,
     kinds,
+    keys,
+    onKey: action => features.some(feature => (feature.onKey ? feature.onKey(action) === true : false)),
     acceptsSection: dir => sections.has(dir.type),
     section: dir => sections.get(dir.type) || null,
     acceptsHub: hub => hubTypes.has(hub.type),
