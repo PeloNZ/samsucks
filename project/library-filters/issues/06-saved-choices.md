@@ -1,6 +1,6 @@
 # 06: Saved sort and filters per user
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 05
 Parent: `project/library-filters/spec.md`
 
@@ -19,3 +19,9 @@ A saved value that the server no longer lists (a removed genre or collection) is
 - [ ] A saved genre missing from the loaded list is dropped and the grid reloads once.
 - [ ] Storage that throws or is full leaves the library working with the default state.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+The library saves sort, direction and filters under `viewKey` (user, server, section) when they change, and reads them when the screen is created, so the first items request carries them. `session.signOut()` clears every entry with `store.removeAll(VIEW_KEY_PREFIX)`. A saved value the server no longer lists is dropped when the lists load, with one reload. A malformed or stale saved shape falls back to the default. Tests: `test/library.test.mjs` (7 new); `ui-check library` 36 PASS. Branch `dev-lf-06-saved-choices`, tip a66cb69.
+
+Not proven red: throwing or full storage (`util/store.js` already guards it). Not covered: a user switch in `ui-check` (unit test only); no test asserts a user switch keeps the entries. The key is computed when the screen is created.
