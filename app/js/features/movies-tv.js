@@ -10,12 +10,26 @@ const playDetail = item => ({ screen: 'detail', item, opts: { autoplay: true } }
 const routes = { open: openDetail, play: playPlayer };
 const showRoutes = { open: openDetail, play: playDetail };
 
+// Library sorts and filters. A sort's natural direction is the one a fresh sort starts in.
+const sorts = [
+  { key: 'titleSort', label: 'A–Z', natural: 'asc' },
+  { key: 'addedAt', label: 'Recently added', natural: 'desc' },
+  { key: 'originallyAvailableAt', label: 'Release date', natural: 'desc' },
+  { key: 'rating', label: 'Rating', natural: 'desc' },
+];
+const filters = [
+  { id: 'unwatched', label: 'Unwatched only', kind: 'flag' },
+  { id: 'genre', label: 'Genre', kind: 'value' },
+  { id: 'contentRating', label: 'Content rating', kind: 'value' },
+  { id: 'collection', label: 'Collection', kind: 'value' },
+];
+
 /** @type {import('./registry.js').Feature} */
 export const moviesTv = {
   id: 'movies-tv',
   sections: {
-    movie: { itemType: 1, noun: 'movies', kind: 'grid', screen: 'library' },
-    show: { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library' },
+    movie: { itemType: 1, noun: 'movies', kind: 'grid', screen: 'library', sorts, filters },
+    show: { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library', sorts, filters },
   },
   hubTypes: ['movie', 'show', 'episode', 'season', 'mixed', 'clip'],
   types: {

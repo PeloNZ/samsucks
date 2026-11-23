@@ -29,6 +29,22 @@
  * @property {string} noun             Count noun: "N movies".
  * @property {string} kind             Tile kind of the library grid.
  * @property {string} screen           Library screen id; navigation holds the table.
+ * @property {SortEntry[]} [sorts]     Sorts the library offers, in cycle order.
+ * @property {FilterEntry[]} [filters] Filters the library offers, in panel order; none means no filter key.
+ */
+
+/**
+ * @typedef {object} SortEntry
+ * @property {string} key      Plex sort field; the query sends it bare for ascending and as `key:desc` for descending.
+ * @property {string} label
+ * @property {'asc'|'desc'} natural  Direction a fresh sort starts in.
+ */
+
+/**
+ * @typedef {object} FilterEntry
+ * @property {string} id     Plex query parameter name.
+ * @property {string} label
+ * @property {'flag'|'value'} kind  `flag` is on or off (sent as 1); `value` is one value from a server list.
  */
 
 /**
@@ -102,6 +118,9 @@ export function createRegistry(features) {
   for (const feature of features) {
     for (const [name, entry] of Object.entries(feature.sections || {})) {
       claim(sectionOwners, 'Section type', name, feature.id);
+      const own = `feature "${feature.id}" section "${name}"`;
+      unique((entry.sorts || []).map(s => s.key), 'Sort key', own);
+      unique((entry.filters || []).map(f => f.id), 'Filter id', own);
       sections.set(name, entry);
     }
     for (const name of feature.hubTypes || []) claim(hubTypes, 'Hub type', name, feature.id);
@@ -137,4 +156,13 @@ function claim(owners, label, name, id) {
   const taken = owners.get(name);
   if (taken) throw new Error(`${label} "${name}" is declared by both "${taken}" and "${id}"`);
   owners.set(name, id);
+}
+
+/** Throw when a list repeats a name. */
+function unique(names, label, where) {
+  const seen = new Set();
+  for (const name of names) {
+    if (seen.has(name)) throw new Error(`${label} "${name}" is declared twice in ${where}`);
+    seen.add(name);
+  }
 }
