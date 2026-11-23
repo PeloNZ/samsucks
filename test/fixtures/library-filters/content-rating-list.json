@@ -1,4 +1,10 @@
-{"MediaContainer":{"size":2,"identifier":"com.plexapp.plugins.library","Directory":[
-{"fastKey":"/library/sections/1/all?contentRating=G","key":"G","title":"G"},
-{"fastKey":"/library/sections/1/all?contentRating=PG","key":"PG","title":"PG"}
-]}}
+{
+  "MediaContainer": {
+    "size": 2,
+    "identifier": "com.plexapp.plugins.library",
+    "Directory": [
+      { "fastKey": "/library/sections/1/all?contentRating=G", "key": "G", "title": "G" },
+      { "fastKey": "/library/sections/1/all?contentRating=PG", "key": "PG", "title": "PG" }
+    ]
+  }
+}

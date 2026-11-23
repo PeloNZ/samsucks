@@ -1,3 +1,22 @@
-{"MediaContainer":{"size":1,"totalSize":1,"offset":0,"identifier":"com.plexapp.plugins.library","Metadata":[
-{"ratingKey":"2001","key":"/library/metadata/2001/children","type":"show","title":"Test Show One","titleSort":"Test Show One","year":2010,"contentRating":"TV-PG","leafCount":20,"viewedLeafCount":12,"thumb":"/library/metadata/2001/thumb/1"}
-]}}
+{
+  "MediaContainer": {
+    "size": 1,
+    "totalSize": 1,
+    "offset": 0,
+    "identifier": "com.plexapp.plugins.library",
+    "Metadata": [
+      {
+        "ratingKey": "2001",
+        "key": "/library/metadata/2001/children",
+        "type": "show",
+        "title": "Test Show One",
+        "titleSort": "Test Show One",
+        "year": 2010,
+        "contentRating": "TV-PG",
+        "leafCount": 20,
+        "viewedLeafCount": 12,
+        "thumb": "/library/metadata/2001/thumb/1"
+      }
+    ]
+  }
+}

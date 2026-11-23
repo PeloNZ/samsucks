@@ -1,6 +1,19 @@
-{"MediaContainer":{"size":4,"identifier":"com.plexapp.plugins.library","Directory":[
-{"default":"asc","defaultDirection":"asc","descKey":"titleSort:desc","key":"titleSort","title":"Name","firstCharacterKey":"/library/sections/1/firstCharacters?type=1&sort=titleSort"},
-{"defaultDirection":"desc","descKey":"addedAt:desc","key":"addedAt","title":"Date Added"},
-{"defaultDirection":"desc","descKey":"originallyAvailableAt:desc","key":"originallyAvailableAt","title":"Release Date"},
-{"defaultDirection":"desc","descKey":"rating:desc","key":"rating","title":"Rating"}
-]}}
+{
+  "MediaContainer": {
+    "size": 4,
+    "identifier": "com.plexapp.plugins.library",
+    "Directory": [
+      {
+        "default": "asc",
+        "defaultDirection": "asc",
+        "descKey": "titleSort:desc",
+        "key": "titleSort",
+        "title": "Name",
+        "firstCharacterKey": "/library/sections/1/firstCharacters?type=1&sort=titleSort"
+      },
+      { "defaultDirection": "desc", "descKey": "addedAt:desc", "key": "addedAt", "title": "Date Added" },
+      { "defaultDirection": "desc", "descKey": "originallyAvailableAt:desc", "key": "originallyAvailableAt", "title": "Release Date" },
+      { "defaultDirection": "desc", "descKey": "rating:desc", "key": "rating", "title": "Rating" }
+    ]
+  }
+}

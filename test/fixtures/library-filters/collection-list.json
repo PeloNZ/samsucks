@@ -1,4 +1,10 @@
-{"MediaContainer":{"size":2,"identifier":"com.plexapp.plugins.library","Directory":[
-{"fastKey":"/library/sections/1/all?collection=31","key":"31","title":"Test Collection A"},
-{"fastKey":"/library/sections/1/all?collection=32","key":"32","title":"Test Collection B"}
-]}}
+{
+  "MediaContainer": {
+    "size": 2,
+    "identifier": "com.plexapp.plugins.library",
+    "Directory": [
+      { "fastKey": "/library/sections/1/all?collection=31", "key": "31", "title": "Test Collection A" },
+      { "fastKey": "/library/sections/1/all?collection=32", "key": "32", "title": "Test Collection B" }
+    ]
+  }
+}
