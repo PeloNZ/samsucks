@@ -148,7 +148,7 @@ test('items sends the filter parameters it is given', async () => {
 
 test('filterValues asks the section route of the filter with the active token and returns key and title', async () => {
   const calls = fakeFetch(() =>
-    json({ MediaContainer: { size: 2, Directory: [{ key: '11', title: 'Comedy', fastKey: '/x' }, { key: '12', title: 'Drama' }] } }),
+    json({ size: 2, Directory: [{ key: '11', title: 'Comedy', fastKey: '/x' }, { key: '12', title: 'Drama' }] }),
   );
   let headers;
   const inner = globalThis.fetch;
