@@ -64,3 +64,22 @@ test('registerKeys registers the number keys 0 to 9 on a TV', () => {
   for (let d = 0; d <= 9; d++) assert.ok(keys.includes(String(d)), `registers ${d}`);
   assert.ok(keys.includes('ColorF0Red'));
 });
+
+test('registerKeys registers extra key names on a TV', () => {
+  const keys = [];
+  globalThis.window = { tizen: { tvinputdevice: { registerKey: k => keys.push(k) } } };
+  globalThis.tizen = globalThis.window.tizen;
+  try {
+    registerKeys([{ name: 'MediaTrackNext', code: 10233, action: 'next' }]);
+  } finally {
+    globalThis.tizen = undefined;
+  }
+  assert.ok(keys.includes('MediaTrackNext'));
+  assert.ok(keys.includes('ColorF0Red'));
+});
+
+test('registerKeys maps extra key codes to their actions, on a TV or not', () => {
+  assert.deepEqual(actionsFor(key(10233)), []);
+  registerKeys([{ name: 'MediaTrackNext', code: 10233, action: 'next' }]);
+  assert.deepEqual(actionsFor(key(10233)), ['next']);
+});
