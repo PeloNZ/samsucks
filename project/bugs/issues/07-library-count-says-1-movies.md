@@ -17,3 +17,6 @@ Source: manual TV test of `dev-library-filters` (dev build 0.1.0, real Plex serv
 - A failing test first: the count text for totals 0, 1 and 2, for movies and shows.
 - `./scripts/dev.sh ./scripts/check.sh` passes.
 - `node tools/ui-check.mjs library` passes.
+
+## Answer
+Each section entry now has a required `nounOne`; the count uses it when the total is 1 (`library.js`). Commits `c5c7303` (test) and `46cef29` (fix), merged in `0649c13`. A section that omits `nounOne` fails `tsc` in `check.sh`; no runtime check was added, because the registry tests use partial entries.

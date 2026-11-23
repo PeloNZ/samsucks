@@ -23,3 +23,6 @@ The sort uses the critic score: keep `sort=rating:desc`. The ★ on the focus li
 - A failing test first: the sort list has key `rating` with label "Critic rating".
 - `./scripts/dev.sh ./scripts/check.sh` and `node tools/ui-check.mjs library` pass.
 - On the TV, the header reads `Critic rating ▼` and the request is `sort=rating:desc`.
+
+## Answer
+The sort label is "Critic rating"; the key stays `rating` (`sort=rating:desc`). Commits `aedf467` (test) and `7ff8a37` (fix), merged in `9b45ef2`. The spec lines that named "Rating" now say "Critic rating".
