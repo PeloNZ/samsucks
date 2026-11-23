@@ -12,7 +12,8 @@ import { present } from '../present.js';
 import { registry } from '../features/index.js';
 import * as store from '../util/store.js';
 import {
-  defaultView,
+  restoreView,
+  saveView,
   viewParams,
   viewLabels,
   flipDirection,
@@ -46,14 +47,13 @@ export function LibraryScreen(section) {
     (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') +
     (hasFilters ? '<i class="key-blue"></i> Filters &nbsp;&nbsp; ' : '') +
     'CH ▲▼ Jump';
-  let view = defaultView(section.type);
-  const savedKey = () =>
-    viewKey({ userId: session.userId == null ? 'none' : session.userId, serverId: session.server.id, sectionKey: section.key });
-  const saved = store.get(
-    viewKey({ userId: session.userId == null ? 'none' : session.userId, serverId: session.server.id, sectionKey: section.key }),
-  );
-  if (saved) view = { ...view, sort: saved.sort, desc: saved.desc, filters: saved.filters };
-  const save = () => store.set(savedKey(), { v: 1, sort: view.sort, desc: view.desc, filters: view.filters });
+  const savedKey = viewKey({
+    userId: session.userId == null ? 'none' : session.userId,
+    serverId: session.server.id,
+    sectionKey: section.key,
+  });
+  let view = restoreView(store.get(savedKey), section.type);
+  const save = () => store.set(savedKey, saveView(view));
   const filterRows = entry.filters || [];
 
   // Empty state: shown when the first page has no item and a filter is on.

@@ -54,6 +54,27 @@ export function viewKey({ userId, serverId, sectionKey }) {
   return `${VIEW_KEY_PREFIX}${userId}.${serverId}.${sectionKey}`;
 }
 
+/** The saved shape of a view; `restoreView` reads it back. */
+export function saveView(view) {
+  return { v: 1, sort: view.sort, desc: view.desc, filters: view.filters };
+}
+
+/** The view a saved shape holds, or the default view when the shape is stale or malformed. */
+export function restoreView(saved, type, reg = registry) {
+  const fallback = defaultView(type, reg);
+  if (!saved || typeof saved !== 'object' || saved.v !== 1) return fallback;
+  if (!sortsOf(type, reg).some(s => s.key === saved.sort) || typeof saved.desc !== 'boolean') return fallback;
+  if (!saved.filters || typeof saved.filters !== 'object') return fallback;
+  const filters = {};
+  for (const [id, value] of Object.entries(saved.filters)) {
+    const f = filtersOf(type, reg).find(x => x.id === id);
+    if (!f) return fallback;
+    if (f.kind === 'flag' ? value !== true : !value || typeof value.key !== 'string' || typeof value.title !== 'string') return fallback;
+    filters[id] = f.kind === 'flag' ? true : { key: value.key, title: value.title };
+  }
+  return { type, sort: saved.sort, desc: saved.desc, filters };
+}
+
 /** The view with the direction reversed. */
 export function flipDirection(view) {
   return { ...view, desc: !view.desc };
