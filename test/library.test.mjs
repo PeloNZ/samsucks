@@ -369,6 +369,19 @@ test('an empty library with no filter keeps today behaviour: no empty state', as
   assert.equal(screen.el.find('lib-count').textContent, '0 movies');
 });
 
+test('the count uses the singular noun for a total of 1 and the plural otherwise', async () => {
+  const cases = [
+    [{ key: '1', title: 'Movies', type: 'movie' }, [[0, '0 movies'], [1, '1 movie'], [2, '2 movies']]],
+    [{ key: '2', title: 'TV Shows', type: 'show' }, [[0, '0 shows'], [1, '1 show'], [2, '2 shows']]],
+  ];
+  for (const [dir, rows] of cases) {
+    for (const [total, text] of rows) {
+      const screen = await open(fakeServer({ reply: () => ({ total, items: MOVIES.slice(0, total) }) }), dir);
+      assert.equal(screen.el.find('lib-count').textContent, text);
+    }
+  }
+});
+
 test('the hint names blue Filters, and hides it for a section that declares no filters', async () => {
   const withFilters = await open(fakeServer());
   assert.match(withFilters.el.find('lib-hint').innerHTML, /key-blue[\s\S]*Filters/);
