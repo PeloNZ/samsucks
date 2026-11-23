@@ -589,3 +589,32 @@ test('a saved genre the server no longer lists is dropped when the lists load, w
   await flush();
   assert.equal(server.itemCalls.length, 2, 'closing the panel adds no request');
 });
+
+test('storage that throws or is full leaves the library working with the default state', async () => {
+  const real = globalThis.localStorage;
+  const broken = () => {
+    throw new Error('QuotaExceededError');
+  };
+  globalThis.localStorage = { getItem: broken, setItem: broken, removeItem: broken, key: broken, length: 1 };
+  try {
+    const server = fakeServer();
+    const screen = await open(server);
+    assert.equal(server.itemCalls[0].options.sort, 'titleSort');
+    screen.onKey('green');
+    await flush();
+    assert.equal(last(server).options.sort, 'titleSort:desc');
+    assert.equal(header(screen), 'A–Z ▼');
+  } finally {
+    globalThis.localStorage = real;
+  }
+});
+
+test('sign-out removes every saved library entry and keeps unrelated keys', async () => {
+  const { signOut } = await import('../app/js/session.js');
+  memory.clear();
+  memory.set('ss.lib.7.srv.1', '{}');
+  memory.set('ss.lib.8.other.2', '{}');
+  memory.set('ss.unrelated', '1');
+  signOut();
+  assert.deepEqual([...memory.keys()], ['ss.unrelated']);
+});
