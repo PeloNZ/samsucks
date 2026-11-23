@@ -10,6 +10,7 @@ import { openItem, playItem } from '../nav.js';
 import { error } from '../util/log.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
+import * as store from '../util/store.js';
 import {
   defaultView,
   viewParams,
@@ -19,6 +20,7 @@ import {
   setFilter,
   clearFilters,
   canJumpByLetter,
+  viewKey,
 } from '../library-view.js';
 
 const PAGE = 140;
@@ -45,6 +47,9 @@ export function LibraryScreen(section) {
     (hasFilters ? '<i class="key-blue"></i> Filters &nbsp;&nbsp; ' : '') +
     'CH ▲▼ Jump';
   let view = defaultView(section.type);
+  const savedKey = () =>
+    viewKey({ userId: session.userId == null ? 'none' : session.userId, serverId: session.server.id, sectionKey: section.key });
+  const save = () => store.set(savedKey(), { v: 1, sort: view.sort, desc: view.desc, filters: view.filters });
   const filterRows = entry.filters || [];
 
   // Empty state: shown when the first page has no item and a filter is on.
@@ -113,7 +118,10 @@ export function LibraryScreen(section) {
   function closePanel() {
     panelGen++;
     panel.classList.remove('open');
-    if (JSON.stringify(view.filters) !== JSON.stringify(viewAtOpen.filters)) reload();
+    if (JSON.stringify(view.filters) !== JSON.stringify(viewAtOpen.filters)) {
+      save();
+      reload();
+    }
   }
   function stepValue(f, dir) {
     const list = lists[f.id];
@@ -269,6 +277,7 @@ export function LibraryScreen(section) {
         case 'enter':
           if (!emptyEl.classList.contains('hidden')) {
             view = clearFilters(view);
+            save();
             reload();
           } else grid.select();
           return true;
@@ -279,11 +288,13 @@ export function LibraryScreen(section) {
         case 'yellow':
           if (!hasSorts) return false;
           view = cycleSort(view);
+          save();
           reload();
           return true;
         case 'green':
           if (!hasSorts) return false;
           view = flipDirection(view);
+          save();
           reload();
           return true;
         case 'blue':
