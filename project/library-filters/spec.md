@@ -1,6 +1,6 @@
 # Library sort direction and filters
 
-Status: ready-for-agent
+Status: resolved
 Size: M
 Depends on: nothing in the code. The Plex filter routes are unchecked on this server, so ticket 01 (a live Plex check) comes first.
 Source: `project/library-filters/scope.md`
