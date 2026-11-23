@@ -139,3 +139,9 @@ test('items sends a descending sort as field:desc and an ascending sort as the b
   assert.match(calls[0], /[?&]sort=rating%3Adesc(&|$)/);
   assert.match(calls[1], /[?&]sort=rating(&|$)/);
 });
+
+test('items sends the filter parameters it is given', async () => {
+  const calls = fakeFetch(() => json({ totalSize: 0, size: 0 }));
+  await freshServer().items('1', 0, 140, { sort: 'titleSort', type: 1, unwatched: '1' });
+  assert.match(calls[0], /[?&]unwatched=1(&|$)/);
+});
