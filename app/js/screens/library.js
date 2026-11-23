@@ -10,7 +10,16 @@ import { openItem, playItem } from '../nav.js';
 import { error } from '../util/log.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
-import { defaultView, viewParams, viewLabels, flipDirection, cycleSort, setFilter, clearFilters, canJumpByLetter } from '../library-view.js';
+import {
+  defaultView,
+  viewParams,
+  viewLabels,
+  flipDirection,
+  cycleSort,
+  setFilter,
+  clearFilters,
+  canJumpByLetter,
+} from '../library-view.js';
 
 const PAGE = 140;
 export function LibraryScreen(section) {

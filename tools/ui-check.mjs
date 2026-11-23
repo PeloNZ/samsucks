@@ -364,7 +364,10 @@ const scenarios = {
     t.expect('toggling sends no request while the panel is open', items().length === sent);
     await t.shot('panel-unwatched-on');
     await t.press('Escape');
-    t.expect('Back closes the panel', await t.until(() => !document.querySelector('.library:not(.hidden) .lib-panel').classList.contains('open')));
+    t.expect(
+      'Back closes the panel',
+      await t.until(() => !document.querySelector('.library:not(.hidden) .lib-panel').classList.contains('open')),
+    );
     await settle();
     t.expect('one items request follows, with unwatched=1', items().length === sent + 1 && lastParam('unwatched') === '1');
     t.expect('the header lists "Unwatched only"', await active('Unwatched only'));
@@ -378,7 +381,10 @@ const scenarios = {
     await settle();
     t.expect('Enter on Clear filters sends one request without unwatched', items().length === sent + 2 && lastParam('unwatched') === null);
     t.expect('the header drops the filter', await active(''));
-    t.expect('the empty state is gone', await t.until(() => document.querySelector('.library:not(.hidden) .lib-empty').classList.contains('hidden')));
+    t.expect(
+      'the empty state is gone',
+      await t.until(() => document.querySelector('.library:not(.hidden) .lib-empty').classList.contains('hidden')),
+    );
     await t.shot('recovered');
   },
 
