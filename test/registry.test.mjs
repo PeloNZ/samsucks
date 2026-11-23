@@ -101,3 +101,28 @@ test('two features that declare the same tile kind throw, naming both ids and th
     e => ['music', 'photos', 'square'].every(word => e.message.includes(word)),
   );
 });
+
+const keyA = { name: 'MediaTrackNext', code: 10233, action: 'next' };
+const keyB = { name: 'MediaTrackPrevious', code: 10232, action: 'prev' };
+
+test('keys holds every feature key in list order and is empty without keys', () => {
+  const registry = createRegistry([{ id: 'music', keys: [keyA] }, { id: 'bare' }, { id: 'photos', keys: [keyB] }]);
+  assert.deepEqual(registry.keys, [keyA, keyB]);
+  assert.deepEqual(createRegistry([{ id: 'bare' }]).keys, []);
+});
+
+test('onKey stops at the first handler that returns true', () => {
+  const calls = [];
+  const registry = createRegistry([
+    { id: 'a', onKey: x => (calls.push('a:' + x), false) },
+    { id: 'b', onKey: x => (calls.push('b:' + x), true) },
+    { id: 'c', onKey: x => (calls.push('c:' + x), true) },
+  ]);
+  assert.equal(registry.onKey('next'), true);
+  assert.deepEqual(calls, ['a:next', 'b:next']);
+});
+
+test('onKey returns false when no handler returns true and when no feature has a handler', () => {
+  assert.equal(createRegistry([{ id: 'a', onKey: () => false }]).onKey('next'), false);
+  assert.equal(createRegistry([{ id: 'bare' }]).onKey('next'), false);
+});
