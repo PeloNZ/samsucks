@@ -45,7 +45,7 @@ export function LibraryScreen(section) {
     (hasFilters ? '<i class="key-blue"></i> Filters &nbsp;&nbsp; ' : '') +
     'CH ▲▼ Jump';
   let view = defaultView(section.type);
-  const filterRows = (entry.filters || []).filter(f => f.kind === 'flag');
+  const filterRows = entry.filters || [];
 
   // Empty state: shown when the first page has no item and a filter is on.
   const emptyEl = h('div', 'lib-empty hidden', el);
@@ -66,32 +66,74 @@ export function LibraryScreen(section) {
   rows.push(clearRow);
   let panelIndex = 0;
   let viewAtOpen = null;
+  // Server value list by filter id while the panel is open: 'loading', 'error' or an array.
+  let lists = {};
+  let panelGen = 0; // An answer from an earlier open of the panel is ignored.
   const isOpen = () => panel.classList.contains('open');
+  function rowText(f) {
+    if (f.kind !== 'value') return f.label;
+    const list = lists[f.id];
+    if (list === 'error') return f.label + ': Could not load. Press Enter to retry';
+    const chosen = view.filters[f.id];
+    if (Array.isArray(list)) return f.label + ': ' + (chosen ? chosen.title : 'Any');
+    return f.label + (chosen ? ': ' + chosen.title : '');
+  }
   function renderPanel() {
     rows.forEach((row, i) => {
       row.classList.toggle('focus', i === panelIndex);
-      if (i < filterRows.length) row.classList.toggle('on', !!view.filters[filterRows[i].id]);
+      if (i >= filterRows.length) return;
+      const f = filterRows[i];
+      setText(row, rowText(f));
+      if (f.kind === 'flag') row.classList.toggle('on', !!view.filters[f.id]);
     });
+  }
+  async function loadList(f) {
+    const gen = panelGen;
+    lists[f.id] = 'loading';
+    let result;
+    try {
+      result = await session.server.filterValues(section.key, f.id);
+    } catch (e) {
+      error('library filter list failed', section.title, f.id, e);
+      result = 'error';
+    }
+    if (gen !== panelGen) return;
+    lists[f.id] = result;
+    renderPanel();
   }
   function openPanel() {
     viewAtOpen = view;
     panelIndex = 0;
+    panelGen++;
+    lists = {};
+    filterRows.filter(f => f.kind === 'value').forEach(loadList);
     renderPanel();
     panel.classList.add('open');
   }
   function closePanel() {
+    panelGen++;
     panel.classList.remove('open');
     if (JSON.stringify(view.filters) !== JSON.stringify(viewAtOpen.filters)) reload();
   }
+  function stepValue(f, dir) {
+    const list = lists[f.id];
+    if (!Array.isArray(list)) return;
+    const chosen = view.filters[f.id];
+    const at = chosen ? list.findIndex(v => v.key === chosen.key) + 1 : 0;
+    const next = Math.max(0, Math.min(list.length, at + dir));
+    view = setFilter(view, f.id, next ? list[next - 1] : null);
+  }
   function panelKey(action) {
+    const f = filterRows[panelIndex];
     if (action === 'back' || action === 'blue') closePanel();
     else if (action === 'up') panelIndex = Math.max(0, panelIndex - 1);
     else if (action === 'down') panelIndex = Math.min(rows.length - 1, panelIndex + 1);
-    else if (action === 'enter') {
-      if (panelIndex < filterRows.length) {
-        const id = filterRows[panelIndex].id;
-        view = setFilter(view, id, view.filters[id] ? null : true);
-      } else view = clearFilters(view);
+    else if (action === 'left' || action === 'right') {
+      if (f && f.kind === 'value') stepValue(f, action === 'left' ? -1 : 1);
+    } else if (action === 'enter') {
+      if (!f) view = clearFilters(view);
+      else if (f.kind === 'flag') view = setFilter(view, f.id, view.filters[f.id] ? null : true);
+      else if (lists[f.id] === 'error') loadList(f);
     }
     if (isOpen()) renderPanel();
     return true;

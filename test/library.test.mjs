@@ -269,7 +269,7 @@ test('the header lists the active filter; Clear filters removes it and reloads',
   assert.equal(screen.el.find('lib-active').textContent, 'Unwatched only');
   const calls = server.itemCalls.length;
   screen.onKey('blue');
-  screen.onKey('down');
+  for (let i = 0; i < 4; i++) screen.onKey('down');
   screen.onKey('enter'); // Clear filters
   screen.onKey('blue');
   await flush();
