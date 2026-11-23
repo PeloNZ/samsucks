@@ -37,14 +37,30 @@ function openRoute(route) {
   if (screen) router.push(screen);
 }
 
+/**
+ * The route for an item: what its type entry gives for Enter (`open`) or Play (`play`).
+ * Warns, and gives no route, when the type has no entry or no `play`.
+ * @param {{type: string}} item
+ * @param {'open' | 'play'} how
+ * @param {Record<string, any>} [opts]  Options for Play.
+ * @param {import('./features/registry.js').Registry} [reg]
+ * @returns {import('./features/registry.js').Route | null}
+ */
+export function itemRoute(item, how, opts, reg = registry) {
+  const entry = reg.type(item.type);
+  if (!entry || (how === 'play' && !entry.play)) {
+    warn(`no ${how} for item type`, item.type);
+    return null;
+  }
+  return how === 'play' ? entry.play(item, opts) : entry.open(item);
+}
+
 export function openItem(item) {
-  const entry = registry.type(item.type);
-  openRoute(entry && entry.open(item));
+  openRoute(itemRoute(item, 'open'));
 }
 
 export function playItem(item, opts) {
-  const entry = registry.type(item.type);
-  openRoute(entry && entry.play ? entry.play(item, opts) : null);
+  openRoute(itemRoute(item, 'play', opts));
 }
 
 /**
