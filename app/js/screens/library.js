@@ -13,6 +13,7 @@ import { registry } from '../features/index.js';
 import * as store from '../util/store.js';
 import {
   restoreView,
+  dropMissing,
   saveView,
   viewParams,
   viewLabels,
@@ -108,6 +109,15 @@ export function LibraryScreen(section) {
     }
     if (gen !== panelGen) return;
     lists[f.id] = result;
+    if (Array.isArray(result)) {
+      const kept = dropMissing(view, { [f.id]: result });
+      if (Object.keys(kept.filters).length !== Object.keys(view.filters).length) {
+        view = kept;
+        viewAtOpen = dropMissing(viewAtOpen, { [f.id]: result });
+        save();
+        reload();
+      }
+    }
     renderPanel();
   }
   function openPanel() {
