@@ -1,6 +1,6 @@
 # 05: Genre, content rating and collection filters
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 04
 Parent: `project/library-filters/spec.md`
 
@@ -23,3 +23,9 @@ A managed user's lists hold only what the server returns. Ticket 01 records whet
 - [ ] Server test: the list call asks the route ticket 01 recorded, with the active user's token; the items call carries each filter.
 - [ ] A section that declares no filters opens no panel.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+The panel has Genre, Content rating and Collection rows (Any first, then the server values; Left/Right change, Enter retries a failed list). Lists load when the panel opens, one request per filter. `server.filterValues(sectionId, filterId)` calls `/library/sections/{id}/{genre|contentRating|collection}` and returns `[{key, title}]`; `key` is sent back as the filter param. Tests: `test/library.test.mjs` (5 new), `test/server.test.mjs` (1 new); `ui-check library` 33 PASS. Branch `dev-lf-05-value-filters`, tip 5299dda.
+
+Not proven red: failed-list retry, Any keeps the others, late list answer ignored. The list route shapes are assumed (ticket 01 open). The panel is 640px wide; a long collection title wraps (not tested).
