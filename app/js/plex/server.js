@@ -101,6 +101,17 @@ export class Server {
     return { total: mc.totalSize != null ? mc.totalSize : mc.size, items: mc.Metadata || [] };
   }
 
+  /**
+   * The values one filter offers in one section, for the active user.
+   * @param {string|number} sectionId
+   * @param {string} filterId  'genre', 'contentRating' or 'collection'
+   * @returns {Promise<{ key: string, title: string }[]>}
+   */
+  async filterValues(sectionId, filterId) {
+    const mc = await this.get('/library/sections/' + sectionId + '/' + filterId);
+    return (mc.Directory || []).map(d => ({ key: String(d.key), title: d.title }));
+  }
+
   async metadata(ratingKey) {
     const mc = await this.get('/library/metadata/' + ratingKey, { includeOnDeck: 1, includeExtras: 0 });
     const item = (mc.Metadata || [])[0];
