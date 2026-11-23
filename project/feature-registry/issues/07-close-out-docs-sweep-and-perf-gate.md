@@ -34,3 +34,5 @@ Items for a human on the NU7090 (dev build both times, same build type):
    - Library grid, `down` x15: the same call with 15 `"down"` entries, on a library screen.
 3. After: deploy the `feature-registry` tip and repeat step 2.
 4. Pass rule: p95 after is not above the baseline median p95, for both runs. Record the numbers here.
+
+Deferred: the TV perf run waits. Status stays `ready-for-human`. Baseline commit `8acb3ff`.
