@@ -548,3 +548,24 @@ test('a second Home user reads their own state, and a user with none gets the de
   await open(back, undefined, { keep: true });
   assert.equal(back.itemCalls[0].options.sort, 'titleSort:desc');
 });
+
+test('a saved shape that is stale or malformed falls back to the default state', async () => {
+  const bad = [
+    '{not json',
+    JSON.stringify({ v: 0, sort: 'addedAt', desc: true, filters: {} }),
+    JSON.stringify({ v: 1, sort: 'nonsense', desc: true, filters: {} }),
+    JSON.stringify({ v: 1, sort: 'addedAt', desc: 'yes', filters: {} }),
+    JSON.stringify({ v: 1, sort: 'addedAt', desc: true, filters: { genre: 5 } }),
+    JSON.stringify({ v: 1, sort: 'addedAt', desc: true, filters: { unknown: true } }),
+    'null',
+    '42',
+  ];
+  for (const raw of bad) {
+    const server = fakeServer();
+    memory.set('ss.lib.7.srv.1', raw);
+    const screen = await open(server, undefined, { keep: true });
+    assert.equal(server.itemCalls[0].options.sort, 'titleSort', raw);
+    assert.equal(server.itemCalls[0].options.genre, undefined, raw);
+    assert.equal(header(screen), 'A–Z ▲', raw);
+  }
+});
