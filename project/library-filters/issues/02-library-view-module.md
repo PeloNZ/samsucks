@@ -1,6 +1,6 @@
 # 02: Library-view module
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01
 Parent: `project/library-filters/spec.md`
 
@@ -25,3 +25,9 @@ This ticket changes no screen and no request. It is the prefactor for tickets 03
 - [ ] `test/imports.test.mjs` passes with the new module and the registry change.
 - [ ] A registry clash test covers the new sort and filter declarations.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+Module: `app/js/library-view.js` (exports `defaultView`, `viewParams`, `viewLabels`, `viewKey`, `flipDirection`, `cycleSort`, `setFilter`, `clearFilters`, `canJumpByLetter`, `dropMissing`, `VIEW_KEY_PREFIX`). Registry sections declare `sorts` and `filters`; Movies & TV declare four of each. Ascending sends the bare key, descending sends `key:desc`. Tests: `test/library-view.test.mjs` (14), `test/registry.test.mjs` (2 new). Branch `dev-lf-02-view-module`, tip e9bc007.
+
+For ticket 03: the screen still uses its own SORTS list with `audienceRating:desc`; switch it to the registry and `viewParams`. Ticket 05 calls `dropMissing` with the loaded lists.
