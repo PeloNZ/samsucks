@@ -1,18 +1,9 @@
 # To do
 
-Items for later. None are started.
+Ranked by household value. None are started.
 
-- [ ] More debug information during playback.
-- [ ] More library view and filter options.
-  - [ ] sort asc / desc
-- [ ] A Plexamp equivalent (music playback).
-- [ ] Explore the Plex API to find its limitations.
-- [ ] Architecture and security review.
-- [ ] Pull requests to upstream (`rfaile313/samsucks`):
-  - [x] A simplified PR, purely for Tizen 4.
-  - [ ] A separate PR for Docker
-  - [ ] bugfix PR
-- [ ] UI changes: assets, icons, fonts.
-- [ ] photo library
-- [ ] support plex users
-- [ ] support plex content rating limitations
+1. Library sort direction and filters: green flips direction; blue opens a filter panel (unwatched, genre, rating, collection). Size M. Depends on a live Plex check. Scope: `project/library-filters/scope.md`.
+2. Playback info panel: `info` opens mode, streams, bitrate and transcode reason; dev builds add counters. Size M. Depends on nothing. Scope: `project/playback-info/scope.md`.
+3. Photo library: photo sections, albums as grids, full-screen photos. Size M. Depends on a live Plex photo check. Scope: `project/photos/scope.md`.
+4. Music (a Plexamp equivalent). Size L. Depends on a TV spike: audio-only AVPlay, FLAC and ALAC, `background-support`, screen saver.
+5. UI changes (assets, icons, fonts). Size S as one prototype ticket. Depends on the feature scopes. The goal is unknown.
