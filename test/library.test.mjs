@@ -67,7 +67,17 @@ globalThis.Image = class {
     return new Promise(() => {});
   }
 };
-globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+// In-memory storage; `open` empties it unless a test keeps it to re-open a library.
+const memory = new Map();
+globalThis.localStorage = {
+  getItem: k => (memory.has(k) ? memory.get(k) : null),
+  setItem: (k, v) => void memory.set(k, String(v)),
+  removeItem: k => void memory.delete(k),
+  key: i => [...memory.keys()][i] ?? null,
+  get length() {
+    return memory.size;
+  },
+};
 
 const { LibraryScreen } = await import('../app/js/screens/library.js');
 const { session } = await import('../app/js/session.js');
@@ -118,8 +128,10 @@ function fakeServer({ reply = () => ({ total: MOVIES.length, items: MOVIES }), l
   return s;
 }
 
-async function open(server, dir = { key: '1', title: 'Movies', type: 'movie' }) {
-  session.server = server;
+async function open(server, dir = { key: '1', title: 'Movies', type: 'movie' }, { keep = false } = {}) {
+  if (!keep) memory.clear();
+  session.userId = 7;
+  session.server = Object.assign(server, { id: 'srv' });
   const screen = LibraryScreen(dir);
   await flush();
   return screen;
@@ -494,4 +506,11 @@ test('a list answer that arrives after the panel closed is ignored', async () =>
   pending[3].resolve(LISTS.genre);
   await flush();
   assert.equal(rowTexts(screen)[1], 'Genre: Any');
+});
+
+test('a change is written under the key for the active user, server and section', async () => {
+  const screen = await open(fakeServer());
+  screen.onKey('green');
+  await flush();
+  assert.deepEqual(JSON.parse(memory.get('ss.lib.7.srv.1')), { v: 1, sort: 'titleSort', desc: true, filters: {} });
 });
