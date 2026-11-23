@@ -130,3 +130,12 @@ test('a mixed hub loses items whose type no feature declares; a hub left empty i
     ['M'],
   );
 });
+
+test('items sends a descending sort as field:desc and an ascending sort as the bare field', async () => {
+  const calls = fakeFetch(() => json({ totalSize: 0, size: 0 }));
+  await freshServer().items('1', 0, 140, { sort: 'rating:desc', type: 1 });
+  await freshServer().items('1', 0, 140, { sort: 'rating', type: 1 });
+  assert.match(calls[0], /^http:\/\/pms:32400\/library\/sections\/1\/all\?/);
+  assert.match(calls[0], /[?&]sort=rating%3Adesc(&|$)/);
+  assert.match(calls[1], /[?&]sort=rating(&|$)/);
+});

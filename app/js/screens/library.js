@@ -1,5 +1,5 @@
 // A whole library as a virtualized poster grid, loaded page by page.
-// Yellow cycles the sort; CH▲/CH▼ jump by letter (title sort) or by page.
+// Yellow cycles the sort field; green flips its direction; CH▲/CH▼ jump by letter (A–Z ascending) or by page.
 import { h, setText } from '../util/dom.js';
 import { Grid } from '../ui/grid.js';
 import { useAmbience } from '../ui/backdrop.js';
@@ -10,15 +10,9 @@ import { openItem, playItem } from '../nav.js';
 import { error } from '../util/log.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
+import { defaultView, viewParams, viewLabels, flipDirection, cycleSort, canJumpByLetter } from '../library-view.js';
 
 const PAGE = 140;
-const SORTS = [
-  { id: 'titleSort', label: 'A–Z' },
-  { id: 'addedAt:desc', label: 'Recently added' },
-  { id: 'originallyAvailableAt:desc', label: 'Release date' },
-  { id: 'audienceRating:desc', label: 'Rating' },
-];
-
 export function LibraryScreen(section) {
   const el = h('div', 'screen library');
   const ambience = useAmbience();
@@ -28,15 +22,15 @@ export function LibraryScreen(section) {
   const sortEl = h('div', 'lib-sort', head);
   const focusInfo = h('div', 'lib-focus', el);
   const hint = h('div', 'lib-hint', el);
-  hint.innerHTML = '<i class="key-yellow"></i> Sort &nbsp;&nbsp; CH ▲▼ Jump';
-
-  let sortIndex = 0;
   let pages = new Map(); // page -> 'loading' | true
   let items = [];
   let letters = []; // [{ title: 'A', start: 0 }]
   let generation = 0;
 
   const entry = registry.section(section);
+  const hasSorts = !!(entry.sorts && entry.sorts.length);
+  hint.innerHTML = (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') + 'CH ▲▼ Jump';
+  let view = defaultView(section.type);
   const type = entry.itemType;
   const tile = registry.kinds[entry.kind];
 
@@ -71,7 +65,7 @@ export function LibraryScreen(section) {
     pages.set(p, 'loading');
     const gen = generation;
     try {
-      const res = await session.server.items(section.key, p * PAGE, PAGE, { sort: SORTS[sortIndex].id, type });
+      const res = await session.server.items(section.key, p * PAGE, PAGE, { ...viewParams(view), type });
       if (gen !== generation) return;
       res.items.forEach((it, i) => {
         items[p * PAGE + i] = it;
@@ -92,7 +86,7 @@ export function LibraryScreen(section) {
 
   async function loadLetters() {
     letters = [];
-    if (SORTS[sortIndex].id !== 'titleSort') return;
+    if (!canJumpByLetter(view)) return;
     try {
       const mc = await session.server.get('/library/sections/' + section.key + '/firstCharacter', { type });
       let start = 0;
@@ -110,7 +104,7 @@ export function LibraryScreen(section) {
     generation++;
     pages = new Map();
     items = [];
-    setText(sortEl, 'Sorted by ' + SORTS[sortIndex].label);
+    setText(sortEl, viewLabels(view).sort);
     grid.reset();
     loadPage(0);
     loadLetters();
@@ -161,7 +155,13 @@ export function LibraryScreen(section) {
           if (grid.current()) playItem(grid.current());
           return true;
         case 'yellow':
-          sortIndex = (sortIndex + 1) % SORTS.length;
+          if (!hasSorts) return false;
+          view = cycleSort(view);
+          reload();
+          return true;
+        case 'green':
+          if (!hasSorts) return false;
+          view = flipDirection(view);
           reload();
           return true;
         case 'back':

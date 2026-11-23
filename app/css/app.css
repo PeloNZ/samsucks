@@ -608,13 +608,17 @@ html.fast .nav-track {
   font: 500 22px var(--body);
   color: var(--dim);
 }
-.key-yellow {
+.key-yellow,
+.key-green {
   display: inline-block;
   width: 18px;
   height: 18px;
   border-radius: 4px;
   background: #f5c518;
   vertical-align: -2px;
+}
+.key-green {
+  background: #3fb950;
 }
 
 .grid {
