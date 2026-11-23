@@ -3,6 +3,7 @@
 // It is empty until boot calls restore().
 import * as store from './util/store.js';
 import { clearHomeCaches } from './util/home-cache.js';
+import { VIEW_KEY_PREFIX } from './library-view.js';
 
 // `token` is the active user's plex.tv token. `accountToken` is the full member's token from the
 // Sign-in code; only listUsers and switchUser use it. The active user and server stay in memory.
@@ -40,5 +41,6 @@ export function signOut() {
   store.set('server', undefined);
   store.set('noHome', undefined);
   clearHomeCaches();
+  store.removeAll(VIEW_KEY_PREFIX);
   store.set('serverId', undefined);
 }
