@@ -562,3 +562,29 @@ test('a direct open that throws also falls back to HLS', async () => {
   assert.deepEqual(events.errors, []);
   assert.equal(playback.state.started, true);
 });
+
+test('HLS: choosing an external subtitle while one is burned in reopens without the burned subtitle', async () => {
+  const pgs = stream(3, 31, 'pgs', { index: 3, selected: true });
+  const side = stream(3, 41, 'srt', { key: '/library/streams/41' });
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'dts', { selected: true }), pgs, side]);
+  const { playback, player, server } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  assert.equal(server.of('startTranscode')[0][1].subtitleStreamID, 31);
+  player.listener.onTime(5000);
+  await playback.choose({ subtitle: side });
+  assert.equal(server.of('startTranscode').length, 2);
+  const [, opts] = server.of('startTranscode')[1];
+  assert.equal(opts.subtitleStreamID, undefined);
+  assert.equal(opts.offsetMs, 5000);
+});
+
+test('HLS: choosing one external subtitle after another does not reopen', async () => {
+  const a = stream(3, 41, 'srt', { key: '/library/streams/41' });
+  const b = stream(3, 42, 'srt', { key: '/library/streams/42' });
+  const item = makeItem({}, [stream(1, 11, 'h264'), stream(2, 21, 'dts', { selected: true }), a, b]);
+  const { playback, server } = setup({ item });
+  await playback.start({ ratingKey: '100' }, { offset: 0 });
+  await playback.choose({ subtitle: a });
+  await playback.choose({ subtitle: b });
+  assert.equal(server.of('startTranscode').length, 1);
+});
