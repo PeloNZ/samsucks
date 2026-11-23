@@ -378,8 +378,9 @@ const scenarios = {
     };
     t.expect(
       'the panel rows list Unwatched only, Genre, Content rating, Collection and Clear filters',
-      (await t.page.evaluate(() => [...document.querySelectorAll('.library:not(.hidden) .lib-row')].map(r => r.textContent.split(':')[0]))).join('|') ===
-        'Unwatched only|Genre|Content rating|Collection|Clear filters',
+      (
+        await t.page.evaluate(() => [...document.querySelectorAll('.library:not(.hidden) .lib-row')].map(r => r.textContent.split(':')[0]))
+      ).join('|') === 'Unwatched only|Genre|Content rating|Collection|Clear filters',
     );
     t.expect(
       'the lists were asked for once each when the panel opened',
@@ -391,7 +392,10 @@ const scenarios = {
     await t.shot('panel-list-failed');
     await key('ArrowDown');
     await key('Enter'); // retry
-    t.expect('Enter retries the genre list', await t.until(() => /Genre: Any/.test(document.querySelectorAll('.library:not(.hidden) .lib-row')[1].textContent)));
+    t.expect(
+      'Enter retries the genre list',
+      await t.until(() => /Genre: Any/.test(document.querySelectorAll('.library:not(.hidden) .lib-row')[1].textContent)),
+    );
     await t.shot('panel-lists-filled');
     await key('ArrowUp');
     await t.press('Escape');
@@ -426,7 +430,12 @@ const scenarios = {
       await key('ArrowDown');
       await key('ArrowRight');
     }
-    t.expect('the rows show the chosen values', (await rowText(1)) === 'Genre: Comedy' && (await rowText(2)) === 'Content rating: G' && (await rowText(3)) === 'Collection: Test Collection A');
+    t.expect(
+      'the rows show the chosen values',
+      (await rowText(1)) === 'Genre: Comedy' &&
+        (await rowText(2)) === 'Content rating: G' &&
+        (await rowText(3)) === 'Collection: Test Collection A',
+    );
     await t.shot('panel-chosen');
     await settle();
     t.expect('no request while the panel is open', items().length === sent2);
@@ -450,7 +459,10 @@ const scenarios = {
     await settle();
     t.expect(
       '"Any" removes the rating and keeps genre and collection',
-      items().length === sent2 + 2 && lastParam('contentRating') === null && lastParam('genre') === '11' && lastParam('collection') === '31',
+      items().length === sent2 + 2 &&
+        lastParam('contentRating') === null &&
+        lastParam('genre') === '11' &&
+        lastParam('collection') === '31',
     );
     t.expect('the header lists the two filters left', await active('Comedy · Test Collection A'));
     await t.shot('rating-removed');

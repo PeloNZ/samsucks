@@ -376,11 +376,20 @@ test('the empty state clears the focus line and hides the grid', async () => {
   assert.equal(screen.el.find('grid').classList.contains('hidden'), false);
 });
 
-const rowTexts = screen => screen.el.find('lib-panel').all('lib-row').map(r => r.textContent);
+const rowTexts = screen =>
+  screen.el
+    .find('lib-panel')
+    .all('lib-row')
+    .map(r => r.textContent);
 
 test('opening the panel asks for one value list per filter, and the rows fill when the answers arrive', async () => {
   const pending = {};
-  const server = fakeServer({ values: call => new Promise(resolve => (pending[call.filterId] = resolve)) });
+  const server = fakeServer({
+    values: call =>
+      new Promise(resolve => {
+        pending[call.filterId] = resolve;
+      }),
+  });
   const screen = await open(server);
   assert.equal(server.valueCalls.length, 0, 'the library does not load lists');
   screen.onKey('blue');
