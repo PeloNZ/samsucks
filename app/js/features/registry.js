@@ -114,7 +114,9 @@ export function createRegistry(features) {
       kinds[name] = size;
     }
   }
-  const keys = features.flatMap(feature => feature.keys || []);
+  /** @type {RemoteKey[]} */
+  const keys = [];
+  for (const feature of features) keys.push(...(feature.keys || []));
   return {
     features,
     kinds,

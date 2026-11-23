@@ -113,10 +113,14 @@ test('keys holds every feature key in list order and is empty without keys', () 
 
 test('onKey stops at the first handler that returns true', () => {
   const calls = [];
+  const handler = (id, result) => x => {
+    calls.push(`${id}:${x}`);
+    return result;
+  };
   const registry = createRegistry([
-    { id: 'a', onKey: x => (calls.push('a:' + x), false) },
-    { id: 'b', onKey: x => (calls.push('b:' + x), true) },
-    { id: 'c', onKey: x => (calls.push('c:' + x), true) },
+    { id: 'a', onKey: handler('a', false) },
+    { id: 'b', onKey: handler('b', true) },
+    { id: 'c', onKey: handler('c', true) },
   ]);
   assert.equal(registry.onKey('next'), true);
   assert.deepEqual(calls, ['a:next', 'b:next']);

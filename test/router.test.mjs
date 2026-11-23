@@ -90,7 +90,10 @@ test('the key handler returns true when the global handler takes the action', ()
 
 test('a key the top screen takes never reaches the global handler', () => {
   const seen = [];
-  router.init(root, a => (seen.push(a), true));
+  router.init(root, a => {
+    seen.push(a);
+    return true;
+  });
   const s = screen('a');
   s.onKey = a => a === 'digit5';
   router.reset(s);
