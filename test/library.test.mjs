@@ -425,3 +425,64 @@ test('choosing a genre, a rating and a collection closes into one items request 
   assert.equal(last(server).options.collection, '31');
   assert.equal(screen.el.find('lib-active').textContent, 'Drama · PG · Disney');
 });
+
+test('a failed list shows a message on its row; Enter retries; the other rows keep working', async () => {
+  let failGenre = true;
+  const server = fakeServer({
+    values: call => {
+      if (call.filterId === 'genre' && failGenre) throw new Error('offline');
+      return LISTS[call.filterId];
+    },
+  });
+  const screen = await open(server);
+  screen.onKey('blue');
+  await flush();
+  assert.match(rowTexts(screen)[1], /^Genre: Could not load/);
+  assert.equal(rowTexts(screen)[2], 'Content rating: Any');
+  chooseOnRow(screen, 2, 2); // PG still works
+  assert.equal(rowTexts(screen)[2], 'Content rating: PG');
+  failGenre = false;
+  screen.onKey('down');
+  screen.onKey('enter'); // retry
+  await flush();
+  assert.equal(server.valueCalls.filter(c => c.filterId === 'genre').length, 2);
+  assert.equal(rowTexts(screen)[1], 'Genre: Any');
+});
+
+test('Any removes one filter and keeps the others', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  screen.onKey('blue');
+  await flush();
+  chooseOnRow(screen, 1, 1); // Comedy
+  chooseOnRow(screen, 2, 2); // PG
+  screen.onKey('back');
+  await flush();
+  screen.onKey('blue');
+  await flush();
+  screen.onKey('down');
+  screen.onKey('down'); // Content rating
+  screen.onKey('left');
+  screen.onKey('left'); // PG -> G -> Any
+  screen.onKey('back');
+  await flush();
+  assert.equal(last(server).options.genre, '11');
+  assert.equal(last(server).options.contentRating, undefined);
+  assert.equal(screen.el.find('lib-active').textContent, 'Comedy');
+});
+
+test('a list answer that arrives after the panel closed is ignored', async () => {
+  const pending = [];
+  const server = fakeServer({ values: call => new Promise(resolve => pending.push({ call, resolve })) });
+  const screen = await open(server);
+  screen.onKey('blue');
+  screen.onKey('back');
+  screen.onKey('blue'); // second open: three new requests
+  assert.equal(pending.length, 6);
+  pending[0].resolve(LISTS.genre); // answer to the first open
+  await flush();
+  assert.equal(rowTexts(screen)[1], 'Genre', 'the old answer does not fill the row');
+  pending[3].resolve(LISTS.genre);
+  await flush();
+  assert.equal(rowTexts(screen)[1], 'Genre: Any');
+});
