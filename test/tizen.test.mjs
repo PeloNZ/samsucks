@@ -79,7 +79,7 @@ test('registerKeys registers extra key names on a TV', () => {
 });
 
 test('registerKeys maps extra key codes to their actions, on a TV or not', () => {
-  assert.deepEqual(actionsFor(key(10233)), []);
-  registerKeys([{ name: 'MediaTrackNext', code: 10233, action: 'next' }]);
-  assert.deepEqual(actionsFor(key(10233)), ['next']);
+  assert.deepEqual(actionsFor(key(10232)), []);
+  registerKeys([{ name: 'MediaTrackPrevious', code: 10232, action: 'prev' }]);
+  assert.deepEqual(actionsFor(key(10232)), ['prev']);
 });

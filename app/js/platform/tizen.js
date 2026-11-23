@@ -65,7 +65,12 @@ export function actionsFor(e) {
   return [DIGITMAP[e.keyCode], KEYMAP[e.keyCode]].filter(Boolean);
 }
 
-export function registerKeys() {
+/**
+ * Maps the extra keys' codes to their actions, then registers every key with the TV.
+ * @param {{ name: string, code: number, action: string }[]} [extra]
+ */
+export function registerKeys(extra = []) {
+  for (const k of extra) KEYMAP[k.code] = k.action;
   if (!isTizen()) return;
   const keys = [
     'MediaPlayPause',
@@ -82,6 +87,7 @@ export function registerKeys() {
     'ColorF3Blue',
     'Info',
     ...'0123456789',
+    ...extra.map(k => k.name),
   ];
   for (const k of keys) {
     try {

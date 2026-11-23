@@ -1,6 +1,7 @@
 // Boot: restore the account token and show the user screen; with no token, sign in.
 import * as router from './router.js';
 import { deviceInfo, isTizen, registerKeys } from './platform/tizen.js';
+import { registry } from './features/index.js';
 import { session, signOut } from './session.js';
 import { connection } from './connection.js';
 import { createLaunch } from './launch.js';
@@ -70,8 +71,8 @@ export function boot() {
   initLog();
   initClient({ store, device: deviceInfo() });
   connection.restore();
-  registerKeys();
-  router.init(document.getElementById('app'));
+  registerKeys(registry.keys);
+  router.init(document.getElementById('app'), registry.onKey);
   initInput({ document });
   if (__DEV__) window.__ss = { router, session, nav };
   log('boot', __VERSION__, navigator.userAgent);
