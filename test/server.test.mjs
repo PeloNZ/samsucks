@@ -145,3 +145,16 @@ test('items sends the filter parameters it is given', async () => {
   await freshServer().items('1', 0, 140, { sort: 'titleSort', type: 1, unwatched: '1' });
   assert.match(calls[0], /[?&]unwatched=1(&|$)/);
 });
+
+test('filterValues asks the section route of the filter with the active token and returns key and title', async () => {
+  const calls = fakeFetch(() =>
+    json({ MediaContainer: { size: 2, Directory: [{ key: '11', title: 'Comedy', fastKey: '/x' }, { key: '12', title: 'Drama' }] } }),
+  );
+  const values = await freshServer().filterValues('1', 'contentRating');
+  assert.match(calls[0], /^http:\/\/pms:32400\/library\/sections\/1\/contentRating\?/);
+  assert.match(calls[0], /X-Plex-Token=tok/);
+  assert.deepEqual(values, [
+    { key: '11', title: 'Comedy' },
+    { key: '12', title: 'Drama' },
+  ]);
+});
