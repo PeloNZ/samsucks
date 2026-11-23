@@ -573,7 +573,12 @@ test('a saved shape that is stale or malformed falls back to the default state',
 test('a saved genre the server no longer lists is dropped when the lists load, with one reload', async () => {
   memory.set(
     'ss.lib.7.srv.1',
-    JSON.stringify({ v: 1, sort: 'titleSort', desc: false, filters: { genre: { key: '99', title: 'Gone' }, contentRating: { key: 'PG', title: 'PG' } } }),
+    JSON.stringify({
+      v: 1,
+      sort: 'titleSort',
+      desc: false,
+      filters: { genre: { key: '99', title: 'Gone' }, contentRating: { key: 'PG', title: 'PG' } },
+    }),
   );
   const server = fakeServer();
   const screen = await open(server, undefined, { keep: true });
