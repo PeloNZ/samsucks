@@ -19,7 +19,7 @@ Label: `wayfinder:map`
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
 - [Plex users and rating limits: what the API needs](issues/01-plex-users-ratings-api.md): size M; the server enforces rating limits (one bypass report to test); needs a per-user token store, a picker, and a PIN pad.
-- [Music and photos: Plex API and Tizen playback limits](issues/02-music-photo-playback-tizen.md): photos M (can ship first), music L (no gapless; screen saver and background risks untested on the TV); both need the item-presentation and playback-session refactors first.
+- [Music and photos: Plex API and Tizen playback limits](issues/02-music-photo-playback-tizen.md): photos M (can ship first), music L (no gapless; screen saver and background risks untested on the TV); both need the item-presentation and playback-session refactors first. Split into `project/music/` and `project/photos/`, each with a scope note and research.
 - [Item-presentation and playback-session refactors: scope](issues/05-refactor-scope.md): moved to the refactor map, `project/refactor/map.md`; all 8 slices are built.
 - [Playback info panel: scope](issues/03-playback-info-panel-scope.md): size M; `info` opens a read-only panel (mode, streams, bitrate, transcode reason); dev builds add counters, transcode speed and a `red`-key log dump; no setting.
 - [Library views and filters: scope](issues/04-library-view-filter-scope.md): size M; green flips sort direction, blue opens a filter panel (unwatched, genre, rating, collection; all combine); choices stored per user and library; first ticket is a live Plex check.
