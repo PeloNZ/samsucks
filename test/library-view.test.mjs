@@ -23,13 +23,13 @@ test('default view of a movie section is A-Z ascending with no filter', () => {
 test('a descending sort sends key:desc and the label shows ▼', () => {
   const view = { ...defaultView('movie'), sort: 'rating', desc: true };
   assert.deepEqual(viewParams(view), { sort: 'rating:desc' });
-  assert.equal(viewLabels(view).sort, 'Rating ▼');
+  assert.equal(viewLabels(view).sort, 'Critic rating ▼');
 });
 
 test('ascending rating sends the bare key', () => {
   const view = { ...defaultView('movie'), sort: 'rating', desc: false };
   assert.deepEqual(viewParams(view), { sort: 'rating' });
-  assert.equal(viewLabels(view).sort, 'Rating ▲');
+  assert.equal(viewLabels(view).sort, 'Critic rating ▲');
 });
 
 test('every filter adds its parameter and its label', () => {
@@ -52,7 +52,7 @@ test('every filter adds its parameter and its label', () => {
     collection: '31',
   });
   assert.deepEqual(viewLabels(view), {
-    sort: 'Rating ▼',
+    sort: 'Critic rating ▼',
     filters: ['Unwatched only', 'Comedy', 'PG', 'Disney'],
   });
 });
