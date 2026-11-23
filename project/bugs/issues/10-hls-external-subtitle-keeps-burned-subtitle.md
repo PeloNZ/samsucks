@@ -1,6 +1,6 @@
 # Choosing an external text subtitle during HLS play keeps the burned-in subtitle on screen
 
-Status: ready-for-agent
+Status: resolved
 Category: bug
 Source: `/code-review medium` of branch `dev-filter-order-bug` (2026-11-24); confirmed by reading the code, not reproduced on a TV
 
