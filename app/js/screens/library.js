@@ -128,8 +128,10 @@ export function LibraryScreen(section) {
       });
       pages.set(p, true);
       if (p === 0) {
-        const none = !res.items.length;
-        emptyEl.classList.toggle('hidden', !(none && viewLabels(view).filters.length));
+        const showEmpty = !res.items.length && viewLabels(view).filters.length > 0;
+        emptyEl.classList.toggle('hidden', !showEmpty);
+        grid.el.classList.toggle('hidden', showEmpty);
+        if (showEmpty) setText(focusInfo, '');
       }
       setText(count, res.total + ' ' + entry.noun);
       if (grid.total !== res.total) {
@@ -169,6 +171,7 @@ export function LibraryScreen(section) {
     setText(activeEl, labels.filters.join(' · '));
     setText(emptyFilters, labels.filters.join(' · '));
     emptyEl.classList.add('hidden');
+    grid.el.classList.remove('hidden');
     grid.reset();
     loadPage(0);
     loadLetters();
