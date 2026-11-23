@@ -371,8 +371,22 @@ test('an empty library with no filter keeps today behaviour: no empty state', as
 
 test('the count uses the singular noun for a total of 1 and the plural otherwise', async () => {
   const cases = [
-    [{ key: '1', title: 'Movies', type: 'movie' }, [[0, '0 movies'], [1, '1 movie'], [2, '2 movies']]],
-    [{ key: '2', title: 'TV Shows', type: 'show' }, [[0, '0 shows'], [1, '1 show'], [2, '2 shows']]],
+    [
+      { key: '1', title: 'Movies', type: 'movie' },
+      [
+        [0, '0 movies'],
+        [1, '1 movie'],
+        [2, '2 movies'],
+      ],
+    ],
+    [
+      { key: '2', title: 'TV Shows', type: 'show' },
+      [
+        [0, '0 shows'],
+        [1, '1 show'],
+        [2, '2 shows'],
+      ],
+    ],
   ];
   for (const [dir, rows] of cases) {
     for (const [total, text] of rows) {
