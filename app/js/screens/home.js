@@ -97,6 +97,7 @@ export function HomeScreen() {
   let heroTimer = 0;
   let artTimer = 0;
   let reportedPaint = false;
+  let gone = false;
 
   function buildNav(sections) {
     navTrack.innerHTML = '';
@@ -226,9 +227,11 @@ export function HomeScreen() {
     loadedAt = Date.now();
     try {
       const [sections, hubs] = await Promise.all([server.sections(), server.hubs()]);
+      writeHomeCache(owner, { sections, hubs: hubs.map(slimHub) });
+      // After a switch this answer belongs to the old user: keep the cache entry, paint nothing.
+      if (gone || session.server !== server || session.userId !== owner.userId) return;
       buildNav(sections);
       setHubs(hubs);
-      writeHomeCache(owner, { sections, hubs: hubs.map(slimHub) });
     } catch (e) {
       error('home load failed', e);
       if (!rows.length) setText(empty, "Couldn't load from " + server.name + '. Press OK to retry.');
@@ -256,6 +259,11 @@ export function HomeScreen() {
     el,
     name: 'home',
     ambience,
+    destroy() {
+      gone = true;
+      clearTimeout(heroTimer);
+      clearTimeout(artTimer);
+    },
     onShow() {
       renderNav(); // widths can't be measured while the screen was hidden
       // Coming back from playback: progress and Continue Watching changed.

@@ -62,7 +62,11 @@ globalThis.document = {
   addEventListener() {},
 };
 // Posters never finish loading here: the tests look at items and text, not pictures.
+const requestedArt = [];
 globalThis.Image = class {
+  set src(url) {
+    requestedArt.push(url);
+  }
   decode() {
     return new Promise(() => {});
   }
@@ -114,6 +118,60 @@ test('a load that ends after a user switch writes under the user it started with
   await flush();
   assert.equal(memory.has(cacheKey(2, 'srvB')), false);
   assert.equal(JSON.parse(memory.get(cacheKey(1, 'srvA'))).hubs[0].Metadata[0].title, 'Alien');
+});
+
+test('a load that ends after a user switch paints nothing', async () => {
+  memory.clear();
+  let answer;
+  session.userId = 1;
+  session.server = fakeServer(
+    'srvA',
+    new Promise(resolve => {
+      answer = resolve;
+    }),
+  );
+  const screen = HomeScreen();
+  session.userId = 2;
+  session.server = fakeServer('srvB', Promise.resolve([]));
+  answer([hub]);
+  await flush();
+  assert.equal(screen.el.find('hero-title').textContent, '');
+  assert.equal(screen.el.all('row').length, 0);
+});
+
+test('a load that ends after the screen is destroyed paints nothing', async () => {
+  memory.clear();
+  let answer;
+  session.userId = 1;
+  session.server = fakeServer(
+    'srvA',
+    new Promise(resolve => {
+      answer = resolve;
+    }),
+  );
+  const screen = HomeScreen();
+  screen.destroy();
+  answer([hub]);
+  await flush();
+  assert.equal(screen.el.find('hero-title').textContent, '');
+  assert.equal(screen.el.all('row').length, 0);
+});
+
+test('leaving the screen cancels the hero art that was waiting to load', async () => {
+  memory.clear();
+  requestedArt.length = 0;
+  session.userId = 1;
+  // The item has its own art path, so a hero request differs from the tile's poster request.
+  const withArt = { ...hub, Metadata: [{ ...hub.Metadata[0], art: '/a/1' }] };
+  session.server = fakeServer('srvA', Promise.resolve([withArt]));
+  const screen = HomeScreen();
+  await flush();
+  screen.destroy();
+  await new Promise(resolve => setTimeout(resolve, 250));
+  assert.deepEqual(
+    requestedArt.filter(url => url.includes('/a/1')),
+    [],
+  );
 });
 
 test('a load with no switch writes its own entry', async () => {
