@@ -342,3 +342,15 @@ test('closing the panel with no change makes no request', async () => {
   await flush();
   assert.equal(server.itemCalls.length, calls);
 });
+
+test('the empty state clears the focus line and hides the grid', async () => {
+  const server = fakeServer({ reply: call => (call.options.unwatched ? EMPTY : { total: MOVIES.length, items: MOVIES }) });
+  const screen = await open(server);
+  assert.match(screen.el.find('lib-focus').textContent, /^Movie 1 /);
+  await filterOn(screen);
+  assert.equal(screen.el.find('lib-focus').textContent, '');
+  assert.equal(screen.el.find('grid').classList.contains('hidden'), true);
+  screen.onKey('enter');
+  await flush();
+  assert.equal(screen.el.find('grid').classList.contains('hidden'), false);
+});
