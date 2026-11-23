@@ -49,6 +49,10 @@ export function LibraryScreen(section) {
   let view = defaultView(section.type);
   const savedKey = () =>
     viewKey({ userId: session.userId == null ? 'none' : session.userId, serverId: session.server.id, sectionKey: section.key });
+  const saved = store.get(
+    viewKey({ userId: session.userId == null ? 'none' : session.userId, serverId: session.server.id, sectionKey: section.key }),
+  );
+  if (saved) view = { ...view, sort: saved.sort, desc: saved.desc, filters: saved.filters };
   const save = () => store.set(savedKey(), { v: 1, sort: view.sort, desc: view.desc, filters: view.filters });
   const filterRows = entry.filters || [];
 
