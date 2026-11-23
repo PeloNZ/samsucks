@@ -11,12 +11,14 @@ const routes = { open: openDetail, play: playPlayer };
 const showRoutes = { open: openDetail, play: playDetail };
 
 // Library sorts and filters. A sort's natural direction is the one a fresh sort starts in.
+/** @type {import("./registry.js").SortEntry[]} */
 const sorts = [
   { key: 'titleSort', label: 'A–Z', natural: 'asc' },
   { key: 'addedAt', label: 'Recently added', natural: 'desc' },
   { key: 'originallyAvailableAt', label: 'Release date', natural: 'desc' },
   { key: 'rating', label: 'Rating', natural: 'desc' },
 ];
+/** @type {import("./registry.js").FilterEntry[]} */
 const filters = [
   { id: 'unwatched', label: 'Unwatched only', kind: 'flag' },
   { id: 'genre', label: 'Genre', kind: 'value' },

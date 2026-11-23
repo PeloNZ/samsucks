@@ -56,7 +56,10 @@ test('Movies & TV shows the six video hub types and hides artist', () => {
 });
 
 test('section({ type: show }) gives item type 2, noun shows, kind grid, screen library', () => {
-  assert.deepEqual(registry.section({ type: 'show' }), { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library' });
+  const { sorts, filters, ...rest } = registry.section({ type: 'show' });
+  assert.deepEqual(rest, { itemType: 2, noun: 'shows', kind: 'grid', screen: 'library' });
+  assert.equal(sorts.length, 4);
+  assert.equal(filters.length, 4);
 });
 
 test('section({ type: movie }) gives item type 1 and noun movies; an artist section gives null', () => {

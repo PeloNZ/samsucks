@@ -58,9 +58,7 @@ test('every filter adds its parameter and its label', () => {
 });
 
 test('a section that declares no filters gives no filter parameters', () => {
-  const reg = createRegistry([
-    { id: 'p', sections: { photo: { sorts: [{ key: 'addedAt', label: 'Added', natural: 'desc' }] } } },
-  ]);
+  const reg = createRegistry([{ id: 'p', sections: { photo: { sorts: [{ key: 'addedAt', label: 'Added', natural: 'desc' }] } } }]);
   const view = { ...defaultView('photo', reg), filters: { genre: { key: '11', title: 'Comedy' }, unwatched: true } };
   assert.deepEqual(viewParams(view, reg), { sort: 'addedAt:desc' });
   assert.deepEqual(viewLabels(view, reg).filters, []);

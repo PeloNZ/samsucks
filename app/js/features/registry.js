@@ -119,8 +119,16 @@ export function createRegistry(features) {
     for (const [name, entry] of Object.entries(feature.sections || {})) {
       claim(sectionOwners, 'Section type', name, feature.id);
       const own = `feature "${feature.id}" section "${name}"`;
-      unique((entry.sorts || []).map(s => s.key), 'Sort key', own);
-      unique((entry.filters || []).map(f => f.id), 'Filter id', own);
+      unique(
+        (entry.sorts || []).map(s => s.key),
+        'Sort key',
+        own,
+      );
+      unique(
+        (entry.filters || []).map(f => f.id),
+        'Filter id',
+        own,
+      );
       sections.set(name, entry);
     }
     for (const name of feature.hubTypes || []) claim(hubTypes, 'Hub type', name, feature.id);
