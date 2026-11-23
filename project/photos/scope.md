@@ -20,7 +20,11 @@ A live Plex check by a human: the photo section list, `/children` on an album, t
 
 - Slideshow, music over photos and the screen saver fix.
 - Photo editing, tags, maps and faces.
-- Music (see `TODO.md`).
+- Music (see `project/music/scope.md`).
+
+## Research
+
+`project/photos/research.md`.
 
 ## Perf
 

@@ -516,6 +516,27 @@ test('choosing a genre, a rating and a collection closes into one items request 
   assert.equal(screen.el.find('lib-active').textContent, 'Drama · PG · Disney');
 });
 
+test('turning a filter off and on again in one panel visit makes no request and no save, whatever the key order', async () => {
+  const server = fakeServer();
+  const screen = await open(server);
+  screen.onKey('blue');
+  await flush();
+  screen.onKey('enter'); // Unwatched only on
+  chooseOnRow(screen, 1, 2); // Drama
+  screen.onKey('back');
+  await flush();
+  const calls = server.itemCalls.length;
+  const saved = memory.get('ss.lib.7.srv.1');
+  screen.onKey('blue');
+  await flush();
+  screen.onKey('enter'); // off: the key leaves the filters
+  screen.onKey('enter'); // on: the key comes back last, after genre
+  screen.onKey('back');
+  await flush();
+  assert.equal(server.itemCalls.length, calls);
+  assert.equal(memory.get('ss.lib.7.srv.1'), saved);
+});
+
 test('a failed list shows a message on its row; Enter retries; the other rows keep working', async () => {
   let failGenre = true;
   const server = fakeServer({

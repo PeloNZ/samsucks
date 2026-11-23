@@ -22,6 +22,7 @@ import {
   setFilter,
   clearFilters,
   canJumpByLetter,
+  sameFilters,
   viewKey,
 } from '../library-view.js';
 
@@ -132,7 +133,7 @@ export function LibraryScreen(section) {
   function closePanel() {
     panelGen++;
     panel.classList.remove('open');
-    if (JSON.stringify(view.filters) !== JSON.stringify(viewAtOpen.filters)) {
+    if (!sameFilters(view.filters, viewAtOpen.filters)) {
       save();
       reload();
     }

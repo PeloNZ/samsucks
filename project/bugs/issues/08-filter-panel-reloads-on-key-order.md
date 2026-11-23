@@ -1,6 +1,6 @@
 # Closing the filter panel reloads the grid when the filters did not change
 
-Status: ready-for-agent
+Status: resolved
 Category: bug
 Source: architecture review of the library screen (read from the code; not seen on the TV)
 
@@ -24,3 +24,6 @@ Source: architecture review of the library screen (read from the code; not seen 
 - `node tools/ui-check.mjs library` passes.
 
 **Out of scope:** the Library module refactor (`project/library-module/spec.md`). Fix the comparison in `closePanel` only.
+
+## Answer
+`closePanel` now calls `sameFilters` (`app/js/library-view.js`), which compares filters by id and by value `key` (a flag is `true`). Key order no longer counts. The red test is "turning a filter off and on again in one panel visit makes no request and no save" in `test/library.test.mjs`; it failed with a third items request before the fix. `check.sh` and `ui-check library` pass. Not run on the TV.

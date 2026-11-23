@@ -101,6 +101,13 @@ export function clearFilters(view) {
   return { ...view, filters: {} };
 }
 
+/** True when two filter sets hold the same value for every id. Key order does not count; two values match when both are `true` or share a `key`. */
+export function sameFilters(a, b) {
+  const sameValue = (x, y) => (x === true || y === true ? x === y : !!x && !!y && x.key === y.key);
+  const ids = Object.keys(a);
+  return ids.length === Object.keys(b).length && ids.every(id => id in b && sameValue(a[id], b[id]));
+}
+
 /** True when CH jumps by letter: A–Z ascending with no filter on. Every other state jumps by page. */
 export function canJumpByLetter(view, reg = registry) {
   const first = sortsOf(view.type, reg)[0];
