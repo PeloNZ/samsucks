@@ -21,7 +21,7 @@ The recorded response shapes become the fake Plex used by tickets 02 to 09.
 
 ## Answer
 
-Captured 2026-11-22 with `scripts/capture-plex-home.sh` against live plex.tv, on an account with a Plex Home of 4 users. Ids, names, tokens and hashes below are invented; the shapes are real. Checks 1 to 6 and the no-Home answer are not done yet.
+Captured 2026-11-22 against live plex.tv (the capture script is replaced by `scripts/plex-checks-wizard.sh`), on an account with a Plex Home of 4 users. Ids, names, tokens and hashes below are invented; the shapes are real. Checks 1 to 6 and the no-Home answer are not done yet.
 
 ### Check 0: Home users route
 

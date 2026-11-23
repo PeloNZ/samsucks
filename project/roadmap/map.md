@@ -22,6 +22,7 @@ Label: `wayfinder:map`
 - [Music and photos: Plex API and Tizen playback limits](issues/02-music-photo-playback-tizen.md): photos M (can ship first), music L (no gapless; screen saver and background risks untested on the TV); both need the item-presentation and playback-session refactors first.
 - [Item-presentation and playback-session refactors: scope](issues/05-refactor-scope.md): moved to the refactor map, `project/refactor/map.md`; all features wait for it.
 - [Plex Home users and rating limits](../users-ratings/spec.md): spec written; a user screen at every launch, the Account token only lists users and switches, the server enforces rating limits, the PIN is asked on every switch, no Home keeps today's launch.
+- [Feature registry](../feature-registry/spec.md): spec written; pure registry built from one feature list; Movies & TV move onto it with no visible change; photos and music plug in later.
 
 ## Not yet specified
 

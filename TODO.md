@@ -4,6 +4,7 @@ Items for later. None are started.
 
 - [ ] More debug information during playback.
 - [ ] More library view and filter options.
+  - [ ] sort asc / desc
 - [ ] A Plexamp equivalent (music playback).
 - [ ] Explore the Plex API to find its limitations.
 - [ ] Architecture and security review.
