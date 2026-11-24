@@ -162,6 +162,24 @@ test('the main Home shows no music: music hubs are dropped and music items leave
   );
 });
 
+test("sectionHubs keeps a section's own hubs in server order, music included, and drops empty ones", async () => {
+  const calls = fakeFetch(() =>
+    json({
+      Hub: [
+        { hubIdentifier: 'music.recent.added', type: 'album', size: 1, Metadata: [{ type: 'album', title: 'Al' }] },
+        { hubIdentifier: 'music.empty', type: 'album', size: 0 },
+        { hubIdentifier: 'music.artists', type: 'artist', size: 1, Metadata: [{ type: 'artist', title: 'Ar' }] },
+      ],
+    }),
+  );
+  const found = await freshServer().sectionHubs('5');
+  assert.match(calls[0], /^http:\/\/pms:32400\/hubs\/sections\/5\?/);
+  assert.deepEqual(
+    found.map(hub => hub.hubIdentifier),
+    ['music.recent.added', 'music.artists'],
+  );
+});
+
 test('items sends a descending sort as field:desc and an ascending sort as the bare field', async () => {
   const calls = fakeFetch(() => json({ totalSize: 0, size: 0 }));
   await freshServer().items('1', 0, 140, { sort: 'rating:desc', type: 1 });
