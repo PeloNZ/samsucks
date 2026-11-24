@@ -323,3 +323,29 @@ test('Enter on an artist opens nothing yet', async t => {
   inject('enter');
   assert.equal(router.top(), screen);
 });
+
+test('the tile ring shows only while the grid has focus', async () => {
+  const { screen } = await open();
+  const ring = screen.el.find('ring');
+  assert.equal(ring.classList.contains('on'), true);
+  screen.onKey('up');
+  assert.equal(ring.classList.contains('on'), false, 'the tab bar has focus');
+  screen.onKey('down');
+  assert.equal(ring.classList.contains('on'), true);
+});
+
+test('the count line empties when the tab changes, until the new tab answers', async () => {
+  const server = fakeServer();
+  const { screen } = await open(server);
+  server.items = () => new Promise(() => {});
+  screen.onKey('up');
+  screen.onKey('right');
+  assert.equal(screen.el.find('lib-count').textContent, '');
+});
+
+test('the tab bar passes on keys it does not use', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
+  for (const action of ['play', 'pageup', 'pagedown', 'yellow', 'enter', 'back']) assert.equal(screen.onKey(action), false, action);
+  for (const action of ['left', 'right', 'up', 'down']) assert.equal(screen.onKey(action), true, action);
+});
