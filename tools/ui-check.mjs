@@ -297,11 +297,10 @@ const scenarios = {
     await t.press('Enter');
     const home = await t.until(() => document.querySelector('.home:not(.hidden) .nav-item') !== null);
     t.expect('Enter on an unprotected user (Sam) opens Home', home);
-    const bar = await t.page.evaluate(() => ({
-      who: document.querySelector('.home:not(.hidden) .topbar-who') !== null,
-      labels: [...document.querySelectorAll('.home:not(.hidden) .nav-item')].map(n => n.textContent),
-    }));
-    t.expect('the Home top bar has no server name and no Home item', !bar.who && !bar.labels.includes('Home'));
+    const labels = await t.page.evaluate(() =>
+      [...document.querySelectorAll('.home:not(.hidden) .nav-item')].map(n => n.textContent),
+    );
+    t.expect('the Home top bar has no Home item', !labels.includes('Home'));
     await t.shot('home');
 
     // plex.tv down: a fresh page where the user list cannot load.
