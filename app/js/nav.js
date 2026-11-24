@@ -5,6 +5,7 @@ import { registry } from './features/index.js';
 import { warn } from './util/log.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
+import { MusicScreen } from './screens/music.js';
 import { PlayerScreen } from './screens/player.js';
 import { SearchScreen } from './screens/search.js';
 import { SettingsScreen } from './screens/settings.js';
@@ -15,6 +16,7 @@ const SCREENS = {
   detail: DetailScreen,
   player: PlayerScreen,
   library: LibraryScreen,
+  music: MusicScreen,
 };
 
 /**

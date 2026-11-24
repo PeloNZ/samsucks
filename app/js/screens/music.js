@@ -7,6 +7,7 @@ import { session } from '../session.js';
 import { prefetch } from '../ui/images.js';
 import { isFast } from '../input.js';
 import { registry } from '../features/index.js';
+import { openItem } from '../nav.js';
 import { error } from '../util/log.js';
 
 const PAGE = 140;
@@ -32,6 +33,7 @@ export function MusicScreen(section) {
 
   const tile = registry.kinds[(registry.section(section) || {}).kind || 'square'];
   let tabIndex = 0;
+  let zone = 'grid'; // 'grid' or 'tabs'
   let pages = new Map(); // page -> 'loading' | true
   let items = [];
   let generation = 0;
@@ -49,6 +51,7 @@ export function MusicScreen(section) {
         if (items[i]) prefetch(session.server.image(items[i].thumb, tile.w, tile.h));
       }
     },
+    onSelect: item => openItem(item),
     onNeed: (start, end) => {
       for (let p = Math.floor(start / PAGE); p <= Math.floor(end / PAGE); p++) loadPage(p);
     },
@@ -81,11 +84,66 @@ export function MusicScreen(section) {
     generation++;
     pages = new Map();
     items = [];
-    tabEls.forEach((tabEl, i) => toggleClass(tabEl, 'on', i === tabIndex));
     grid.reset();
     loadPage(0);
+    renderTabs();
+  }
+
+  function renderTabs() {
+    tabEls.forEach((tabEl, i) => {
+      toggleClass(tabEl, 'on', i === tabIndex);
+      toggleClass(tabEl, 'focus', zone === 'tabs' && i === tabIndex);
+    });
+  }
+
+  function pickTab(i) {
+    if (i < 0 || i >= TABS.length || i === tabIndex) return;
+    tabIndex = i;
+    reload();
   }
   reload();
 
-  return { el, name: 'music', ambience };
+  return {
+    el,
+    name: 'music',
+    ambience,
+    onKey(action) {
+      if (zone === 'tabs') {
+        if (action === 'left') pickTab(tabIndex - 1);
+        else if (action === 'right') pickTab(tabIndex + 1);
+        else if (action === 'down') {
+          zone = 'grid';
+          renderTabs();
+        } else return action !== 'back';
+        return true;
+      }
+      switch (action) {
+        case 'left':
+          grid.move(-1, 0);
+          return true;
+        case 'right':
+          grid.move(1, 0);
+          return true;
+        case 'down':
+          grid.move(0, 1);
+          return true;
+        case 'up':
+          if (grid.row === 0) {
+            zone = 'tabs';
+            renderTabs();
+          } else grid.move(0, -1);
+          return true;
+        case 'enter':
+          grid.select();
+          return true;
+        case 'back':
+          if (grid.row > 2) {
+            grid.focusIndex(0);
+            return true;
+          }
+          return false;
+      }
+      return false;
+    },
+  };
 }
