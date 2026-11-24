@@ -250,3 +250,24 @@ test('going up from the first row focuses the first library', async () => {
   assert.equal(focused[0], screen.el.all('nav-item')[0]);
   assert.equal(focused[0].children[0].textContent, 'Movies');
 });
+
+test('libraries that arrive while the top bar has focus do not move the focus off its item', async () => {
+  memory.clear();
+  session.userId = 1;
+  let libraries;
+  session.server = {
+    ...fakeServer('srvA', Promise.resolve([])),
+    sections: () =>
+      new Promise(resolve => {
+        libraries = resolve;
+      }),
+  };
+  const screen = HomeScreen();
+  screen.onKey('up'); // no rows yet: focus goes to the bar, on Search
+  libraries([{ title: 'Movies' }, { title: 'TV Shows' }]);
+  await flush();
+  const items = screen.el.all('nav-item');
+  const focused = items.filter(n => n.classList.contains('focus'));
+  assert.equal(focused.length, 1);
+  assert.equal(items.indexOf(focused[0]), 2, 'Search keeps the focus');
+});
