@@ -8,7 +8,6 @@ class FakeEl {
     this.className = '';
     this.children = [];
     this.textContent = '';
-    this.innerHTML = '';
     this.style = {};
     const classes = () => new Set(this.className.split(' ').filter(Boolean));
     this.classList = {
@@ -23,6 +22,14 @@ class FakeEl {
       toggle: (c, on) => ((on === undefined ? !classes().has(c) : on) ? this.classList.add(c) : this.classList.remove(c)),
       contains: c => classes().has(c),
     };
+  }
+  // Setting innerHTML replaces the content, as in a browser.
+  set innerHTML(html) {
+    this._html = html;
+    this.children = [];
+  }
+  get innerHTML() {
+    return this._html || '';
   }
   removeAttribute() {}
   appendChild(c) {
@@ -271,8 +278,7 @@ test('Music in the Home top bar opens the Music tab; Back returns to the main Ho
   const home = HomeScreen();
   router.reset(home);
   await flush();
-  const nav = () => home.el.all('nav-item').map(n => n.children[0] && n.children[0].textContent);
-  assert.equal(nav()[0], 'Music');
+  assert.equal(home.el.all('nav-item')[0].children[0].textContent, 'Music');
   inject('up'); // no rows: the top bar takes focus, on Music
   inject('enter');
   await flush();
