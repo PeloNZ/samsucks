@@ -1,20 +1,24 @@
-// The Music tab: a tab bar over one pooled grid. The tabs are Albums and Artists.
-// Each tab is one `GET /library/sections/{id}/all?type=N&sort=titleSort`, loaded page by page.
-import { h, setText, toggleClass } from '../util/dom.js';
+// The Music tab: a tab bar over Discover rows or one pooled grid. The tabs are Discover, Albums and Artists.
+// Discover is the section's hubs (`GET /hubs/sections/{id}`) as rows, minus station and mix hubs.
+// Albums and Artists are each one `GET /library/sections/{id}/all?type=N&sort=titleSort`, loaded page by page.
+import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { Grid } from '../ui/grid.js';
+import { Row } from '../ui/row.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { prefetch } from '../ui/images.js';
 import { isFast } from '../input.js';
 import { registry } from '../features/index.js';
+import { isStationHub } from '../features/music.js';
 import { openItem } from '../nav.js';
 import { error } from '../util/log.js';
 
 const PAGE = 140;
 const GAP_X = 64; // six 240 px tiles fill the grid width
 
-/** Tabs in display order. `itemType` is the Plex item type the tab lists: 9 album, 8 artist. */
+/** Tabs in display order. `itemType` is the Plex item type a grid tab lists: 9 album, 8 artist. Discover has none. */
 const TABS = [
+  { id: 'discover', label: 'Discover' },
   { id: 'albums', label: 'Albums', itemType: 9, noun: 'albums', nounOne: 'album' },
   { id: 'artists', label: 'Artists', itemType: 8, noun: 'artists', nounOne: 'artist' },
 ];
@@ -33,7 +37,9 @@ export function MusicScreen(section) {
 
   const tile = registry.kinds[(registry.section(section) || {}).kind || 'square'];
   let tabIndex = 0;
-  let zone = 'grid'; // 'grid' or 'tabs'
+  let zone = 'rows'; // 'rows' (Discover), 'grid' (Albums, Artists) or 'tabs'
+  let rows = [];
+  let rowIndex = 0;
   let pages = new Map(); // page -> 'loading' | true
   let items = [];
   let generation = 0;
@@ -58,8 +64,36 @@ export function MusicScreen(section) {
   });
   el.appendChild(grid.el);
 
+  const rowsClip = h('div', 'music-rows', el);
+  const rowsTrack = h('div', 'rows-track', rowsClip);
+
+  async function loadHubs() {
+    const gen = generation;
+    try {
+      const hubs = await session.server.sectionHubs(section.key);
+      if (gen !== generation) return;
+      rowsTrack.innerHTML = '';
+      rows = hubs
+        .filter(hub => !isStationHub(hub) && hub.Metadata && hub.Metadata.length)
+        .map(hub => {
+          const row = new Row({ title: hub.title, kind: 'square', caption: true, items: hub.Metadata, onSelect: item => openItem(item) });
+          rowsTrack.appendChild(row.el);
+          return row;
+        });
+      let y = 0;
+      rows.forEach(r => {
+        setTransform(r.el, 'translateY(' + y + 'px)');
+        y += r.height;
+      });
+      rowIndex = 0;
+      renderTabs();
+    } catch (e) {
+      error('music hubs failed', section.title, e);
+    }
+  }
+
   async function loadPage(p) {
-    if (pages.has(p)) return;
+    if (pages.has(p) || !TABS[tabIndex].itemType) return;
     if (grid.total && p * PAGE >= grid.total) return;
     pages.set(p, 'loading');
     const gen = generation;
@@ -84,9 +118,12 @@ export function MusicScreen(section) {
     generation++;
     pages = new Map();
     items = [];
+    rows = [];
+    rowsTrack.innerHTML = '';
     setText(count, '');
     grid.reset();
-    loadPage(0);
+    if (TABS[tabIndex].itemType) loadPage(0);
+    else loadHubs();
     renderTabs();
   }
 
@@ -95,7 +132,15 @@ export function MusicScreen(section) {
       toggleClass(tabEl, 'on', i === tabIndex);
       toggleClass(tabEl, 'focus', zone === 'tabs' && i === tabIndex);
     });
+    const discover = !TABS[tabIndex].itemType;
+    toggleClass(grid.el, 'hidden', discover);
+    toggleClass(rowsClip, 'hidden', !discover);
     toggleClass(grid.ring, 'on', zone === 'grid');
+    rows.forEach((r, i) => {
+      r.setActive(zone === 'rows' && i === rowIndex);
+      toggleClass(r.el, 'above', i < rowIndex);
+    });
+    setTransform(rowsTrack, 'translateY(' + -rows.slice(0, rowIndex).reduce((y, r) => y + r.height, 0) + 'px)');
   }
 
   function pickTab(i) {
@@ -104,6 +149,41 @@ export function MusicScreen(section) {
     reload();
   }
   reload();
+
+  function onRowsKey(action) {
+    const row = rows[rowIndex];
+    switch (action) {
+      case 'left':
+        if (row) row.move(-1);
+        return true;
+      case 'right':
+        if (row) row.move(1);
+        return true;
+      case 'up':
+        if (rowIndex === 0) zone = 'tabs';
+        else rowIndex--;
+        renderTabs();
+        return true;
+      case 'down':
+        if (rowIndex < rows.length - 1) {
+          rowIndex++;
+          renderTabs();
+        }
+        return true;
+      case 'enter':
+        if (row) row.select();
+        return true;
+      case 'back':
+        if (rowIndex > 0 || (row && row.index > 0)) {
+          rowIndex = 0;
+          rows.forEach(r => r.focusIndex(0));
+          renderTabs();
+          return true;
+        }
+        return false;
+    }
+    return false;
+  }
 
   return {
     el,
@@ -119,7 +199,8 @@ export function MusicScreen(section) {
             pickTab(tabIndex + 1);
             return true;
           case 'down':
-            zone = 'grid';
+            if (TABS[tabIndex].itemType) zone = 'grid';
+            else if (rows.length) zone = 'rows';
             renderTabs();
             return true;
           case 'up':
@@ -127,6 +208,7 @@ export function MusicScreen(section) {
         }
         return false;
       }
+      if (zone === 'rows') return onRowsKey(action);
       switch (action) {
         case 'left':
           grid.move(-1, 0);

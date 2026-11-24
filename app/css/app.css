@@ -621,6 +621,14 @@ html.fast .nav-track {
   background: var(--cream);
   color: var(--bg);
 }
+.music-rows {
+  position: absolute;
+  left: 0;
+  top: 200px;
+  width: 1920px;
+  height: 880px;
+  overflow: hidden;
+}
 .music .lib-count {
   margin-left: auto;
 }

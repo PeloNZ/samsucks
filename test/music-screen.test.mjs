@@ -113,6 +113,7 @@ function fakeServer() {
       s.imageCalls.push({ path, w, h });
       return 'img:' + path;
     },
+    sectionHubs: () => Promise.resolve([]),
     items(sectionId, start, size, options) {
       s.itemCalls.push({ sectionId, start, size, options });
       const list = options.type === 9 ? ALBUMS : ARTISTS;
@@ -122,7 +123,7 @@ function fakeServer() {
   return s;
 }
 
-async function open(server = fakeServer(), toAlbums = false) {
+async function open(server = fakeServer(), toAlbums = true) {
   session.userId = 7;
   session.server = Object.assign(server, { id: 'srv' });
   const screen = MusicScreen(SECTION);
@@ -135,14 +136,6 @@ async function open(server = fakeServer(), toAlbums = false) {
   }
   return { screen, server };
 }
-
-test('the tabs are Albums and Artists, with Albums first', async () => {
-  const { screen } = await open();
-  assert.deepEqual(
-    screen.el.all('music-tab').map(t => t.textContent),
-    ['Albums', 'Artists'],
-  );
-});
 
 test('the Albums grid asks for albums by title: type 9, sort titleSort, in the section', async () => {
   const { server } = await open();
@@ -177,12 +170,14 @@ test('Up from the first row focuses the tab bar; Right switches to Artists and a
   const { screen, server } = await open();
   screen.onKey('up');
   assert.deepEqual(tabState(screen), [
+    ['Discover', false, false],
     ['Albums', true, true],
     ['Artists', false, false],
   ]);
   screen.onKey('right');
   await flush();
   assert.deepEqual(tabState(screen), [
+    ['Discover', false, false],
     ['Albums', false, false],
     ['Artists', true, true],
   ]);
@@ -194,19 +189,24 @@ test('Up from the first row focuses the tab bar; Right switches to Artists and a
   assert.equal(screen.el.all('tile-cap')[0].textContent, 'Artist 1');
 });
 
-test('Down from the tab bar returns to the grid; Left on Albums and Right on Artists stay put', async () => {
+test('Down from the tab bar returns to the grid; Left on Discover and Right on Artists stay put', async () => {
   const { screen, server } = await open();
   screen.onKey('up');
   screen.onKey('left');
-  assert.equal(server.itemCalls.length, 1, 'no reload');
+  await flush();
+  screen.onKey('left');
+  assert.equal(tabState(screen)[0][1], true, 'on Discover');
+  const calls = server.itemCalls.length;
   screen.onKey('right');
   screen.onKey('right');
   await flush();
-  assert.equal(tabState(screen)[1][1], true);
+  screen.onKey('right');
+  assert.equal(tabState(screen)[2][1], true, 'on Artists');
+  assert.equal(server.itemCalls.length, calls + 2, 'one page for Albums, one for Artists, none for the edge keys');
   screen.onKey('down');
   assert.deepEqual(
     tabState(screen).map(t => t[2]),
-    [false, false],
+    [false, false, false],
   );
 });
 
@@ -250,8 +250,9 @@ test('a page that arrives after a tab switch is ignored', async () => {
     }
     return first(...args);
   };
-  const { screen } = await open(server);
+  const { screen } = await open(server, false);
   screen.onKey('up');
+  screen.onKey('right');
   screen.onKey('right');
   await flush();
   await flush();
@@ -263,9 +264,9 @@ test('Up from the second row moves to the first row; only Up from the first row 
   const { screen } = await open();
   screen.onKey('down');
   screen.onKey('up');
-  assert.equal(tabState(screen)[0][2], false, 'still in the grid');
+  assert.equal(tabState(screen)[1][2], false, 'still in the grid');
   screen.onKey('up');
-  assert.equal(tabState(screen)[0][2], true, 'now in the tab bar');
+  assert.equal(tabState(screen)[1][2], true, 'now in the tab bar');
 });
 
 // A router over a fake root, driven by the same path as a real key press.
@@ -299,7 +300,8 @@ test('Music in the Home top bar opens the Music tab; Back returns to the main Ho
   assert.equal(music.name, 'music');
   assert.equal(isShown(home), false);
   assert.equal(isShown(music), true);
-  assert.equal(server.itemCalls[0].options.type, 9);
+  assert.equal(tabState(music)[0][1], true, 'the tab opens on Discover');
+  assert.equal(server.itemCalls.length, 0);
 
   inject('back');
   assert.equal(router.top(), home);
@@ -379,7 +381,7 @@ function discoverServer(hubs = HUBS) {
 }
 
 test('the tabs are Discover, Albums and Artists, and the tab opens on Discover', async () => {
-  const { screen } = await open(discoverServer());
+  const { screen } = await open(discoverServer(), false);
   assert.deepEqual(tabState(screen), [
     ['Discover', true, false],
     ['Albums', false, false],
@@ -388,13 +390,13 @@ test('the tabs are Discover, Albums and Artists, and the tab opens on Discover',
 });
 
 test('Discover asks the server for the section hubs, and for no grid page', async () => {
-  const { server } = await open(discoverServer());
+  const { server } = await open(discoverServer(), false);
   assert.deepEqual(server.hubCalls, ['5']);
   assert.equal(server.itemCalls.length, 0);
 });
 
 test('Discover rows follow the server order; station, mix and empty hubs are absent', async () => {
-  const { screen } = await open(discoverServer());
+  const { screen } = await open(discoverServer(), false);
   assert.deepEqual(
     screen.el.all('row-title').map(t => t.textContent),
     ['Recently Added', 'Recently Played', 'Popular'],
@@ -402,13 +404,13 @@ test('Discover rows follow the server order; station, mix and empty hubs are abs
 });
 
 test('Discover tiles are square with the album subtitle "Artist · year"', async () => {
-  const { screen } = await open(discoverServer());
+  const { screen } = await open(discoverServer(), false);
   assert.notEqual(screen.el.find('tile-square'), null);
-  assert.equal(screen.el.all('tile-sub')[0].textContent, 'Artist 1 · 1991');
+  assert.equal(screen.el.find('music-rows').all('tile-sub')[0].textContent, 'Artist 1 · 1991');
 });
 
 test('Down and Up move between Discover rows; Up from the first row enters the tab bar', async () => {
-  const { screen } = await open(discoverServer());
+  const { screen } = await open(discoverServer(), false);
   const active = () => screen.el.all('row').map(r => r.classList.contains('active'));
   assert.deepEqual(active(), [true, false, false]);
   screen.onKey('down');
@@ -423,14 +425,14 @@ test('Down and Up move between Discover rows; Up from the first row enters the t
 test('Enter on a Discover tile opens nothing yet', async t => {
   t.mock.method(console, 'warn', () => {});
   startRouter();
-  const { screen } = await open(discoverServer());
+  const { screen } = await open(discoverServer(), false);
   router.reset(screen);
   inject('enter');
   assert.equal(router.top(), screen);
 });
 
 test('Right in the tab bar from Discover opens Albums with its grid', async () => {
-  const { screen, server } = await open(discoverServer());
+  const { screen, server } = await open(discoverServer(), false);
   screen.onKey('up');
   screen.onKey('right');
   await flush();
@@ -439,6 +441,6 @@ test('Right in the tab bar from Discover opens Albums with its grid', async () =
 });
 
 test('Discover shows no row when the section has no hubs', async () => {
-  const { screen } = await open(discoverServer([]));
+  const { screen } = await open(discoverServer([]), false);
   assert.equal(screen.el.all('row').length, 0);
 });
