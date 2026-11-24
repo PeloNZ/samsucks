@@ -86,10 +86,11 @@ export function MusicScreen(section) {
         y += r.height;
       });
       rowIndex = 0;
-      renderTabs();
     } catch (e) {
       error('music hubs failed', section.title, e);
     }
+    if (!rows.length && zone === 'rows') zone = 'tabs'; // nothing to focus in Discover
+    renderTabs();
   }
 
   async function loadPage(p) {
