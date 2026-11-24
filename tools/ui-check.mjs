@@ -297,9 +297,7 @@ const scenarios = {
     await t.press('Enter');
     const home = await t.until(() => document.querySelector('.home:not(.hidden) .nav-item') !== null);
     t.expect('Enter on an unprotected user (Sam) opens Home', home);
-    const labels = await t.page.evaluate(() =>
-      [...document.querySelectorAll('.home:not(.hidden) .nav-item')].map(n => n.textContent),
-    );
+    const labels = await t.page.evaluate(() => [...document.querySelectorAll('.home:not(.hidden) .nav-item')].map(n => n.textContent));
     t.expect('the Home top bar has no Home item', !labels.includes('Home'));
     await t.shot('home');
 
