@@ -1,0 +1,105 @@
+{
+  "MediaContainer": {
+    "size": 6,
+    "Hub": [
+      {
+        "hubIdentifier": "music.recent.added",
+        "context": "hub.music.recent.added",
+        "title": "Recently Added",
+        "type": "album",
+        "size": 2,
+        "Metadata": [
+          {
+            "ratingKey": "2001",
+            "type": "album",
+            "title": "Test Album One",
+            "parentTitle": "Test Artist One",
+            "year": 1997,
+            "thumb": "/library/metadata/2001/thumb/1"
+          },
+          {
+            "ratingKey": "2002",
+            "type": "album",
+            "title": "Test Album Two",
+            "parentTitle": "Test Artist One",
+            "year": 2003,
+            "thumb": "/library/metadata/2002/thumb/1"
+          }
+        ]
+      },
+      {
+        "hubIdentifier": "music.stations",
+        "context": "hub.music.stations",
+        "title": "Stations",
+        "type": "album",
+        "size": 1,
+        "Metadata": [
+          {
+            "ratingKey": "2003",
+            "type": "album",
+            "title": "Test Station One",
+            "parentTitle": "Test Artist Two",
+            "year": 2010,
+            "thumb": "/library/metadata/2003/thumb/1"
+          }
+        ]
+      },
+      {
+        "hubIdentifier": "music.empty",
+        "context": "hub.music.empty",
+        "title": "Nothing Here",
+        "type": "album",
+        "size": 0
+      },
+      {
+        "hubIdentifier": "music.recent.played",
+        "context": "hub.music.recent.played",
+        "title": "Recently Played",
+        "type": "artist",
+        "size": 1,
+        "Metadata": [
+          {
+            "ratingKey": "1001",
+            "type": "artist",
+            "title": "Test Artist One",
+            "thumb": "/library/metadata/1001/thumb/1"
+          }
+        ]
+      },
+      {
+        "hubIdentifier": "music.mixes",
+        "context": "hub.music.mixes",
+        "title": "Mix Builders",
+        "type": "album",
+        "size": 1,
+        "Metadata": [
+          {
+            "ratingKey": "2004",
+            "type": "album",
+            "title": "Test Mix One",
+            "parentTitle": "Test Artist Two",
+            "year": 2012,
+            "thumb": "/library/metadata/2004/thumb/1"
+          }
+        ]
+      },
+      {
+        "hubIdentifier": "music.popular",
+        "context": "hub.music.popular",
+        "title": "Popular",
+        "type": "album",
+        "size": 1,
+        "Metadata": [
+          {
+            "ratingKey": "2005",
+            "type": "album",
+            "title": "Test Album Three",
+            "parentTitle": "Test Artist Two",
+            "year": 2021,
+            "thumb": "/library/metadata/2005/thumb/1"
+          }
+        ]
+      }
+    ]
+  }
+}

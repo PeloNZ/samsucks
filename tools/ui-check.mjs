@@ -83,6 +83,7 @@ function defaultFixtures(overrides = {}) {
         const file = name => ({ status: 200, body: readFileSync(join(ROOT, 'test/fixtures/music', name), 'utf8') });
         if (path === '/library/sections') return file('sections.json');
         if (path === '/hubs') return file('hubs.json');
+        if (path === '/hubs/sections/5') return file('section-hubs.json');
         if (path === '/library/sections/5/all') return file(url.searchParams.get('type') === '8' ? 'artists.json' : 'albums.json');
       }
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
@@ -530,7 +531,24 @@ const scenarios = {
     await key('Enter');
     t.expect('Enter on Music opens the Music tab', await t.until(() => document.querySelector('.music:not(.hidden)') !== null));
     const tabs = await t.page.$$eval('.music-tab', els => els.map(e => e.textContent));
-    t.expect('the tabs are Albums and Artists', tabs.join(',') === 'Albums,Artists');
+    t.expect('the tabs are Discover, Albums and Artists', tabs.join(',') === 'Discover,Albums,Artists');
+    t.expect('Discover is the open tab', await t.until(() => document.querySelector('.music .music-tab.on').textContent === 'Discover'));
+    t.expect(
+      'Discover rows follow the server order, with no station, mix or empty hub',
+      await t.until(
+        () =>
+          [...document.querySelectorAll('.music .music-rows .row-title')].map(e => e.textContent).join(',') ===
+          'Recently Added,Recently Played,Popular',
+      ),
+    );
+    t.expect(
+      'the hub request is for the Music section',
+      seen.some(u => /^\/hubs\/sections\/5(\?|$)/.test(u)),
+    );
+    await t.shot('discover');
+
+    await key('ArrowUp'); // first row: the tab bar
+    await key('ArrowRight');
     t.expect(
       'the Albums grid shows its count',
       await t.until(() => document.querySelector('.music .lib-count').textContent === '3 albums'),

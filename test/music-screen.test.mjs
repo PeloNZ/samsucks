@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 // Fakes for the browser globals the Music screen and its imports touch.
@@ -360,15 +361,8 @@ test('the tab bar passes on keys it does not use', async () => {
 
 // Discover: the hubs the server sends for the section, minus station and mix hubs.
 // The context strings are unverified (ticket 01); the filter is isStationHub in features/music.js.
-const hub = (id, title, type, Metadata) => ({ hubIdentifier: id, context: 'hub.' + id, title, type, size: Metadata.length, Metadata });
-const HUBS = [
-  hub('music.recent.added', 'Recently Added', 'album', [album(1), album(2)]),
-  hub('music.stations', 'Stations', 'album', [album(3)]),
-  hub('music.empty', 'Nothing', 'album', []),
-  hub('music.recent.played', 'Recently Played', 'artist', [artist(1), artist(2)]),
-  hub('music.mixes', 'Mix Builders', 'album', [album(4)]),
-  hub('music.popular', 'Popular', 'album', [album(5)]),
-];
+// Hand-written, from the Plex hub shape (ticket 01 has not checked it against a server).
+const HUBS = JSON.parse(readFileSync(new URL('./fixtures/music/section-hubs.json', import.meta.url), 'utf8')).MediaContainer.Hub;
 
 function discoverServer(hubs = HUBS) {
   const server = fakeServer();
@@ -406,7 +400,7 @@ test('Discover rows follow the server order; station, mix and empty hubs are abs
 test('Discover tiles are square with the album subtitle "Artist · year"', async () => {
   const { screen } = await open(discoverServer(), false);
   assert.notEqual(screen.el.find('tile-square'), null);
-  assert.equal(screen.el.find('music-rows').all('tile-sub')[0].textContent, 'Artist 1 · 1991');
+  assert.equal(screen.el.find('music-rows').all('tile-sub')[0].textContent, 'Test Artist One · 1997');
 });
 
 test('Down and Up move between Discover rows; Up from the first row enters the tab bar', async () => {
