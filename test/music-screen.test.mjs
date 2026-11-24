@@ -438,3 +438,16 @@ test('Discover shows no row when the section has no hubs', async () => {
   const { screen } = await open(discoverServer([]), false);
   assert.equal(screen.el.all('row').length, 0);
 });
+
+test('with no Discover row to focus, the tab bar has focus', async () => {
+  const { screen } = await open(discoverServer([]), false);
+  assert.equal(tabState(screen)[0][2], true);
+});
+
+test('when the hubs request fails, the tab bar has focus', async t => {
+  t.mock.method(console, 'error', () => {});
+  const server = discoverServer();
+  server.sectionHubs = () => Promise.reject(new Error('500'));
+  const { screen } = await open(server, false);
+  assert.equal(tabState(screen)[0][2], true);
+});
