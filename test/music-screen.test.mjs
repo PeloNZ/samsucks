@@ -147,3 +147,91 @@ test('a count line shows how many albums the section holds', async () => {
   const { screen } = await open();
   assert.equal(screen.el.find('lib-count').textContent, '60 albums');
 });
+
+const tabState = screen => screen.el.all('music-tab').map(t => [t.textContent, t.classList.contains('on'), t.classList.contains('focus')]);
+
+test('Up from the first row focuses the tab bar; Right switches to Artists and asks for type 8', async () => {
+  const { screen, server } = await open();
+  screen.onKey('up');
+  assert.deepEqual(tabState(screen), [
+    ['Albums', true, true],
+    ['Artists', false, false],
+  ]);
+  screen.onKey('right');
+  await flush();
+  assert.deepEqual(tabState(screen), [
+    ['Albums', false, false],
+    ['Artists', true, true],
+  ]);
+  const call = server.itemCalls[server.itemCalls.length - 1];
+  assert.equal(call.options.type, 8);
+  assert.equal(call.options.sort, 'titleSort');
+  assert.equal(call.start, 0);
+  assert.equal(screen.el.find('lib-count').textContent, '40 artists');
+  assert.equal(screen.el.all('tile-cap')[0].textContent, 'Artist 1');
+});
+
+test('Down from the tab bar returns to the grid; Left on Albums and Right on Artists stay put', async () => {
+  const { screen, server } = await open();
+  screen.onKey('up');
+  screen.onKey('left');
+  assert.equal(server.itemCalls.length, 1, 'no reload');
+  screen.onKey('right');
+  screen.onKey('right');
+  await flush();
+  assert.equal(tabState(screen)[1][1], true);
+  screen.onKey('down');
+  assert.deepEqual(
+    tabState(screen).map(t => t[2]),
+    [false, false],
+  );
+});
+
+test('Back is not handled at the top of the grid or in the tab bar, so the router goes back', async () => {
+  const { screen } = await open();
+  assert.equal(screen.onKey('back'), false);
+  screen.onKey('up');
+  assert.equal(screen.onKey('back'), false);
+});
+
+test('Back from deep in the grid returns to the first item', async () => {
+  const { screen } = await open();
+  for (let i = 0; i < 4; i++) screen.onKey('down');
+  assert.equal(screen.onKey('back'), true);
+  assert.equal(screen.onKey('back'), false);
+});
+
+test('scrolling the grid and switching tabs create no DOM node', async () => {
+  const { screen, server } = await open();
+  const before = created;
+  for (let i = 0; i < 9; i++) screen.onKey('down');
+  await flush();
+  screen.onKey('up');
+  for (let i = 0; i < 9; i++) screen.onKey('up');
+  screen.onKey('right');
+  await flush();
+  for (let i = 0; i < 5; i++) screen.onKey('down');
+  await flush();
+  assert.ok(server.itemCalls.some(c => c.options.type === 8));
+  assert.equal(created, before);
+});
+
+test('a page that arrives after a tab switch is ignored', async () => {
+  const server = fakeServer();
+  let late;
+  const first = server.items;
+  server.items = (...args) => {
+    if (args[3].type === 9 && !late) {
+      late = first(...args);
+      return new Promise(resolve => setImmediate(() => resolve(late)));
+    }
+    return first(...args);
+  };
+  const { screen } = await open(server);
+  screen.onKey('up');
+  screen.onKey('right');
+  await flush();
+  await flush();
+  assert.equal(screen.el.find('lib-count').textContent, '40 artists');
+  assert.equal(screen.el.all('tile-cap')[0].textContent, 'Artist 1');
+});
