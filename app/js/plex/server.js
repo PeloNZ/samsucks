@@ -76,7 +76,8 @@ export class Server {
 
   async sectionHubs(sectionId) {
     const mc = await this.get('/hubs/sections/' + sectionId, { count: 24 });
-    return keepHubs(mc.Hub);
+    // The section's own screen shows these, so no feature has to declare their hub type.
+    return (mc.Hub || []).filter(hub => hub.size > 0 && hub.Metadata);
   }
 
   /**
