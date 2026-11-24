@@ -131,6 +131,37 @@ test('a mixed hub loses items whose type no feature declares; a hub left empty i
   );
 });
 
+test('the main Home shows no music: music hubs are dropped and music items leave a mixed hub', async () => {
+  fakeFetch(() =>
+    json({
+      Hub: [
+        { hubIdentifier: 'home.movies', type: 'movie', size: 1, Metadata: [{ type: 'movie', title: 'M' }] },
+        { hubIdentifier: 'music.recent', type: 'album', size: 1, Metadata: [{ type: 'album', title: 'Al' }] },
+        { hubIdentifier: 'music.artists', type: 'artist', size: 1, Metadata: [{ type: 'artist', title: 'Ar' }] },
+        { hubIdentifier: 'music.tracks', type: 'track', size: 1, Metadata: [{ type: 'track', title: 'T' }] },
+        {
+          hubIdentifier: 'home.mixed',
+          type: 'mixed',
+          size: 3,
+          Metadata: [
+            { type: 'show', title: 'S' },
+            { type: 'album', title: 'Al' },
+            { type: 'track', title: 'T' },
+          ],
+        },
+      ],
+    }),
+  );
+  const found = await freshServer().hubs();
+  assert.deepEqual(
+    found.map(hub => [hub.hubIdentifier, hub.Metadata.map(m => m.title)]),
+    [
+      ['home.movies', ['M']],
+      ['home.mixed', ['S']],
+    ],
+  );
+});
+
 test('items sends a descending sort as field:desc and an ascending sort as the bare field', async () => {
   const calls = fakeFetch(() => json({ totalSize: 0, size: 0 }));
   await freshServer().items('1', 0, 140, { sort: 'rating:desc', type: 1 });
