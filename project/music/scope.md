@@ -19,18 +19,9 @@ Spec: `project/music/spec.md`
 - Starting a movie stops music.
 - Both refactors in ADR 0003 (item presentation, playback session) are built.
 
-## First ticket
+## First tickets
 
-A TV spike by a human on the NU7090:
-
-- Audio-only AVPlay: MP3, AAC, FLAC, ALAC and OGG.
-- `background-support="enable"`: does audio keep playing when the app is hidden?
-- Does the screen saver or TV auto power-off stop audio?
-- `/audio/:/transcode/universal/start` against `/music/:/transcode/universal/start`: which one the server accepts, and the profile it needs.
-- Does `/:/timeline` for a track count a play with `playQueueItemID`?
-- `POST /playQueues` for an album, a playlist, a station and a shuffled album, and a station on a server with no Plex Pass.
-
-The full list is in `project/music/spec.md`. Record the response shapes for the fake Plex.
+Ticket 01 (server probe) and ticket 02 (TV spike on the NU7090) in `project/music/issues/`. The full check list is in `project/music/spec.md` (Not verified) and in those tickets.
 
 ## Out of scope
 

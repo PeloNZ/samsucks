@@ -93,7 +93,7 @@ The user's server has no Plex Pass. Every feature in v1 must work without one.
 ### Playback
 
 - The default is direct play: `server.url(Media[0].Part[0].key)`.
-- When the TV cannot play the codec, the app asks the server for an MP3 or AAC transcode. The ticket for the spike names the endpoint.
+- When the TV cannot play the codec, the app asks the server for an MP3 or AAC transcode. Ticket 01 (server probe) names the endpoint.
 - A browser uses `<audio>`. The TV uses audio-only AVPlay with no display rect and its own music codec list.
 - Starting a video stops music.
 - Music stops when the user leaves the app.
@@ -177,37 +177,7 @@ Now-playing:
 
 ## Tickets
 
-Order: 1 first. 2 is independent. Each later ticket depends on the one before it unless it says otherwise.
-
-| # | Ticket | Size | Depends on |
-|---|---|---|---|
-| 1 | TV spike on the NU7090 (below) | M | none |
-| 2 | Main Home top bar: remove the server name and the Home item | S | none |
-| 3 | Registry entries, square tile, Music tab with Albums and Artists grids | M | 2 |
-| 4 | Play-queue session module and the audio player path | L | 1, 3 |
-| 5 | Album, artist and playlist pages with play, and the Playlists tab | M | 4 |
-| 6 | Now-playing, Up next and backdrop | M | 4 |
-| 7 | Chip on every page, focus, and resume | M | 6 |
-| 8 | Discover rows and the Stations row | S | 4 |
-| 9 | Timeline, scrobble and ratings | M | 4, 6 |
-| 10 | Transcode fallback | S | 1, 4 |
-| 11 | Global Search music results | S | 3 |
-
-### Ticket 1: TV spike
-
-A human runs these on the NU7090. Record every response shape for the fake Plex.
-
-- Audio-only AVPlay: MP3, AAC, FLAC, ALAC and OGG.
-- `background-support="enable"`: does audio keep playing when the app is hidden?
-- Does the screen saver or TV auto power-off stop audio?
-- Which transcode endpoint the server accepts: `/audio/:/transcode/universal/start` or `/music/:/transcode/universal/start`. Record the profile it needs.
-- Does `/:/timeline` for a track count a play with `playQueueItemID` set?
-- `POST /playQueues` for an album, a playlist, a station and a shuffled album. Record the answer and the window size.
-- A station on a server with no Plex Pass: does the queue fill, and does it refill near the end?
-- How to tell a radio station from a Mix Builder in the `hub.music.stations` items.
-- Shuffle and `reset` on a queue.
-- How long a stored play queue stays valid after the app closes.
-- The gap between two tracks, in ms.
+The tickets are in `project/music/issues/`. Ticket 01 is a server probe, ticket 02 is the NU7090 spike.
 
 ## Tests
 
