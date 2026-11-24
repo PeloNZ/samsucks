@@ -72,8 +72,6 @@ export function HomeScreen() {
   // The nav is a clip with a sliding track, so any number of libraries fits.
   const navEl = h('nav', 'nav', top);
   const navTrack = h('div', 'nav-track', navEl);
-  const who = h('div', 'topbar-who', top);
-  setText(who, session.server ? session.server.name : '');
 
   const info = h('div', 'hero-info', el);
   const heroLogo = h('img', 'hero-logo', info);
@@ -101,13 +99,15 @@ export function HomeScreen() {
 
   function buildNav(sections) {
     navTrack.innerHTML = '';
-    navItems = [{ label: 'Home', id: 'home' }].concat(sections.map(s => ({ label: s.title, id: 'section', section: s }))).concat([
-      { label: 'Search', id: 'search', icon: icons.search },
-      { label: 'Settings', id: 'settings', icon: icons.gear },
-    ]);
+    navItems = sections
+      .map(s => ({ label: s.title, id: 'section', section: s }))
+      .concat([
+        { label: 'Search', id: 'search', icon: icons.search },
+        { label: 'Settings', id: 'settings', icon: icons.gear },
+      ]);
     navIndex = Math.min(navIndex, navItems.length - 1);
     navItems.forEach((n, i) => {
-      if (n.icon && !navItems[i - 1].icon) h('i', 'nav-sep', navTrack);
+      if (n.icon && i > 0 && !navItems[i - 1].icon) h('i', 'nav-sep', navTrack);
       n.el = h('div', 'nav-item' + (n.icon ? ' nav-icon' : ''), navTrack);
       if (n.icon) n.el.innerHTML = n.icon;
       else h('span', '', n.el).textContent = n.label;
@@ -137,7 +137,6 @@ export function HomeScreen() {
     scrollNav(); // measure before the class writes below dirty the style
     navItems.forEach((n, i) => {
       toggleClass(n.el, 'focus', zone === 'nav' && i === navIndex);
-      toggleClass(n.el, 'current', n.id === 'home');
     });
     toggleClass(el, 'in-nav', zone === 'nav');
   }

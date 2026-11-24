@@ -295,9 +295,13 @@ const scenarios = {
     await t.press('ArrowRight');
     await t.until(() => (document.querySelector('.user.focus .user-name') || {}).textContent === 'Sam');
     await t.press('Enter');
-    const home = await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null);
+    const home = await t.until(() => document.querySelector('.home:not(.hidden) .nav-item') !== null);
     t.expect('Enter on an unprotected user (Sam) opens Home', home);
-    t.expect('Home shows the connected server name', (await t.text('.topbar-who')) === 'Home');
+    const bar = await t.page.evaluate(() => ({
+      who: document.querySelector('.home:not(.hidden) .topbar-who') !== null,
+      labels: [...document.querySelectorAll('.home:not(.hidden) .nav-item')].map(n => n.textContent),
+    }));
+    t.expect('the Home top bar has no server name and no Home item', !bar.who && !bar.labels.includes('Home'));
     await t.shot('home');
 
     // plex.tv down: a fresh page where the user list cannot load.
@@ -317,7 +321,7 @@ const scenarios = {
     await t.press('ArrowRight'); // Sam is not protected
     await t.until(() => (document.querySelector('.user.focus .user-name') || {}).textContent === 'Sam');
     await t.press('Enter');
-    await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null);
+    await t.until(() => document.querySelector('.home:not(.hidden) .nav-item') !== null);
     await t.until(() => window.__ss.session.server);
     const seen = t.watchServer();
     await t.page.evaluate(() => window.__ss.nav.openLibrary({ key: '1', title: 'Movies', type: 'movie' }));
@@ -579,7 +583,7 @@ const scenarios = {
     await key('ArrowRight');
     await onTile('Mia');
     await key('Enter');
-    await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null);
+    await t.until(() => document.querySelector('.home:not(.hidden) .nav-item') !== null);
     await t.page.evaluate(() => window.__ss.nav.openSettings());
     t.expect('Settings opens', await t.until(() => document.querySelector('.settings:not(.hidden)') !== null));
     t.expect('the chip shows the name Mia', (await t.text('.who-chip .who-name')) === 'Mia');
@@ -603,7 +607,7 @@ const scenarios = {
     await key('ArrowRight'); // Sam
     await onTile('Sam');
     await key('Enter');
-    t.expect('switching opens Home', await t.until(() => document.querySelector('.home:not(.hidden) .topbar-who') !== null));
+    t.expect('switching opens Home', await t.until(() => document.querySelector('.home:not(.hidden) .nav-item') !== null));
     const screens = await t.page.evaluate(() => [...document.querySelectorAll('#app > .screen')].map(e => e.className));
     t.expect('Home is the only screen left: Back cannot reach Settings or the user list', screens.length === 1 && /home/.test(screens[0]));
     await t.page.evaluate(() => window.__ss.nav.openSettings());
