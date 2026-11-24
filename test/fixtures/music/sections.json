@@ -1,0 +1,6 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "Directory": [{ "key": "5", "type": "artist", "title": "Music", "agent": "tv.plex.agents.music", "scanner": "Plex Music" }]
+  }
+}

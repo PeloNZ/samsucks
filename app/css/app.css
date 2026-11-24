@@ -603,6 +603,27 @@ html.fast .nav-track {
   font: 500 24px var(--body);
   color: var(--coral);
 }
+/* Music tab bar: the open tab is cream text; focus on the bar fills it. */
+.music-tab {
+  margin-left: 12px;
+  padding: 10px 24px;
+  border-radius: 26px;
+  font: 600 26px / 1 var(--body);
+  color: var(--dim);
+}
+.music-tab:first-of-type {
+  margin-left: 48px;
+}
+.music-tab.on {
+  color: var(--cream);
+}
+.music-tab.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.music .lib-count {
+  margin-left: auto;
+}
 .lib-panel {
   position: absolute;
   right: 0;

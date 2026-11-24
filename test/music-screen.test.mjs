@@ -92,7 +92,14 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 const SECTION = { key: '5', title: 'Music', type: 'artist' };
 
 // Shapes follow the Plex API for albums and artists. Not yet checked against the user's server (ticket 01).
-const album = n => ({ ratingKey: 'al' + n, type: 'album', title: 'Album ' + n, parentTitle: 'Artist ' + n, year: 1990 + (n % 30), thumb: '/al/' + n });
+const album = n => ({
+  ratingKey: 'al' + n,
+  type: 'album',
+  title: 'Album ' + n,
+  parentTitle: 'Artist ' + n,
+  year: 1990 + (n % 30),
+  thumb: '/al/' + n,
+});
 const artist = n => ({ ratingKey: 'ar' + n, type: 'artist', title: 'Artist ' + n, thumb: '/ar/' + n });
 const ALBUMS = Array.from({ length: 60 }, (_, i) => album(i + 1));
 const ARTISTS = Array.from({ length: 40 }, (_, i) => artist(i + 1));

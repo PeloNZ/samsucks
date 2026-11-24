@@ -5,7 +5,15 @@ import { present } from '../app/js/present.js';
 
 // Shapes follow the Plex API for music items. Not yet checked against the user's server (ticket 01).
 const artist = { type: 'artist', ratingKey: '10', title: 'Radiohead', thumb: '/a/thumb', art: '/a/art', childCount: 9 };
-const album = { type: 'album', ratingKey: '20', title: 'OK Computer', parentTitle: 'Radiohead', year: 1997, thumb: '/al/thumb', parentThumb: '/a/thumb' };
+const album = {
+  type: 'album',
+  ratingKey: '20',
+  title: 'OK Computer',
+  parentTitle: 'Radiohead',
+  year: 1997,
+  thumb: '/al/thumb',
+  parentThumb: '/a/thumb',
+};
 const track = {
   type: 'track',
   ratingKey: '30',

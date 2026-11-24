@@ -79,6 +79,12 @@ function defaultFixtures(overrides = {}) {
     if (path === '/api/v2/resources') return { status: 200, body: JSON.stringify(RESOURCES) };
     if (url.origin === SERVER_URL) {
       if (path === '/identity') return { status: 200, body: '{"MediaContainer":{"machineIdentifier":"srv1"}}' };
+      if (overrides.music) {
+        const file = name => ({ status: 200, body: readFileSync(join(ROOT, 'test/fixtures/music', name), 'utf8') });
+        if (path === '/library/sections') return file('sections.json');
+        if (path === '/hubs') return file('hubs.json');
+        if (path === '/library/sections/5/all') return file(url.searchParams.get('type') === '8' ? 'artists.json' : 'albums.json');
+      }
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
       if (path === '/hubs') return { status: 200, body: '{"MediaContainer":{"Hub":[]}}' };
       if (path === '/library/sections/1/all') {
@@ -197,7 +203,7 @@ async function main() {
     },
     /**
      * Opens the app with an account token saved, as a restored sign-in.
-     * @param {{ homeUsers?: { status?: number, body?: string, abort?: boolean } }} [options]
+     * @param {{ homeUsers?: { status?: number, body?: string, abort?: boolean }, music?: boolean }} [options]
      */
     async open(options = {}) {
       const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
@@ -500,6 +506,63 @@ const scenarios = {
         first.searchParams.get('collection') === '31',
     );
     await t.shot('reopened');
+  },
+
+  // Music tab: the Music library in the top bar, the Albums and Artists grids, and Back to Home.
+  async music(t) {
+    await t.open({ music: true });
+    const seen = t.watchServer();
+    const key = async name => {
+      await t.press(name);
+      await t.page.waitForTimeout(60);
+    };
+    await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
+    await key('ArrowRight'); // Sam has no PIN
+    await key('Enter');
+    t.expect(
+      'Music is the first item in the top bar',
+      await t.until(() => (document.querySelector('.home:not(.hidden) .nav-item') || {}).textContent === 'Music'),
+    );
+    t.expect('the main Home shows no music row', (await t.page.$$('.home .row')).length === 0);
+    await t.shot('home');
+
+    await key('ArrowUp'); // no rows: the top bar takes focus, on Music
+    await key('Enter');
+    t.expect('Enter on Music opens the Music tab', await t.until(() => document.querySelector('.music:not(.hidden)') !== null));
+    const tabs = await t.page.$$eval('.music-tab', els => els.map(e => e.textContent));
+    t.expect('the tabs are Albums and Artists', tabs.join(',') === 'Albums,Artists');
+    t.expect(
+      'the Albums grid shows its count',
+      await t.until(() => document.querySelector('.music .lib-count').textContent === '3 albums'),
+    );
+    t.expect('an album tile reads "Artist · year"', (await t.text('.music .tile-sub')) === 'Test Artist One · 1997');
+    const albumRequest = u => /\/library\/sections\/5\/all\?/.test(u) && /type=9/.test(u) && /sort=titleSort/.test(u);
+    t.expect('the album request is type 9 sorted by title', seen.some(albumRequest));
+    t.expect(
+      'covers are requested at 240 by 240',
+      seen.some(u => u.startsWith('/photo/:/transcode') && /width=240&height=240/.test(u)),
+    );
+    const frame = await t.page.$eval('.music .tile-frame', e => e.style.width + ' ' + e.style.height);
+    t.expect('the tiles are 240 px square', frame === '240px 240px');
+    await t.shot('albums');
+
+    await key('ArrowUp'); // first row: the tab bar
+    await key('ArrowRight');
+    t.expect(
+      'the Artists grid shows its count',
+      await t.until(() => document.querySelector('.music .lib-count').textContent === '2 artists'),
+    );
+    const artistRequest = u => /\/library\/sections\/5\/all\?/.test(u) && /type=8/.test(u) && /sort=titleSort/.test(u);
+    t.expect('the artist request is type 8 sorted by title', seen.some(artistRequest));
+    t.expect('an artist tile shows the name', (await t.text('.music .tile-cap')) === 'Test Artist One');
+    await t.shot('artists');
+
+    await key('Escape');
+    t.expect(
+      'Back returns to the main Home',
+      await t.until(() => document.querySelector('.home:not(.hidden)') !== null && document.querySelector('.music') === null),
+    );
+    await t.shot('home-again');
   },
 
   // Ticket 03: the PIN pad.

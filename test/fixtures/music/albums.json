@@ -1,0 +1,48 @@
+{
+  "MediaContainer": {
+    "size": 3,
+    "totalSize": 3,
+    "offset": 0,
+    "Metadata": [
+      {
+        "ratingKey": "2001",
+        "key": "/library/metadata/2001/children",
+        "parentRatingKey": "1001",
+        "type": "album",
+        "title": "Test Album One",
+        "titleSort": "Test Album One",
+        "parentTitle": "Test Artist One",
+        "year": 1997,
+        "thumb": "/library/metadata/2001/thumb/1",
+        "parentThumb": "/library/metadata/1001/thumb/1",
+        "leafCount": 12
+      },
+      {
+        "ratingKey": "2002",
+        "key": "/library/metadata/2002/children",
+        "parentRatingKey": "1001",
+        "type": "album",
+        "title": "Test Album Two",
+        "titleSort": "Test Album Two",
+        "parentTitle": "Test Artist One",
+        "year": 2003,
+        "thumb": "/library/metadata/2002/thumb/1",
+        "parentThumb": "/library/metadata/1001/thumb/1",
+        "leafCount": 10
+      },
+      {
+        "ratingKey": "2003",
+        "key": "/library/metadata/2003/children",
+        "parentRatingKey": "1002",
+        "type": "album",
+        "title": "Test Album Three",
+        "titleSort": "Test Album Three",
+        "parentTitle": "Test Artist Two",
+        "year": 2011,
+        "thumb": "/library/metadata/2003/thumb/1",
+        "parentThumb": "/library/metadata/1002/thumb/1",
+        "leafCount": 9
+      }
+    ]
+  }
+}

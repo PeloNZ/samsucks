@@ -1,0 +1,23 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "Hub": [
+      {
+        "hubIdentifier": "home.music.recent",
+        "title": "Recently Added Music",
+        "type": "album",
+        "size": 1,
+        "Metadata": [
+          {
+            "ratingKey": "2001",
+            "type": "album",
+            "title": "Test Album One",
+            "parentTitle": "Test Artist One",
+            "year": 1997,
+            "thumb": "/library/metadata/2001/thumb/1"
+          }
+        ]
+      }
+    ]
+  }
+}

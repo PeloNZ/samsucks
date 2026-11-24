@@ -94,3 +94,17 @@ _Avoid_: tile cache, virtual list
 **Library view**:
 The sort and filter state of one library: sort field, direction and filter values. It is saved per user, server and library.
 _Avoid_: library state, library settings
+
+## Music
+
+**Music tab**:
+The screen that opens from a Music library in the Home top bar. It has a tab bar over one pooled grid. The built tabs are Albums and Artists; Back returns to the main Home.
+_Avoid_: Music screen (the code name), music library page
+
+**Music section**:
+A Plex library of section type `artist`. Audiobook libraries have the same type and show as music. The main Home shows no music rows.
+_Avoid_: artist library
+
+**Square tile**:
+The tile kind `square` that Music adds: 240 px by 240 px, six per row in a grid. Album, artist and track items use it.
+_Avoid_: cover tile
