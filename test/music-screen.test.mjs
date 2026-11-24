@@ -235,3 +235,12 @@ test('a page that arrives after a tab switch is ignored', async () => {
   assert.equal(screen.el.find('lib-count').textContent, '40 artists');
   assert.equal(screen.el.all('tile-cap')[0].textContent, 'Artist 1');
 });
+
+test('Up from the second row moves to the first row; only Up from the first row enters the tab bar', async () => {
+  const { screen } = await open();
+  screen.onKey('down');
+  screen.onKey('up');
+  assert.equal(tabState(screen)[0][2], false, 'still in the grid');
+  screen.onKey('up');
+  assert.equal(tabState(screen)[0][2], true, 'now in the tab bar');
+});
