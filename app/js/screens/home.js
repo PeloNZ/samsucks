@@ -99,13 +99,16 @@ export function HomeScreen() {
 
   function buildNav(sections) {
     navTrack.innerHTML = '';
+    // Focus in the bar follows its item when the libraries change; otherwise it starts on the first item.
+    const focused = zone === 'nav' && navItems[navIndex];
     navItems = sections
       .map(s => ({ label: s.title, id: 'section', section: s }))
       .concat([
         { label: 'Search', id: 'search', icon: icons.search },
         { label: 'Settings', id: 'settings', icon: icons.gear },
       ]);
-    navIndex = Math.min(navIndex, navItems.length - 1);
+    const kept = focused ? navItems.findIndex(n => n.id === focused.id && n.section?.key === focused.section?.key) : 0;
+    navIndex = Math.max(0, kept);
     navItems.forEach((n, i) => {
       if (n.icon && i > 0 && !navItems[i - 1].icon) h('i', 'nav-sep', navTrack);
       n.el = h('div', 'nav-item' + (n.icon ? ' nav-icon' : ''), navTrack);
