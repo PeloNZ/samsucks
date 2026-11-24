@@ -102,7 +102,7 @@ test('sections keeps only the types a feature declares', async () => {
   const found = await freshServer().sections();
   assert.deepEqual(
     found.map(d => d.type),
-    ['movie', 'show'],
+    ['movie', 'show', 'artist'],
   );
 });
 

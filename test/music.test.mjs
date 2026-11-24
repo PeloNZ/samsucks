@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { registry } from '../app/js/features/index.js';
+import { present } from '../app/js/present.js';
 
 // Shapes follow the Plex API for music items. Not yet checked against the user's server (ticket 01).
 const artist = { type: 'artist', ratingKey: '10', title: 'Radiohead', thumb: '/a/thumb', art: '/a/art', childCount: 9 };
@@ -46,10 +47,18 @@ test('art is the item cover; a track falls back to its album cover, then its art
   assert.equal(registry.type('album').art({ type: 'album' }, 'square'), '');
 });
 
-test('titles are the item title', () => {
-  assert.equal(registry.type('artist').title(artist, 'square'), 'Radiohead');
-  assert.equal(registry.type('album').title(album, 'square'), 'OK Computer');
-  assert.equal(registry.type('track').title(track, 'square'), 'Airbag');
+test('a tile shows the item title, the cover and the subtitle', () => {
+  assert.deepEqual(
+    [artist, album, track].map(item => {
+      const p = present(item, 'square');
+      return [p.title, p.art, p.subtitle];
+    }),
+    [
+      ['Radiohead', '/a/thumb', '9 albums'],
+      ['OK Computer', '/al/thumb', 'Radiohead · 1997'],
+      ['Airbag', '/t/thumb', 'Radiohead · OK Computer'],
+    ],
+  );
 });
 
 test('an album subtitle reads "Artist · year"; a missing part drops with its separator', () => {
