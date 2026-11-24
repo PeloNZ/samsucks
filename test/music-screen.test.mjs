@@ -76,6 +76,9 @@ globalThis.localStorage = {
 };
 
 const { MusicScreen } = await import('../app/js/screens/music.js');
+const { HomeScreen } = await import('../app/js/screens/home.js');
+const router = await import('../app/js/router.js');
+const { initInput, inject } = await import('../app/js/input.js');
 const { session } = await import('../app/js/session.js');
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
@@ -243,4 +246,67 @@ test('Up from the second row moves to the first row; only Up from the first row 
   assert.equal(tabState(screen)[0][2], false, 'still in the grid');
   screen.onKey('up');
   assert.equal(tabState(screen)[0][2], true, 'now in the tab bar');
+});
+
+// A router over a fake root, driven by the same path as a real key press.
+function startRouter() {
+  const root = {
+    appendChild(el) {
+      el.parentNode = this;
+    },
+    removeChild(el) {
+      el.parentNode = null;
+    },
+  };
+  router.init(root, null);
+  initInput({ document: globalThis.document, raf: cb => cb() });
+}
+const isShown = screen => !screen.el.classList.contains('hidden');
+
+test('Music in the Home top bar opens the Music tab; Back returns to the main Home', async () => {
+  startRouter();
+  const server = Object.assign(fakeServer(), { sections: () => Promise.resolve([SECTION]), hubs: () => Promise.resolve([]) });
+  session.userId = 7;
+  session.server = Object.assign(server, { id: 'srv' });
+  const home = HomeScreen();
+  router.reset(home);
+  await flush();
+  const nav = () => home.el.all('nav-item').map(n => n.children[0] && n.children[0].textContent);
+  assert.equal(nav()[0], 'Music');
+  inject('up'); // no rows: the top bar takes focus, on Music
+  inject('enter');
+  await flush();
+  const music = router.top();
+  assert.equal(music.name, 'music');
+  assert.equal(isShown(home), false);
+  assert.equal(isShown(music), true);
+  assert.equal(server.itemCalls[0].options.type, 9);
+
+  inject('back');
+  assert.equal(router.top(), home);
+  assert.equal(isShown(home), true);
+  assert.equal(home.el.parentNode !== null, true);
+  assert.equal(music.el.parentNode, null, 'the Music screen is gone');
+});
+
+test('Enter on an album opens nothing yet', async t => {
+  t.mock.method(console, 'warn', () => {});
+  startRouter();
+  const { screen } = await open();
+  router.reset(screen);
+  inject('enter');
+  assert.equal(router.top(), screen);
+});
+
+test('Enter on an artist opens nothing yet', async t => {
+  t.mock.method(console, 'warn', () => {});
+  startRouter();
+  const { screen } = await open();
+  router.reset(screen);
+  inject('up');
+  inject('right');
+  await flush();
+  inject('down');
+  inject('enter');
+  assert.equal(router.top(), screen);
 });
