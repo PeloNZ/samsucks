@@ -1,4 +1,4 @@
-// The Music tab: a tab bar over one pooled grid. Albums and Artists are built; Discover and Playlists come later.
+// The Music tab: a tab bar over one pooled grid. The tabs are Albums and Artists.
 // Each tab is one `GET /library/sections/{id}/all?type=N&sort=titleSort`, loaded page by page.
 import { h, setText, toggleClass } from '../util/dom.js';
 import { Grid } from '../ui/grid.js';
@@ -84,6 +84,7 @@ export function MusicScreen(section) {
     generation++;
     pages = new Map();
     items = [];
+    setText(count, '');
     grid.reset();
     loadPage(0);
     renderTabs();
@@ -94,6 +95,7 @@ export function MusicScreen(section) {
       toggleClass(tabEl, 'on', i === tabIndex);
       toggleClass(tabEl, 'focus', zone === 'tabs' && i === tabIndex);
     });
+    toggleClass(grid.ring, 'on', zone === 'grid');
   }
 
   function pickTab(i) {
@@ -109,13 +111,21 @@ export function MusicScreen(section) {
     ambience,
     onKey(action) {
       if (zone === 'tabs') {
-        if (action === 'left') pickTab(tabIndex - 1);
-        else if (action === 'right') pickTab(tabIndex + 1);
-        else if (action === 'down') {
-          zone = 'grid';
-          renderTabs();
-        } else return action !== 'back';
-        return true;
+        switch (action) {
+          case 'left':
+            pickTab(tabIndex - 1);
+            return true;
+          case 'right':
+            pickTab(tabIndex + 1);
+            return true;
+          case 'down':
+            zone = 'grid';
+            renderTabs();
+            return true;
+          case 'up':
+            return true;
+        }
+        return false;
       }
       switch (action) {
         case 'left':
