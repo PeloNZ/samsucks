@@ -28,19 +28,24 @@
         ]
       },
       {
-        "hubIdentifier": "music.stations",
+        "hubIdentifier": "music.stations.5",
         "context": "hub.music.stations",
         "title": "Stations",
-        "type": "album",
+        "type": "station",
         "size": 1,
         "Metadata": [
           {
-            "ratingKey": "2003",
-            "type": "album",
-            "title": "Test Station One",
-            "parentTitle": "Test Artist Two",
-            "year": 2010,
-            "thumb": "/library/metadata/2003/thumb/1"
+            "key": "/library/sections/5/stations/1",
+            "guid": "tv.plex://station/library",
+            "type": "playlist",
+            "title": "Library Radio",
+            "librarySectionID": 5,
+            "summary": "",
+            "smart": true,
+            "playlistType": "audio",
+            "leafCount": 0,
+            "icon": "playlist://image.radio",
+            "radio": "1"
           }
         ]
       },

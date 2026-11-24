@@ -1,0 +1,118 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": "1",
+    "directPlayDecisionCode": 3000,
+    "directPlayDecisionText": "App cannot direct play this item. Direct play is disabled.",
+    "generalDecisionCode": 1001,
+    "generalDecisionText": "Direct play not available; Conversion OK.",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": "5",
+    "librarySectionTitle": "Music",
+    "librarySectionUUID": "00000000-0000-0000-0000-000000000000",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": "1792751798",
+    "resourceSession": "probe2",
+    "transcodeDecisionCode": 1001,
+    "transcodeDecisionText": "Direct play not available; Conversion OK.",
+    "Metadata": [
+      {
+        "addedAt": 1741851322,
+        "art": "/library/metadata/31243/art/1795227614",
+        "duration": 239800,
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "grandparentKey": "/library/metadata/31243",
+        "grandparentRatingKey": "31243",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentTitle": "Muse",
+        "guid": "plex://track/5d07d263403c6402905cc395",
+        "index": 2,
+        "key": "/library/metadata/31345",
+        "lastRatedAt": "1785392929",
+        "lastViewedAt": 1791079989,
+        "librarySectionID": "5",
+        "librarySectionKey": "/library/sections/5",
+        "librarySectionTitle": "Music",
+        "parentGuid": "plex://album/5d07c218403c6402908a3ad1",
+        "parentIndex": 1,
+        "parentKey": "/library/metadata/31343",
+        "parentRatingKey": "31343",
+        "parentStudio": "Warner Bros. Records",
+        "parentThumb": "/library/metadata/31343/thumb/1772680161",
+        "parentTitle": "Black Holes And Revelations",
+        "parentYear": 2006,
+        "ratingCount": 2202414,
+        "ratingKey": "31345",
+        "thumb": "/library/metadata/31343/thumb/1772680161",
+        "title": "Starlight",
+        "type": "track",
+        "updatedAt": 1793162107,
+        "userRating": "10.0",
+        "viewCount": 6,
+        "Media": [
+          {
+            "id": "38723",
+            "audioChannels": 2,
+            "audioCodec": "aac",
+            "bitrate": 258,
+            "container": "mpegts",
+            "duration": 239800,
+            "protocol": "hls",
+            "selected": true,
+            "Part": [
+              {
+                "deepAnalysisVersion": "6",
+                "hasThumbnail": "1",
+                "id": "38732",
+                "requiredBandwidths": "950,950,950,950,950,950,950,950",
+                "bitrate": 258,
+                "container": "mpegts",
+                "duration": 239800,
+                "decision": "transcode",
+                "selected": true,
+                "Stream": [
+                  {
+                    "albumGain": "-12.47",
+                    "albumPeak": "1.000000",
+                    "albumRange": "11.430646",
+                    "bitrate": 258,
+                    "bitrateMode": "cbr",
+                    "channels": 2,
+                    "codec": "aac",
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)",
+                    "gain": "-12.47",
+                    "id": "58116",
+                    "loudness": "-6.96",
+                    "lra": "5.16",
+                    "peak": "1.000000",
+                    "requiredBandwidths": "949,949,949,949,949,949,949,949",
+                    "selected": true,
+                    "streamType": 2,
+                    "decision": "transcode",
+                    "location": "segments-av"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Genre": [
+          {
+            "filter": "genre=48461",
+            "id": "48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Mood": [
+          {
+            "filter": "mood=48468",
+            "id": "48468",
+            "tag": "Ambitious"
+          }
+        ]
+      }
+    ]
+  }
+}

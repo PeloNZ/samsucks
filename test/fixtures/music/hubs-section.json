@@ -1,0 +1,136 @@
+{
+  "MediaContainer": {
+    "size": 3,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "librarySectionUUID": "00000000-0000-0000-0000-000000000000",
+    "Hub": [
+      {
+        "hubKey": "/library/metadata/21303,32992,25444,30890,29650,23749",
+        "key": "/library/sections/5/all?viewCount>=1&type=8&sort=lastViewedAt:desc",
+        "title": "Recently Played Music",
+        "type": "artist",
+        "hubIdentifier": "music.recent.played.5",
+        "context": "hub.music.recent.played",
+        "size": 6,
+        "more": true,
+        "style": "shelf",
+        "Metadata": [
+          {
+            "ratingKey": "21303",
+            "key": "/library/metadata/21303/children",
+            "guid": "plex://artist/5d07bc04403c6402904ab02a",
+            "type": "artist",
+            "title": "Opeth",
+            "librarySectionTitle": "Music",
+            "librarySectionID": 5,
+            "librarySectionKey": "/library/sections/5",
+            "summary": "Since their arrival in 1990 as the self-proclaimed \"most evil band in the world,\" Sweden's Opeth have become one of the ",
+            "index": 1,
+            "viewCount": 112,
+            "skipCount": 7,
+            "lastViewedAt": 1795481002,
+            "thumb": "/library/metadata/21303/thumb/1795228033",
+            "art": "/library/metadata/21303/art/1795228033",
+            "addedAt": 1758016905,
+            "updatedAt": 1795228033,
+            "Image": [
+              {
+                "alt": "Opeth",
+                "type": "coverPoster",
+                "url": "/library/metadata/21303/thumb/1795228033"
+              }
+            ],
+            "UltraBlurColors": {
+              "topLeft": "4a2008",
+              "topRight": "401a0b",
+              "bottomRight": "973814",
+              "bottomLeft": "511d08"
+            },
+            "Genre": [
+              {
+                "tag": "Pop/Rock"
+              }
+            ],
+            "Country": [
+              {
+                "tag": "Sweden"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hubKey": "/library/metadata/83437,83372,83366,83352,83338,81338",
+        "key": "/library/sections/5/all?type=9&sort=addedAt:desc",
+        "title": "Recently Added in Music",
+        "type": "album",
+        "hubIdentifier": "music.recent.added.5",
+        "context": "hub.music.recent.added",
+        "size": 6,
+        "more": true,
+        "style": "shelf",
+        "Metadata": [
+          {
+            "ratingKey": "83437",
+            "key": "/library/metadata/83437/children",
+            "parentRatingKey": "32762",
+            "guid": "plex://album/5d07c173403c640290846c0c",
+            "parentGuid": "plex://artist/5d07bbfc403c6402904a5ccc",
+            "type": "album",
+            "title": "Smash",
+            "parentKey": "/library/metadata/32762",
+            "librarySectionTitle": "Music",
+            "librarySectionID": 5,
+            "librarySectionKey": "/library/sections/5",
+            "parentTitle": "The Offspring",
+            "summary": "The Offspring's second album for Epitaph did the impossible: it landed in the Top Five, unheard of for independent recor",
+            "index": 1,
+            "rating": 9,
+            "viewCount": 12,
+            "lastViewedAt": 1795048029,
+            "year": 1994,
+            "thumb": "/library/metadata/83437/thumb/1794989860",
+            "art": "/library/metadata/32762/art/1795227716",
+            "parentThumb": "/library/metadata/32762/thumb/1795227716",
+            "originallyAvailableAt": "1994-03-22",
+            "addedAt": 1794989858,
+            "updatedAt": 1794989860,
+            "loudnessAnalysisVersion": "2",
+            "Image": [
+              {
+                "alt": "Smash",
+                "type": "coverPoster",
+                "url": "/library/metadata/83437/thumb/1794989860"
+              }
+            ],
+            "UltraBlurColors": {
+              "topLeft": "242424",
+              "topRight": "2b2a2b",
+              "bottomRight": "1c1c1c",
+              "bottomLeft": "141314"
+            },
+            "Genre": [
+              {
+                "tag": "Pop/Rock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "/library/sections/5/all?type=8&viewCount>=50&lastViewedAt!=-1&lastViewedAt<=-3y&sort=random",
+        "title": "Haven't played in 3 years",
+        "type": "artist",
+        "hubIdentifier": "music.vault.5",
+        "context": "hub.music.vault",
+        "size": 0,
+        "more": false,
+        "random": true,
+        "style": "shelf"
+      }
+    ]
+  }
+}

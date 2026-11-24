@@ -1,0 +1,214 @@
+{
+  "MediaContainer": {
+    "size": 201,
+    "allowShuffle": false,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1182,
+    "playQueueSelectedItemID": 45010,
+    "playQueueSelectedItemOffset": 299,
+    "playQueueSelectedMetadataItemID": "20986",
+    "playQueueShuffled": false,
+    "playQueueSourceURI": "library://x/station/%2Flibrary%2Fsections%2F5%2Fstations%2F1",
+    "playQueueTotalCount": 752,
+    "playQueueVersion": 1,
+    "Metadata": [
+      {
+        "playQueueItemID": 44910,
+        "ratingKey": "28077",
+        "key": "/library/metadata/28077",
+        "parentRatingKey": "28075",
+        "grandparentRatingKey": "26980",
+        "guid": "plex://track/5d07cdb0403c640290f48f5b",
+        "parentGuid": "plex://album/5d07c188403c6402908513dc",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "parentStudio": "Audio Fidelity",
+        "type": "track",
+        "title": "Holy Diver",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/28075",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "DIO",
+        "parentTitle": "Holy Diver",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 863391,
+        "userRating": 10,
+        "viewCount": 30,
+        "skipCount": 1,
+        "lastViewedAt": 1794977420,
+        "lastRatedAt": 1759715999,
+        "parentYear": 1983,
+        "thumb": "/library/metadata/28075/thumb/1758018937",
+        "art": "/library/metadata/26980/art/1795227847",
+        "parentThumb": "/library/metadata/28075/thumb/1758018937",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795227847",
+        "grandparentArt": "/library/metadata/26980/art/1795227847",
+        "duration": 350380,
+        "addedAt": 1755424939,
+        "updatedAt": 1793162368,
+        "Media": [
+          {
+            "id": 35790,
+            "duration": 350380,
+            "bitrate": 320,
+            "audioChannels": 2,
+            "audioCodec": "mp3",
+            "container": "mp3",
+            "Part": [
+              {
+                "id": 35799,
+                "key": "/library/parts/35799/1755424939/file.mp3",
+                "duration": 350380,
+                "file": "/music/02. Holy Diver.mp3",
+                "size": 14076862,
+                "container": "mp3",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 55183,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "mp3",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 320,
+                    "albumGain": "-4.43",
+                    "albumPeak": "0.999573",
+                    "albumRange": "5.840896",
+                    "audioChannelLayout": "stereo",
+                    "gain": "-4.43",
+                    "loudness": "-15.79",
+                    "lra": "8.34",
+                    "peak": "0.942047",
+                    "samplingRate": 44100,
+                    "displayTitle": "MP3 (Stereo)",
+                    "extendedDisplayTitle": "MP3 (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Holy Diver",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795227847"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://e77c18d3-4f5c-4d88-ac93-f11f33236915"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48559,
+            "filter": "mood=48559",
+            "tag": "Volatile"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 44911,
+        "ratingKey": "21742",
+        "key": "/library/metadata/21742",
+        "parentRatingKey": "21740",
+        "grandparentRatingKey": "21731",
+        "guid": "plex://track/5d07e6b0403c64029095a7ae",
+        "parentGuid": "plex://album/5d07c857403c640290bec964",
+        "grandparentGuid": "plex://artist/5d07bc06403c6402904acc67",
+        "parentStudio": "Century Media",
+        "type": "track",
+        "title": "Sorrow's Architect",
+        "grandparentKey": "/library/metadata/21731",
+        "parentKey": "/library/metadata/21740",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Dark Tranquillity",
+        "parentTitle": "A Memory Construct (EP)",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 3921,
+        "parentYear": 2014,
+        "thumb": "/library/metadata/21740/thumb/1772506277",
+        "art": "/library/metadata/21731/art/1795228073",
+        "parentThumb": "/library/metadata/21740/thumb/1772506277",
+        "grandparentThumb": "/library/metadata/21731/thumb/1795228073",
+        "grandparentArt": "/library/metadata/21731/art/1795228073",
+        "duration": 275435,
+        "addedAt": 1755425364,
+        "updatedAt": 1793162583,
+        "Media": [
+          {
+            "id": 30147,
+            "duration": 275435,
+            "bitrate": 320,
+            "audioChannels": 2,
+            "audioCodec": "mp3",
+            "container": "mp3",
+            "Part": [
+              {
+                "id": 30156,
+                "key": "/library/parts/30156/1755425364/file.mp3",
+                "duration": 275435,
+                "file": "/music/02 - Sorrow's Architect.mp3",
+                "size": 11124793,
+                "container": "mp3",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 49548,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "mp3",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 320,
+                    "albumGain": "-10.59",
+                    "albumPeak": "1.000000",
+                    "albumRange": "7.304479",
+                    "audioChannelLayout": "stereo",
+                    "gain": "-10.59",
+                    "loudness": "-8.20",
+                    "lra": "8.27",
+                    "peak": "1.000000",
+                    "samplingRate": 44100,
+                    "displayTitle": "MP3 (Stereo)",
+                    "extendedDisplayTitle": "MP3 (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Sorrow's Architect",
+            "type": "coverPoster",
+            "url": "/library/metadata/21731/thumb/1795228073"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://a1cbd544-8607-4311-8338-6adb1a38018b"
+          }
+        ]
+      }
+    ]
+  }
+}

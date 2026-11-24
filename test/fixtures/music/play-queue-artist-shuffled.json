@@ -1,0 +1,228 @@
+{
+  "MediaContainer": {
+    "size": 21,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1178,
+    "playQueueSelectedItemID": 44150,
+    "playQueueSelectedItemOffset": 0,
+    "playQueueSelectedMetadataItemID": "31321",
+    "playQueueShuffled": true,
+    "playQueueSourceURI": "library://x/item/%2Flibrary%2Fmetadata%2F31243",
+    "playQueueTotalCount": 117,
+    "playQueueVersion": 1,
+    "Metadata": [
+      {
+        "playQueueItemID": 44150,
+        "ratingKey": "31321",
+        "key": "/library/metadata/31321",
+        "parentRatingKey": "31318",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d07cdd9403c640290f85a5a",
+        "parentGuid": "plex://album/5d07c18d403c640290854637",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "Space Dementia",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31318",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "Origin Of Symmetry",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 746669,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/31318/thumb/1790481463",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31318/thumb/1790481463",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 381013,
+        "addedAt": 1741851526,
+        "updatedAt": 1793162108,
+        "Media": [
+          {
+            "id": 38701,
+            "duration": 381013,
+            "bitrate": 899,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38710,
+                "key": "/library/parts/38710/1741851526/file.flac",
+                "duration": 381013,
+                "file": "/music/03. Space Dementia.flac",
+                "size": 42867229,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 58094,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 899,
+                    "albumGain": "-9.47",
+                    "albumPeak": "0.998901",
+                    "albumRange": "10.020615",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-9.47",
+                    "loudness": "-10.11",
+                    "lra": "6.86",
+                    "peak": "0.998901",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Space Dementia",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://8671574c-bfc6-3bd3-a85b-f6e59880ef13"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48508,
+            "filter": "mood=48508",
+            "tag": "Tense/Anxious"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 44151,
+        "ratingKey": "31345",
+        "key": "/library/metadata/31345",
+        "parentRatingKey": "31343",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d07d263403c6402905cc395",
+        "parentGuid": "plex://album/5d07c218403c6402908a3ad1",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "Starlight",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31343",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "Black Holes And Revelations",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 2202414,
+        "userRating": 10,
+        "viewCount": 6,
+        "lastViewedAt": 1791079989,
+        "lastRatedAt": 1785392929,
+        "parentYear": 2006,
+        "thumb": "/library/metadata/31343/thumb/1772680161",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31343/thumb/1772680161",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 239800,
+        "addedAt": 1741851322,
+        "updatedAt": 1793162107,
+        "Media": [
+          {
+            "id": 38723,
+            "duration": 239800,
+            "bitrate": 965,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38732,
+                "key": "/library/parts/38732/1741851322/file.flac",
+                "duration": 239800,
+                "file": "/music/02. Starlight.flac",
+                "size": 28960027,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 58116,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 965,
+                    "albumGain": "-12.47",
+                    "albumPeak": "1.000000",
+                    "albumRange": "11.430646",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-12.47",
+                    "loudness": "-6.96",
+                    "lra": "5.16",
+                    "peak": "1.000000",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Starlight",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://06e583ac-9880-4b4f-ac2f-80c9b9c31472"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48468,
+            "filter": "mood=48468",
+            "tag": "Ambitious"
+          }
+        ]
+      }
+    ]
+  }
+}

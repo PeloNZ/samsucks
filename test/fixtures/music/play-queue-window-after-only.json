@@ -1,0 +1,211 @@
+{
+  "MediaContainer": {
+    "size": 30,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1181,
+    "playQueueSelectedItemID": 44264,
+    "playQueueSelectedItemOffset": 0,
+    "playQueueSelectedMetadataItemID": "31245",
+    "playQueueShuffled": false,
+    "playQueueSourceURI": "library://x/item/%2Flibrary%2Fmetadata%2F31243",
+    "playQueueTotalCount": 130,
+    "playQueueVersion": 1,
+    "Metadata": [
+      {
+        "playQueueItemID": 44364,
+        "ratingKey": "31296",
+        "key": "/library/metadata/31296",
+        "parentRatingKey": "31283",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d080618403c640290247c0f",
+        "parentGuid": "plex://album/5d07cc77403c640290e81887",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "The Dark Side",
+        "titleSort": "Dark Side",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31283",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "Simulation Theory (1)",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 177284,
+        "parentYear": 2018,
+        "thumb": "/library/metadata/31283/thumb/1772680165",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31283/thumb/1772680165",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 227213,
+        "addedAt": 1741851178,
+        "updatedAt": 1793162111,
+        "Media": [
+          {
+            "id": 38677,
+            "duration": 227213,
+            "bitrate": 1057,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38686,
+                "key": "/library/parts/38686/1741851178/file.flac",
+                "duration": 227213,
+                "file": "/music/02. The Dark Side.flac",
+                "size": 30073297,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 58070,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 1057,
+                    "albumGain": "-12.60",
+                    "albumPeak": "0.998840",
+                    "albumRange": "8.342622",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-12.60",
+                    "loudness": "-6.43",
+                    "lra": "2.94",
+                    "peak": "0.998840",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "The Dark Side",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://3a7de29d-ef60-4d65-97a4-aca757fd158e"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48677,
+            "filter": "mood=48677",
+            "tag": "Rousing"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 44365,
+        "ratingKey": "31297",
+        "key": "/library/metadata/31297",
+        "parentRatingKey": "31283",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d080618403c640290247f0e",
+        "parentGuid": "plex://album/5d07cc77403c640290e81887",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "Pressure",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31283",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "Simulation Theory (1)",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 248148,
+        "parentYear": 2018,
+        "thumb": "/library/metadata/31283/thumb/1772680165",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31283/thumb/1772680165",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 235600,
+        "addedAt": 1741851178,
+        "updatedAt": 1793162111,
+        "Media": [
+          {
+            "id": 38678,
+            "duration": 235600,
+            "bitrate": 1005,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38687,
+                "key": "/library/parts/38687/1741851178/file.flac",
+                "duration": 235600,
+                "file": "/music/03. Pressure.flac",
+                "size": 29632016,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 58071,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 1005,
+                    "albumGain": "-12.60",
+                    "albumPeak": "0.998840",
+                    "albumRange": "8.342622",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-12.60",
+                    "loudness": "-7.09",
+                    "lra": "6.50",
+                    "peak": "0.998840",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Pressure",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://9e261bb4-4606-4b54-87a7-c3c9dc7ab835"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48677,
+            "filter": "mood=48677",
+            "tag": "Rousing"
+          }
+        ]
+      }
+    ]
+  }
+}

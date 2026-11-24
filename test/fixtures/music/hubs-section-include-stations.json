@@ -1,0 +1,141 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "librarySectionUUID": "00000000-0000-0000-0000-000000000000",
+    "Hub": [
+      {
+        "hubKey": "/library/metadata/83437,83372,83366,83352,83338,81338",
+        "key": "/library/sections/5/all?type=9&sort=addedAt:desc",
+        "title": "Recently Added in Music",
+        "type": "album",
+        "hubIdentifier": "music.recent.added.5",
+        "context": "hub.music.recent.added",
+        "size": 6,
+        "more": true,
+        "style": "shelf",
+        "Metadata": [
+          {
+            "ratingKey": "83437",
+            "key": "/library/metadata/83437/children",
+            "parentRatingKey": "32762",
+            "guid": "plex://album/5d07c173403c640290846c0c",
+            "parentGuid": "plex://artist/5d07bbfc403c6402904a5ccc",
+            "type": "album",
+            "title": "Smash",
+            "parentKey": "/library/metadata/32762",
+            "librarySectionTitle": "Music",
+            "librarySectionID": 5,
+            "librarySectionKey": "/library/sections/5",
+            "parentTitle": "The Offspring",
+            "summary": "The Offspring's second album for Epitaph did the impossible: it landed in the Top Five, unheard of for independent recor",
+            "index": 1,
+            "rating": 9,
+            "viewCount": 12,
+            "lastViewedAt": 1795048029,
+            "year": 1994,
+            "thumb": "/library/metadata/83437/thumb/1794989860",
+            "art": "/library/metadata/32762/art/1795227716",
+            "parentThumb": "/library/metadata/32762/thumb/1795227716",
+            "originallyAvailableAt": "1994-03-22",
+            "addedAt": 1794989858,
+            "updatedAt": 1794989860,
+            "loudnessAnalysisVersion": "2",
+            "Image": [
+              {
+                "alt": "Smash",
+                "type": "coverPoster",
+                "url": "/library/metadata/83437/thumb/1794989860"
+              }
+            ],
+            "UltraBlurColors": {
+              "topLeft": "242424",
+              "topRight": "2b2a2b",
+              "bottomRight": "1c1c1c",
+              "bottomLeft": "141314"
+            },
+            "Genre": [
+              {
+                "tag": "Pop/Rock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Stations",
+        "type": "station",
+        "hubIdentifier": "music.stations.5",
+        "context": "hub.music.stations",
+        "size": 4,
+        "more": false,
+        "style": "grid",
+        "Metadata": [
+          {
+            "key": "/library/sections/5/stations/1",
+            "guid": "tv.plex://station/library",
+            "type": "playlist",
+            "title": "Library Radio",
+            "librarySectionTitle": "Music",
+            "librarySectionID": 5,
+            "librarySectionKey": "/library/sections/5",
+            "summary": "",
+            "smart": true,
+            "playlistType": "audio",
+            "leafCount": 0,
+            "icon": "playlist://image.radio",
+            "radio": "1"
+          },
+          {
+            "key": "/library/sections/5/stations/8",
+            "guid": "tv.plex://station/deep-cuts",
+            "type": "playlist",
+            "title": "Deep Cuts Radio",
+            "librarySectionTitle": "Music",
+            "librarySectionID": 5,
+            "librarySectionKey": "/library/sections/5",
+            "summary": "",
+            "smart": true,
+            "playlistType": "audio",
+            "leafCount": 0,
+            "icon": "playlist://image.radio",
+            "radio": "1"
+          },
+          {
+            "key": "/library/sections/5/stations/2",
+            "guid": "tv.plex://station/history",
+            "type": "playlist",
+            "title": "Time Travel Radio",
+            "librarySectionTitle": "Music",
+            "librarySectionID": 5,
+            "librarySectionKey": "/library/sections/5",
+            "summary": "",
+            "smart": true,
+            "playlistType": "audio",
+            "leafCount": 0,
+            "icon": "playlist://image.radio",
+            "radio": "1"
+          },
+          {
+            "key": "/library/sections/5/stations/3",
+            "guid": "tv.plex://station/album",
+            "type": "playlist",
+            "title": "Random Album Radio",
+            "librarySectionTitle": "Music",
+            "librarySectionID": 5,
+            "librarySectionKey": "/library/sections/5",
+            "summary": "",
+            "smart": true,
+            "playlistType": "audio",
+            "leafCount": 0,
+            "icon": "playlist://image.radio",
+            "radio": "1"
+          }
+        ]
+      }
+    ]
+  }
+}

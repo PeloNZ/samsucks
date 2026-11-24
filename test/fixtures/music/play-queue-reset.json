@@ -1,0 +1,17 @@
+{
+  "MediaContainer": {
+    "size": 0,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1183,
+    "playQueueLastAddedItemID": 45217,
+    "playQueueSelectedItemID": 45213,
+    "playQueueSelectedItemOffset": 2,
+    "playQueueSelectedMetadataItemID": "32273",
+    "playQueueShuffled": false,
+    "playQueueSourceURI": "library://x/item/%2Flibrary%2Fmetadata%2F32270",
+    "playQueueTotalCount": 7,
+    "playQueueVersion": 1
+  }
+}

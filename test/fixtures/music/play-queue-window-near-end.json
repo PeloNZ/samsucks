@@ -1,0 +1,224 @@
+{
+  "MediaContainer": {
+    "size": 61,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1181,
+    "playQueueSelectedItemID": 44264,
+    "playQueueSelectedItemOffset": 0,
+    "playQueueSelectedMetadataItemID": "31245",
+    "playQueueShuffled": false,
+    "playQueueSourceURI": "library://x/item/%2Flibrary%2Fmetadata%2F31243",
+    "playQueueTotalCount": 130,
+    "playQueueVersion": 1,
+    "Metadata": [
+      {
+        "playQueueItemID": 44333,
+        "ratingKey": "31324",
+        "key": "/library/metadata/31324",
+        "parentRatingKey": "31318",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d07cdd9403c640290f85ddc",
+        "parentGuid": "plex://album/5d07c18d403c640290854637",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "Citizen Erased",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31318",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "Origin Of Symmetry",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 678193,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/31318/thumb/1790481463",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31318/thumb/1790481463",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 439120,
+        "addedAt": 1741851526,
+        "updatedAt": 1793162108,
+        "Media": [
+          {
+            "id": 38704,
+            "duration": 439120,
+            "bitrate": 892,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38713,
+                "key": "/library/parts/38713/1741851526/file.flac",
+                "duration": 439120,
+                "file": "/music/06. Citizen Erased.flac",
+                "size": 48986924,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 58097,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 892,
+                    "albumGain": "-9.47",
+                    "albumPeak": "0.998901",
+                    "albumRange": "10.020615",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-9.47",
+                    "loudness": "-11.60",
+                    "lra": "8.83",
+                    "peak": "0.998901",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Citizen Erased",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://3ab9f373-a73d-342d-befe-aa8d02505755"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48492,
+            "filter": "mood=48492",
+            "tag": "Visceral"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 44334,
+        "ratingKey": "31325",
+        "key": "/library/metadata/31325",
+        "parentRatingKey": "31318",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d07cdda403c640290f87472",
+        "parentGuid": "plex://album/5d07c18d403c640290854637",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "Micro Cuts",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31318",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "Origin Of Symmetry",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 646227,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/31318/thumb/1790481463",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31318/thumb/1790481463",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 218399,
+        "addedAt": 1741851526,
+        "updatedAt": 1793162108,
+        "Media": [
+          {
+            "id": 38705,
+            "duration": 218399,
+            "bitrate": 925,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38714,
+                "key": "/library/parts/38714/1741851526/file.flac",
+                "duration": 218399,
+                "file": "/music/07. Micro Cuts.flac",
+                "size": 25289702,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 58098,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 925,
+                    "albumGain": "-9.47",
+                    "albumPeak": "0.998901",
+                    "albumRange": "10.020615",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-9.47",
+                    "loudness": "-10.10",
+                    "lra": "5.20",
+                    "peak": "0.998901",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Micro Cuts",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://30691b50-fd2c-350a-9de2-d6d1fe7803cc"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48492,
+            "filter": "mood=48492",
+            "tag": "Visceral"
+          }
+        ]
+      }
+    ]
+  }
+}

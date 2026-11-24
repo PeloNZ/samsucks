@@ -1,0 +1,139 @@
+{
+  "MediaContainer": {
+    "size": 3,
+    "totalSize": 217,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "librarySectionUUID": "00000000-0000-0000-0000-000000000000",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "33309",
+        "key": "/library/metadata/33309/children",
+        "guid": "plex://artist/5d07bc2c403c6402904caf09",
+        "type": "artist",
+        "title": "8 Foot Sativa",
+        "summary": "8 Foot Sativa, named for the cannabis sativa plant, is a New Zealand heavy metal band. Frequent lineup changes over the ",
+        "index": 1,
+        "viewCount": 7,
+        "skipCount": 1,
+        "lastViewedAt": 1794880543,
+        "thumb": "/library/metadata/33309/thumb/1794545743",
+        "addedAt": 1758019957,
+        "updatedAt": 1794545743,
+        "Image": [
+          {
+            "alt": "8 Foot Sativa",
+            "type": "coverPoster",
+            "url": "/library/metadata/33309/thumb/1794545743"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "1d2a55",
+          "topRight": "1f1f1e",
+          "bottomRight": "33417f",
+          "bottomLeft": "49411b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "New Zealand"
+          }
+        ]
+      },
+      {
+        "ratingKey": "32807",
+        "key": "/library/metadata/32807/children",
+        "guid": "plex://artist/5d07bdf2403c6402906391be",
+        "type": "artist",
+        "title": "The 1975",
+        "titleSort": "1975",
+        "summary": "Britain's ever-evolving the 1975 balance hooky dance-rock and adult contemporary sophistication with arty forays into el",
+        "index": 1,
+        "viewCount": 3,
+        "lastViewedAt": 1788171299,
+        "thumb": "/library/metadata/32807/thumb/1795227726",
+        "art": "/library/metadata/32807/art/1795227726",
+        "addedAt": 1758019783,
+        "updatedAt": 1795227726,
+        "Image": [
+          {
+            "alt": "The 1975",
+            "type": "coverPoster",
+            "url": "/library/metadata/32807/thumb/1795227726"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "2e2e2e",
+          "topRight": "2b2b2b",
+          "bottomRight": "5b2f98",
+          "bottomLeft": "2b2b2b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "United Kingdom"
+          }
+        ]
+      },
+      {
+        "ratingKey": "33296",
+        "key": "/library/metadata/33296/children",
+        "guid": "plex://artist/5d07bbfc403c6402904a5ef4",
+        "type": "artist",
+        "title": "AC/DC",
+        "summary": "With a limitless supply of dirty riffs, snarling vocals, and timelessly catchy, anthemic choruses, AC/DC is one of the m",
+        "index": 1,
+        "viewCount": 7,
+        "skipCount": 1,
+        "lastViewedAt": 1785880426,
+        "thumb": "/library/metadata/33296/thumb/1795227809",
+        "art": "/library/metadata/33296/art/1795227809",
+        "addedAt": 1758019946,
+        "updatedAt": 1795227809,
+        "Image": [
+          {
+            "alt": "AC/DC",
+            "type": "coverPoster",
+            "url": "/library/metadata/33296/thumb/1795227809"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "181d1a",
+          "topRight": "9d2b5d",
+          "bottomRight": "9e2b59",
+          "bottomLeft": "173052"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "Australia"
+          }
+        ]
+      }
+    ]
+  }
+}
