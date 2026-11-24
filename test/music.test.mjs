@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { registry } from '../app/js/features/index.js';
 import { present } from '../app/js/present.js';
+import { isStationHub } from '../app/js/features/music.js';
 
 // Shapes follow the Plex API for music items. Not yet checked against the user's server (ticket 01).
 const artist = { type: 'artist', ratingKey: '10', title: 'Radiohead', thumb: '/a/thumb', art: '/a/art', childCount: 9 };
@@ -96,4 +97,18 @@ test('Enter on an artist or album names a screen id; playing is not built yet bu
 test('Enter or Play on a track names the now-playing screen', () => {
   assert.deepEqual(registry.type('track').open(track), { screen: 'now-playing', item: track, opts: {} });
   assert.deepEqual(registry.type('track').play(track), { screen: 'now-playing', item: track, opts: {} });
+});
+
+// Which hub contexts are stations or mixes is unverified (ticket 01). The spec names `hub.music.stations`.
+test('a hub whose context or identifier holds "station" or "mix" is a station hub', () => {
+  assert.equal(isStationHub({ context: 'hub.music.stations' }), true);
+  assert.equal(isStationHub({ hubIdentifier: 'music.stations' }), true);
+  assert.equal(isStationHub({ context: 'hub.music.mixes' }), true);
+  assert.equal(isStationHub({ hubIdentifier: 'music.mixbuilders' }), true);
+});
+
+test('hubs for recent, played and added music are not station hubs', () => {
+  assert.equal(isStationHub({ context: 'hub.music.recent.added', hubIdentifier: 'music.recent.added' }), false);
+  assert.equal(isStationHub({ context: 'hub.music.recent.played' }), false);
+  assert.equal(isStationHub({}), false);
 });
