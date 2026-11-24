@@ -2,7 +2,7 @@
 import { registry } from '../features/index.js';
 import { request, withQuery, identity } from './client.js';
 
-// Keep the hubs some feature declares. A mixed hub loses items whose type no feature declares; a hub left empty is dropped.
+// Keep the hubs some feature declares. A mixed hub loses items whose type is no declared hub type; a hub left empty is dropped.
 function keepHubs(hubs) {
   const kept = [];
   for (const hub of hubs || []) {
@@ -11,7 +11,7 @@ function keepHubs(hubs) {
       kept.push(hub);
       continue;
     }
-    const Metadata = hub.Metadata.filter(m => registry.type(m.type));
+    const Metadata = hub.Metadata.filter(m => registry.acceptsHub(m));
     if (Metadata.length) kept.push({ ...hub, Metadata, size: Metadata.length });
   }
   return kept;
