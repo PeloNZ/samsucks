@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { registry } from '../app/js/features/index.js';
+
+// Shapes follow the Plex API for music items. Not yet checked against the user's server (ticket 01).
+const artist = { type: 'artist', ratingKey: '10', title: 'Radiohead', thumb: '/a/thumb', art: '/a/art', childCount: 9 };
+const album = { type: 'album', ratingKey: '20', title: 'OK Computer', parentTitle: 'Radiohead', year: 1997, thumb: '/al/thumb', parentThumb: '/a/thumb' };
+const track = {
+  type: 'track',
+  ratingKey: '30',
+  title: 'Airbag',
+  grandparentTitle: 'Radiohead',
+  parentTitle: 'OK Computer',
+  thumb: '/t/thumb',
+  parentThumb: '/al/thumb',
+  grandparentThumb: '/a/thumb',
+};
+
+test('the Music feature declares artist, album and track', () => {
+  for (const type of ['artist', 'album', 'track']) assert.notEqual(registry.type(type), null, type);
+});
+
+test('artist, album and track are square tiles', () => {
+  for (const type of ['artist', 'album', 'track']) assert.equal(registry.type(type).rowKind, 'square', type);
+});
+
+test('the square tile kind is 240 px, six per row', () => {
+  assert.deepEqual(registry.kinds.square, { w: 240, h: 240, cols: 6 });
+});
+
+test('an artist section is a music screen on item type 8 and square tiles', () => {
+  const entry = registry.section({ type: 'artist' });
+  assert.equal(entry.itemType, 8);
+  assert.equal(entry.kind, 'square');
+  assert.equal(entry.screen, 'music');
+  assert.equal(entry.noun, 'artists');
+  assert.equal(entry.nounOne, 'artist');
+});
+
+test('art is the item cover; a track falls back to its album cover, then its artist', () => {
+  assert.equal(registry.type('artist').art(artist, 'square'), '/a/thumb');
+  assert.equal(registry.type('album').art(album, 'square'), '/al/thumb');
+  assert.equal(registry.type('track').art(track, 'square'), '/t/thumb');
+  assert.equal(registry.type('track').art({ ...track, thumb: undefined }, 'square'), '/al/thumb');
+  assert.equal(registry.type('track').art({ ...track, thumb: undefined, parentThumb: undefined }, 'square'), '/a/thumb');
+  assert.equal(registry.type('album').art({ type: 'album' }, 'square'), '');
+});
+
+test('titles are the item title', () => {
+  assert.equal(registry.type('artist').title(artist, 'square'), 'Radiohead');
+  assert.equal(registry.type('album').title(album, 'square'), 'OK Computer');
+  assert.equal(registry.type('track').title(track, 'square'), 'Airbag');
+});
+
+test('an album subtitle reads "Artist · year"; a missing part drops with its separator', () => {
+  const sub = registry.type('album').subtitle;
+  assert.equal(sub(album, 'square'), 'Radiohead · 1997');
+  assert.equal(sub(album, 'grid'), 'Radiohead · 1997');
+  assert.equal(sub({ ...album, year: undefined }, 'square'), 'Radiohead');
+  assert.equal(sub({ ...album, parentTitle: undefined }, 'square'), '1997');
+  assert.equal(sub({ type: 'album' }, 'square'), '');
+});
+
+test('an artist subtitle counts albums; a track subtitle reads "Artist · Album"', () => {
+  const a = registry.type('artist').subtitle;
+  assert.equal(a(artist, 'square'), '9 albums');
+  assert.equal(a({ ...artist, childCount: 1 }, 'square'), '1 album');
+  assert.equal(a({ ...artist, childCount: undefined }, 'square'), '');
+  assert.equal(registry.type('track').subtitle(track, 'square'), 'Radiohead · OK Computer');
+});
+
+test('Enter on an artist or album names a screen id; playing is not built yet but the routes exist', () => {
+  assert.deepEqual(registry.type('artist').open(artist), { screen: 'artist', item: artist });
+  assert.deepEqual(registry.type('album').open(album), { screen: 'album', item: album });
+  assert.deepEqual(registry.type('artist').play(artist), { screen: 'now-playing', item: artist, opts: {} });
+  assert.deepEqual(registry.type('album').play(album, { shuffle: true }), { screen: 'now-playing', item: album, opts: { shuffle: true } });
+});
+
+test('Enter or Play on a track names the now-playing screen', () => {
+  assert.deepEqual(registry.type('track').open(track), { screen: 'now-playing', item: track, opts: {} });
+  assert.deepEqual(registry.type('track').play(track), { screen: 'now-playing', item: track, opts: {} });
+});
