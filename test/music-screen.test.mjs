@@ -122,11 +122,17 @@ function fakeServer() {
   return s;
 }
 
-async function open(server = fakeServer()) {
+async function open(server = fakeServer(), toAlbums = false) {
   session.userId = 7;
   session.server = Object.assign(server, { id: 'srv' });
   const screen = MusicScreen(SECTION);
   await flush();
+  if (toAlbums) {
+    screen.onKey('up');
+    screen.onKey('right');
+    await flush();
+    screen.onKey('down');
+  }
   return { screen, server };
 }
 
@@ -348,4 +354,91 @@ test('the tab bar passes on keys it does not use', async () => {
   screen.onKey('up');
   for (const action of ['play', 'pageup', 'pagedown', 'yellow', 'enter', 'back']) assert.equal(screen.onKey(action), false, action);
   for (const action of ['left', 'right', 'up', 'down']) assert.equal(screen.onKey(action), true, action);
+});
+
+// Discover: the hubs the server sends for the section, minus station and mix hubs.
+// The context strings are unverified (ticket 01); the filter is isStationHub in features/music.js.
+const hub = (id, title, type, Metadata) => ({ hubIdentifier: id, context: 'hub.' + id, title, type, size: Metadata.length, Metadata });
+const HUBS = [
+  hub('music.recent.added', 'Recently Added', 'album', [album(1), album(2)]),
+  hub('music.stations', 'Stations', 'album', [album(3)]),
+  hub('music.empty', 'Nothing', 'album', []),
+  hub('music.recent.played', 'Recently Played', 'artist', [artist(1), artist(2)]),
+  hub('music.mixes', 'Mix Builders', 'album', [album(4)]),
+  hub('music.popular', 'Popular', 'album', [album(5)]),
+];
+
+function discoverServer(hubs = HUBS) {
+  const server = fakeServer();
+  server.hubCalls = [];
+  server.sectionHubs = id => {
+    server.hubCalls.push(id);
+    return Promise.resolve(hubs);
+  };
+  return server;
+}
+
+test('the tabs are Discover, Albums and Artists, and the tab opens on Discover', async () => {
+  const { screen } = await open(discoverServer());
+  assert.deepEqual(tabState(screen), [
+    ['Discover', true, false],
+    ['Albums', false, false],
+    ['Artists', false, false],
+  ]);
+});
+
+test('Discover asks the server for the section hubs, and for no grid page', async () => {
+  const { server } = await open(discoverServer());
+  assert.deepEqual(server.hubCalls, ['5']);
+  assert.equal(server.itemCalls.length, 0);
+});
+
+test('Discover rows follow the server order; station, mix and empty hubs are absent', async () => {
+  const { screen } = await open(discoverServer());
+  assert.deepEqual(
+    screen.el.all('row-title').map(t => t.textContent),
+    ['Recently Added', 'Recently Played', 'Popular'],
+  );
+});
+
+test('Discover tiles are square with the album subtitle "Artist · year"', async () => {
+  const { screen } = await open(discoverServer());
+  assert.notEqual(screen.el.find('tile-square'), null);
+  assert.equal(screen.el.all('tile-sub')[0].textContent, 'Artist 1 · 1991');
+});
+
+test('Down and Up move between Discover rows; Up from the first row enters the tab bar', async () => {
+  const { screen } = await open(discoverServer());
+  const active = () => screen.el.all('row').map(r => r.classList.contains('active'));
+  assert.deepEqual(active(), [true, false, false]);
+  screen.onKey('down');
+  assert.deepEqual(active(), [false, true, false]);
+  screen.onKey('up');
+  screen.onKey('up');
+  assert.equal(tabState(screen)[0][2], true);
+  screen.onKey('down');
+  assert.deepEqual(active(), [true, false, false]);
+});
+
+test('Enter on a Discover tile opens nothing yet', async t => {
+  t.mock.method(console, 'warn', () => {});
+  startRouter();
+  const { screen } = await open(discoverServer());
+  router.reset(screen);
+  inject('enter');
+  assert.equal(router.top(), screen);
+});
+
+test('Right in the tab bar from Discover opens Albums with its grid', async () => {
+  const { screen, server } = await open(discoverServer());
+  screen.onKey('up');
+  screen.onKey('right');
+  await flush();
+  assert.equal(server.itemCalls[0].options.type, 9);
+  assert.equal(screen.el.find('lib-count').textContent, '60 albums');
+});
+
+test('Discover shows no row when the section has no hubs', async () => {
+  const { screen } = await open(discoverServer([]));
+  assert.equal(screen.el.all('row').length, 0);
 });
