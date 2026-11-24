@@ -8,7 +8,6 @@ class FakeEl {
     this.className = '';
     this.children = [];
     this.textContent = '';
-    this.innerHTML = '';
     this.style = {};
     const classes = () => new Set(this.className.split(' ').filter(Boolean));
     this.classList = {
@@ -23,6 +22,14 @@ class FakeEl {
       toggle: (c, on) => ((on === undefined ? !classes().has(c) : on) ? this.classList.add(c) : this.classList.remove(c)),
       contains: c => classes().has(c),
     };
+  }
+  // Setting innerHTML replaces the content, as in a browser.
+  set innerHTML(html) {
+    this._html = html;
+    this.children = [];
+  }
+  get innerHTML() {
+    return this._html || '';
   }
   removeAttribute() {}
   appendChild(c) {
@@ -96,8 +103,8 @@ const hub = {
 const cacheKey = (userId, serverId) => 'ss.homeCache.' + userId + '.' + serverId;
 
 // The server is a fake: this seam tests the screen, not Plex.
-function fakeServer(id, answer) {
-  return { id, name: id, image: path => 'img:' + path, sections: () => Promise.resolve([]), hubs: () => answer };
+function fakeServer(id, answer, sections = []) {
+  return { id, name: id, image: path => 'img:' + path, sections: () => Promise.resolve(sections), hubs: () => answer };
 }
 
 test('a load that ends after a user switch writes under the user it started with', async () => {
@@ -200,4 +207,46 @@ test('a load with no switch writes its own entry', async () => {
   HomeScreen();
   await flush();
   assert.equal(JSON.parse(memory.get(cacheKey(1, 'srvA'))).hubs[0].title, 'Movies');
+});
+
+test('the top bar has the libraries, then search and settings, with no Home item', async () => {
+  memory.clear();
+  session.userId = 1;
+  session.server = fakeServer('srvA', Promise.resolve([hub]), [{ title: 'Movies' }, { title: 'TV Shows' }]);
+  const screen = HomeScreen();
+  await flush();
+  const items = screen.el.all('nav-item');
+  assert.deepEqual(
+    items.filter(n => !n.classList.contains('nav-icon')).map(n => n.children[0].textContent),
+    ['Movies', 'TV Shows'],
+  );
+  assert.equal(items.filter(n => n.classList.contains('nav-icon')).length, 2);
+});
+
+test('the top bar does not show the server name', async () => {
+  memory.clear();
+  session.userId = 1;
+  session.server = fakeServer('Living Room PMS', Promise.resolve([hub]), [{ title: 'Movies' }]);
+  const screen = HomeScreen();
+  await flush();
+  const texts = [];
+  const walk = e => {
+    texts.push(e.textContent);
+    e.children.forEach(walk);
+  };
+  walk(screen.el.find('topbar'));
+  assert.equal(texts.includes('Living Room PMS'), false);
+});
+
+test('going up from the first row focuses the first library', async () => {
+  memory.clear();
+  session.userId = 1;
+  session.server = fakeServer('srvA', Promise.resolve([hub]), [{ title: 'Movies' }, { title: 'TV Shows' }]);
+  const screen = HomeScreen();
+  await flush();
+  screen.onKey('up');
+  const focused = screen.el.all('nav-item').filter(n => n.classList.contains('focus'));
+  assert.equal(focused.length, 1);
+  assert.equal(focused[0], screen.el.all('nav-item')[0]);
+  assert.equal(focused[0].children[0].textContent, 'Movies');
 });
