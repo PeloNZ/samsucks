@@ -7,6 +7,13 @@ const joinParts = parts => parts.filter(Boolean).join(' · ');
 const open = screen => item => ({ screen, item });
 const play = (item, opts) => ({ screen: 'now-playing', item, opts: opts || {} });
 
+/**
+ * True for a hub that holds radio stations or mix builders. Discover drops these; the Stations row (ticket 15) takes the station hub.
+ * Assumption, unverified until the server probe (ticket 01): the hub's `context` or `hubIdentifier` holds "station" or "mix".
+ * @param {{ context?: string, hubIdentifier?: string }} hub
+ */
+export const isStationHub = hub => /station|mix/i.test((hub.context || '') + ' ' + (hub.hubIdentifier || ''));
+
 /** @type {import('./registry.js').Feature} */
 export const music = {
   id: 'music',
