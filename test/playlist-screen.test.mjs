@@ -90,7 +90,7 @@ const playing = screen =>
 
 test('the playlist page shows the cover at 600 px, title, track count and tracks numbered by place with their artist', async () => {
   const { screen, calls } = await open();
-  assert.match(screen.el.find('album-cover').src, /playlists\/83597\/composite\/1/);
+  assert.match(screen.el.find('album-cover').src, /%2Fplaylists%2F83597%2Fcomposite%2F1/);
   assert.match(screen.el.find('album-cover').src, /width=600&height=600/);
   assert.equal(screen.el.find('album-title').textContent, 'Road trip');
   assert.equal(screen.el.find('album-meta').textContent, '3 tracks');
