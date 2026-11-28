@@ -63,6 +63,8 @@ const ALL_KEYS = [
   'MediaStop',
   'MediaFastForward',
   'MediaRewind',
+  'ChannelUp',
+  'ChannelDown',
   'MediaTrackNext',
   'MediaTrackPrevious',
   'ColorF0Red',
@@ -86,8 +88,6 @@ const NEVER = [
   'VolumeUp',
   'VolumeDown',
   'VolumeMute',
-  'ChannelUp',
-  'ChannelDown',
 ];
 
 // A fake TV. `supported` is what getSupportedKeys() lists; `batches` holds the names of each registerKeyBatch call.
@@ -123,7 +123,7 @@ test('registerKeys registers every key in one registerKeyBatch call and never re
   for (const name of ALL_KEYS) assert.ok(batches[0].includes(name), `registers ${name}`);
 });
 
-test('registerKeys never registers Back, arrows, Enter, Exit, volume or channel keys', () => {
+test('registerKeys never registers Back, arrows, Enter, Exit or volume keys', () => {
   const { batches } = runRegisterKeys({ supported: [...ALL_KEYS, ...NEVER] });
   for (const name of NEVER) assert.ok(!batches[0].includes(name), `does not register ${name}`);
 });
