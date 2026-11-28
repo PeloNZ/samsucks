@@ -168,6 +168,7 @@ export class Server {
     return keepHubs(mc.Hub);
   }
 
+  // A timeline report or a scrobble that fails never throws: playback goes on without it.
   timeline(params) {
     return request(this.uri + '/:/timeline', { method: 'POST', token: this.token, params, timeout: 8000 }).catch(() => {});
   }
@@ -177,7 +178,7 @@ export class Server {
       method: 'PUT',
       token: this.token,
       params: { identifier: 'com.plexapp.plugins.library', key: ratingKey },
-    });
+    }).catch(() => {});
   }
 
   unscrobble(ratingKey) {

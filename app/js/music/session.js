@@ -104,11 +104,11 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     changed();
   }
 
-  // Sends a timeline report for `item` and resolves with the server's answer. A report that fails never throws:
-  // playback goes on without it.
+  // Sends a timeline report for `item` and resolves with the server's answer. The server counts a play once a report
+  // passes 90 % of the item, so an answer that says so marks the item as counted.
   function report(state, item, time) {
-    try {
-      const sent = getServer().timeline({
+    return getServer()
+      .timeline({
         ratingKey: item.ratingKey,
         key: item.key,
         identifier: 'com.plexapp.plugins.library',
@@ -116,16 +116,11 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
         state,
         time: Math.floor(time),
         duration: Math.floor(item.duration || 0),
+      })
+      .then(answer => {
+        if (answer && answer.MediaContainer && answer.MediaContainer.playbackState === 'complete') counted.add(item);
+        return answer;
       });
-      return Promise.resolve(sent)
-        .catch(() => {})
-        .then(answer => {
-          if (answer && answer.MediaContainer && answer.MediaContainer.playbackState === 'complete') counted.add(item);
-          return answer;
-        });
-    } catch (e) {
-      return Promise.resolve();
-    }
   }
 
   // Ends the timeline report of the live item with a `stopped` report. After a natural end the report is at the
@@ -140,12 +135,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     const sent = report('stopped', item, ended ? item.duration || 0 : time);
     if (!ended) return;
     sent.then(() => {
-      if (counted.has(item)) return;
-      try {
-        Promise.resolve(server.scrobble(item.ratingKey)).catch(() => {});
-      } catch (e) {
-        // A scrobble that fails does not stop playback.
-      }
+      if (!counted.has(item)) server.scrobble(item.ratingKey);
     });
   }
 
