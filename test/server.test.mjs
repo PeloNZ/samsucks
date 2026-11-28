@@ -88,6 +88,14 @@ test('timeline is a POST that returns the answer, and scrobble is a PUT', async 
   assert.equal(answer.MediaContainer.playbackState, 'complete');
 });
 
+test('timeline and scrobble resolve when the request fails: playback goes on without them', async () => {
+  globalThis.fetch = async () => {
+    throw new Error('network down');
+  };
+  assert.equal(await user.timeline({ state: 'playing' }), undefined);
+  assert.equal(await user.scrobble('100'), undefined);
+});
+
 test('the decision call and the start.m3u8 URL both carry the active user server token in the query', async () => {
   const calls = fakeFetchWithInit(() => decision(1000));
   const url = await user.startTranscode(item, { session: 's1' });
