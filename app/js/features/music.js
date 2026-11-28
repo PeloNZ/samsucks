@@ -36,6 +36,12 @@ export const music = {
       art: item => item.thumb || '',
       subtitle: item => joinParts([item.parentTitle, item.year]),
     },
+    playlist: {
+      rowKind: 'square',
+      open: open('playlist'),
+      art: item => item.composite || item.thumb || '',
+      subtitle: item => (item.leafCount ? item.leafCount + (item.leafCount === 1 ? ' track' : ' tracks') : ''),
+    },
     track: {
       rowKind: 'square',
       open: item => play(item),

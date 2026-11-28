@@ -3,7 +3,7 @@ import * as router from './router.js';
 import { connection } from './connection.js';
 import { registry } from './features/index.js';
 import { warn } from './util/log.js';
-import { AlbumScreen } from './screens/album.js';
+import { AlbumScreen, PlaylistScreen } from './screens/album.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
 import { MusicScreen } from './screens/music.js';
@@ -19,6 +19,7 @@ const SCREENS = {
   player: PlayerScreen,
   library: LibraryScreen,
   music: MusicScreen,
+  playlist: PlaylistScreen,
 };
 
 /**
