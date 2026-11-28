@@ -89,7 +89,7 @@ export function NowPlayingScreen() {
       thumb.style.height = Math.min(1, VISIBLE / Math.max(1, queue.length)) * LIST_H + 'px';
     }
     setTransform(thumb, 'translateY(' + (first / Math.max(1, queue.length)) * LIST_H + 'px)');
-    rowEls.forEach((row, slot) => toggleClass(row.el, 'focus', zone === 'list' && row.el.style.visibility === '' && slot === (focus % POOL)));
+    rowEls.forEach((row, slot) => toggleClass(row.el, 'focus', zone === 'list' && row.el.style.visibility === '' && slot === focus % POOL));
   }
 
   let button = 1; // 0 Previous, 1 Play/Pause, 2 Next

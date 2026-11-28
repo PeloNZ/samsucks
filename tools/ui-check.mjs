@@ -642,17 +642,20 @@ const scenarios = {
       'Up next lists the second track',
       (await t.page.$$eval('.nowplaying .np-row-title', els => els.map(e => e.textContent).filter(Boolean))).join() === 'Test Track 2',
     );
-    t.expect(
-      'the now-playing cover is 600 by 600',
-      /width=600&height=600/.test(await t.page.$eval('.nowplaying .np-cover', e => e.src)),
-    );
+    t.expect('the now-playing cover is 600 by 600', /width=600&height=600/.test(await t.page.$eval('.nowplaying .np-cover', e => e.src)));
     await t.shot('now-playing');
-    t.expect('Play created a play queue for the album', seen.some(u => /^\/playQueues\?.*library%2Fmetadata%2F2001/.test(u)));
+    t.expect(
+      'Play created a play queue for the album',
+      seen.some(u => /^\/playQueues\?.*library%2Fmetadata%2F2001/.test(u)),
+    );
 
     await key('ArrowRight');
     await key('Enter'); // Next
     t.expect('Next plays the second track', await title('Test Track 2'));
-    t.expect('the second track file was requested', seen.some(u => u.startsWith('/library/parts/2/track.wav')));
+    t.expect(
+      'the second track file was requested',
+      seen.some(u => u.startsWith('/library/parts/2/track.wav')),
+    );
     await key('ArrowLeft');
     await key('ArrowLeft');
     await key('Enter'); // Previous, a moment into the track: the track before it
