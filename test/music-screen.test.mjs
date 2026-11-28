@@ -104,11 +104,14 @@ const album = n => ({
 const artist = n => ({ ratingKey: 'ar' + n, type: 'artist', title: 'Artist ' + n, thumb: '/ar/' + n });
 const ALBUMS = Array.from({ length: 60 }, (_, i) => album(i + 1));
 const ARTISTS = Array.from({ length: 40 }, (_, i) => artist(i + 1));
+const playlist = n => ({ ratingKey: 'pl' + n, type: 'playlist', title: 'Playlist ' + n, composite: '/pl/' + n, leafCount: n + 3 });
+const PLAYLISTS = Array.from({ length: 3 }, (_, i) => playlist(i + 1));
 
 // The server is a fake: this seam tests the screen, not Plex.
 function fakeServer() {
   const s = {
     itemCalls: [],
+    playlistCalls: [],
     imageCalls: [],
     image(path, w, h) {
       s.imageCalls.push({ path, w, h });
@@ -116,6 +119,10 @@ function fakeServer() {
     },
     sectionHubs: () => Promise.resolve([]),
     children: () => Promise.resolve([]),
+    playlists(start, size) {
+      s.playlistCalls.push({ start, size });
+      return Promise.resolve({ total: PLAYLISTS.length, items: PLAYLISTS.slice(start, start + size) });
+    },
     items(sectionId, start, size, options) {
       s.itemCalls.push({ sectionId, start, size, options });
       const list = options.type === 9 ? ALBUMS : ARTISTS;
@@ -175,6 +182,7 @@ test('Up from the first row focuses the tab bar; Right switches to Artists and a
     ['Discover', false, false],
     ['Albums', true, true],
     ['Artists', false, false],
+    ['Playlists', false, false],
   ]);
   screen.onKey('right');
   await flush();
@@ -182,6 +190,7 @@ test('Up from the first row focuses the tab bar; Right switches to Artists and a
     ['Discover', false, false],
     ['Albums', false, false],
     ['Artists', true, true],
+    ['Playlists', false, false],
   ]);
   const call = server.itemCalls[server.itemCalls.length - 1];
   assert.equal(call.options.type, 8);
@@ -191,7 +200,38 @@ test('Up from the first row focuses the tab bar; Right switches to Artists and a
   assert.equal(screen.el.all('tile-cap')[0].textContent, 'Artist 1');
 });
 
-test('Down from the tab bar returns to the grid; Left on Discover and Right on Artists stay put', async () => {
+test('Right twice from Albums opens Playlists: audio playlists from page 0, counted, with covers and track counts', async () => {
+  const { screen, server } = await open();
+  screen.onKey('up');
+  screen.onKey('right');
+  screen.onKey('right');
+  await flush();
+  assert.deepEqual(
+    tabState(screen).map(t => t[1]),
+    [false, false, false, true],
+  );
+  assert.deepEqual(server.playlistCalls, [{ start: 0, size: 140 }]);
+  assert.equal(screen.el.find('lib-count').textContent, '3 playlists');
+  assert.equal(screen.el.all('tile-cap')[0].textContent, 'Playlist 1');
+  assert.equal(screen.el.all('tile-sub')[0].textContent, '4 tracks');
+  assert.ok(server.imageCalls.some(c => c.path === '/pl/1' && c.w === 240 && c.h === 240));
+  assert.equal(server.itemCalls.filter(c => c.options.type !== 9).length, 0, 'no section query for Playlists');
+});
+
+test('Enter on a playlist opens the playlist page', async () => {
+  startRouter();
+  const { screen } = await open();
+  router.reset(screen);
+  inject('up');
+  inject('right');
+  inject('right');
+  await flush();
+  inject('down');
+  inject('enter');
+  assert.equal(router.top().name, 'playlist');
+});
+
+test('Down from the tab bar returns to the grid; Left on Discover and Right on Playlists stay put', async () => {
   const { screen, server } = await open();
   screen.onKey('up');
   screen.onKey('left');
@@ -203,12 +243,15 @@ test('Down from the tab bar returns to the grid; Left on Discover and Right on A
   screen.onKey('right');
   await flush();
   screen.onKey('right');
-  assert.equal(tabState(screen)[2][1], true, 'on Artists');
-  assert.equal(server.itemCalls.length, calls + 2, 'one page for Albums, one for Artists, none for the edge keys');
+  await flush();
+  screen.onKey('right');
+  assert.equal(tabState(screen)[3][1], true, 'on Playlists');
+  assert.equal(server.itemCalls.length, calls + 2, 'one page for Albums, one for Artists');
+  assert.equal(server.playlistCalls.length, 1, 'one page for Playlists, none for the edge keys');
   screen.onKey('down');
   assert.deepEqual(
     tabState(screen).map(t => t[2]),
-    [false, false, false],
+    [false, false, false, false],
   );
 });
 
