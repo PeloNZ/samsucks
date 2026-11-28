@@ -187,11 +187,15 @@ function avplayAudio(listener) {
   const av = webapis.avplay;
   let opened = false;
   let current = '';
+  let ready = false; // prepared: pause, play, seek and the clock are valid
+  let paused = false; // a pause the prepare answer must keep
   let generation = 0; // each open and stop ends the answers due to the open before it
   const api = {
     open(url) {
       api.stop();
       current = url;
+      ready = false;
+      paused = false;
       const gen = ++generation;
       try {
         av.open(url);
@@ -201,7 +205,11 @@ function avplayAudio(listener) {
           onerror: e => listener.onError('avplay ' + e),
         });
         av.prepareAsync(
-          () => gen === generation && av.play(),
+          () => {
+            if (gen !== generation) return;
+            ready = true;
+            if (!paused) av.play();
+          },
           e => gen === generation && listener.onError('avplay prepare ' + ((e && e.name) || e)),
         );
       } catch (e) {
@@ -213,9 +221,43 @@ function avplayAudio(listener) {
     restart() {
       if (opened) api.open(current);
     },
+    pause() {
+      if (!opened) return;
+      paused = true;
+      if (ready) {
+        try {
+          av.pause();
+        } catch (e) {}
+      }
+    },
+    resume() {
+      if (!opened) return;
+      paused = false;
+      if (ready) {
+        try {
+          av.play();
+        } catch (e) {}
+      }
+    },
+    seek(ms) {
+      if (!ready) return;
+      try {
+        av.seekTo(Math.max(0, Math.floor(ms)));
+      } catch (e) {}
+    },
+    time() {
+      if (!ready) return 0;
+      try {
+        return av.getCurrentTime();
+      } catch (e) {
+        return 0;
+      }
+    },
     // Only while music holds AVPlay: after a stop, a video may own it.
     stop() {
       generation++;
+      ready = false;
+      paused = false;
       if (!opened) return;
       opened = false;
       try {
@@ -255,6 +297,18 @@ export function createAudioPlayer(listener) {
       if (!a.getAttribute('src')) return;
       a.currentTime = 0;
       start();
+    },
+    pause() {
+      a.pause();
+    },
+    resume() {
+      if (a.getAttribute('src')) start();
+    },
+    seek(ms) {
+      if (a.getAttribute('src')) a.currentTime = ms / 1000;
+    },
+    time() {
+      return a.currentTime * 1000;
     },
     stop() {
       a.pause();
