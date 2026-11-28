@@ -659,6 +659,37 @@ html.fast .nav-track {
 .album-buttons {
   margin: 32px 0 24px;
 }
+/* Artist page: photo and name on top, the albums row below. */
+.artist-photo {
+  position: absolute;
+  left: 96px;
+  top: 150px;
+  width: 360px;
+  height: 360px;
+  border-radius: 12px;
+  background: rgba(255, 247, 230, 0.08);
+}
+.artist-name {
+  position: absolute;
+  left: 520px;
+  top: 150px;
+  width: 1304px;
+  font: 700 64px / 1.1 var(--display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.artist-play {
+  position: absolute;
+  left: 520px;
+  top: 250px;
+}
+.artist-albums {
+  position: absolute;
+  left: 0;
+  top: 560px;
+  width: 1920px;
+}
 .track-list {
   position: relative;
   overflow: hidden;

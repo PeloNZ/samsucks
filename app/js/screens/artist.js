@@ -7,8 +7,12 @@ import { music } from '../music/session.js';
 import { openItem } from '../nav.js';
 import { error } from '../util/log.js';
 
+const PHOTO = 360;
+
 export function ArtistScreen(artist) {
   const el = h('div', 'screen artist');
+  const photo = h('img', 'artist-photo', el);
+  photo.src = session.server.image(artist.thumb, PHOTO, PHOTO);
   h('h1', 'artist-name', el).textContent = artist.title;
 
   const play = h('div', 'btn artist-play', el);
