@@ -17,14 +17,21 @@ import { error } from '../util/log.js';
 const PAGE = 140;
 const GAP_X = 64; // six 240 px tiles fill the grid width
 
-const sectionItems = itemType => (section, start, size) => session.server.items(section.key, start, size, { sort: 'titleSort', type: itemType });
+const sectionItems = itemType => (section, start, size) =>
+  session.server.items(section.key, start, size, { sort: 'titleSort', type: itemType });
 
 /** Tabs in display order. A grid tab has `load(section, start, size)`, which answers `{ total, items }`. Discover has none. */
 const TABS = [
   { id: 'discover', label: 'Discover' },
   { id: 'albums', label: 'Albums', load: sectionItems(9), noun: 'albums', nounOne: 'album' },
   { id: 'artists', label: 'Artists', load: sectionItems(8), noun: 'artists', nounOne: 'artist' },
-  { id: 'playlists', label: 'Playlists', load: (_section, start, size) => session.server.playlists(start, size), noun: 'playlists', nounOne: 'playlist' },
+  {
+    id: 'playlists',
+    label: 'Playlists',
+    load: (_section, start, size) => session.server.playlists(start, size),
+    noun: 'playlists',
+    nounOne: 'playlist',
+  },
 ];
 
 export function MusicScreen(section) {

@@ -80,7 +80,12 @@ const rowTexts = screen =>
   screen.el
     .all('track-row')
     .filter(r => r.style.visibility !== 'hidden')
-    .map(r => [r.find('track-num').textContent, r.find('track-title').textContent, r.find('track-artist').textContent, r.find('track-time').textContent]);
+    .map(r => [
+      r.find('track-num').textContent,
+      r.find('track-title').textContent,
+      r.find('track-artist').textContent,
+      r.find('track-time').textContent,
+    ]);
 
 const playing = screen =>
   screen.el

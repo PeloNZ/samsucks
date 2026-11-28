@@ -78,7 +78,16 @@ const ALBUM_TRACKS = [1, 2].map(n => ({
 }));
 
 // Ticket 14: one audio playlist; its tracks are the album's two.
-const PLAYLISTS = [{ ratingKey: '9001', type: 'playlist', playlistType: 'audio', title: 'Test Playlist', leafCount: 2, composite: '/playlists/9001/composite/1' }];
+const PLAYLISTS = [
+  {
+    ratingKey: '9001',
+    type: 'playlist',
+    playlistType: 'audio',
+    title: 'Test Playlist',
+    leafCount: 2,
+    composite: '/playlists/9001/composite/1',
+  },
+];
 
 // 1 s of a quiet 440 Hz tone: 8 kHz, mono, 16-bit PCM.
 function wav(seconds) {
@@ -673,8 +682,11 @@ const scenarios = {
       'the Playlists grid shows its count',
       await t.until(() => document.querySelector('.music .lib-count').textContent === '1 playlist'),
     );
-    t.expect('the playlist request is for audio playlists', seen.some(u => /^\/playlists\?.*playlistType=audio/.test(u)));
-    t.expect('a playlist tile shows the name and track count', (await t.text('.music .tile-cap')) === 'Test Playlist');
+    t.expect(
+      'the playlist request is for audio playlists',
+      seen.some(u => /^\/playlists\?.*playlistType=audio/.test(u)),
+    );
+    t.expect('a playlist tile shows the name', (await t.text('.music .tile-cap')) === 'Test Playlist');
     t.expect('a playlist tile reads its track count', (await t.text('.music .tile-sub')) === '2 tracks');
     await t.shot('playlists');
     await key('ArrowDown'); // the grid, on the first playlist
@@ -689,7 +701,9 @@ const scenarios = {
     await key('Enter'); // Play
     t.expect(
       'Play starts the first playlist track',
-      await t.until(() => (document.querySelector('.album:not(.hidden) .track-row.playing .track-title') || {}).textContent === 'Test Track 1'),
+      await t.until(
+        () => (document.querySelector('.album:not(.hidden) .track-row.playing .track-title') || {}).textContent === 'Test Track 1',
+      ),
     );
     t.expect(
       'Play created a play queue for the playlist',
