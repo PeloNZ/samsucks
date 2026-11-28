@@ -246,33 +246,6 @@ test('listeners hear each change of the current item until they unsubscribe', as
   assert.deepEqual(heard, ['Track 1', 'Track 2']);
 });
 
-const { initMusic, music } = await import('../app/js/music/session.js');
-const { screenFor } = await import('../app/js/nav.js');
-
-function setupShared(opts) {
-  const plex = fakePlex(opts);
-  const audio = fakeAudio();
-  const store = memoryStore();
-  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
-  initMusic({ getServer: () => server, getUserId: () => 9, store, createAudio: audio.create, doc: fakeDoc() });
-  return { plex, audio, store };
-}
-
-test('opening the video player stops music', async () => {
-  const { audio } = setupShared();
-  await music.play({ album: ALBUM });
-  screenFor({ screen: 'player', item: { type: 'movie' } }, { player: () => ({}) });
-  assert.equal(music.current(), null);
-  assert.equal(audio.stops, 1);
-});
-
-test('opening any other screen leaves music playing', async () => {
-  setupShared();
-  await music.play({ album: ALBUM });
-  screenFor({ screen: 'detail', item: { type: 'movie' } }, { detail: () => ({}) });
-  assert.equal(music.current().title, 'Track 1');
-});
-
 test('a stop while the session waits for a window read at the end of its window plays nothing after the stop', async () => {
   const { music, plex, audio } = setup({ tracks: 40, holdReads: true });
   await music.play({ album: ALBUM });

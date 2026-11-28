@@ -3,7 +3,6 @@ import * as router from './router.js';
 import { connection } from './connection.js';
 import { registry } from './features/index.js';
 import { warn } from './util/log.js';
-import { music } from './music/session.js';
 import { AlbumScreen } from './screens/album.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
@@ -33,7 +32,6 @@ export function screenFor(route, table = SCREENS) {
     warn('unknown screen id', route.screen);
     return null;
   }
-  if (route.screen === 'player') music.stop(); // starting a video stops music
   return build(route.item, route.opts);
 }
 

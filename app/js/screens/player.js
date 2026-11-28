@@ -12,6 +12,7 @@ import * as router from '../router.js';
 import { deviceCapabilities } from '../platform/capabilities.js';
 import { createPlayback } from '../playback/session.js';
 import { realTimers } from '../util/timers.js';
+import { music } from '../music/session.js';
 
 const OSD_HIDE_MS = 4000;
 const SEEK_COMMIT_MS = 900;
@@ -23,6 +24,7 @@ function subtitleLabel(s) {
 }
 
 export function PlayerScreen(initial, { offset = null } = {}) {
+  music.stop(); // a video and music never play together
   const el = h('div', 'screen player');
   const stage = h('div', 'player-stage', el);
   const subs = h('div', 'subs', el);

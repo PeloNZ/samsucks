@@ -15,6 +15,14 @@ import { error } from '../util/log.js';
  */
 
 /**
+ * What to play: an album from its first track, from `track`, or shuffled.
+ * @typedef {object} PlaySource
+ * @property {{ ratingKey: string }} album
+ * @property {{ key: string }} [track]
+ * @property {boolean} [shuffle]
+ */
+
+/**
  * @typedef {object} MusicDeps
  * @property {() => import('../plex/server.js').Server | null} getServer
  * @property {() => number | null} getUserId
@@ -24,7 +32,7 @@ import { error } from '../util/log.js';
  */
 
 const WINDOW = 50; // items each side of the center in a window read
-const POST_WINDOW = 10; // items each side of the selected item in the POST answer (probe row 7)
+const POST_WINDOW = 10; // items each side of the selected item in the server's answer to POST /playQueues
 const NEAR = 10; // read again when the current item is this close to the end of the held window
 
 /** Store key of the queue to resume: `{ queueId, itemId, userId, serverId }`. */
@@ -114,7 +122,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     changed();
   }
 
-  // Music stops when the user leaves the app (Q10). The TV pauses AVPlay on hide anyway (tv-spike.md).
+  // Music stops when the user leaves the app: the page is hidden.
   doc.addEventListener('visibilitychange', () => {
     if (doc.hidden) stop();
   });
@@ -129,10 +137,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   }
 
   return {
-    /**
-     * Plays an album: from its first track, from `track`, or shuffled.
-     * @param {{ album: { ratingKey: string }, track?: { key: string }, shuffle?: boolean }} source
-     */
+    /** @param {PlaySource} source */
     async play({ album, track, shuffle }) {
       const gen = ++generation;
       const server = getServer();
@@ -169,7 +174,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   };
 }
 
-/** @type {ReturnType<typeof createMusicSession> | null} */
+/** @typedef {ReturnType<typeof createMusicSession>} MusicSession */
+
+/** @type {MusicSession | null} */
 let active = null;
 
 /**
@@ -181,9 +188,12 @@ export function initMusic(deps) {
   return active;
 }
 
-/** The app's music session. Before `initMusic` nothing plays, so each call does nothing. */
+/**
+ * The app's music session. Before `initMusic` nothing plays, so each call does nothing.
+ * Typed as the session, so a session method this object lacks is a type error.
+ * @type {MusicSession}
+ */
 export const music = {
-  /** @param {{ album: { ratingKey: string }, track?: { key: string }, shuffle?: boolean }} source */
   play: source => (active ? active.play(source) : Promise.resolve()),
   stop: () => {
     if (active) active.stop();

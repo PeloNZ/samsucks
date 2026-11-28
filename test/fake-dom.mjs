@@ -78,6 +78,7 @@ export function installFakeDom() {
     documentElement: new FakeEl('html'),
     hidden: false,
     addEventListener() {},
+    removeEventListener() {},
   };
   // Covers never finish loading: the tests look at text and classes, not pictures.
   globalThis.Image = class {

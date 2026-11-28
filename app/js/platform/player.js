@@ -183,7 +183,7 @@ function videoBackend(container, listener) {
 }
 
 /**
- * Music player: one `<audio>` element, not in the DOM. The TV uses it too until audio-only AVPlay (ticket 07).
+ * Music player: one `<audio>` element, not in the DOM. The TV uses it too.
  * @param {import('../music/session.js').AudioListener} listener
  * @returns {import('../music/session.js').AudioPlayer}
  */
