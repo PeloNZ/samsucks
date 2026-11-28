@@ -154,7 +154,7 @@ function setup(opts) {
 
 test('playing an album creates an audio play queue for it and opens its first track', async () => {
   const { music, plex, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   const post = plex.calls.find(c => c.method === 'POST');
   assert.equal(post.path, '/playQueues');
   assert.equal(post.params.type, 'audio');
@@ -165,7 +165,7 @@ test('playing an album creates an audio play queue for it and opens its first tr
 
 test('playing a playlist creates the queue with its playlistID and no uri', async () => {
   const { music, plex, audio } = setup();
-  await music.play({ playlist: { ratingKey: '83597' }, track: { key: '/library/metadata/503' }, shuffle: true });
+  await music.play({ kind: 'playlist', item: { ratingKey: '83597' }, track: { key: '/library/metadata/503' }, shuffle: true });
   const post = plex.calls.find(c => c.method === 'POST');
   assert.equal(post.params.playlistID, '83597');
   assert.equal(post.params.uri, undefined);
@@ -176,7 +176,7 @@ test('playing a playlist creates the queue with its playlistID and no uri', asyn
 
 test('playing from a track sends its key and opens that track', async () => {
   const { music, plex, audio } = setup();
-  await music.play({ album: ALBUM, track: { key: '/library/metadata/504' } });
+  await music.play({ kind: 'album', item: ALBUM, track: { key: '/library/metadata/504' } });
   assert.equal(plex.calls.find(c => c.method === 'POST').params.key, '/library/metadata/504');
   assert.deepEqual(audio.opened, ['http://pms:32400/library/parts/4/file.mp3?X-Plex-Token=tok']);
   assert.equal(music.current().title, 'Track 4');
@@ -184,7 +184,7 @@ test('playing from a track sends its key and opens that track', async () => {
 
 test('playing an artist creates an audio play queue for the artist and opens its first track', async () => {
   const { music, plex, audio } = setup();
-  await music.play({ artist: { ratingKey: '32223' } });
+  await music.play({ kind: 'artist', item: { ratingKey: '32223' } });
   const post = plex.calls.find(c => c.method === 'POST');
   assert.equal(post.params.type, 'audio');
   assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32223');
@@ -195,13 +195,13 @@ test('playing an artist creates an audio play queue for the artist and opens its
 
 test('shuffle creates the queue with shuffle=1', async () => {
   const { music, plex } = setup();
-  await music.play({ album: ALBUM, shuffle: true });
+  await music.play({ kind: 'album', item: ALBUM, shuffle: true });
   assert.equal(plex.calls.find(c => c.method === 'POST').params.shuffle, '1');
 });
 
 test('when a track ends the next one opens', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await audio.listener.onEnd();
   assert.equal(audio.opened[1], 'http://pms:32400/library/parts/2/file.mp3?X-Plex-Token=tok');
   assert.equal(music.current().title, 'Track 2');
@@ -209,7 +209,7 @@ test('when a track ends the next one opens', async () => {
 
 test('the queue, the current item, the user and the server are stored, and the item follows the track', async () => {
   const { music, audio, store } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   assert.deepEqual(store.get('musicQueue'), { queueId: 77, itemId: 1001, userId: 9, serverId: 'm1' });
   await audio.listener.onEnd();
   assert.equal(store.get('musicQueue').itemId, 1002);
@@ -219,7 +219,7 @@ test('near the end of the window the session reads 50 items each side of the cur
   // 120 tracks. The POST answer holds tracks 1-11, so track 1 is within 10 of its end: read centred on item 1001.
   // That read holds tracks 1-51; track 41 is the first within 10 of its end: read centred on item 1041.
   const { music, plex, audio } = setup({ tracks: 120 });
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   for (let n = 1; n < 42; n++) await audio.listener.onEnd();
   const reads = plex.calls.filter(c => c.path === '/playQueues/77').map(c => c.params);
   assert.deepEqual(reads, [
@@ -232,7 +232,7 @@ test('near the end of the window the session reads 50 items each side of the cur
 
 test('a queue the first answer holds whole makes no window read', async () => {
   const { music, plex, audio } = setup({ tracks: 7 });
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   for (let n = 1; n < 7; n++) await audio.listener.onEnd();
   assert.equal(plex.calls.filter(c => c.path === '/playQueues/77').length, 0);
   assert.equal(music.current().title, 'Track 7');
@@ -240,7 +240,7 @@ test('a queue the first answer holds whole makes no window read', async () => {
 
 test('after the last track playback stops, nothing is current, and the stored queue stays', async () => {
   const { music, audio, store } = setup({ tracks: 2 });
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await audio.listener.onEnd();
   await audio.listener.onEnd();
   assert.equal(music.current(), null);
@@ -250,7 +250,7 @@ test('after the last track playback stops, nothing is current, and the stored qu
 
 test('a track that fails to play stops playback and opens nothing more', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   audio.listener.onError('MEDIA_ERR_SRC_NOT_SUPPORTED');
   assert.equal(music.current(), null);
   assert.equal(audio.stops, 1);
@@ -259,7 +259,7 @@ test('a track that fails to play stops playback and opens nothing more', async (
 
 test('hiding the page stops playback and keeps the stored queue', async () => {
   const { music, audio, doc, store } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   doc.hidden = true;
   doc.fire('visibilitychange');
   assert.equal(music.current(), null);
@@ -269,7 +269,7 @@ test('hiding the page stops playback and keeps the stored queue', async () => {
 
 test('clear stops playback and removes the stored queue', async () => {
   const { music, audio, store } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.clear();
   assert.equal(music.current(), null);
   assert.equal(audio.stops, 1);
@@ -278,7 +278,7 @@ test('clear stops playback and removes the stored queue', async () => {
 
 test('a stop before the queue answer arrives opens nothing', async () => {
   const { music, audio } = setup();
-  const playing = music.play({ album: ALBUM });
+  const playing = music.play({ kind: 'album', item: ALBUM });
   music.stop();
   await playing;
   assert.deepEqual(audio.opened, []);
@@ -289,7 +289,7 @@ test('listeners hear each change of the current item until they unsubscribe', as
   const { music, audio } = setup({ tracks: 2 });
   const heard = [];
   const off = music.onChange(() => heard.push(music.current() && music.current().title));
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await audio.listener.onEnd();
   off();
   await audio.listener.onEnd();
@@ -298,7 +298,7 @@ test('listeners hear each change of the current item until they unsubscribe', as
 
 test('a stop while the session waits for a window read at the end of its window plays nothing after the stop', async () => {
   const { music, plex, audio } = setup({ tracks: 40, holdReads: true });
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   for (let n = 1; n < 11; n++) await audio.listener.onEnd(); // Track 11: the last item the POST answer holds
   const ended = audio.listener.onEnd(); // waits for the held window read
   music.stop();
@@ -310,8 +310,8 @@ test('a stop while the session waits for a window read at the end of its window 
 
 test('a new play while a window read is pending reads the window of the new queue', async () => {
   const { music, plex } = setup({ tracks: 40, holdReads: true });
-  await music.play({ album: ALBUM }); // its window read stays pending
-  await music.play({ album: ALBUM, track: { key: '/library/metadata/520' } });
+  await music.play({ kind: 'album', item: ALBUM }); // its window read stays pending
+  await music.play({ kind: 'album', item: ALBUM, track: { key: '/library/metadata/520' } });
   const reads = plex.calls.filter(c => c.path === '/playQueues/77');
   assert.equal(reads.length, 2);
   assert.equal(reads[1].params.center, '1020');
@@ -319,9 +319,9 @@ test('a new play while a window read is pending reads the window of the new queu
 
 test('a jump to another track while a queue plays makes a new queue from that track and plays on from it', async () => {
   const { music, plex, audio, store } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await audio.listener.onEnd(); // Track 2 plays
-  await music.play({ album: ALBUM, track: { key: '/library/metadata/505' } });
+  await music.play({ kind: 'album', item: ALBUM, track: { key: '/library/metadata/505' } });
   assert.equal(plex.calls.filter(c => c.method === 'POST' && c.path === '/playQueues').length, 2);
   assert.equal(audio.opened.at(-1), 'http://pms:32400/library/parts/5/file.mp3?X-Plex-Token=tok');
   assert.equal(music.current().title, 'Track 5');
@@ -334,7 +334,7 @@ test('a queue answer without its selected item plays nothing, logs it and does n
   const logged = t.mock.method(console, 'error', () => {});
   const { music, audio } = setup();
   globalThis.fetch = async () => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: { size: 0, playQueueID: 78 } }) });
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   assert.deepEqual(audio.opened, []);
   assert.equal(music.current(), null);
   assert.match(logged.mock.calls.map(c => c.arguments.join(' ')).join('\n'), /play queue has no selected item/);
@@ -342,7 +342,7 @@ test('a queue answer without its selected item plays nothing, logs it and does n
 
 test('pause pauses the player, state reads paused, and a resume plays it again; each change is announced', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   assert.equal(music.state(), 'playing');
   let heard = 0;
   music.onChange(() => heard++);
@@ -360,7 +360,7 @@ test('pause and resume with nothing playing do nothing, and state reads stopped'
   assert.equal(music.state(), 'stopped');
   music.pause();
   music.resume();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.stop();
   music.pause();
   music.resume();
@@ -370,7 +370,7 @@ test('pause and resume with nothing playing do nothing, and state reads stopped'
 
 test('a track that opens after a pause plays: state reads playing', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.pause();
   await audio.listener.onEnd();
   assert.equal(music.state(), 'playing');
@@ -378,7 +378,7 @@ test('a track that opens after a pause plays: state reads playing', async () => 
 
 test('next opens the next track, also while paused', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.pause();
   await music.next();
   assert.equal(music.current().title, 'Track 2');
@@ -388,7 +388,7 @@ test('next opens the next track, also while paused', async () => {
 
 test('next on the last track stops playback', async () => {
   const { music, audio } = setup({ tracks: 2 });
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await music.next();
   await music.next();
   assert.equal(music.current(), null);
@@ -398,7 +398,7 @@ test('next on the last track stops playback', async () => {
 
 test('next after a stop plays nothing', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.stop();
   await music.next();
   assert.equal(audio.opened.length, 1);
@@ -407,7 +407,7 @@ test('next after a stop plays nothing', async () => {
 
 test('previous within 3 seconds of a track opens the track before it', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM, track: { key: '/library/metadata/503' } });
+  await music.play({ kind: 'album', item: ALBUM, track: { key: '/library/metadata/503' } });
   audio.now = 2999;
   await music.previous();
   assert.equal(music.current().title, 'Track 2');
@@ -417,7 +417,7 @@ test('previous within 3 seconds of a track opens the track before it', async () 
 
 test('previous after 3 seconds restarts the track', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM, track: { key: '/library/metadata/503' } });
+  await music.play({ kind: 'album', item: ALBUM, track: { key: '/library/metadata/503' } });
   audio.now = 3001;
   await music.previous();
   assert.equal(music.current().title, 'Track 3');
@@ -427,7 +427,7 @@ test('previous after 3 seconds restarts the track', async () => {
 
 test('previous on the first track restarts it, and after a stop does nothing', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await music.previous();
   assert.deepEqual(audio.calls, ['restart']);
   music.stop();
@@ -437,7 +437,7 @@ test('previous on the first track restarts it, and after a stop does nothing', a
 
 test('previous while paused restarts the track and state reads playing', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.pause();
   await music.previous();
   assert.equal(music.state(), 'playing');
@@ -445,7 +445,7 @@ test('previous while paused restarts the track and state reads playing', async (
 
 test('jump opens the queue item with that id, stores it, and the tracks after it follow', async () => {
   const { music, audio, store } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await music.jump(1005);
   assert.equal(music.current().title, 'Track 5');
   assert.equal(audio.opened.at(-1), 'http://pms:32400/library/parts/5/file.mp3?X-Plex-Token=tok');
@@ -456,7 +456,7 @@ test('jump opens the queue item with that id, stores it, and the tracks after it
 
 test('jump to an id the window does not hold, or after a stop, does nothing', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await music.jump(99999);
   assert.equal(music.current().title, 'Track 1');
   music.stop();
@@ -466,7 +466,7 @@ test('jump to an id the window does not hold, or after a stop, does nothing', as
 
 test('a jump to an item within 10 of the window end reads the window around it', async () => {
   const { music, plex } = setup({ tracks: 120 });
-  await music.play({ album: ALBUM }); // POST holds tracks 1-11; the first read, centred on item 1001, holds tracks 1-51
+  await music.play({ kind: 'album', item: ALBUM }); // POST holds tracks 1-11; the first read, centred on item 1001, holds tracks 1-51
   await new Promise(resolve => setImmediate(resolve));
   await music.jump(1045); // 6 items from the end of the held window
   const reads = plex.calls.filter(c => c.path === '/playQueues/77').map(c => c.params.center);
@@ -475,7 +475,7 @@ test('a jump to an item within 10 of the window end reads the window around it',
 
 test('seek moves the player and time and duration read the position and the item length in ms', async () => {
   const { music, audio } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.seek(42000);
   audio.now = 43000;
   assert.deepEqual(audio.calls, ['seek 42000']);
@@ -486,7 +486,7 @@ test('seek moves the player and time and duration read the position and the item
 test('time, duration and seek with nothing playing are 0 and do nothing', async () => {
   const { music, audio } = setup();
   music.seek(1000);
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.stop();
   audio.calls.length = 0;
   audio.now = 5000;
@@ -498,7 +498,7 @@ test('time, duration and seek with nothing playing are 0 and do nothing', async 
 
 test('upNext lists the held items after the current one, and is empty after a stop', async () => {
   const { music } = setup({ tracks: 4 });
-  await music.play({ album: ALBUM, track: { key: '/library/metadata/502' } });
+  await music.play({ kind: 'album', item: ALBUM, track: { key: '/library/metadata/502' } });
   assert.deepEqual(
     music.upNext().map(it => it.title),
     ['Track 3', 'Track 4'],
@@ -510,25 +510,25 @@ test('upNext lists the held items after the current one, and is empty after a st
 test('the source is the album the queue was made from', async () => {
   const { music } = setup();
   assert.equal(music.source(), null);
-  await music.play({ album: { ...ALBUM, title: 'One' } });
-  assert.equal(music.source().title, 'One');
+  await music.play({ kind: 'album', item: { ...ALBUM, title: 'One' } });
+  assert.equal(music.source().item.title, 'One');
 });
 
 test('a window read tells listeners, so a screen can show the longer Up next', async () => {
   const { music } = setup({ tracks: 120 });
   const lengths = [];
   music.onChange(() => lengths.push(music.upNext().length));
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(lengths.at(-1), 50);
 });
 
 test('the source is the artist or the playlist the queue was made from', async () => {
   const { music } = setup();
-  await music.play({ artist: { ratingKey: '40', title: 'Artist A' } });
-  assert.equal(music.source().title, 'Artist A');
-  await music.play({ playlist: { ratingKey: '9001', title: 'Mix' } });
-  assert.equal(music.source().title, 'Mix');
+  await music.play({ kind: 'artist', item: { ratingKey: '40', title: 'Artist A' } });
+  assert.equal(music.source().item.title, 'Artist A');
+  await music.play({ kind: 'playlist', item: { ratingKey: '9001', title: 'Mix' } });
+  assert.equal(music.source().item.title, 'Mix');
 });
 
 // Timeline reports (ticket 16; probe.md rows 18-20)
@@ -537,7 +537,7 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 
 test('playing a track reports it as playing from time 0, with its queue item id', async () => {
   const { music, reports } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await flush();
   const [first] = reports();
   assert.equal(reports().length, 1);
@@ -550,7 +550,7 @@ test('playing a track reports it as playing from time 0, with its queue item id'
 
 test('pausing and resuming each report the new state and the position', async () => {
   const { music, audio, reports } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   audio.now = 4200;
   music.pause();
   music.resume();
@@ -568,7 +568,7 @@ test('pausing and resuming each report the new state and the position', async ()
 
 test('stopping reports stopped at the position reached', async () => {
   const { music, audio, reports } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   audio.now = 7000;
   music.stop();
   await flush();
@@ -587,7 +587,7 @@ test('stopping with nothing playing reports nothing', async () => {
 
 test('a report goes out every 10 s while a track plays, and stops after a stop', async () => {
   const { music, audio, timers, reports } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   assert.deepEqual(
     [...timers.intervals.values()].map(i => i.ms),
     [10000],
@@ -613,7 +613,7 @@ test('a report goes out every 10 s while a track plays, and stops after a stop',
 
 test('skipping to the next track stops the old one in the timeline, starts the new one, and scrobbles nothing', async () => {
   const { music, audio, plex, reports } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   audio.now = 3000;
   await music.next();
   await flush();
@@ -630,7 +630,7 @@ test('skipping to the next track stops the old one in the timeline, starts the n
 
 test('a track that ends reports stopped at its full length and is scrobbled once when the server did not count it', async () => {
   const { music, audio, plex, reports } = setup();
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   audio.now = 1; // the player's clock has reset by the end
   await audio.listener.onEnd();
   await flush();
@@ -650,7 +650,7 @@ test('a track that ends reports stopped at its full length and is scrobbled once
 
 test('a track the timeline already counted at its end is not scrobbled', async () => {
   const { music, audio, plex } = setup({ timelineAnswer: 'complete' });
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   await audio.listener.onEnd();
   await flush();
   assert.equal(plex.calls.filter(c => c.path === '/:/scrobble').length, 0);
@@ -658,7 +658,7 @@ test('a track the timeline already counted at its end is not scrobbled', async (
 
 test('reports that fail do not stop playback', async () => {
   const { music, audio } = setup({ failReports: true });
-  await music.play({ album: ALBUM });
+  await music.play({ kind: 'album', item: ALBUM });
   music.pause();
   music.resume();
   await audio.listener.onEnd(); // reports stopped, then scrobbles; both fail

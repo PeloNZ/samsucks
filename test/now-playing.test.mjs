@@ -88,7 +88,7 @@ async function open({ n = 8, album = ALBUM, bare = false, noThumb = false } = {}
     createAudio: audio.create,
     doc: { hidden: false, addEventListener() {} },
   });
-  await music.play({ album });
+  await music.play({ kind: 'album', item: album });
   await flush();
   router.init(new FakeEl('div'));
   router.reset({ el: new FakeEl('div') });

@@ -50,7 +50,7 @@ test('opening the video player route stops music', async t => {
     createAudio,
     doc: { hidden: false, addEventListener() {} },
   });
-  await music.play({ album: { ratingKey: '500' } });
+  await music.play({ kind: 'album', item: { ratingKey: '500' } });
   assert.equal(music.current().title, 'Track 1');
 
   const player = screenFor({ screen: 'player', item: { type: 'movie', ratingKey: '9' }, opts: {} });
