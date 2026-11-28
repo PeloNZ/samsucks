@@ -91,6 +91,11 @@ test("the artist page shows the name and the artist's albums as tiles reading \"
   );
 });
 
+test('the artist photo is requested at 360 by 360', async () => {
+  const { screen } = await open();
+  assert.match(screen.el.find('artist-photo').src, /width=360&height=360/);
+});
+
 test('Enter on Play all creates a queue for the artist and plays its first track', async () => {
   const { screen, calls, opened } = await open();
   assert.equal(screen.el.find('artist-play').textContent, 'Play all');
