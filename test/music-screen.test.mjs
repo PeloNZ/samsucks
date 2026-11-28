@@ -320,8 +320,7 @@ test('Enter on an album opens the album page', async () => {
   assert.equal(router.top().name, 'album');
 });
 
-test('Enter on an artist opens nothing yet', async t => {
-  t.mock.method(console, 'warn', () => {});
+test('Enter on an artist opens the artist page', async () => {
   startRouter();
   const { screen } = await open();
   router.reset(screen);
@@ -330,7 +329,7 @@ test('Enter on an artist opens nothing yet', async t => {
   await flush();
   inject('down');
   inject('enter');
-  assert.equal(router.top(), screen);
+  assert.equal(router.top().name, 'artist');
 });
 
 test('the tile ring shows only while the grid has focus', async () => {
