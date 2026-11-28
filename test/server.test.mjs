@@ -73,6 +73,21 @@ test('timeline and the other JSON requests carry the active user server token in
   for (const c of calls) assert.equal(c.headers['X-Plex-Token'], 'user-srv-token');
 });
 
+test('timeline is a POST that returns the answer, and scrobble is a PUT', async () => {
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    calls.push({ method: init.method, path: new URL(String(url)).pathname });
+    return { ok: true, text: async () => JSON.stringify({ MediaContainer: { playbackState: 'complete' } }) };
+  };
+  const answer = await user.timeline({ state: 'playing' });
+  await user.scrobble('100');
+  assert.deepEqual(calls, [
+    { method: 'POST', path: '/:/timeline' },
+    { method: 'PUT', path: '/:/scrobble' },
+  ]);
+  assert.equal(answer.MediaContainer.playbackState, 'complete');
+});
+
 test('the decision call and the start.m3u8 URL both carry the active user server token in the query', async () => {
   const calls = fakeFetchWithInit(() => decision(1000));
   const url = await user.startTranscode(item, { session: 's1' });
