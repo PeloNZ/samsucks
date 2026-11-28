@@ -26,7 +26,8 @@ function track(n) {
 // A fake Plex play queue behind fetch, with the window rules from the probe (probe.md rows 1, 3, 6, 7):
 // POST answers 10 items each side of the selected item; GET answers `window` items each side of `center`.
 // With `holdReads`, each window read waits until the test calls `release()`.
-function fakePlex({ tracks = 7, holdReads = false } = {}) {
+// `timelineAnswer` is the playbackState the fake server answers to a timeline; `failReports` makes timeline and scrobble calls fail.
+function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false } = {}) {
   const calls = [];
   const held = [];
   let queue = null;
@@ -60,6 +61,11 @@ function fakePlex({ tracks = 7, holdReads = false } = {}) {
         playQueueTotalCount: tracks,
         Metadata: windowAt(center, size),
       });
+    }
+    if (u.pathname === '/:/timeline' || u.pathname === '/:/scrobble') {
+      if (failReports) throw new Error('network down');
+      const body = u.pathname === '/:/timeline' && timelineAnswer ? { playbackState: timelineAnswer } : null;
+      return { ok: true, text: async () => (body ? JSON.stringify({ MediaContainer: body }) : '') };
     }
     return { ok: false, status: 404, text: async () => '' };
   };
@@ -119,14 +125,31 @@ function fakeDoc() {
 
 const ALBUM = { ratingKey: '32270', type: 'album', title: '1' };
 
+// A clock that moves only when the test ticks it. `tick(ms)` runs the intervals that fall due.
+function fakeTimers() {
+  const timers = { intervals: new Map(), next: 1 };
+  timers.setInterval = (fn, ms) => {
+    timers.intervals.set(timers.next, { fn, ms });
+    return timers.next++;
+  };
+  timers.clearInterval = id => timers.intervals.delete(id);
+  timers.tick = () => {
+    for (const { fn } of [...timers.intervals.values()]) fn();
+  };
+  return timers;
+}
+
 function setup(opts) {
   const plex = fakePlex(opts);
+  const timers = fakeTimers();
   const audio = fakeAudio();
   const store = memoryStore();
   const doc = fakeDoc();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
-  const music = createMusicSession({ getServer: () => server, getUserId: () => 9, store, createAudio: audio.create, doc });
-  return { music, plex, audio, store, doc };
+  const music = createMusicSession({ getServer: () => server, getUserId: () => 9, store, createAudio: audio.create, doc, timers });
+  // The timeline reports sent so far, as their query parameters.
+  const reports = () => plex.calls.filter(c => c.path === '/:/timeline').map(c => c.params);
+  return { music, plex, audio, store, doc, timers, reports };
 }
 
 test('playing an album creates an audio play queue for it and opens its first track', async () => {
@@ -506,4 +529,56 @@ test('the source is the artist or the playlist the queue was made from', async (
   assert.equal(music.source().title, 'Artist A');
   await music.play({ playlist: { ratingKey: '9001', title: 'Mix' } });
   assert.equal(music.source().title, 'Mix');
+});
+
+// Timeline reports (ticket 16; probe.md rows 18-20)
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+test('playing a track reports it as playing from time 0, with its queue item id', async () => {
+  const { music, reports } = setup();
+  await music.play({ album: ALBUM });
+  await flush();
+  const [first] = reports();
+  assert.equal(reports().length, 1);
+  assert.equal(first.state, 'playing');
+  assert.equal(first.ratingKey, '501');
+  assert.equal(first.playQueueItemID, '1001');
+  assert.equal(first.time, '0');
+  assert.equal(first.duration, String(ITEM.duration));
+});
+
+test('pausing and resuming each report the new state and the position', async () => {
+  const { music, audio, reports } = setup();
+  await music.play({ album: ALBUM });
+  audio.now = 4200;
+  music.pause();
+  music.resume();
+  await flush();
+  assert.deepEqual(
+    reports().slice(1).map(r => [r.state, r.time, r.playQueueItemID]),
+    [
+      ['paused', '4200', '1001'],
+      ['playing', '4200', '1001'],
+    ],
+  );
+});
+
+test('stopping reports stopped at the position reached', async () => {
+  const { music, audio, reports } = setup();
+  await music.play({ album: ALBUM });
+  audio.now = 7000;
+  music.stop();
+  await flush();
+  const last = reports().pop();
+  assert.equal(last.state, 'stopped');
+  assert.equal(last.time, '7000');
+  assert.equal(last.playQueueItemID, '1001');
+});
+
+test('stopping with nothing playing reports nothing', async () => {
+  const { music, reports } = setup();
+  music.stop();
+  await flush();
+  assert.equal(reports().length, 0);
 });
