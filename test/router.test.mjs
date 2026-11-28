@@ -103,3 +103,26 @@ test('a key the top screen takes never reaches the global handler', () => {
   assert.deepEqual(seen, ['digit6']);
   router.init(root, null);
 });
+
+test('a key the priority handler takes never reaches the top screen or the global handler', () => {
+  const seen = [];
+  router.init(
+    root,
+    a => {
+      seen.push('global ' + a);
+      return true;
+    },
+    a => a === 'playpause',
+  );
+  const s = screen('a');
+  s.onKey = a => {
+    seen.push('screen ' + a);
+    return true;
+  };
+  router.reset(s);
+  assert.equal(inject('playpause'), true);
+  assert.deepEqual(seen, []);
+  assert.equal(inject('enter'), true);
+  assert.deepEqual(seen, ['screen enter']);
+  router.init(root, null);
+});
