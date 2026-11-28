@@ -160,3 +160,75 @@ test('focus does not wrap on the buttons', async () => {
   for (let i = 0; i < 4; i++) screen.onKey('right');
   assert.equal(focused(screen), 'Next');
 });
+
+const px = value => Number(/-?\d+(\.\d+)?/.exec(value)[0]);
+
+test('Up next shows 5 rows of a longer queue, from the item after the current one', async () => {
+  const { screen } = await open({ n: 40 });
+  assert.equal(screen.el.find('np-list').style.height, '300px');
+  assert.deepEqual(rows(screen).slice(0, 3), ['Track 2', 'Track 3', 'Track 4']);
+  assert.equal(screen.el.find('np-rows').style.transform, 'translateY(0px)');
+});
+
+test('the list has a scroll indicator only when it is longer than 5 rows', async () => {
+  const long = await open({ n: 40 });
+  assert.equal(long.screen.el.find('np-scroll').classList.contains('on'), true);
+  const short = await open({ n: 6 });
+  assert.equal(short.screen.el.find('np-scroll').classList.contains('on'), false);
+});
+
+test('Down from the buttons enters the list on the first row; Up from the first row returns to the buttons', async () => {
+  const { screen } = await open({ n: 40 });
+  screen.onKey('down');
+  assert.equal(focused(screen), 'Track 2');
+  screen.onKey('down');
+  assert.equal(focused(screen), 'Track 3');
+  screen.onKey('up');
+  screen.onKey('up');
+  assert.equal(focused(screen), 'Pause');
+});
+
+test('Down with nothing in Up next stays on the buttons', async () => {
+  const { screen } = await open({ n: 1 });
+  screen.onKey('down');
+  assert.equal(focused(screen), 'Pause');
+});
+
+test('focus does not wrap in the list', async () => {
+  const { screen } = await open({ n: 8 }); // 6 held after Track 1... the POST answer holds 7 up next
+  screen.onKey('down');
+  for (let i = 0; i < 20; i++) screen.onKey('down');
+  assert.equal(focused(screen), 'Track 8');
+});
+
+test('Enter on a row jumps to that item and focus returns to the buttons', async () => {
+  const { screen } = await open({ n: 40 });
+  screen.onKey('down');
+  screen.onKey('down');
+  screen.onKey('down');
+  screen.onKey('enter');
+  assert.equal(music.current().title, 'Track 4');
+  assert.equal(text(screen, 'np-title'), 'Track 4');
+  assert.equal(focused(screen), 'Pause');
+  assert.deepEqual(rows(screen).slice(0, 2), ['Track 5', 'Track 6']);
+});
+
+test('when the track changes the rows show the items after the new current track', async () => {
+  const { screen } = await open({ n: 40 });
+  screen.onKey('right');
+  screen.onKey('enter');
+  assert.deepEqual(rows(screen).slice(0, 2), ['Track 3', 'Track 4']);
+});
+
+test('moving through a long Up next list creates no DOM nodes and keeps the focused row inside the 5 visible rows', async () => {
+  const { screen } = await open({ n: 60 });
+  screen.onKey('down');
+  const before = dom.created();
+  for (let i = 0; i < 30; i++) screen.onKey('down');
+  assert.equal(dom.created(), before);
+  const row = screen.el.all('np-row').find(r => r.classList.contains('focus'));
+  assert.equal(row.find('np-row-title').textContent, 'Track 32');
+  assert.equal(row.style.visibility, '');
+  const top = px(row.style.transform) + px(screen.el.find('np-rows').style.transform);
+  assert.ok(top >= 0 && top <= 240, 'row top ' + top);
+});
