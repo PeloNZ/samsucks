@@ -27,6 +27,8 @@ for arg in "$@"; do
   esac
 done
 
+if [ "$DEV" = 1 ]; then print_targets dev; else print_targets; fi
+
 # --- build, package ------------------------------------------------------------
 if [ "$DEV" = 1 ]; then "$ROOT/scripts/build.sh" --dev; else "$ROOT/scripts/build.sh"; fi
 "$ROOT/scripts/package.sh"
@@ -39,7 +41,13 @@ TARGET="$TV_IP:${TV_SDB_PORT:-26101}"
 APP_ID=$(sed -n 's/.*tizen:application id="\([^"]*\)".*/\1/p' "$ROOT/app/config.xml")
 WGT="$ROOT/build/samsucks.wgt"
 
-"$SDB" connect "$TARGET" >/dev/null
+cant_reach_tv() {
+  echo "Can't reach the TV at $TARGET. Is it on, with Developer Mode pointing at this computer?" >&2
+  [ -z "${1:-}" ] || echo "sdb said: $1" >&2
+  exit 1
+}
+
+CONNECT_OUT=$("$SDB" connect "$TARGET" 2>&1) || cant_reach_tv "$CONNECT_OUT"
 # A freshly started sdb server (each dev container starts one) can list no
 # devices for a moment after connect.
 DEVICE=""
@@ -48,10 +56,7 @@ for _ in 1 2 3 4 5; do
   [ -n "$DEVICE" ] && break
   sleep 1
 done
-[ -n "$DEVICE" ] || {
-  echo "Can't reach the TV at $TARGET. Is it on, with Developer Mode pointing at this computer?" >&2
-  exit 1
-}
+[ -n "$DEVICE" ] || cant_reach_tv "$CONNECT_OUT"
 
 "$TIZEN" install -n "$WGT" -t "$DEVICE" | grep -E 'install completed|Installed|error|fail' || true
 if [ "$RUN" = 1 ]; then "$TIZEN" run -p "$APP_ID" -t "$DEVICE" | tail -1; fi
