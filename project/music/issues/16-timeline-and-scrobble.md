@@ -34,5 +34,6 @@ The probe (rows 18 and 21) showed that a timeline at 91 % or more counts the pla
 Checks: check.sh (tsc) and `node tools/ui-check.mjs music` pass. Two tests passed when first written, because the behaviour was already true: "a counted track is not scrobbled" and "failed reports do not stop playback".
 
 Review fixes (`023bae0`, `649ef0f`):
-- The 10 s `playing` reports count toward that check: one past 90 % already counts the play.- Previous on a paused track sends a `playing` report.
+- The 10 s `playing` reports count toward that check: one past 90 % already counts the play.
+- Previous on a paused track sends a `playing` report.
 - `Server.scrobble` rejects on failure, so the detail page's watched toggle still logs a failure. The music session catches its own scrobble and logs it.
