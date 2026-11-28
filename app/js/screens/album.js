@@ -1,10 +1,11 @@
 // The album page: cover, title, "Artist · year", Play and Shuffle, and a pooled track list.
-// Play, Shuffle and Enter on a track start the music session and stay on the page; the playing track's row has a marker.
+// Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
+import { openNowPlaying } from '../nav.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
@@ -116,7 +117,10 @@ export function AlbumScreen(album) {
   const off = music.onChange(markPlaying);
 
   function start(source) {
-    music.play(Object.assign({ album }, source)).catch(e => error('album play failed', album.title, e));
+    music
+      .play(Object.assign({ album }, source))
+      .then(() => music.current() && openNowPlaying())
+      .catch(e => error('album play failed', album.title, e));
   }
 
   return {

@@ -7,6 +7,7 @@ import { AlbumScreen } from './screens/album.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
 import { MusicScreen } from './screens/music.js';
+import { NowPlayingScreen } from './screens/nowplaying.js';
 import { PlayerScreen } from './screens/player.js';
 import { SearchScreen } from './screens/search.js';
 import { SettingsScreen } from './screens/settings.js';
@@ -83,6 +84,10 @@ export function openLibrary(section) {
 
 export function openSearch() {
   router.push(SearchScreen());
+}
+
+export function openNowPlaying() {
+  router.push(NowPlayingScreen());
 }
 
 export function openSettings() {

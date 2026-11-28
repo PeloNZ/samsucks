@@ -76,7 +76,7 @@ function fakeAudio() {
   const audio = { opened: [], listener: null };
   audio.create = listener => {
     audio.listener = listener;
-    return { open: url => audio.opened.push(url), stop() {} };
+    return { open: url => audio.opened.push(url), stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 };
   };
   return audio;
 }
