@@ -123,6 +123,10 @@ function defaultFixtures(overrides = {}) {
         if (path === '/library/sections/5/all') return file(url.searchParams.get('type') === '8' ? 'artists.json' : 'albums.json');
         if (path === '/library/metadata/2001/children')
           return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: ALBUM_TRACKS } }) };
+        if (path === '/library/metadata/1001/children') {
+          const albums = JSON.parse(file('albums.json').body).MediaContainer.Metadata.filter(a => a.parentRatingKey === '1001');
+          return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: albums } }) };
+        }
         if (path === '/playQueues' && method === 'POST') {
           const items = ALBUM_TRACKS.map((tr, i) => ({ ...tr, playQueueItemID: 900 + i }));
           return {
@@ -658,6 +662,38 @@ const scenarios = {
     t.expect('the artist request is type 8 sorted by title', seen.some(artistRequest));
     t.expect('an artist tile shows the name', (await t.text('.music .tile-cap')) === 'Test Artist One');
     await t.shot('artists');
+
+    // Ticket 13: the artist page lists the albums and plays every track.
+    await key('ArrowDown'); // the grid, on the first artist
+    await key('Enter');
+    t.expect('Enter on an artist opens its page', await t.until(() => document.querySelector('.artist:not(.hidden)') !== null));
+    t.expect('the artist page shows the name', (await t.text('.artist .artist-name')) === 'Test Artist One');
+    t.expect(
+      'the albums row reads "Artist · year"',
+      await t.until(() => [...document.querySelectorAll('.artist .tile-sub')].map(e => e.textContent).filter(Boolean).join() === 'Test Artist One · 1997,Test Artist One · 2003'),
+    );
+    await t.shot('artist');
+    const trackRequests = () => seen.filter(u => u.startsWith('/library/parts/1/track.wav')).length;
+    const before = trackRequests();
+    await key('Enter'); // Play all
+    t.expect(
+      'Play all created a play queue for the artist',
+      seen.some(u => /^\/playQueues\?.*library%2Fmetadata%2F1001/.test(u)),
+    );
+    await t.page.waitForTimeout(500);
+    t.expect(
+      'Play all starts a track',
+      trackRequests() > before,
+    );
+    await key('ArrowDown'); // the albums row
+    await key('Enter');
+    t.expect(
+      'Enter on an album opens its page',
+      await t.until(() => (document.querySelector('.album:not(.hidden) .album-title') || {}).textContent === 'Test Album One'),
+    );
+    await key('Escape');
+    await key('Escape');
+    t.expect('Back from the artist page returns to the Artists grid', await t.until(() => document.querySelector('.music:not(.hidden)') !== null));
 
     await key('Escape');
     t.expect(
