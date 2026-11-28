@@ -7,6 +7,10 @@ import { error } from '../util/log.js';
  * @property {(url: string) => void} open  Opens and plays the URL.
  * @property {() => void} restart          Plays the open track from its start; does nothing after a stop.
  * @property {() => void} stop             Stops and releases the media.
+ * @property {() => void} pause            Pauses the open track.
+ * @property {() => void} resume           Plays the paused track on.
+ * @property {(ms: number) => void} seek   Moves to a position in the open track; does nothing before the track is ready.
+ * @property {() => number} time           The position in the open track in ms; 0 before it is ready or after a stop.
  */
 
 /**
@@ -18,7 +22,7 @@ import { error } from '../util/log.js';
 /**
  * What to play: an album from its first track, from `track`, or shuffled.
  * @typedef {object} PlaySource
- * @property {{ ratingKey: string }} album
+ * @property {{ ratingKey: string, title?: string, UltraBlurColors?: any }} album
  * @property {{ key: string }} [track]
  * @property {boolean} [shuffle]
  */
@@ -34,6 +38,7 @@ import { error } from '../util/log.js';
 
 const WINDOW = 50; // items each side of the center in a window read
 const POST_WINDOW = 10; // items each side of the selected item in the server's answer to POST /playQueues
+const RESTART_AFTER = 3000; // Previous restarts an item played longer than this (ms)
 const NEAR = 10; // read again when the current item is this close to the end of the held window
 
 /** Store key of the queue to resume: `{ queueId, itemId, userId, serverId }`. */
@@ -46,6 +51,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let queueId = 0;
   let items = [];
   let index = -1;
+  let paused = false;
+  /** The album the queue was made from. */
+  let source = null;
   let atEnd = false; // the held window reaches the end of the queue
   let generation = 0;
   /** @type {Promise<void> | null} */
@@ -60,6 +68,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   function playIndex(i) {
     const server = getServer();
     index = i;
+    paused = false;
     const item = items[i];
     store.set(STORE_KEY, { queueId, itemId: item.playQueueItemID, userId: getUserId(), serverId: server.id });
     if (!player) {
@@ -119,6 +128,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   function stop() {
     generation++;
     index = -1;
+    paused = false;
     if (player) player.stop();
     changed();
   }
@@ -129,6 +139,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   });
 
   async function next() {
+    if (index < 0) return;
     const gen = generation;
     if (index + 1 >= items.length) await refill();
     if (gen !== generation) return; // a stop or a new play came while the window read ran
@@ -145,6 +156,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       const mc = await server.createPlayQueue({ uri: albumUri(server, album), key: track && track.key, shuffle });
       if (gen !== generation) return;
       queueId = mc.playQueueID;
+      source = album;
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
         error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'uri', albumUri(server, album));
@@ -156,6 +168,81 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
 
     stop,
 
+    /** Plays the next item; after the last item playback stops (ticket 09 adds repeat). */
+    next,
+
+    /**
+     * Within 3 s of the start of an item, plays the item before it; later in an item, or on the first held item,
+     * plays the current item again from its start.
+     */
+    previous() {
+      if (index < 0) return;
+      if (index === 0 || player.time() > RESTART_AFTER) {
+        player.restart();
+        if (paused) {
+          paused = false;
+          changed();
+        }
+        return;
+      }
+      playIndex(index - 1);
+    },
+
+    /**
+     * Plays the queue item with this `playQueueItemID`; nothing when the held window lacks it.
+     * @param {number} itemId
+     */
+    jump(itemId) {
+      const i = items.findIndex(it => it.playQueueItemID === itemId);
+      if (index < 0 || i < 0) return;
+      playIndex(i);
+      refillIfNear();
+    },
+
+    pause() {
+      if (index < 0 || paused) return;
+      paused = true;
+      player.pause();
+      changed();
+    },
+
+    resume() {
+      if (index < 0 || !paused) return;
+      paused = false;
+      player.resume();
+      changed();
+    },
+
+    /** @param {number} ms */
+    seek(ms) {
+      if (index >= 0) player.seek(ms);
+    },
+
+    /** The position in the current item in ms; 0 when nothing plays. */
+    time() {
+      return index >= 0 ? player.time() : 0;
+    },
+
+    /** The length of the current item in ms; 0 when nothing plays. */
+    duration() {
+      return index >= 0 ? items[index].duration || 0 : 0;
+    },
+
+    /** @returns {'playing' | 'paused' | 'stopped'} */
+    state() {
+      return index < 0 ? 'stopped' : paused ? 'paused' : 'playing';
+    },
+
+    /** The held items after the current one, in play order. */
+    upNext() {
+      return index >= 0 ? items.slice(index + 1) : [];
+    },
+
+    /** The album the queue was made from, or null before the first play. */
+    source() {
+      return source;
+    },
+
     /** Stops playback and removes the stored queue: it belongs to the user who leaves. */
     clear() {
       stop();
@@ -163,7 +250,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     },
 
     /**
-     * Calls `fn` when the current item changes or playback stops.
+     * Calls `fn` when the current item changes, playback pauses or resumes, or playback stops.
      * @param {() => void} fn
      * @returns {() => void} Unsubscribes.
      */
@@ -209,4 +296,25 @@ export const music = {
   /** @param {() => void} fn */
   onChange: fn => (active ? active.onChange(fn) : () => {}),
   current: () => (active ? active.current() : null),
+  next: () => (active ? active.next() : Promise.resolve()),
+  previous: () => {
+    if (active) active.previous();
+  },
+  jump: itemId => {
+    if (active) active.jump(itemId);
+  },
+  pause: () => {
+    if (active) active.pause();
+  },
+  resume: () => {
+    if (active) active.resume();
+  },
+  seek: ms => {
+    if (active) active.seek(ms);
+  },
+  time: () => (active ? active.time() : 0),
+  duration: () => (active ? active.duration() : 0),
+  state: () => (active ? active.state() : 'stopped'),
+  upNext: () => (active ? active.upNext() : []),
+  source: () => (active ? active.source() : null),
 };
