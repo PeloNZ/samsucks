@@ -73,8 +73,11 @@ function fakeAudio() {
 }
 
 // Plays an album of `n` tracks and opens now-playing on top of a base screen, as the router does.
-async function open({ n = 8, album = ALBUM, bare = false } = {}) {
-  fakePlex(bare ? tracks(n).map(t => ({ ...t, parentTitle: undefined, parentYear: undefined })) : tracks(n));
+async function open({ n = 8, album = ALBUM, bare = false, noThumb = false } = {}) {
+  let list = tracks(n);
+  if (bare) list = list.map(t => ({ ...t, parentTitle: undefined, parentYear: undefined }));
+  if (noThumb) list = list.map(t => ({ ...t, thumb: undefined, parentThumb: undefined }));
+  fakePlex(list);
   const audio = fakeAudio();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   session.server = server;
@@ -120,6 +123,13 @@ test('now-playing shows the cover at 600 px, the title, "Artist · Album (year)"
   assert.equal(text(screen, 'np-title'), 'Track 1');
   assert.equal(text(screen, 'np-meta'), 'Marlow Quay · Salt Flats (2019)');
   assert.equal(text(screen, 'np-from'), 'Playing from Salt Flats');
+});
+
+test('a track with no cover uses the cover of the album it plays from, and with neither shows no picture', async () => {
+  const withAlbumCover = await open({ noThumb: true, album: { ...ALBUM, thumb: '/library/metadata/32270/thumb/9' } });
+  assert.match(withAlbumCover.screen.el.find('np-cover').src, /thumb%2F9.*width=600/);
+  const none = await open({ noThumb: true });
+  assert.equal(none.screen.el.find('np-cover').src, undefined);
 });
 
 test('a track with no album title or year shows the artist alone', async () => {
