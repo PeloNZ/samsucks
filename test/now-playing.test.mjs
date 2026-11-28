@@ -289,6 +289,20 @@ test('an album with no UltraBlurColors leaves the current backdrop colour', asyn
   assert.deepEqual(currentColors(), RED);
 });
 
+test('a track change under another screen does not repaint the backdrop; the colours show when the screen returns', async () => {
+  const { screen } = await open({ n: 3, albumOf: i => (i === 0 ? 'A' : 'B'), colors: { A: BLUE, B: RED } });
+  await flush();
+  const above = { el: new FakeEl('div') };
+  router.push(above);
+  useAmbience(BLUE).restore(); // what the screen on top shows
+  await music.next();
+  await flush();
+  assert.deepEqual(currentColors(), BLUE);
+  router.back();
+  assert.deepEqual(currentColors(), RED);
+  assert.equal(router.top(), screen);
+});
+
 test('when playback stops the screen closes and the screen below shows again', async () => {
   const { screen } = await open();
   music.stop();
