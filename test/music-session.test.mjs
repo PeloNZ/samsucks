@@ -166,3 +166,88 @@ test('a queue the first answer holds whole makes no window read', async () => {
   assert.equal(plex.calls.filter(c => c.path === '/playQueues/77').length, 0);
   assert.equal(music.current().title, 'Track 7');
 });
+
+test('after the last track playback stops, nothing is current, and the stored queue stays', async () => {
+  const { music, audio, store } = setup({ tracks: 2 });
+  await music.play({ album: ALBUM });
+  await audio.listener.onEnd();
+  await audio.listener.onEnd();
+  assert.equal(music.current(), null);
+  assert.equal(audio.stops, 1);
+  assert.equal(store.get('musicQueue').itemId, 1002);
+});
+
+test('a track that fails to play stops playback and opens nothing more', async () => {
+  const { music, audio } = setup();
+  await music.play({ album: ALBUM });
+  audio.listener.onError('MEDIA_ERR_SRC_NOT_SUPPORTED');
+  assert.equal(music.current(), null);
+  assert.equal(audio.stops, 1);
+  assert.equal(audio.opened.length, 1);
+});
+
+test('hiding the page stops playback and keeps the stored queue', async () => {
+  const { music, audio, doc, store } = setup();
+  await music.play({ album: ALBUM });
+  doc.hidden = true;
+  doc.fire('visibilitychange');
+  assert.equal(music.current(), null);
+  assert.equal(audio.stops, 1);
+  assert.equal(store.get('musicQueue').queueId, 77);
+});
+
+test('clear stops playback and removes the stored queue', async () => {
+  const { music, audio, store } = setup();
+  await music.play({ album: ALBUM });
+  music.clear();
+  assert.equal(music.current(), null);
+  assert.equal(audio.stops, 1);
+  assert.equal(store.get('musicQueue'), undefined);
+});
+
+test('a stop before the queue answer arrives opens nothing', async () => {
+  const { music, audio } = setup();
+  const playing = music.play({ album: ALBUM });
+  music.stop();
+  await playing;
+  assert.deepEqual(audio.opened, []);
+  assert.equal(music.current(), null);
+});
+
+test('listeners hear each change of the current item until they unsubscribe', async () => {
+  const { music, audio } = setup({ tracks: 2 });
+  const heard = [];
+  const off = music.onChange(() => heard.push(music.current() && music.current().title));
+  await music.play({ album: ALBUM });
+  await audio.listener.onEnd();
+  off();
+  await audio.listener.onEnd();
+  assert.deepEqual(heard, ['Track 1', 'Track 2']);
+});
+
+const { initMusic, music } = await import('../app/js/music/session.js');
+const { screenFor } = await import('../app/js/nav.js');
+
+function setupShared(opts) {
+  const plex = fakePlex(opts);
+  const audio = fakeAudio();
+  const store = memoryStore();
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  initMusic({ getServer: () => server, getUserId: () => 9, store, createAudio: audio.create, doc: fakeDoc() });
+  return { plex, audio, store };
+}
+
+test('opening the video player stops music', async () => {
+  const { audio } = setupShared();
+  await music.play({ album: ALBUM });
+  screenFor({ screen: 'player', item: { type: 'movie' } }, { player: () => ({}) });
+  assert.equal(music.current(), null);
+  assert.equal(audio.stops, 1);
+});
+
+test('opening any other screen leaves music playing', async () => {
+  setupShared();
+  await music.play({ album: ALBUM });
+  screenFor({ screen: 'detail', item: { type: 'movie' } }, { detail: () => ({}) });
+  assert.equal(music.current().title, 'Track 1');
+});

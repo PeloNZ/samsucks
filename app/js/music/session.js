@@ -1,5 +1,6 @@
 // Music session: the server play queue, the window of it the TV holds, the current item and the audio player.
 // It lives outside any screen, so music keeps playing across navigation. No DOM, router or screen.
+import { error } from '../util/log.js';
 
 /**
  * @typedef {object} AudioPlayer
@@ -30,7 +31,7 @@ const NEAR = 10; // read again when the current item is this close to the end of
 export const STORE_KEY = 'musicQueue';
 
 /** @param {MusicDeps} deps */
-export function createMusicSession({ getServer, getUserId, store, createAudio }) {
+export function createMusicSession({ getServer, getUserId, store, createAudio, doc }) {
   /** @type {AudioPlayer | null} */
   let player = null;
   let queueId = 0;
@@ -40,6 +41,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio })
   let generation = 0;
   /** @type {Promise<void> | null} */
   let reading = null;
+  /** @type {Set<() => void>} */
+  const listeners = new Set();
+  const changed = () => listeners.forEach(fn => fn());
 
   const albumUri = (server, album) => 'server://' + server.id + '/com.plexapp.plugins.library/library/metadata/' + album.ratingKey;
 
@@ -48,8 +52,17 @@ export function createMusicSession({ getServer, getUserId, store, createAudio })
     index = i;
     const item = items[i];
     store.set(STORE_KEY, { queueId, itemId: item.playQueueItemID, userId: getUserId(), serverId: server.id });
-    if (!player) player = createAudio({ onEnd: () => next(), onError() {} });
+    if (!player) {
+      player = createAudio({
+        onEnd: () => next(),
+        onError: message => {
+          error('music track failed', items[index] && items[index].ratingKey, message);
+          stop();
+        },
+      });
+    }
     player.open(server.url(item.Media[0].Part[0].key));
+    changed();
   }
 
   // Holds an answer's items and keeps `currentId` current. `size` is how many items each side of
@@ -83,9 +96,22 @@ export function createMusicSession({ getServer, getUserId, store, createAudio })
     if (!atEnd && items.length - 1 - index <= NEAR) refill();
   }
 
+  // Stops playback. The queue stays stored for resume.
+  function stop() {
+    generation++;
+    index = -1;
+    if (player) player.stop();
+    changed();
+  }
+
+  // Music stops when the user leaves the app (Q10). The TV pauses AVPlay on hide anyway (tv-spike.md).
+  doc.addEventListener('visibilitychange', () => {
+    if (doc.hidden) stop();
+  });
+
   async function next() {
     if (index + 1 >= items.length) await refill();
-    if (index + 1 >= items.length) return;
+    if (index + 1 >= items.length) return stop();
     playIndex(index + 1);
     refillIfNear();
   }
@@ -106,9 +132,54 @@ export function createMusicSession({ getServer, getUserId, store, createAudio })
       refillIfNear();
     },
 
+    stop,
+
+    /** Stops playback and removes the stored queue: it belongs to the user who leaves. */
+    clear() {
+      stop();
+      store.set(STORE_KEY, undefined);
+    },
+
+    /**
+     * Calls `fn` when the current item changes or playback stops.
+     * @param {() => void} fn
+     * @returns {() => void} Unsubscribes.
+     */
+    onChange(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+
     /** The queue item that plays now, or null. */
     current() {
       return index >= 0 ? items[index] : null;
     },
   };
 }
+
+/** @type {ReturnType<typeof createMusicSession> | null} */
+let active = null;
+
+/**
+ * Makes the app's music session. `boot()` calls it once.
+ * @param {MusicDeps} deps
+ */
+export function initMusic(deps) {
+  active = createMusicSession(deps);
+  return active;
+}
+
+/** The app's music session. Before `initMusic` nothing plays, so each call does nothing. */
+export const music = {
+  /** @param {{ album: { ratingKey: string }, track?: { key: string }, shuffle?: boolean }} source */
+  play: source => (active ? active.play(source) : Promise.resolve()),
+  stop: () => {
+    if (active) active.stop();
+  },
+  clear: () => {
+    if (active) active.clear();
+  },
+  /** @param {() => void} fn */
+  onChange: fn => (active ? active.onChange(fn) : () => {}),
+  current: () => (active ? active.current() : null),
+};

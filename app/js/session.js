@@ -4,6 +4,7 @@
 import * as store from './util/store.js';
 import { clearHomeCaches } from './util/home-cache.js';
 import { VIEW_KEY_PREFIX } from './library-view.js';
+import { music } from './music/session.js';
 
 // `token` is the active user's plex.tv token. `accountToken` is the full member's token from the
 // Sign-in code; only listUsers and switchUser use it. The active user and server stay in memory.
@@ -29,6 +30,7 @@ export const session = {
 };
 
 export function signOut() {
+  music.clear();
   session.token = null;
   session.accountToken = null;
   session.user = null;

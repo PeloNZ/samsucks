@@ -913,3 +913,41 @@ test('reconnect routes a plex.tv 401 by the token it used: users for a Home user
   session.token = 'acct';
   await assert.rejects(t.connection.reconnect(), e => e.route === 'login');
 });
+
+// The music session's queue belongs to the user who leaves. Only the store is observed here;
+// test/music-session.test.mjs covers that clear() also stops playback.
+async function musicWithStoredQueue() {
+  const { initMusic } = await import('../app/js/music/session.js');
+  const musicStore = memoryStore({ musicQueue: { queueId: 77, itemId: 1001, userId: 9, serverId: 'a' } });
+  const doc = { hidden: false, addEventListener() {} };
+  initMusic({ getServer: () => null, getUserId: () => null, store: musicStore, createAudio: () => ({ open() {}, stop() {} }), doc });
+  return musicStore;
+}
+
+test('a Home user switch removes the stored music queue', async () => {
+  emptySession();
+  const musicStore = await musicWithStoredQueue();
+  const t = setup({}, { token: 'acct' });
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.kinds().at(-1), 'done');
+  assert.equal(musicStore.get('musicQueue'), undefined);
+});
+
+test('a switch that needs a PIN leaves the stored music queue', async () => {
+  emptySession();
+  const musicStore = await musicWithStoredQueue();
+  const t = setup({}, { token: 'acct' });
+  session.accountToken = 'acct';
+  t.connection.switchUser({ ...t.auth.users[1], protected: true }, undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(musicStore.get('musicQueue').queueId, 77);
+});
+
+test('signOut removes the stored music queue', async () => {
+  const { signOut } = await import('../app/js/session.js');
+  const musicStore = await musicWithStoredQueue();
+  signOut();
+  assert.equal(musicStore.get('musicQueue'), undefined);
+});

@@ -1,5 +1,6 @@
 // Sign-in and connection: sign-in code, server pick, connect, reconnect and boot restore.
 // Only this module writes `session`, except `signOut` in session.js, which clears it.
+import { music } from './music/session.js';
 import * as plexAuth from './plex/auth.js';
 import * as plexStore from './util/store.js';
 import { Server } from './plex/server.js';
@@ -253,6 +254,7 @@ export function createConnection({ auth, store, timers }) {
           persist: false,
           token: 'user',
           activate() {
+            music.clear(); // the queue belongs to the user who leaves
             session.token = token;
             session.user = { title: user.title, thumb: user.thumb };
             session.userId = user.id;
