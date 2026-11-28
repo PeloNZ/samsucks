@@ -63,7 +63,7 @@ const RESOURCES = [
 ];
 
 /** Answers for plex.tv and the server. `fixture(url, method)` returns { status, body, type } or null. */
-// Ticket 06: the first test album holds two 2 s tracks. Each track file is the same generated WAV.
+// The first test album holds two 2 s tracks. Each track file is the same generated WAV.
 const ALBUM_TRACKS = [1, 2].map(n => ({
   type: 'track',
   ratingKey: String(3000 + n),
@@ -77,7 +77,7 @@ const ALBUM_TRACKS = [1, 2].map(n => ({
   Media: [{ Part: [{ key: '/library/parts/' + n + '/track.wav' }] }],
 }));
 
-// Ticket 14: one audio playlist; its tracks are the album's two.
+// One audio playlist; its tracks are the album's two.
 const PLAYLISTS = [
   {
     ratingKey: '9001',
@@ -342,7 +342,7 @@ const filledDots = t => t.page.evaluate(() => document.querySelectorAll('.pin-do
 const focusedName = t => t.page.evaluate(() => (document.querySelector('.user.focus .user-name') || {}).textContent || null);
 
 const scenarios = {
-  // Ticket 02: the user screen at launch.
+  // The user screen at launch.
   async users(t) {
     await t.open();
     const shown = await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
@@ -386,7 +386,7 @@ const scenarios = {
     await t.shot('plex-unreachable');
   },
 
-  // Library-filters ticket 03: sort field and direction in a library.
+  // Sort field and direction in a library.
   async library(t) {
     await t.open();
     await t.until(() => document.querySelectorAll('.users:not(.hidden) .user').length === 4);
@@ -431,7 +431,7 @@ const scenarios = {
     t.expect('the next items request carries originallyAvailableAt:desc', lastSort() === 'originallyAvailableAt:desc');
     await t.shot('release-date');
 
-    // Ticket 04: the filter panel and the empty state.
+    // The filter panel and the empty state.
     const lastParam = name => new URL('http://x' + items()[items().length - 1]).searchParams.get(name);
     const active = want => t.until(w => (document.querySelector('.library:not(.hidden) .lib-active') || {}).textContent === w, want);
     const emptyShown = () => t.until(() => !document.querySelector('.library:not(.hidden) .lib-empty').classList.contains('hidden'));
@@ -462,7 +462,7 @@ const scenarios = {
     await settle();
     t.expect('toggling sends no request while the panel is open', items().length === sent);
     await t.shot('panel-unwatched-on');
-    // Ticket 05: the value rows. The first genre list request fails.
+    // The value rows. The first genre list request fails.
     const rowText = i => t.page.evaluate(n => document.querySelectorAll('.library:not(.hidden) .lib-row')[n].textContent, i);
     const key = async name => {
       await t.press(name);
@@ -514,7 +514,7 @@ const scenarios = {
     );
     await t.shot('recovered');
 
-    // Ticket 05: genre, rating and collection close into one items request.
+    // Genre, rating and collection close into one items request.
     const sent2 = items().length;
     await t.press('4');
     await t.until(() => /Collection: Any/.test(document.querySelectorAll('.library:not(.hidden) .lib-row')[3].textContent));
@@ -559,7 +559,7 @@ const scenarios = {
     t.expect('the header lists the two filters left', await active('Comedy · Test Collection A'));
     await t.shot('rating-removed');
 
-    // Ticket 06: leaving and re-opening the library applies the saved state on the first request.
+    // Leaving and re-opening the library applies the saved state on the first request.
     await t.press('Escape'); // Back leaves the library
     await t.until(() => document.querySelector('.library:not(.hidden)') === null);
     const before = items().length;
@@ -632,7 +632,7 @@ const scenarios = {
     t.expect('the tiles are 240 px square', frame === '240px 240px');
     await t.shot('albums');
 
-    // Ticket 06: the album page plays the album, and the next track follows.
+    // The album page plays the album, and the next track follows.
     await key('ArrowDown'); // the grid, on the first album
     await key('Enter');
     t.expect('Enter on an album opens its page', await t.until(() => document.querySelector('.album:not(.hidden)') !== null));
@@ -648,7 +648,7 @@ const scenarios = {
     await t.shot('album');
     await key('Enter'); // Play
 
-    // Ticket 08: Play opens now-playing. The tracks last 2 s, so the checks pause first.
+    // Play opens now-playing. The tracks last 2 s, so the checks pause first.
     const np = sel => t.text('.nowplaying ' + sel);
     const title = want => t.until(w => (document.querySelector('.nowplaying .np-title') || {}).textContent === w, want);
     t.expect('Play opens now-playing', await t.until(() => document.querySelector('.nowplaying:not(.hidden)') !== null));
@@ -658,7 +658,7 @@ const scenarios = {
       'Enter on Pause pauses: the button reads Play',
       await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Play"]') !== null),
     );
-    // Ticket 10: the media keys work from now-playing; the router offers them to every screen first.
+    // The media keys work from now-playing; the router offers them to every screen first.
     await key(' '); // Play/Pause key resumes
     t.expect(
       'the Play/Pause key resumes: the button reads Pause',
@@ -732,7 +732,7 @@ const scenarios = {
     t.expect('an artist tile shows the name', (await t.text('.music .tile-cap')) === 'Test Artist One');
     await t.shot('artists');
 
-    // Ticket 13: the artist page lists the albums and plays every track.
+    // The artist page lists the albums and plays every track.
     await key('ArrowDown'); // the grid, on the first artist
     await key('Enter');
     t.expect('Enter on an artist opens its page', await t.until(() => document.querySelector('.artist:not(.hidden)') !== null));
@@ -770,7 +770,7 @@ const scenarios = {
       await t.until(() => document.querySelector('.music:not(.hidden)') !== null),
     );
 
-    // Ticket 14: the Playlists tab lists audio playlists; Play starts a track.
+    // The Playlists tab lists audio playlists; Play starts a track.
     await key('ArrowUp'); // first row: the tab bar
     await key('ArrowRight');
     t.expect(
@@ -818,7 +818,7 @@ const scenarios = {
     await t.shot('home-again');
   },
 
-  // Ticket 03: the PIN pad.
+  // The PIN pad.
   async pin(t) {
     await t.open();
     // Arrow presses in one animation frame collapse, so pause after each key.
@@ -883,7 +883,7 @@ const scenarios = {
     );
     t.expect('Chris keeps focus on the list', (await focusedName(t)) === 'Chris');
   },
-  // Ticket 07: Settings shows the active user and switches it.
+  // Settings shows the active user and switches it.
   async settings(t) {
     await t.open();
     const key = async name => {

@@ -4,6 +4,7 @@
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
 import { useAmbience } from '../ui/backdrop.js';
+import { clock, pad, trackCount } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
 import { playMusic } from '../nav.js';
@@ -13,15 +14,6 @@ const COVER = 600;
 const ROW_H = 64;
 const LIST_H = 576; // nine rows
 const POOL = LIST_H / ROW_H + 2;
-
-// Two digits. Not padStart: Chromium 56 lacks it.
-const two = n => (n < 10 ? '0' : '') + n;
-
-/** "2:33" from milliseconds. */
-function clock(ms) {
-  const s = Math.floor((ms || 0) / 1000);
-  return Math.floor(s / 60) + ':' + two(s % 60);
-}
 
 /**
  * What a track page needs from its source.
@@ -38,8 +30,6 @@ function clock(ms) {
  * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
  */
 
-const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
-
 /** The album page. */
 export function AlbumScreen(album) {
   let multiDisc = false;
@@ -55,7 +45,7 @@ export function AlbumScreen(album) {
     },
     // The playing track is on this album and has this track's ratingKey.
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
-    number: t => (multiDisc ? t.parentIndex + '-' + two(t.index) : t.index),
+    number: t => (multiDisc ? t.parentIndex + '-' + pad(t.index) : t.index),
     artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
   });
@@ -67,7 +57,7 @@ export function PlaylistScreen(playlist) {
     name: 'playlist',
     cover: playlist.composite || playlist.thumb,
     title: playlist.title,
-    meta: plural(playlist.leafCount || 0, 'track', 'tracks'),
+    meta: trackCount(playlist.leafCount || 0),
     load: () => session.server.playlistItems(playlist.ratingKey),
     isPlaying: (t, now, from) => from.kind === 'playlist' && from.item.ratingKey === playlist.ratingKey && now.ratingKey === t.ratingKey,
     number: (_t, i) => i + 1,
@@ -134,7 +124,7 @@ function TrackPage(src) {
     setText(row.num, src.number(t, i));
     setText(row.title, t.title);
     setText(row.artist, src.artist(t));
-    setText(row.time, clock(t.duration));
+    setText(row.time, clock(t.duration || 0));
   }
 
   const pool = createPool(POOL, {

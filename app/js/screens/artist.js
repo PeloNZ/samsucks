@@ -1,5 +1,5 @@
 // The artist page: the artist's albums in a row and a Play all button.
-// Down moves from the button to the row, Up back. Enter on an album opens its page; Enter on Play all plays every track.
+// Down moves from the button to the row, Up back. Enter on an album opens its page; Enter on Play all plays every track and opens now-playing.
 import { h, toggleClass } from '../util/dom.js';
 import { Row } from '../ui/row.js';
 import { session } from '../session.js';

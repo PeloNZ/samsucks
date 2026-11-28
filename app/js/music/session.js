@@ -59,7 +59,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let index = -1;
   let paused = false;
   /** The item that has an open timeline report, or null. */
-  let live = null;
+  let reportedItem = null;
   /** Items whose timeline answers said the server counted the play. */
   const counted = new WeakSet();
   let reportTimer = null;
@@ -98,7 +98,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       });
     }
     player.open(server.url(item.Media[0].Part[0].key));
-    live = item;
+    reportedItem = item;
     report('playing', item, 0);
     if (timers) reportTimer = timers.setInterval(() => report(paused ? 'paused' : 'playing', item, player.time()), REPORT_MS);
     changed();
@@ -123,12 +123,12 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       });
   }
 
-  // Ends the timeline report of the live item with a `stopped` report. After a natural end the report is at the
+  // Ends the timeline report of the reported item with a `stopped` report. After a natural end the report is at the
   // item's full length, and the server counts the play. The item is scrobbled only when no answer for it said so.
   function closeItem(time, ended) {
-    if (!live) return;
-    const item = live;
-    live = null;
+    if (!reportedItem) return;
+    const item = reportedItem;
+    reportedItem = null;
     if (reportTimer !== null) timers.clearInterval(reportTimer);
     reportTimer = null;
     const server = getServer();
@@ -227,7 +227,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
 
     stop,
 
-    /** Plays the next item; after the last item playback stops (ticket 09 adds repeat). */
+    /** Plays the next item; after the last item playback stops. */
     next,
 
     /**
