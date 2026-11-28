@@ -7,26 +7,54 @@ Blocked by: 01, 04
 
 A user opens an album, presses Play, hears it in a desktop browser, and the next track follows when one ends. Enter on a track plays the album from that track. Shuffle on the album page starts a shuffled queue. There is no now-playing screen yet (ticket 08): playback runs with no chip and no controls beyond the page.
 
-- Album page: cover (600 px), title, artist, year, Play, Shuffle, track list.
-- A music session module lives outside any screen, so it survives navigation. It holds the queue ID, the window, the current item and the player state.
-- Every play calls `POST /playQueues` (`type=audio`, `uri`, `key` for a track start, `shuffle=1` for Shuffle). The TV holds a window of 50 read with `GET /playQueues/{id}?window=50`. It reads again when the current item is within 10 items of the window end.
+### Music session
+
+- `createMusicSession({ getServer, store, createAudio, doc })` in `app/js/music/session.js`. `boot()` makes one instance; other modules read it through a `music` export. Importing the module does no work. Tests pass a fake server, an in-memory store, a fake audio player and a fake document.
+- It lives outside any screen, so it survives navigation. It holds the queue ID, the window, the current item and the player state.
+- Every play calls `POST /playQueues` with `type=audio` and the album `uri`. Enter on a track adds `key=/library/metadata/{track}`. Shuffle adds `shuffle=1`.
+- The session reads `GET /playQueues/{id}?window=50&center={playQueueItemID}`. `window` counts items on each side of the center (probe row 7), so a read holds up to 101 items. It reads again, centred on the current item, when the current item is within 10 items of the last item it holds. The server's selected item does not move without a timeline (ticket 16), so every read sends `center`.
 - Each queue item has a `playQueueItemID`.
-- Direct play: the part key through the server URL. A browser uses `<audio>`.
-- Starting a video stops music. Leaving the app stops music (Q10).
-- The queue ID, user and server are stored for resume (ticket 12).
-- Response shapes come from the ticket 01 fixtures.
+- The session stores `{ queueId, itemId, userId, serverId }` on the TV. `itemId` is the current `playQueueItemID` and changes on each track change. Ticket 12 resumes from it.
+- A track that fails to play stops playback and writes a log line. No message shows on screen (tickets 08 and 18 add it).
+- After the last track, playback stops and the playing marker clears. The stored queue stays.
+- When the page is hidden (`visibilitychange`), the session stops playback and releases the player. The stored queue stays (Q10). The NU7090 pauses AVPlay on hide anyway (`project/music/tv-spike.md`).
+- A Home user switch or sign-out stops music and removes the stored queue.
+
+### Player
+
+- `createAudioPlayer` in `app/js/platform/player.js` with an `<audio>` backend only. The TV also uses `<audio>` until ticket 07 adds the audio-only AVPlay branch.
+- Direct play: the part key through the server URL.
+
+### Video stops music
+
+- `nav.js` calls `music.stop()` when it opens a `player` route. Every video start goes through that route; the next-episode `router.replace` in `screens/player.js` starts from a video, so music is already stopped.
+
+### Album page
+
+- A new `album` screen id in `nav.js`. Enter on an album tile in the Albums grid or in a Discover row opens it. The artist page (13) and search (19) add more entry points.
+- Cover (600 px), title, artist and year come from the tile item the page opened with. Tracks come from `GET /library/metadata/{album}/children`. The page makes no other metadata call.
+- Buttons Play and Shuffle, then the track list.
+- The track list is a pooled list: fixed rows moved by `transform`, no DOM created while scrolling.
+- A track row shows number, title and duration. It shows the track artist only when it differs from the album artist. On an album with more than one disc the number reads `2-03`. There are no disc header rows.
+- Focus starts on Play. Right moves to Shuffle. Down enters the track list. Up from the first track returns to the buttons. Back returns to the previous screen; music keeps playing.
+- Play, Shuffle and Enter on a track call the music session and stay on the page. The playing track's row shows a marker. The page reads the current item when it shows, so the marker is right after Back and return.
+- The registry `play` route to `now-playing` is unchanged; ticket 08 builds that screen.
+
+Response shapes come from the ticket 01 fixtures in `test/fixtures/music/`.
 
 Spec: `project/music/spec.md` (Album pages, Play queue, Playback).
 
 ## Acceptance criteria
 
-- [ ] Tests are written and seen failing first for the session module, with a fake server at the network boundary and the ticket 01 fixtures: create a queue, play, advance, jump, refill the window near its end.
+- [ ] Tests are written and seen failing first for the session module, with a fake server at the network boundary and the ticket 01 fixtures: create a queue (album, from a track, shuffled), play, advance on end, jump, refill with `center` near the window end, stop on a playback error, stop after the last track, stop when the page is hidden, stop and clear on user switch and sign-out.
 - [ ] Enter on a track plays the album from that track.
 - [ ] Shuffle starts a queue created with `shuffle=1`.
 - [ ] Starting a video stops music.
 - [ ] Music stops when the user leaves the app.
-- [ ] Queue ID, user and server are stored on the TV.
+- [ ] `{ queueId, itemId, userId, serverId }` is stored on the TV; `itemId` follows the current track.
+- [ ] The track list creates no DOM nodes while scrolling.
+- [ ] The playing row shows a marker, also after Back and return to the page.
 - [ ] `test/imports.test.mjs` passes: no work at import.
-- [ ] The `music` ui-check scenario checks: album opens, Play starts a track, the next track follows.
+- [ ] The `music` ui-check scenario serves two 1 s WAV tracks generated by its fake server, and checks: album opens, Play starts a track, the next track follows.
 - [ ] Every new web API and CSS feature works in Chromium 56.
 - [ ] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
