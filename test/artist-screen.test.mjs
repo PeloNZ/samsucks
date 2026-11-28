@@ -104,3 +104,19 @@ test('Enter on Play all creates a queue for the artist and plays its first track
   assert.equal(post.params.shuffle, undefined);
   assert.equal(opened.length, 1);
 });
+
+test('Down moves to the albums row; Right then Enter opens the second album page; Up returns to Play all', async () => {
+  const { screen } = await open();
+  startRouter();
+  router.reset(screen);
+  inject('down');
+  assert.equal(screen.el.find('artist-play').classList.contains('focus'), false);
+  inject('right');
+  inject('enter');
+  assert.equal(router.top().name, 'album');
+  assert.equal(router.top().el.find('album-title').textContent, 'Album 2');
+  inject('back');
+  assert.equal(router.top(), screen);
+  inject('up');
+  assert.equal(screen.el.find('artist-play').classList.contains('focus'), true);
+});
