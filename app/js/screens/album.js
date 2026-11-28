@@ -32,7 +32,8 @@ function clock(ms) {
  * @property {string} title
  * @property {string} meta
  * @property {() => Promise<any[]>} load          The tracks, in display order.
- * @property {(track: any, now: any) => boolean} isPlaying  True when `now`, the playing queue item, is this track of this page.
+ * @property {(track: any, now: any, from: import('../music/session.js').QueueSource) => boolean} isPlaying
+ *   True when `now`, the playing queue item of the queue made from `from`, is this track of this page.
  * @property {(track: any, i: number) => string | number} number  The number column of the track at position `i`.
  * @property {(track: any) => string} artist      The artist column.
  * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
@@ -69,7 +70,7 @@ export function PlaylistScreen(playlist) {
     title: playlist.title,
     meta: plural(playlist.leafCount || 0, 'track', 'tracks'),
     load: () => session.server.playlistItems(playlist.ratingKey),
-    isPlaying: (t, now) => now.ratingKey === t.ratingKey,
+    isPlaying: (t, now, from) => from.kind === 'playlist' && from.item.ratingKey === playlist.ratingKey && now.ratingKey === t.ratingKey,
     number: (_t, i) => i + 1,
     artist: t => t.grandparentTitle || '',
     play: { kind: 'playlist', item: playlist },
@@ -116,7 +117,8 @@ function TrackPage(src) {
 
   function isPlaying(t) {
     const now = music.current();
-    return !!now && src.isPlaying(t, now);
+    const from = music.source();
+    return !!now && !!from && src.isPlaying(t, now, from);
   }
 
   function markPlaying() {
