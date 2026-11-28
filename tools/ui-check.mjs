@@ -150,6 +150,8 @@ function defaultFixtures(overrides = {}) {
             body: JSON.stringify({ MediaContainer: { playQueueID: 9, playQueueSelectedItemID: 900, Metadata: items } }),
           };
         }
+        if (path === '/:/timeline' && method === 'POST') return file('timeline-ignored.json');
+        if (path === '/:/scrobble' && method === 'PUT') return { status: 200, body: '', type: 'text/html' };
         if (/^\/library\/parts\/\d+\/track\.wav$/.test(path)) return { status: 200, body: WAV_2S, type: 'audio/wav' };
       }
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
