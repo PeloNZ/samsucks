@@ -567,6 +567,18 @@ test('pausing and resuming each report the new state and the position', async ()
   );
 });
 
+test('Previous on a paused track restarts it and reports it as playing from the start', async () => {
+  const { music, audio, reports } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  audio.now = 5000;
+  music.pause();
+  music.previous();
+  await flush();
+  assert.equal(music.state(), 'playing');
+  const last = reports().pop();
+  assert.deepEqual([last.state, last.time, last.playQueueItemID], ['playing', '0', '1001']);
+});
+
 test('stopping reports stopped at the position reached', async () => {
   const { music, audio, reports } = setup();
   await music.play({ kind: 'album', item: ALBUM });
