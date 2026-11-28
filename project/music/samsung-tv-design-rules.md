@@ -256,7 +256,7 @@ Not documented: a spatial navigation library or API, a CSS focus ring size, a ke
 
 ## Impact on the music tab (proposals, not decisions)
 
-1. Keep Back (10009) and the four arrows plus Enter unregistered; do not try to register them. Register only the media keys the music tab uses: `MediaPlayPause`, `MediaPlay`, `MediaPause`, `MediaStop`, `MediaFastForward`, `MediaRewind`, `MediaTrackNext`, `MediaTrackPrevious`. Use `registerKeyBatch` and check the names with `getSupportedKeys()` first. Never register `Exit`, volume or channel keys.
+1. Keep Back (10009) and the four arrows plus Enter unregistered; do not try to register them. Register only the media keys the music tab uses: `MediaPlayPause`, `MediaPlay`, `MediaPause`, `MediaStop`, `MediaFastForward`, `MediaRewind`, `MediaTrackNext`, `MediaTrackPrevious`. Use `registerKeyBatch` and check the names with `getSupportedKeys()` first. Never register `Exit` or volume keys. ChannelUp and ChannelDown stay registered: the Library pages with them.
 2. Handle `MediaPlayPause` as the main key. The Smart Remote has no other playback key, so every action needs an on-screen button reachable by arrows and Enter (D-UXC 3.1, 3.2).
 3. Map `MediaTrackNext` / `MediaTrackPrevious` to next and previous track. Map `MediaFastForward` / `MediaRewind` to seek by 10 s, as Samsung's video pattern does. Remember the basic remote may send the track keys only on a long press.
 4. On the now-playing screen, copy Samsung's video pattern: with controls hidden, Left or Right seeks 10 s and shows controls with the progress bar focused; Select, Up or Down shows controls with Play/Pause focused; hide controls after 5 s. A 5 s timer on a music screen is a SamSUCKS choice. Samsung gives no music-specific timing.
