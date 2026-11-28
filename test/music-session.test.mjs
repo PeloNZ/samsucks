@@ -582,3 +582,84 @@ test('stopping with nothing playing reports nothing', async () => {
   await flush();
   assert.equal(reports().length, 0);
 });
+
+test('a report goes out every 10 s while a track plays, and stops after a stop', async () => {
+  const { music, audio, timers, reports } = setup();
+  await music.play({ album: ALBUM });
+  assert.deepEqual([...timers.intervals.values()].map(i => i.ms), [10000]);
+  audio.now = 10000;
+  timers.tick();
+  music.pause();
+  audio.now = 14000;
+  timers.tick();
+  await flush();
+  assert.deepEqual(
+    reports().map(r => [r.state, r.time]),
+    [
+      ['playing', '0'],
+      ['playing', '10000'],
+      ['paused', '10000'],
+      ['paused', '14000'],
+    ],
+  );
+  music.stop();
+  assert.equal(timers.intervals.size, 0);
+});
+
+test('skipping to the next track stops the old one in the timeline, starts the new one, and scrobbles nothing', async () => {
+  const { music, audio, plex, reports } = setup();
+  await music.play({ album: ALBUM });
+  audio.now = 3000;
+  await music.next();
+  await flush();
+  assert.deepEqual(
+    reports().map(r => [r.state, r.ratingKey, r.time, r.playQueueItemID]),
+    [
+      ['playing', '501', '0', '1001'],
+      ['stopped', '501', '3000', '1001'],
+      ['playing', '502', '0', '1002'],
+    ],
+  );
+  assert.equal(plex.calls.filter(c => c.path === '/:/scrobble').length, 0);
+});
+
+test('a track that ends reports stopped at its full length and is scrobbled once when the server did not count it', async () => {
+  const { music, audio, plex, reports } = setup();
+  await music.play({ album: ALBUM });
+  audio.now = 1; // the player's clock has reset by the end
+  await audio.listener.onEnd();
+  await flush();
+  assert.deepEqual(
+    reports().map(r => [r.state, r.ratingKey, r.time]),
+    [
+      ['playing', '501', '0'],
+      ['stopped', '501', String(ITEM.duration)],
+      ['playing', '502', '0'],
+    ],
+  );
+  const scrobbles = plex.calls.filter(c => c.path === '/:/scrobble');
+  assert.equal(scrobbles.length, 1);
+  assert.equal(scrobbles[0].method, 'PUT');
+  assert.deepEqual(scrobbles[0].params, { identifier: 'com.plexapp.plugins.library', key: '501' });
+});
+
+test('a track the timeline already counted at its end is not scrobbled', async () => {
+  const { music, audio, plex } = setup({ timelineAnswer: 'complete' });
+  await music.play({ album: ALBUM });
+  await audio.listener.onEnd();
+  await flush();
+  assert.equal(plex.calls.filter(c => c.path === '/:/scrobble').length, 0);
+});
+
+test('reports that fail do not stop playback', async () => {
+  const { music, audio } = setup({ failReports: true });
+  await music.play({ album: ALBUM });
+  music.pause();
+  music.resume();
+  await audio.listener.onEnd(); // reports stopped, then scrobbles; both fail
+  await flush();
+  assert.equal(music.state(), 'playing');
+  assert.equal(music.current().title, 'Track 2');
+  music.stop();
+  assert.equal(music.state(), 'stopped');
+});
