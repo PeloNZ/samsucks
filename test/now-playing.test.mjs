@@ -22,9 +22,10 @@ const ITEM = fixture('play-queue-album.json').MediaContainer.Metadata[0];
 
 const ALBUM = { ratingKey: '32270', type: 'album', title: 'Salt Flats' };
 
-function tracks(n) {
+function tracks(n, albumOf = () => ITEM.parentRatingKey) {
   return Array.from({ length: n }, (_, i) => ({
     ...ITEM,
+    parentRatingKey: albumOf(i),
     playQueueItemID: 2000 + i,
     ratingKey: String(500 + i + 1),
     key: '/library/metadata/' + (500 + i + 1),
@@ -38,7 +39,8 @@ function tracks(n) {
 }
 
 // Plex behind fetch: a play queue of `list`. The POST answer holds the first 11 items; a read holds `window` each side.
-function fakePlex(list) {
+// `colors` maps an album's ratingKey to the UltraBlurColors its metadata holds; a queue item has none.
+function fakePlex(list, colors = {}) {
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
   globalThis.fetch = async (url, init = {}) => {
     const u = new URL(String(url));
@@ -51,6 +53,8 @@ function fakePlex(list) {
       const size = Number(u.searchParams.get('window'));
       return reply({ playQueueID: 88, playQueueSelectedItemID: 2000, Metadata: items.slice(Math.max(0, at - size), at + size + 1) });
     }
+    const album = u.pathname.match(/^\/library\/metadata\/(\w+)$/);
+    if (album && colors[album[1]]) return reply({ Metadata: [{ ratingKey: album[1], type: 'album', UltraBlurColors: colors[album[1]] }] });
     return { ok: false, status: 404, text: async () => '' };
   };
 }
@@ -73,11 +77,11 @@ function fakeAudio() {
 }
 
 // Plays an album of `n` tracks and opens now-playing on top of a base screen, as the router does.
-async function open({ n = 8, album = ALBUM, bare = false, noThumb = false } = {}) {
-  let list = tracks(n);
+async function open({ n = 8, album = ALBUM, bare = false, noThumb = false, albumOf, colors } = {}) {
+  let list = tracks(n, albumOf);
   if (bare) list = list.map(t => ({ ...t, parentTitle: undefined, parentYear: undefined }));
   if (noThumb) list = list.map(t => ({ ...t, thumb: undefined, parentThumb: undefined }));
-  fakePlex(list);
+  fakePlex(list, colors);
   const audio = fakeAudio();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   session.server = server;
@@ -267,15 +271,20 @@ test('moving through a long Up next list creates no DOM nodes and keeps the focu
 const BLUE = { topLeft: '0a1a4f', topRight: '10286e', bottomLeft: '050b26', bottomRight: '081a3d' };
 const RED = { topLeft: '4b0c07', topRight: '141314', bottomLeft: '0b0b0b', bottomRight: '356e05' };
 
-test('the backdrop uses the UltraBlurColors of the album the queue plays from', async () => {
-  const { screen } = await open({ album: { ...ALBUM, UltraBlurColors: BLUE } });
-  screen.ambience.restore();
+test('the backdrop uses the UltraBlurColors of the current track\'s album and follows a track change', async () => {
+  const { screen } = await open({ n: 3, albumOf: i => (i === 0 ? 'A' : 'B'), colors: { A: BLUE, B: RED } });
+  await flush();
   assert.deepEqual(currentColors(), BLUE);
+  await music.next();
+  await flush();
+  assert.deepEqual(currentColors(), RED);
+  assert.ok(screen);
 });
 
 test('an album with no UltraBlurColors leaves the current backdrop colour', async () => {
   useAmbience(RED).restore(); // the screen below it
   const { screen } = await open();
+  await flush();
   screen.ambience.restore();
   assert.deepEqual(currentColors(), RED);
 });
