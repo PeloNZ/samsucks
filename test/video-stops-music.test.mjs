@@ -38,6 +38,7 @@ test('opening the video player route stops music', async t => {
   let stops = 0;
   const createAudio = () => ({
     open() {},
+    time: () => 0,
     stop() {
       stops++;
     },

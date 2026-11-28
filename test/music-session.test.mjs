@@ -556,7 +556,9 @@ test('pausing and resuming each report the new state and the position', async ()
   music.resume();
   await flush();
   assert.deepEqual(
-    reports().slice(1).map(r => [r.state, r.time, r.playQueueItemID]),
+    reports()
+      .slice(1)
+      .map(r => [r.state, r.time, r.playQueueItemID]),
     [
       ['paused', '4200', '1001'],
       ['playing', '4200', '1001'],
@@ -586,7 +588,10 @@ test('stopping with nothing playing reports nothing', async () => {
 test('a report goes out every 10 s while a track plays, and stops after a stop', async () => {
   const { music, audio, timers, reports } = setup();
   await music.play({ album: ALBUM });
-  assert.deepEqual([...timers.intervals.values()].map(i => i.ms), [10000]);
+  assert.deepEqual(
+    [...timers.intervals.values()].map(i => i.ms),
+    [10000],
+  );
   audio.now = 10000;
   timers.tick();
   music.pause();

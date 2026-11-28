@@ -14,6 +14,7 @@ import { initLog, log } from './util/log.js';
 import * as nav from './nav.js';
 import * as store from './util/store.js';
 import { initMusic } from './music/session.js';
+import { realTimers } from './util/timers.js';
 import { createAudioPlayer } from './platform/player.js';
 
 function goHome() {
@@ -73,7 +74,14 @@ export function boot() {
   initLog();
   initClient({ store, device: deviceInfo() });
   connection.restore();
-  initMusic({ getServer: () => session.server, getUserId: () => session.userId, store, createAudio: createAudioPlayer, doc: document });
+  initMusic({
+    getServer: () => session.server,
+    getUserId: () => session.userId,
+    store,
+    createAudio: createAudioPlayer,
+    doc: document,
+    timers: realTimers,
+  });
   registerKeys(registry.keys);
   router.init(document.getElementById('app'), registry.onKey);
   initInput({ document });

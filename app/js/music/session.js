@@ -36,24 +36,29 @@ import { error } from '../util/log.js';
  * @property {{ get: (key: string, fallback?: any) => any, set: (key: string, value: any) => void }} store
  * @property {(listener: AudioListener) => AudioPlayer} createAudio
  * @property {{ hidden: boolean, addEventListener: (type: string, fn: () => void) => void }} doc
+ * @property {import('../util/timers.js').IntervalTimers} [timers]  Drives the 10 s timeline report; without it the session reports on state changes only.
  */
 
 const WINDOW = 50; // items each side of the center in a window read
 const POST_WINDOW = 10; // items each side of the selected item in the server's answer to POST /playQueues
 const RESTART_AFTER = 3000; // Previous restarts an item played longer than this (ms)
+const REPORT_MS = 10000; // timeline report period while a track plays
 const NEAR = 10; // read again when the current item is this close to the end of the held window
 
 /** Store key of the queue to resume: `{ queueId, itemId, userId, serverId }`. */
 export const STORE_KEY = 'musicQueue';
 
 /** @param {MusicDeps} deps */
-export function createMusicSession({ getServer, getUserId, store, createAudio, doc }) {
+export function createMusicSession({ getServer, getUserId, store, createAudio, doc, timers }) {
   /** @type {AudioPlayer | null} */
   let player = null;
   let queueId = 0;
   let items = [];
   let index = -1;
   let paused = false;
+  /** The item that has an open timeline report, or null. */
+  let live = null;
+  let reportTimer = null;
   /** The album the queue was made from. */
   let source = null;
   let atEnd = false; // the held window reaches the end of the queue
@@ -73,10 +78,14 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     index = i;
     paused = false;
     const item = items[i];
+    closeItem(player ? player.time() : 0, false);
     store.set(STORE_KEY, { queueId, itemId: item.playQueueItemID, userId: getUserId(), serverId: server.id });
     if (!player) {
       player = createAudio({
-        onEnd: () => next(),
+        onEnd: () => {
+          closeItem(0, true);
+          return next();
+        },
         onError: message => {
           error('music track failed', items[index] && items[index].ratingKey, message);
           stop();
@@ -84,7 +93,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       });
     }
     player.open(server.url(item.Media[0].Part[0].key));
+    live = item;
     report('playing', item, 0);
+    if (timers) reportTimer = timers.setInterval(() => report(paused ? 'paused' : 'playing', item, player.time()), REPORT_MS);
     changed();
   }
 
@@ -105,6 +116,28 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     } catch (e) {
       return Promise.resolve();
     }
+  }
+
+  // Ends the timeline report of the live item with a `stopped` report. After a natural end the report is at the
+  // item's full length, and the server counts the play; if its answer does not say so, the item is scrobbled.
+  function closeItem(time, ended) {
+    if (!live) return;
+    const item = live;
+    live = null;
+    if (reportTimer !== null) timers.clearInterval(reportTimer);
+    reportTimer = null;
+    const server = getServer();
+    const sent = report('stopped', item, ended ? item.duration || 0 : time);
+    if (!ended) return;
+    sent.then(answer => {
+      const counted = answer && answer.MediaContainer && answer.MediaContainer.playbackState === 'complete';
+      if (counted) return;
+      try {
+        Promise.resolve(server.scrobble(item.ratingKey)).catch(() => {});
+      } catch (e) {
+        // A scrobble that fails does not stop playback.
+      }
+    });
   }
 
   // Holds an answer's items and keeps `currentId` current. `size` is how many items each side of
@@ -152,7 +185,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   // Stops playback. The queue stays stored for resume.
   function stop() {
     generation++;
-    if (index >= 0) report('stopped', items[index], player.time());
+    closeItem(player ? player.time() : 0, false);
     index = -1;
     paused = false;
     if (player) player.stop();
