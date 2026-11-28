@@ -56,30 +56,77 @@ test('a digit pressed with Cmd or Ctrl gives no action', () => {
   assert.deepEqual(actionsFor(key(57, { ctrlKey: true })), []);
 });
 
-test('registerKeys registers the number keys 0 to 9 on a TV', () => {
-  const keys = [];
-  globalThis.window = { tizen: { tvinputdevice: { registerKey: k => keys.push(k) } } };
+const ALL_KEYS = [
+  'MediaPlayPause',
+  'MediaPlay',
+  'MediaPause',
+  'MediaStop',
+  'MediaFastForward',
+  'MediaRewind',
+  'MediaTrackNext',
+  'MediaTrackPrevious',
+  'ColorF0Red',
+  'ColorF1Green',
+  'ColorF2Yellow',
+  'ColorF3Blue',
+  'Info',
+  ...'0123456789',
+];
+const NEVER = ['XF86Back', 'Back', 'Return', 'Exit', 'XF86Exit', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'VolumeUp', 'VolumeDown', 'VolumeMute', 'ChannelUp', 'ChannelDown'];
+
+// A fake TV. `supported` is what getSupportedKeys() lists; `batches` holds the names of each registerKeyBatch call.
+function runRegisterKeys({ supported = ALL_KEYS, extra, failBatch = false } = {}) {
+  const batches = [];
+  const singles = [];
+  globalThis.window = {
+    tizen: {
+      tvinputdevice: {
+        getSupportedKeys: () => supported.map(name => ({ name, code: 0 })),
+        registerKeyBatch: (names, ok, fail) => {
+          batches.push(names);
+          if (failBatch) fail({ name: 'InvalidValuesError' });
+          else ok();
+        },
+        registerKey: name => singles.push(name),
+      },
+    },
+  };
   globalThis.tizen = globalThis.window.tizen;
   try {
-    registerKeys();
+    registerKeys(extra);
   } finally {
     globalThis.tizen = undefined;
   }
-  for (let d = 0; d <= 9; d++) assert.ok(keys.includes(String(d)), `registers ${d}`);
-  assert.ok(keys.includes('ColorF0Red'));
+  return { batches, singles };
+}
+
+test('registerKeys registers every key in one registerKeyBatch call and never registerKey', () => {
+  const { batches, singles } = runRegisterKeys();
+  assert.equal(batches.length, 1);
+  assert.deepEqual(singles, []);
+  for (const name of ALL_KEYS) assert.ok(batches[0].includes(name), `registers ${name}`);
+});
+
+test('registerKeys never registers Back, arrows, Enter, Exit, volume or channel keys', () => {
+  const { batches } = runRegisterKeys({ supported: [...ALL_KEYS, ...NEVER] });
+  for (const name of NEVER) assert.ok(!batches[0].includes(name), `does not register ${name}`);
+});
+
+test('registerKeys skips a key getSupportedKeys does not list', () => {
+  const { batches } = runRegisterKeys({ supported: ALL_KEYS.filter(k => k !== 'MediaTrackNext' && k !== 'MediaTrackPrevious') });
+  assert.ok(!batches[0].includes('MediaTrackNext'));
+  assert.ok(!batches[0].includes('MediaTrackPrevious'));
+  assert.ok(batches[0].includes('MediaFastForward'));
 });
 
 test('registerKeys registers extra key names on a TV', () => {
-  const keys = [];
-  globalThis.window = { tizen: { tvinputdevice: { registerKey: k => keys.push(k) } } };
-  globalThis.tizen = globalThis.window.tizen;
-  try {
-    registerKeys([{ name: 'MediaTrackNext', code: EXTRA_CODE, action: 'next' }]);
-  } finally {
-    globalThis.tizen = undefined;
-  }
-  assert.ok(keys.includes('MediaTrackNext'));
-  assert.ok(keys.includes('ColorF0Red'));
+  const { batches } = runRegisterKeys({ supported: [...ALL_KEYS, 'ExtraKey'], extra: [{ name: 'ExtraKey', code: EXTRA_CODE, action: 'x' }] });
+  assert.ok(batches[0].includes('ExtraKey'));
+  assert.ok(batches[0].includes('ColorF0Red'));
+});
+
+test('registerKeys does not throw when the batch fails', () => {
+  assert.doesNotThrow(() => runRegisterKeys({ failBatch: true }));
 });
 
 test('registerKeys maps extra key codes to their actions, on a TV or not', () => {
