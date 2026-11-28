@@ -1,7 +1,7 @@
 # 20: Close-out: TV bench and docs
 
 Status: ready-for-human
-Blocked by: 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
+Blocked by: 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21
 
 ## What to build
 
