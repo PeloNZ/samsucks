@@ -250,6 +250,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
         player.restart();
         if (paused) {
           paused = false;
+          report('playing', items[index], 0);
           changed();
         }
         return;
