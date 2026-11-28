@@ -166,17 +166,17 @@ test('the queue, the current item, the user and the server are stored, and the i
 });
 
 test('near the end of the window the session reads 50 items each side of the current item', async () => {
-  const { music, plex, audio } = setup({ tracks: 40 });
+  // 120 tracks. The POST answer holds tracks 1-11, so track 1 is within 10 of its end: read centred on item 1001.
+  // That read holds tracks 1-51; track 41 is the first within 10 of its end: read centred on item 1041.
+  const { music, plex, audio } = setup({ tracks: 120 });
   await music.play({ album: ALBUM });
-  for (let n = 1; n < 12; n++) await audio.listener.onEnd();
-  const reads = plex.calls.filter(c => c.path === '/playQueues/77');
-  assert.ok(reads.length >= 1);
-  assert.equal(reads[0].params.window, '50');
-  assert.ok(
-    reads.every(r => r.params.center),
-    'every read names its center',
-  );
-  assert.equal(music.current().title, 'Track 12');
+  for (let n = 1; n < 42; n++) await audio.listener.onEnd();
+  const reads = plex.calls.filter(c => c.path === '/playQueues/77').map(c => c.params);
+  assert.deepEqual(reads, [
+    { window: '50', center: '1001' },
+    { window: '50', center: '1041' },
+  ]);
+  assert.equal(music.current().title, 'Track 42');
   assert.equal(audio.opened[11], 'http://pms:32400/library/parts/12/file.mp3?X-Plex-Token=tok');
 });
 
