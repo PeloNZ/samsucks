@@ -10,8 +10,7 @@
         "type": "artist",
         "title": "Test Artist One",
         "titleSort": "Test Artist One",
-        "thumb": "/library/metadata/1001/thumb/1",
-        "childCount": 2
+        "thumb": "/library/metadata/1001/thumb/1"
       },
       {
         "ratingKey": "1002",
@@ -19,8 +18,7 @@
         "type": "artist",
         "title": "Test Artist Two",
         "titleSort": "Test Artist Two",
-        "thumb": "/library/metadata/1002/thumb/1",
-        "childCount": 1
+        "thumb": "/library/metadata/1002/thumb/1"
       }
     ]
   }

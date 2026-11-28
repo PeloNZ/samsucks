@@ -1,0 +1,205 @@
+{
+  "MediaContainer": {
+    "size": 21,
+    "allowShuffle": false,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1182,
+    "playQueueSelectedItemID": 44711,
+    "playQueueSelectedItemOffset": 0,
+    "playQueueSelectedMetadataItemID": "33248",
+    "playQueueShuffled": false,
+    "playQueueSourceURI": "library://x/station/%2Flibrary%2Fsections%2F5%2Fstations%2F1",
+    "playQueueTotalCount": 752,
+    "playQueueVersion": 1,
+    "Metadata": [
+      {
+        "playQueueItemID": 44711,
+        "ratingKey": "33248",
+        "key": "/library/metadata/33248",
+        "parentRatingKey": "33247",
+        "grandparentRatingKey": "33243",
+        "guid": "plex://track/5d07e1b5403c64029056f853",
+        "parentGuid": "plex://album/5d07c1b5403c64029086a512",
+        "grandparentGuid": "plex://artist/5d07bc1d403c6402904bdf4f",
+        "parentStudio": "Equal Vision Records",
+        "type": "track",
+        "title": "Apollo I: The Writing Writer",
+        "grandparentKey": "/library/metadata/33243",
+        "parentKey": "/library/metadata/33247",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Coheed and Cambria",
+        "parentTitle": "Good Apollo, I'm Burning Star IV, Vol. 1: From Fear Through The Eyes of Madness",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 89266,
+        "viewCount": 1,
+        "lastViewedAt": 1700000000,
+        "parentYear": 2005,
+        "thumb": "/library/metadata/33247/thumb/1758019940",
+        "art": "/library/metadata/33243/art/1795227804",
+        "parentThumb": "/library/metadata/33247/thumb/1758019940",
+        "grandparentThumb": "/library/metadata/33243/thumb/1795227804",
+        "grandparentArt": "/library/metadata/33243/art/1795227804",
+        "duration": 315506,
+        "addedAt": 1622413127,
+        "updatedAt": 1793162297,
+        "Media": [
+          {
+            "id": 40297,
+            "duration": 315506,
+            "bitrate": 320,
+            "audioChannels": 2,
+            "audioCodec": "mp3",
+            "container": "mp3",
+            "Part": [
+              {
+                "id": 40306,
+                "key": "/library/parts/40306/1622413127/file.mp3",
+                "duration": 315506,
+                "file": "/music/06 Apollo I_ The Writing Writer.mp3",
+                "size": 12668367,
+                "container": "mp3",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 59690,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "mp3",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 320,
+                    "albumGain": "-10.53",
+                    "albumPeak": "1.000000",
+                    "albumRange": "3.547470",
+                    "audioChannelLayout": "stereo",
+                    "gain": "-10.53",
+                    "loudness": "-7.55",
+                    "lra": "3.64",
+                    "peak": "1.000000",
+                    "samplingRate": 44100,
+                    "displayTitle": "MP3 (Stereo)",
+                    "extendedDisplayTitle": "MP3 (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Apollo I: The Writing Writer",
+            "type": "coverPoster",
+            "url": "/library/metadata/33243/thumb/1795227804"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://3ecf9307-1e54-43c3-9ce7-2e48e899e069"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 44712,
+        "ratingKey": "25342",
+        "key": "/library/metadata/25342",
+        "parentRatingKey": "25339",
+        "grandparentRatingKey": "25188",
+        "guid": "plex://track/5d07cdcc403c640290f71651",
+        "parentGuid": "plex://album/5d07c1b4403c640290869bfd",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6395",
+        "parentStudio": "Columbia",
+        "type": "track",
+        "title": "Right Turn",
+        "grandparentKey": "/library/metadata/25188",
+        "parentKey": "/library/metadata/25339",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Alice in Chains",
+        "parentTitle": "Sap",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 184221,
+        "parentYear": 1992,
+        "thumb": "/library/metadata/25339/thumb/1784430701",
+        "art": "/library/metadata/25188/art/1795227283",
+        "parentThumb": "/library/metadata/25339/thumb/1784430701",
+        "grandparentThumb": "/library/metadata/25188/thumb/1795227283",
+        "grandparentArt": "/library/metadata/25188/art/1795227283",
+        "duration": 197906,
+        "addedAt": 1756083335,
+        "updatedAt": 1793161753,
+        "Media": [
+          {
+            "id": 33310,
+            "duration": 197906,
+            "bitrate": 910,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 33319,
+                "key": "/library/parts/33319/1756083335/file.flac",
+                "duration": 197906,
+                "file": "/music/03. Right Turn.flac",
+                "size": 22572358,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 52713,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 910,
+                    "albumGain": "-5.85",
+                    "albumPeak": "0.946564",
+                    "albumRange": "10.955162",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-5.85",
+                    "loudness": "-13.06",
+                    "lra": "6.49",
+                    "peak": "0.896149",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Right Turn",
+            "type": "coverPoster",
+            "url": "/library/metadata/25188/thumb/1795227283"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://5e296e88-1aac-3614-91ac-0bd62d357422"
+          }
+        ]
+      }
+    ]
+  }
+}

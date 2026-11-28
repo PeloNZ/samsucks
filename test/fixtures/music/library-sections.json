@@ -1,0 +1,60 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "allowSync": false,
+    "title1": "Plex Library",
+    "Directory": [
+      {
+        "allowSync": true,
+        "filters": true,
+        "refreshing": false,
+        "key": "6",
+        "type": "artist",
+        "title": "Audiobook",
+        "agent": "tv.plex.agents.none",
+        "scanner": "Plex Music",
+        "language": "en-US",
+        "metadataAgentProviderGroupId": 4,
+        "uuid": "00000000-0000-0000-0000-000000000000",
+        "updatedAt": 1766358290,
+        "createdAt": 1766358290,
+        "scannedAt": 1795438944,
+        "content": true,
+        "directory": true,
+        "contentChangedAt": 603796,
+        "hidden": 1,
+        "Location": [
+          {
+            "id": 9,
+            "path": "/music/audiobooks"
+          }
+        ]
+      },
+      {
+        "allowSync": true,
+        "filters": true,
+        "refreshing": false,
+        "key": "5",
+        "type": "artist",
+        "title": "Music",
+        "agent": "tv.plex.agents.music",
+        "scanner": "Plex Music",
+        "language": "en-US",
+        "uuid": "00000000-0000-0000-0000-000000000000",
+        "updatedAt": 1758016701,
+        "createdAt": 1758016701,
+        "scannedAt": 1795439252,
+        "content": true,
+        "directory": true,
+        "contentChangedAt": 1111053,
+        "hidden": 1,
+        "Location": [
+          {
+            "id": 5,
+            "path": "/music/music"
+          }
+        ]
+      }
+    ]
+  }
+}

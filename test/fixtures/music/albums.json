@@ -14,8 +14,7 @@
         "parentTitle": "Test Artist One",
         "year": 1997,
         "thumb": "/library/metadata/2001/thumb/1",
-        "parentThumb": "/library/metadata/1001/thumb/1",
-        "leafCount": 12
+        "parentThumb": "/library/metadata/1001/thumb/1"
       },
       {
         "ratingKey": "2002",
@@ -27,8 +26,7 @@
         "parentTitle": "Test Artist One",
         "year": 2003,
         "thumb": "/library/metadata/2002/thumb/1",
-        "parentThumb": "/library/metadata/1001/thumb/1",
-        "leafCount": 10
+        "parentThumb": "/library/metadata/1001/thumb/1"
       },
       {
         "ratingKey": "2003",
@@ -40,8 +38,7 @@
         "parentTitle": "Test Artist Two",
         "year": 2011,
         "thumb": "/library/metadata/2003/thumb/1",
-        "parentThumb": "/library/metadata/1002/thumb/1",
-        "leafCount": 9
+        "parentThumb": "/library/metadata/1002/thumb/1"
       }
     ]
   }

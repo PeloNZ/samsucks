@@ -1,0 +1,18 @@
+{
+  "MediaContainer": {
+    "size": 0,
+    "allowSync": "1",
+    "directPlayDecisionCode": 3000,
+    "directPlayDecisionText": "App cannot direct play this item. Direct play is disabled.",
+    "generalDecisionCode": 2000,
+    "generalDecisionText": "Neither direct play nor conversion is available.",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": "5",
+    "librarySectionTitle": "Music",
+    "librarySectionUUID": "00000000-0000-0000-0000-000000000000",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": "1792751798",
+    "transcodeDecisionCode": 4005,
+    "transcodeDecisionText": "Cannot convert this item. No conversion profile found for protocol hls."
+  }
+}

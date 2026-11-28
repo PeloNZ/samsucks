@@ -1,0 +1,229 @@
+{
+  "MediaContainer": {
+    "size": 5,
+    "allowShuffle": false,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1185,
+    "playQueueSelectedItemID": 45318,
+    "playQueueSelectedItemOffset": 0,
+    "playQueueSelectedMetadataItemID": "31372",
+    "playQueueShuffled": false,
+    "playQueueSourceURI": "library://x/station/%2Flibrary%2Fmetadata%2F31243%2Fstation%2Fc7354a56-71dc-4e0a-b18a-680baf3a79a8%3Ftype%3D10",
+    "playQueueVersion": 1,
+    "Metadata": [
+      {
+        "playQueueItemID": 45318,
+        "ratingKey": "31372",
+        "key": "/library/metadata/31372",
+        "parentRatingKey": "31369",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d07ceb1403c6402900ba726",
+        "parentGuid": "plex://album/5d07c173403c6402908468b4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Taste Media",
+        "type": "track",
+        "title": "Time Is Running Out",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31369",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "Absolution",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 1913287,
+        "viewCount": 1,
+        "lastViewedAt": 1700000000,
+        "parentYear": 2003,
+        "thumb": "/library/metadata/31369/thumb/1772680159",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31369/thumb/1772680159",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 236333,
+        "addedAt": 1741851522,
+        "updatedAt": 1793162106,
+        "Media": [
+          {
+            "id": 38748,
+            "duration": 236333,
+            "bitrate": 961,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38757,
+                "key": "/library/parts/38757/1741851522/file.flac",
+                "duration": 236333,
+                "file": "/music/03. Time Is Running Out.flac",
+                "size": 28431200,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 58141,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 961,
+                    "albumGain": "-11.40",
+                    "albumPeak": "0.999969",
+                    "albumRange": "10.613247",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-11.40",
+                    "loudness": "-8.59",
+                    "lra": "8.23",
+                    "peak": "0.999969",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Time Is Running Out",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://c2adadcb-2b32-472b-9536-c975c587baa7"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48557,
+            "filter": "mood=48557",
+            "tag": "Dramatic"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 45319,
+        "ratingKey": "22474",
+        "key": "/library/metadata/22474",
+        "parentRatingKey": "22472",
+        "grandparentRatingKey": "22471",
+        "guid": "plex://track/5d07ceba403c6402900c62b6",
+        "parentGuid": "plex://album/5d07c170403c640290844a79",
+        "grandparentGuid": "plex://artist/5d07bbfd403c6402904a6766",
+        "parentStudio": "Virgin",
+        "type": "track",
+        "title": "The Noose",
+        "titleSort": "Noose",
+        "grandparentKey": "/library/metadata/22471",
+        "parentKey": "/library/metadata/22472",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "A Perfect Circle",
+        "parentTitle": "Thirteenth Step",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 543080,
+        "userRating": 6,
+        "viewCount": 1,
+        "lastViewedAt": 1700000000,
+        "lastRatedAt": 1700000000,
+        "parentYear": 2003,
+        "thumb": "/library/metadata/22472/thumb/1765424218",
+        "art": "/library/metadata/22471/art/1795228127",
+        "parentThumb": "/library/metadata/22472/thumb/1765424218",
+        "grandparentThumb": "/library/metadata/22471/thumb/1795228127",
+        "grandparentArt": "/library/metadata/22471/art/1795228127",
+        "duration": 293250,
+        "addedAt": 1622413077,
+        "updatedAt": 1793162646,
+        "Media": [
+          {
+            "id": 30779,
+            "duration": 293250,
+            "bitrate": 320,
+            "audioChannels": 2,
+            "audioCodec": "mp3",
+            "container": "mp3",
+            "Part": [
+              {
+                "id": 30788,
+                "key": "/library/parts/30788/1622413077/file.mp3",
+                "duration": 293250,
+                "file": "/music/03 The Noose.mp3",
+                "size": 11731465,
+                "container": "mp3",
+                "Stream": [
+                  {
+                    "id": 50180,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "mp3",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 320,
+                    "albumGain": "-9.62",
+                    "albumPeak": "1.000000",
+                    "albumRange": "14.059294",
+                    "audioChannelLayout": "stereo",
+                    "gain": "-9.62",
+                    "loudness": "-10.50",
+                    "lra": "17.48",
+                    "peak": "1.000000",
+                    "samplingRate": 44100,
+                    "displayTitle": "MP3 (Stereo)",
+                    "extendedDisplayTitle": "MP3 (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "The Noose",
+            "type": "coverPoster",
+            "url": "/library/metadata/22471/thumb/1795228127"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://7f24a3c7-aed7-3976-8041-d82921972ce2"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48504,
+            "filter": "mood=48504",
+            "tag": "Gloomy"
+          }
+        ]
+      }
+    ]
+  }
+}

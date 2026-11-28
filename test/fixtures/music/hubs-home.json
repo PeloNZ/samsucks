@@ -1,0 +1,138 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "Hub": [
+      {
+        "hubKey": "/library/metadata/83510,83511,83512",
+        "key": "/hubs/home/recentlyAdded?type=1",
+        "title": "Recently Added Movies",
+        "type": "movie",
+        "hubIdentifier": "home.movies.recent",
+        "context": "hub.home.movies.recent",
+        "size": 3,
+        "more": true,
+        "style": "shelf",
+        "promoted": true,
+        "Metadata": [
+          {
+            "ratingKey": "83510",
+            "key": "/library/metadata/83510",
+            "guid": "plex://movie/6535c7bc554f8f85c88366ad",
+            "slug": "swapped-2026",
+            "studio": "Skydance Animation",
+            "type": "movie",
+            "title": "Swapped",
+            "librarySectionTitle": "Movies",
+            "librarySectionID": 1,
+            "librarySectionKey": "/library/sections/1",
+            "contentRating": "PG",
+            "contentRatingAge": 8,
+            "summary": "A small woodland creature and a majestic bird, two natural sworn enemies of the Valley, magically trade places and set o",
+            "rating": 6.9,
+            "audienceRating": 8.7,
+            "year": 2026,
+            "tagline": "Transform your destiny.",
+            "thumb": "/library/metadata/83510/thumb/1795319619",
+            "art": "/library/metadata/83510/art/1795319619",
+            "duration": 6105421,
+            "originallyAvailableAt": "2026-05-01",
+            "addedAt": 1795319319,
+            "updatedAt": 1795319619,
+            "audienceRatingImage": "rottentomatoes://image.rating.upright",
+            "hasPremiumExtras": "1",
+            "hasPremiumPrimaryExtra": "1",
+            "ratingImage": "rottentomatoes://image.rating.ripe",
+            "Media": [
+              {
+                "id": 92399,
+                "duration": 6105421,
+                "bitrate": 2415,
+                "width": 1920,
+                "height": 1024,
+                "aspectRatio": 1.85,
+                "audioChannels": 6,
+                "audioCodec": "eac3",
+                "videoCodec": "hevc",
+                "videoResolution": "1080",
+                "container": "mkv",
+                "videoFrameRate": "24p",
+                "videoProfile": "main 10",
+                "Part": [
+                  {
+                    "id": 92415,
+                    "key": "/library/parts/92415/1795311343/file.mkv",
+                    "duration": 6105421,
+                    "file": "/music/Swapped (2026).mkv",
+                    "size": 1846990830,
+                    "container": "mkv",
+                    "videoProfile": "main 10"
+                  }
+                ]
+              }
+            ],
+            "Image": [
+              {
+                "alt": "Swapped",
+                "type": "coverPoster",
+                "url": "/library/metadata/83510/thumb/1795319619"
+              }
+            ],
+            "UltraBlurColors": {
+              "topLeft": "172b58",
+              "topRight": "3857ac",
+              "bottomRight": "592324",
+              "bottomLeft": "6d5c25"
+            },
+            "Genre": [
+              {
+                "tag": "Comedy"
+              }
+            ],
+            "Country": [
+              {
+                "tag": "United States of America"
+              }
+            ],
+            "Director": [
+              {
+                "tag": "Nathan Greno"
+              }
+            ],
+            "Writer": [
+              {
+                "tag": "Christian Magalhaes"
+              },
+              {
+                "tag": "Robert Snow"
+              }
+            ],
+            "Role": [
+              {
+                "tag": "Michael B. Jordan"
+              },
+              {
+                "tag": "Juno Temple"
+              },
+              {
+                "tag": "Tracy Morgan"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "/hubs/home/recentlyAdded?type=8",
+        "title": "Recently Added Music",
+        "type": "album",
+        "hubIdentifier": "home.music.recent",
+        "context": "hub.home.music.recent",
+        "size": 0,
+        "more": false,
+        "style": "shelf",
+        "promoted": true
+      }
+    ]
+  }
+}

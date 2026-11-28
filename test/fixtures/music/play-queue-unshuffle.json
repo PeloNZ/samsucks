@@ -1,0 +1,219 @@
+{
+  "MediaContainer": {
+    "size": 21,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1181,
+    "playQueueSelectedItemID": 44264,
+    "playQueueSelectedItemOffset": 0,
+    "playQueueSelectedMetadataItemID": "31245",
+    "playQueueShuffled": false,
+    "playQueueSourceURI": "library://x/item/%2Flibrary%2Fmetadata%2F31243",
+    "playQueueTotalCount": 130,
+    "playQueueVersion": 3,
+    "Metadata": [
+      {
+        "playQueueItemID": 44264,
+        "ratingKey": "31245",
+        "key": "/library/metadata/31245",
+        "parentRatingKey": "31244",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d07e061403c640290417ea5",
+        "parentGuid": "plex://album/5d07c68b403c640290b1e051",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "Supremacy",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31244",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "The 2nd Law",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 506953,
+        "viewCount": 1,
+        "lastViewedAt": 1700000000,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/31244/thumb/1772680159",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31244/thumb/1772680159",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 295373,
+        "addedAt": 1352079046,
+        "updatedAt": 1793162105,
+        "Media": [
+          {
+            "id": 38631,
+            "duration": 295373,
+            "bitrate": 955,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38640,
+                "key": "/library/parts/38640/1352079046/file.flac",
+                "duration": 295373,
+                "file": "/music/01. Supremacy.flac",
+                "size": 35250612,
+                "container": "flac",
+                "Stream": [
+                  {
+                    "id": 58024,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 955,
+                    "albumGain": "-11.39",
+                    "albumPeak": "1.000000",
+                    "albumRange": "9.554425",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-11.39",
+                    "loudness": "-8.48",
+                    "lra": "7.00",
+                    "peak": "1.000000",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Supremacy",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://031897b6-0339-3846-a1ba-94fa64bfa080"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 44495,
+        "ratingKey": "31246",
+        "key": "/library/metadata/31246",
+        "parentRatingKey": "31244",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d07e061403c640290417f9c",
+        "parentGuid": "plex://album/5d07c68b403c640290b1e051",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "Madness",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31244",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "The 2nd Law",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 895467,
+        "viewCount": 1,
+        "lastViewedAt": 1700000000,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/31244/thumb/1772680159",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31244/thumb/1772680159",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 279693,
+        "addedAt": 1351562910,
+        "updatedAt": 1793162105,
+        "Media": [
+          {
+            "id": 38632,
+            "duration": 279693,
+            "bitrate": 876,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38641,
+                "key": "/library/parts/38641/1351562910/file.flac",
+                "duration": 279693,
+                "file": "/music/02. Madness.flac",
+                "size": 30625885,
+                "container": "flac",
+                "Stream": [
+                  {
+                    "id": 58025,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 876,
+                    "albumGain": "-11.39",
+                    "albumPeak": "1.000000",
+                    "albumRange": "9.554425",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-11.39",
+                    "loudness": "-8.81",
+                    "lra": "7.37",
+                    "peak": "1.000000",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Madness",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://2812a21b-88c6-3b19-ada1-535d38c54dbb"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48468,
+            "filter": "mood=48468",
+            "tag": "Ambitious"
+          }
+        ]
+      }
+    ]
+  }
+}

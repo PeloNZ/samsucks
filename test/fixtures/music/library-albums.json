@@ -1,0 +1,153 @@
+{
+  "MediaContainer": {
+    "size": 3,
+    "totalSize": 1394,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "librarySectionUUID": "00000000-0000-0000-0000-000000000000",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "24217",
+        "key": "/library/metadata/24217/children",
+        "parentRatingKey": "32678",
+        "guid": "local://24217",
+        "parentGuid": "plex://artist/5d07bd9c403c640290604477",
+        "type": "album",
+        "title": "††† (Crosses)",
+        "titleSort": "†† (Crosses)",
+        "parentKey": "/library/metadata/32678",
+        "parentTitle": "Crosses (†††)",
+        "summary": "",
+        "index": 1,
+        "viewCount": 1,
+        "lastViewedAt": 1700000000,
+        "year": 2014,
+        "thumb": "/library/metadata/24217/thumb/1772163328",
+        "art": "/library/metadata/32678/art/1795227822",
+        "parentThumb": "/library/metadata/32678/thumb/1795227822",
+        "originallyAvailableAt": "2014-01-01",
+        "addedAt": 1758017792,
+        "updatedAt": 1772163328,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "††† (Crosses)",
+            "type": "coverPoster",
+            "url": "/library/metadata/24217/thumb/1772163328"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "141314",
+          "topRight": "0b0b0b",
+          "bottomRight": "356e05",
+          "bottomLeft": "4b0c07"
+        },
+        "Genre": [
+          {
+            "tag": "Alternative"
+          }
+        ]
+      },
+      {
+        "ratingKey": "32270",
+        "key": "/library/metadata/32270/children",
+        "parentRatingKey": "32223",
+        "guid": "plex://album/5d07c170403c640290844c4a",
+        "parentGuid": "plex://artist/5d07bbfd403c6402904a674e",
+        "studio": "Apple Records",
+        "type": "album",
+        "title": "1",
+        "parentKey": "/library/metadata/32223",
+        "parentTitle": "The Beatles",
+        "summary": "Apparently, there was a gap in the Beatles' catalog, after all -- all the big hits weren't on one tidy, single-disc comp",
+        "index": 1,
+        "rating": 10,
+        "viewCount": 1,
+        "lastViewedAt": 1700000000,
+        "year": 1964,
+        "thumb": "/library/metadata/32270/thumb/1772680219",
+        "art": "/library/metadata/32223/art/1795227671",
+        "parentThumb": "/library/metadata/32223/thumb/1795227671",
+        "originallyAvailableAt": "1964-01-01",
+        "addedAt": 1758019631,
+        "updatedAt": 1772680219,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "1",
+            "type": "coverPoster",
+            "url": "/library/metadata/32270/thumb/1772680219"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "5a0607",
+          "topRight": "a32f12",
+          "bottomRight": "ae1617",
+          "bottomLeft": "a0340f"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "31244",
+        "key": "/library/metadata/31244/children",
+        "parentRatingKey": "31243",
+        "guid": "plex://album/5d07c68b403c640290b1e051",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "studio": "Warner Bros. Records",
+        "type": "album",
+        "title": "The 2nd Law",
+        "titleSort": "2nd Law",
+        "parentKey": "/library/metadata/31243",
+        "parentTitle": "Muse",
+        "summary": "Throughout their career, it's always been clear that Muse aren't satisfied to just do the same thing over and over again",
+        "index": 1,
+        "rating": 6,
+        "viewCount": 1,
+        "skipCount": 1,
+        "lastViewedAt": 1700000000,
+        "year": 2012,
+        "thumb": "/library/metadata/31244/thumb/1772680159",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31243/thumb/1795227614",
+        "originallyAvailableAt": "2012-01-01",
+        "addedAt": 1758019439,
+        "updatedAt": 1772680159,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "The 2nd Law",
+            "type": "coverPoster",
+            "url": "/library/metadata/31244/thumb/1772680159"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "222857",
+          "topRight": "2e624b",
+          "bottomRight": "365999",
+          "bottomLeft": "316a52"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      }
+    ]
+  }
+}

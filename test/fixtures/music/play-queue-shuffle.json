@@ -1,0 +1,212 @@
+{
+  "MediaContainer": {
+    "size": 21,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1181,
+    "playQueueSelectedItemID": 44264,
+    "playQueueSelectedItemOffset": 0,
+    "playQueueSelectedMetadataItemID": "31245",
+    "playQueueShuffled": true,
+    "playQueueSourceURI": "library://x/item/%2Flibrary%2Fmetadata%2F31243",
+    "playQueueTotalCount": 117,
+    "playQueueVersion": 2,
+    "Metadata": [
+      {
+        "playQueueItemID": 44264,
+        "ratingKey": "31245",
+        "key": "/library/metadata/31245",
+        "parentRatingKey": "31244",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d07e061403c640290417ea5",
+        "parentGuid": "plex://album/5d07c68b403c640290b1e051",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "Supremacy",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31244",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "The 2nd Law",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 506953,
+        "viewCount": 1,
+        "lastViewedAt": 1700000000,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/31244/thumb/1772680159",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31244/thumb/1772680159",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 295373,
+        "addedAt": 1352079046,
+        "updatedAt": 1793162105,
+        "Media": [
+          {
+            "id": 38631,
+            "duration": 295373,
+            "bitrate": 955,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38640,
+                "key": "/library/parts/38640/1352079046/file.flac",
+                "duration": 295373,
+                "file": "/music/01. Supremacy.flac",
+                "size": 35250612,
+                "container": "flac",
+                "Stream": [
+                  {
+                    "id": 58024,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 955,
+                    "albumGain": "-11.39",
+                    "albumPeak": "1.000000",
+                    "albumRange": "9.554425",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-11.39",
+                    "loudness": "-8.48",
+                    "lra": "7.00",
+                    "peak": "1.000000",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Supremacy",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://031897b6-0339-3846-a1ba-94fa64bfa080"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 44395,
+        "ratingKey": "31285",
+        "key": "/library/metadata/31285",
+        "parentRatingKey": "31283",
+        "grandparentRatingKey": "31243",
+        "guid": "plex://track/5d08061b403c64029024a4de",
+        "parentGuid": "plex://album/5d07cc77403c640290e81887",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a6183",
+        "parentStudio": "Warner Bros. Records",
+        "type": "track",
+        "title": "The Dark Side (Alternate Reality Version)",
+        "titleSort": "Dark Side (Alternate Reality Version)",
+        "grandparentKey": "/library/metadata/31243",
+        "parentKey": "/library/metadata/31283",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Muse",
+        "parentTitle": "Simulation Theory (1)",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 2,
+        "ratingCount": 49904,
+        "parentYear": 2018,
+        "thumb": "/library/metadata/31283/thumb/1772680165",
+        "art": "/library/metadata/31243/art/1795227614",
+        "parentThumb": "/library/metadata/31283/thumb/1772680165",
+        "grandparentThumb": "/library/metadata/31243/thumb/1795227614",
+        "grandparentArt": "/library/metadata/31243/art/1795227614",
+        "duration": 234173,
+        "addedAt": 1741851178,
+        "updatedAt": 1793162111,
+        "Media": [
+          {
+            "id": 38667,
+            "duration": 234173,
+            "bitrate": 713,
+            "audioChannels": 2,
+            "audioCodec": "flac",
+            "container": "flac",
+            "Part": [
+              {
+                "id": 38676,
+                "key": "/library/parts/38676/1741851178/file.flac",
+                "duration": 234173,
+                "file": "/music/02. The Dark Side (Alternate Reality Version).flac",
+                "size": 20926218,
+                "container": "flac",
+                "hasThumbnail": "1",
+                "Stream": [
+                  {
+                    "id": 58060,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "flac",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 713,
+                    "albumGain": "-12.60",
+                    "albumPeak": "0.998840",
+                    "albumRange": "8.342622",
+                    "audioChannelLayout": "stereo",
+                    "bitDepth": 16,
+                    "gain": "-12.60",
+                    "loudness": "-10.19",
+                    "lra": "8.61",
+                    "peak": "0.998840",
+                    "samplingRate": 44100,
+                    "displayTitle": "FLAC (Stereo)",
+                    "extendedDisplayTitle": "FLAC (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "The Dark Side (Alternate Reality Version)",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://85f96380-e3f0-4b28-bcd1-0c5032e3edc8"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48677,
+            "filter": "mood=48677",
+            "tag": "Rousing"
+          }
+        ]
+      }
+    ]
+  }
+}

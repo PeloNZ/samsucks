@@ -208,8 +208,9 @@ The tickets are in `project/music/issues/`. Ticket 01 is a server probe, ticket 
 
 ## Not verified
 
-- The user's server returns no station hub from `GET /hubs/sections/{id}` as the prototype calls it, but Plexamp lists stations on the same server. The spec does not list `includeStations`. python-plexapi sends it by default.
-- Whether stations play without Plex Pass when a third-party client creates the queue.
-- Whether a station queue refills as the app plays.
-- Whether `shuffle` on `POST /playQueues` and `PUT .../shuffle` work for a queue of a whole artist.
-- Whether the server keeps a stored queue after the app closes.
+The probe (`project/music/probe.md`) answered the rest. These stay open.
+
+- How a Mix Builder item looks in `hub.music.stations`. The probed server has no Plex Pass and no Mix Builder. A radio station has `radio: "1"`, `type: "playlist"` and a `tv.plex://station/` guid; no field was seen that names a Mix Builder.
+- Whether another client (another client ID, or Plexamp on the same account) removes the app's stored queue. The server removed the older queue each time the same client ID made a new one. The probe used one client ID. A queue 26 minutes old and 21 minutes idle was still there; no limit was seen.
+- Where the play count starts between 48 % and 91 % of a track on `POST /:/timeline`.
+- Whether AVPlay on a TV plays the transcoded aac `mpegts` HLS or the mp3 stream. The probe checked the server's answers, not playback.

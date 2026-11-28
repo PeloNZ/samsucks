@@ -1,0 +1,222 @@
+{
+  "MediaContainer": {
+    "size": 7,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "playQueueID": 1183,
+    "playQueueLastAddedItemID": 45217,
+    "playQueueSelectedItemID": 45211,
+    "playQueueSelectedItemOffset": 0,
+    "playQueueSelectedMetadataItemID": "32271",
+    "playQueueShuffled": false,
+    "playQueueSourceURI": "library://x/item/%2Flibrary%2Fmetadata%2F32270",
+    "playQueueTotalCount": 7,
+    "playQueueVersion": 1,
+    "Metadata": [
+      {
+        "playQueueItemID": 45211,
+        "ratingKey": "32271",
+        "key": "/library/metadata/32271",
+        "parentRatingKey": "32270",
+        "grandparentRatingKey": "32223",
+        "guid": "plex://track/5d07cddb403c640290f88b27",
+        "parentGuid": "plex://album/5d07c170403c640290844c4a",
+        "grandparentGuid": "plex://artist/5d07bbfd403c6402904a674e",
+        "parentStudio": "Apple Records",
+        "type": "track",
+        "title": "A Hard Day's Night",
+        "titleSort": "Hard Day's Night",
+        "grandparentKey": "/library/metadata/32223",
+        "parentKey": "/library/metadata/32270",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "The Beatles",
+        "parentTitle": "1",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 784717,
+        "parentYear": 1964,
+        "thumb": "/library/metadata/32270/thumb/1772680219",
+        "art": "/library/metadata/32223/art/1795227671",
+        "parentThumb": "/library/metadata/32270/thumb/1772680219",
+        "grandparentThumb": "/library/metadata/32223/thumb/1795227671",
+        "grandparentArt": "/library/metadata/32223/art/1795227671",
+        "duration": 153808,
+        "addedAt": 1622413325,
+        "updatedAt": 1793162166,
+        "Media": [
+          {
+            "id": 39549,
+            "duration": 153808,
+            "bitrate": 256,
+            "audioChannels": 2,
+            "audioCodec": "mp3",
+            "container": "mp3",
+            "Part": [
+              {
+                "id": 39558,
+                "key": "/library/parts/39558/1622413325/file.mp3",
+                "duration": 153808,
+                "file": "/music/06 A Hard Day's Night.mp3",
+                "size": 4923033,
+                "container": "mp3",
+                "Stream": [
+                  {
+                    "id": 58942,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "mp3",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 256,
+                    "albumGain": "-8.93",
+                    "albumPeak": "1.000000",
+                    "albumRange": "6.895705",
+                    "audioChannelLayout": "stereo",
+                    "gain": "-8.93",
+                    "loudness": "-9.08",
+                    "lra": "1.44",
+                    "peak": "0.951599",
+                    "samplingRate": 44100,
+                    "displayTitle": "MP3 (Stereo)",
+                    "extendedDisplayTitle": "MP3 (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "A Hard Day's Night",
+            "type": "coverPoster",
+            "url": "/library/metadata/32223/thumb/1795227671"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://9f35015d-c788-4655-8a50-327e03b322db"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48689,
+            "filter": "mood=48689",
+            "tag": "Energetic"
+          }
+        ]
+      },
+      {
+        "playQueueItemID": 45212,
+        "ratingKey": "32272",
+        "key": "/library/metadata/32272",
+        "parentRatingKey": "32270",
+        "grandparentRatingKey": "32223",
+        "guid": "plex://track/5d07cf61403c6402901aea4b",
+        "parentGuid": "plex://album/5d07c170403c640290844c4a",
+        "grandparentGuid": "plex://artist/5d07bbfd403c6402904a674e",
+        "parentStudio": "Apple Records",
+        "type": "track",
+        "title": "Help!",
+        "grandparentKey": "/library/metadata/32223",
+        "parentKey": "/library/metadata/32270",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "The Beatles",
+        "parentTitle": "1",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "ratingCount": 1066299,
+        "parentYear": 1964,
+        "thumb": "/library/metadata/32270/thumb/1772680219",
+        "art": "/library/metadata/32223/art/1795227671",
+        "parentThumb": "/library/metadata/32270/thumb/1772680219",
+        "grandparentThumb": "/library/metadata/32223/thumb/1795227671",
+        "grandparentArt": "/library/metadata/32223/art/1795227671",
+        "duration": 138814,
+        "addedAt": 1622413325,
+        "updatedAt": 1793162166,
+        "Media": [
+          {
+            "id": 39550,
+            "duration": 138814,
+            "bitrate": 256,
+            "audioChannels": 2,
+            "audioCodec": "mp3",
+            "container": "mp3",
+            "Part": [
+              {
+                "id": 39559,
+                "key": "/library/parts/39559/1622413325/file.mp3",
+                "duration": 138814,
+                "file": "/music/10 Help!.mp3",
+                "size": 4443192,
+                "container": "mp3",
+                "Stream": [
+                  {
+                    "id": 58943,
+                    "streamType": 2,
+                    "selected": true,
+                    "codec": "mp3",
+                    "index": 0,
+                    "channels": 2,
+                    "bitrate": 256,
+                    "albumGain": "-8.93",
+                    "albumPeak": "1.000000",
+                    "albumRange": "6.895705",
+                    "audioChannelLayout": "stereo",
+                    "gain": "-8.93",
+                    "loudness": "-9.59",
+                    "lra": "2.01",
+                    "peak": "0.996338",
+                    "samplingRate": 44100,
+                    "displayTitle": "MP3 (Stereo)",
+                    "extendedDisplayTitle": "MP3 (Stereo)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "Help!",
+            "type": "coverPoster",
+            "url": "/library/metadata/32223/thumb/1795227671"
+          }
+        ],
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://a4389c8a-448a-4ba1-a08b-92eb0cfe9300"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48554,
+            "filter": "mood=48554",
+            "tag": "Urgent"
+          }
+        ]
+      }
+    ]
+  }
+}

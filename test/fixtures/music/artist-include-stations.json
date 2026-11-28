@@ -1,0 +1,111 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "librarySectionUUID": "00000000-0000-0000-0000-000000000000",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "31243",
+        "key": "/library/metadata/31243/children",
+        "guid": "plex://artist/5d07bbfc403c6402904a6183",
+        "type": "artist",
+        "title": "Muse",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "summary": "Evolving from their late-'90s alt rock origins into a bombastic force that fused progressive rock, electronic, and pop, ",
+        "index": 1,
+        "viewCount": 1,
+        "skipCount": 1,
+        "lastViewedAt": 1700000000,
+        "thumb": "/library/metadata/31243/thumb/1795227614",
+        "art": "/library/metadata/31243/art/1795227614",
+        "addedAt": 1758019439,
+        "updatedAt": 1795227614,
+        "Image": [
+          {
+            "alt": "Muse",
+            "type": "coverPoster",
+            "url": "/library/metadata/31243/thumb/1795227614"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "59080d",
+          "topRight": "6c2f29",
+          "bottomRight": "9d181c",
+          "bottomLeft": "852823"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "id": 184,
+            "filter": "country=184",
+            "tag": "United Kingdom"
+          }
+        ],
+        "Style": [
+          {
+            "id": 48710,
+            "filter": "style=48710",
+            "tag": "Alternative Pop/Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://9c9f1380-2516-4fc9-a3e6-f9f61941d090"
+          }
+        ],
+        "Similar": [
+          {
+            "id": 62806,
+            "filter": "similar=62806",
+            "tag": "Royal Blood"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48495,
+            "filter": "mood=48495",
+            "tag": "Theatrical"
+          }
+        ],
+        "Location": [
+          {
+            "path": "/music/Muse"
+          }
+        ],
+        "Stations": {
+          "size": 1,
+          "Metadata": [
+            {
+              "key": "/library/metadata/31243/station/c7354a56-71dc-4e0a-b18a-680baf3a79a8?type=10",
+              "guid": "",
+              "type": "playlist",
+              "title": "Muse Radio",
+              "librarySectionTitle": "Music",
+              "librarySectionID": 5,
+              "librarySectionKey": "/library/sections/5",
+              "summary": "",
+              "smart": true,
+              "playlistType": "audio",
+              "leafCount": 0,
+              "icon": "playlist://image.radio",
+              "radio": "1"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
