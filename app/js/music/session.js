@@ -135,7 +135,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     const sent = report('stopped', item, ended ? item.duration || 0 : time);
     if (!ended) return;
     sent.then(() => {
-      if (!counted.has(item)) server.scrobble(item.ratingKey);
+      // A failed scrobble does not stop playback.
+      if (!counted.has(item)) server.scrobble(item.ratingKey).catch(e => error('music scrobble failed', item.ratingKey, e));
     });
   }
 

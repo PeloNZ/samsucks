@@ -178,7 +178,7 @@ export class Server {
       method: 'PUT',
       token: this.token,
       params: { identifier: 'com.plexapp.plugins.library', key: ratingKey },
-    }).catch(() => {});
+    });
   }
 
   unscrobble(ratingKey) {
