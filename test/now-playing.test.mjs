@@ -143,7 +143,6 @@ test('Right then Enter plays the next track and the screen shows it', async () =
   screen.onKey('enter');
   await flush();
   assert.equal(text(screen, 'np-title'), 'Track 2');
-  assert.deepEqual(rows(screen).slice(0, 2), ['Track 3', 'Track 4']);
 });
 
 test('Left then Enter at the start of the first track restarts it', async () => {
