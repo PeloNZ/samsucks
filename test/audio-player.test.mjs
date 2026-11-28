@@ -5,7 +5,7 @@ import { createAudioPlayer } from '../app/js/platform/player.js';
 // A fake Samsung AVPlay: records each call by name. prepareAsync waits until the test calls
 // `prepared()` or `failed()`, as the real one answers later.
 function fakeAvplay() {
-  const fake = { calls: [], listener: null, prepares: [] };
+  const fake = { calls: [], listener: null, prepares: [], now: 0, timeThrows: false };
   const record = name => () => {
     fake.calls.push(name);
   };
@@ -23,7 +23,11 @@ function fakeAvplay() {
     pause: record('pause'),
     stop: record('stop'),
     close: record('close'),
-    seekTo: record('seekTo'),
+    seekTo: ms => fake.calls.push('seekTo ' + ms),
+    getCurrentTime: () => {
+      if (fake.timeThrows) throw { name: 'InvalidStateError' };
+      return fake.now;
+    },
     setDisplayRect: record('setDisplayRect'),
     setDisplayMethod: record('setDisplayMethod'),
   };
@@ -42,12 +46,14 @@ function listener() {
 
 // A fake <audio> for the browser backend.
 function fakeAudioElement() {
-  const el = { attrs: {}, currentTime: 0, plays: 0 };
+  const el = { attrs: {}, currentTime: 0, plays: 0, pauses: 0 };
   el.addEventListener = () => {};
   el.getAttribute = k => (k in el.attrs ? el.attrs[k] : null);
   el.removeAttribute = k => delete el.attrs[k];
   el.load = () => {};
-  el.pause = () => {};
+  el.pause = () => {
+    el.pauses++;
+  };
   el.play = () => {
     el.plays++;
     return Promise.resolve();
@@ -257,4 +263,104 @@ test('a second stop leaves AVPlay alone', () => {
 
   player.stop();
   assert.deepEqual(fake.calls, []);
+});
+
+test('on the TV, pause pauses AVPlay and resume plays it again', () => {
+  const fake = fakeAvplay();
+  const player = createAudioPlayer(listener());
+  player.open('http://pms/a.flac');
+  fake.prepared();
+  fake.calls.length = 0;
+
+  player.pause();
+  player.resume();
+  assert.deepEqual(fake.calls, ['pause', 'play']);
+});
+
+test('on the TV, a pause before the prepare answers keeps the track paused and a resume plays it', () => {
+  const fake = fakeAvplay();
+  const player = createAudioPlayer(listener());
+  player.open('http://pms/a.flac');
+  fake.calls.length = 0;
+
+  player.pause();
+  fake.prepared();
+  assert.deepEqual(fake.calls, []);
+  player.resume();
+  assert.deepEqual(fake.calls, ['play']);
+});
+
+test('on the TV, a new open plays even after a pause of the track before it', () => {
+  const fake = fakeAvplay();
+  const player = createAudioPlayer(listener());
+  player.open('http://pms/a.flac');
+  fake.prepared();
+  player.pause();
+  player.open('http://pms/b.flac');
+  fake.calls.length = 0;
+
+  fake.prepared();
+  assert.deepEqual(fake.calls, ['play']);
+});
+
+test('on the TV, pause, resume and seek after a stop do nothing', () => {
+  const fake = fakeAvplay();
+  const player = createAudioPlayer(listener());
+  player.open('http://pms/a.flac');
+  fake.prepared();
+  player.stop();
+  fake.calls.length = 0;
+
+  player.pause();
+  player.resume();
+  player.seek(5000);
+  assert.deepEqual(fake.calls, []);
+  assert.equal(player.time(), 0);
+});
+
+test('on the TV, seek calls seekTo with whole milliseconds once the track is prepared', () => {
+  const fake = fakeAvplay();
+  const player = createAudioPlayer(listener());
+  player.open('http://pms/a.flac');
+  fake.calls.length = 0;
+  player.seek(5000);
+  assert.deepEqual(fake.calls, []);
+
+  fake.prepared();
+  fake.calls.length = 0;
+  player.seek(61234.7);
+  assert.deepEqual(fake.calls, ['seekTo 61234']);
+});
+
+test('on the TV, time is the AVPlay position in ms, and 0 before the prepare and when AVPlay throws', () => {
+  const fake = fakeAvplay();
+  const player = createAudioPlayer(listener());
+  fake.now = 999;
+  player.open('http://pms/a.flac');
+  assert.equal(player.time(), 0);
+
+  fake.prepared();
+  fake.now = 72000;
+  assert.equal(player.time(), 72000);
+  fake.timeThrows = true;
+  assert.equal(player.time(), 0);
+});
+
+test('in a browser, pause pauses the element and resume plays it', () => {
+  const el = fakeAudioElement();
+  const player = createAudioPlayer(listener());
+  player.open('http://pms/a.mp3');
+  player.pause();
+  assert.equal(el.pauses, 1);
+  player.resume();
+  assert.equal(el.plays, 2);
+});
+
+test('in a browser, seek sets the position and time reads it, both in ms', () => {
+  const el = fakeAudioElement();
+  const player = createAudioPlayer(listener());
+  player.open('http://pms/a.mp3');
+  player.seek(90500);
+  assert.equal(el.currentTime, 90.5);
+  assert.equal(player.time(), 90500);
 });
