@@ -76,7 +76,7 @@ export function actionsFor(e) {
 export function registerKeys(extra = []) {
   for (const k of extra) KEYMAP[k.code] = k.action;
   if (!isTizen()) return;
-  // Back, the arrows, Enter and Exit always reach the app and cannot be registered. Volume and channel keys stay with the TV.
+  // Back, the arrows, Enter and Exit always reach the app and cannot be registered. Volume keys stay with the TV.
   const keys = [
     'MediaPlayPause',
     'MediaPlay',
@@ -84,6 +84,8 @@ export function registerKeys(extra = []) {
     'MediaStop',
     'MediaFastForward',
     'MediaRewind',
+    'ChannelUp',
+    'ChannelDown',
     'MediaTrackNext',
     'MediaTrackPrevious',
     'ColorF0Red',
