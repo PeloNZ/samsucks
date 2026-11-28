@@ -293,3 +293,16 @@ test('a new play while a window read is pending reads the window of the new queu
   assert.equal(reads.length, 2);
   assert.equal(reads[1].params.center, '1020');
 });
+
+test('a jump to another track while a queue plays makes a new queue from that track and plays on from it', async () => {
+  const { music, plex, audio, store } = setup();
+  await music.play({ album: ALBUM });
+  await audio.listener.onEnd(); // Track 2 plays
+  await music.play({ album: ALBUM, track: { key: '/library/metadata/505' } });
+  assert.equal(plex.calls.filter(c => c.method === 'POST').length, 2);
+  assert.equal(audio.opened.at(-1), 'http://pms:32400/library/parts/5/file.mp3?X-Plex-Token=tok');
+  assert.equal(music.current().title, 'Track 5');
+  assert.equal(store.get('musicQueue').itemId, 1005);
+  await audio.listener.onEnd();
+  assert.equal(music.current().title, 'Track 6');
+});
