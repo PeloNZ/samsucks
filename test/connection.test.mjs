@@ -951,3 +951,24 @@ test('signOut removes the stored music queue', async () => {
   signOut();
   assert.equal(musicStore.get('musicQueue'), undefined);
 });
+
+const LAN_SERVER = { uri: 'http://192.168.0.63:32400', token: '', name: 'Plex (LAN dev)', id: 'lan-dev' };
+
+test('confirmServerId replaces the dev LAN placeholder id with the server machine id, in memory and in the store', () => {
+  emptySession();
+  const t = setup({}, { token: 'lan-dev', user: { title: 'LAN (dev)' }, server: LAN_SERVER });
+  t.connection.restore();
+  t.connection.confirmServerId('abc123');
+  assert.equal(session.server.id, 'abc123');
+  assert.equal(t.store.get('server').id, 'abc123');
+  assert.equal(t.store.get('server').uri, LAN_SERVER.uri);
+});
+
+test('confirmServerId with the id the server already has writes nothing', () => {
+  emptySession();
+  const saved = { ...LAN_SERVER, id: 'abc123' };
+  const t = setup({}, { token: 'lan-dev', server: saved });
+  t.connection.restore();
+  t.connection.confirmServerId('abc123');
+  assert.equal(t.store.get('server'), saved);
+});

@@ -188,6 +188,18 @@ export function createConnection({ auth, store, timers }) {
       session.protected = false;
     },
 
+    /**
+     * Sets the server's machine id from its `/identity` answer. The dev LAN shortcut saves the server with
+     * the placeholder id `lan-dev`; play queue URIs need the real one. A saved record for the same URI follows.
+     * @param {string} machineId
+     */
+    confirmServerId(machineId) {
+      if (!session.server || !machineId || session.server.id === machineId) return;
+      session.server.id = machineId;
+      const saved = store.get('server');
+      if (saved && saved.uri === session.server.uri) store.set('server', { ...saved, id: machineId });
+    },
+
     // The saved URI can go stale (DHCP, remote vs. home). Re-resolve it from plex.tv.
     async reconnect() {
       const servers = await auth.getServers(session.token).catch(e => {

@@ -19,6 +19,7 @@ function setup({ session = {}, listUsers = async () => null, serverGet = async (
       log.push('reconnect');
       return reconnect();
     },
+    confirmServerId: id => log.push('confirmServerId ' + id),
   };
   const go = { home: () => log.push('home'), users: () => log.push('users'), login: () => log.push('login') };
   const launch = createLaunch({ session: sess, connection, signOut: () => log.push('signOut'), go });
@@ -165,4 +166,14 @@ test('a Home user with a server opens Home and runs no Home check', async () => 
   t.launch.start();
   await flush();
   assert.deepEqual(t.log, ['home']);
+});
+
+test('the background check passes the server machine id from /identity to the connection', async () => {
+  const t = setup({
+    session: { token: 'lan-dev', accountToken: 'lan-dev', server: true },
+    serverGet: async () => ({ machineIdentifier: 'abc123' }),
+  });
+  t.launch.start();
+  await flush();
+  assert.deepEqual(t.log, ['home', 'confirmServerId abc123']);
 });

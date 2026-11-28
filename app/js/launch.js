@@ -4,7 +4,7 @@ import { warn } from './util/log.js';
 /**
  * @param {{
  *   session: { token: string | null, accountToken: string | null, userId?: number | null, server: { get(path: string): Promise<any> } | null },
- *   connection: { listUsers(): Promise<any[] | null>, reconnect(): Promise<any> },
+ *   connection: { listUsers(): Promise<any[] | null>, reconnect(): Promise<any>, confirmServerId(id: string): void },
  *   signOut: () => void,
  *   go: { home: () => void, users: () => void, login: () => void },
  * }} deps
@@ -38,7 +38,8 @@ export function createLaunch({ session, connection, signOut, go }) {
   // plex.tv. True when the connection works or was re-resolved; false when the viewer was rerouted.
   async function probe() {
     try {
-      await session.server.get('/identity');
+      const id = await session.server.get('/identity');
+      if (id && id.machineIdentifier) connection.confirmServerId(id.machineIdentifier);
     } catch (e) {
       warn('saved server unreachable, re-resolving', e.message);
       try {
