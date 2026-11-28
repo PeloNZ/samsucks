@@ -46,17 +46,22 @@ function listener() {
 
 // A fake <audio> for the browser backend.
 function fakeAudioElement() {
-  const el = { attrs: {}, currentTime: 0, plays: 0, pauses: 0 };
-  el.addEventListener = () => {};
+  const el = { attrs: {}, currentTime: 0, plays: 0, pauses: 0, loads: 0, readyState: 0, handlers: {}, playResult: () => Promise.resolve() };
+  el.addEventListener = (type, fn) => {
+    el.handlers[type] = fn;
+  };
+  el.fire = type => el.handlers[type]();
   el.getAttribute = k => (k in el.attrs ? el.attrs[k] : null);
   el.removeAttribute = k => delete el.attrs[k];
-  el.load = () => {};
+  el.load = () => {
+    el.loads++;
+  };
   el.pause = () => {
     el.pauses++;
   };
   el.play = () => {
     el.plays++;
-    return Promise.resolve();
+    return el.playResult();
   };
   Object.defineProperty(el, 'src', {
     set: v => {
@@ -82,6 +87,73 @@ test('in a browser, restart plays the track from 0', () => {
   player.restart();
   assert.equal(el.currentTime, 0);
   assert.equal(el.plays, 2);
+});
+
+test('in a browser, a track that fails to load is loaded again once before onError', () => {
+  const el = fakeAudioElement();
+  const heard = listener();
+  const player = createAudioPlayer(heard);
+  player.open('http://pms/a.mp3');
+
+  el.fire('error');
+  assert.equal(el.attrs.src, 'http://pms/a.mp3');
+  assert.equal(el.loads, 1);
+  assert.equal(el.plays, 2);
+  assert.deepEqual(heard.errors, []);
+
+  el.fire('error');
+  assert.equal(el.plays, 2);
+  assert.deepEqual(heard.errors, ['audio error undefined']);
+});
+
+test('in a browser, each open has its own load retry', () => {
+  const el = fakeAudioElement();
+  const heard = listener();
+  const player = createAudioPlayer(heard);
+  player.open('http://pms/a.mp3');
+  el.fire('error');
+  player.open('http://pms/b.mp3');
+
+  el.fire('error');
+  assert.equal(el.plays, 4); // two opens, two retries
+  assert.deepEqual(heard.errors, []);
+});
+
+test('in a browser, an error after the track began loading is not retried', () => {
+  const el = fakeAudioElement();
+  const heard = listener();
+  const player = createAudioPlayer(heard);
+  player.open('http://pms/a.mp3');
+  el.readyState = 4;
+
+  el.fire('error');
+  assert.equal(el.plays, 1);
+  assert.deepEqual(heard.errors, ['audio error undefined']);
+});
+
+test('in a browser, a play() that rejects with NotSupportedError is not reported again', async () => {
+  const el = fakeAudioElement();
+  const heard = listener();
+  el.playResult = () => Promise.reject({ name: 'NotSupportedError' });
+  const player = createAudioPlayer(heard);
+  player.open('http://pms/a.mp3');
+  el.readyState = 4;
+  el.fire('error'); // the error event reports the failure
+  player.stop();
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.deepEqual(heard.errors, ['audio error undefined']);
+});
+
+test('in a browser, a play() that rejects for another reason is reported', async () => {
+  const el = fakeAudioElement();
+  const heard = listener();
+  el.playResult = () => Promise.reject({ name: 'NotAllowedError' });
+  const player = createAudioPlayer(heard);
+  player.open('http://pms/a.mp3');
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.deepEqual(heard.errors, ['audio play NotAllowedError']);
 });
 
 test('in a browser, restart after a stop does nothing', () => {

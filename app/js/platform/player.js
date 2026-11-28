@@ -279,17 +279,32 @@ function avplayAudio(listener) {
 export function createAudioPlayer(listener) {
   if (typeof webapis !== 'undefined' && webapis.avplay) return avplayAudio(listener);
   const a = document.createElement('audio');
+  let retries = 0;
   a.addEventListener('ended', () => listener.onEnd());
   a.addEventListener('error', () => {
-    if (a.getAttribute('src')) listener.onError('audio error ' + (a.error && a.error.code));
+    if (!a.getAttribute('src')) return;
+    // PMS can close a part response early when a skip aborts the one before it, and Chrome fails the new track with
+    // error 4. One load of the same URL answers. Only a track that has not begun to load is loaded again: a retry
+    // later would restart it from 0.
+    if (retries > 0 && a.readyState === 0) {
+      retries--;
+      a.load();
+      start();
+      return;
+    }
+    listener.onError('audio error ' + (a.error && a.error.code));
   });
   const start = () => {
     const started = a.play(); // a Promise since Chromium 50
-    // A stop or a new open aborts the pending play; that is not a failure.
-    if (started && started.catch) started.catch(e => e.name !== 'AbortError' && listener.onError('audio play ' + e.name));
+    // A stop or a new open aborts the pending play: not a failure. A source that cannot load rejects with
+    // NotSupportedError and fires the error event too, which reports it.
+    if (started && started.catch) {
+      started.catch(e => e.name !== 'AbortError' && e.name !== 'NotSupportedError' && listener.onError('audio play ' + e.name));
+    }
   };
   return {
     open(url) {
+      retries = 1;
       a.src = url;
       start();
     },
