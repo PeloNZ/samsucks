@@ -90,3 +90,17 @@ test("the artist page shows the name and the artist's albums as tiles reading \"
     ['Album 1 | The Beatles · 1965', 'Album 2 | The Beatles · 1967', 'Album 3 | The Beatles · 1969'],
   );
 });
+
+test('Enter on Play all creates a queue for the artist and plays its first track', async () => {
+  const { screen, calls, opened } = await open();
+  assert.equal(screen.el.find('artist-play').textContent, 'Play all');
+  assert.equal(screen.el.find('artist-play').classList.contains('focus'), true);
+  assert.equal(screen.onKey('enter'), true);
+  await flush();
+  const post = calls.find(c => c.method === 'POST');
+  assert.equal(post.path, '/playQueues');
+  assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32223');
+  assert.equal(post.params.key, undefined);
+  assert.equal(post.params.shuffle, undefined);
+  assert.equal(opened.length, 1);
+});
