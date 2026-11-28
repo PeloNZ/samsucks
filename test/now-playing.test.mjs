@@ -232,3 +232,40 @@ test('moving through a long Up next list creates no DOM nodes and keeps the focu
   const top = px(row.style.transform) + px(screen.el.find('np-rows').style.transform);
   assert.ok(top >= 0 && top <= 240, 'row top ' + top);
 });
+
+test('the seek bar shows 0:00 and the track length at the start', async () => {
+  const { screen } = await open();
+  assert.equal(text(screen, 'np-elapsed'), '0:00');
+  assert.equal(text(screen, 'np-total'), '3:41');
+  assert.equal(screen.el.find('np-bar-fill').style.transform, 'scaleX(0)');
+});
+
+test('while shown the seek bar follows the player position every half second', async t => {
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  const { screen, audio } = await open();
+  audio.now = 72000;
+  t.mock.timers.tick(500);
+  assert.equal(text(screen, 'np-elapsed'), '1:12');
+  const fill = Number(/scaleX\(([\d.]+)\)/.exec(screen.el.find('np-bar-fill').style.transform)[1]);
+  assert.ok(Math.abs(fill - 0.3258) < 0.0005, 'fill ' + fill);
+});
+
+test('a hidden screen stops reading the position', async t => {
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  const { screen, audio } = await open();
+  router.push({ el: new FakeEl('div') }); // hides now-playing
+  audio.now = 72000;
+  t.mock.timers.tick(2000);
+  assert.equal(text(screen, 'np-elapsed'), '0:00');
+});
+
+test('a destroyed screen stops reading the position and no longer hears the session', async t => {
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  const { screen, audio } = await open();
+  router.back();
+  audio.now = 72000;
+  t.mock.timers.tick(2000);
+  music.pause();
+  assert.equal(text(screen, 'np-elapsed'), '0:00');
+  assert.equal(screen.el.all('np-button')[1].textContent, 'Pause');
+});
