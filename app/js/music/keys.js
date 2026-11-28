@@ -1,0 +1,47 @@
+// Remote media keys for music. They act on the music session from every screen while music plays or is paused.
+// The handler never calls preventDefault().
+import { music } from './session.js';
+
+const SEEK_MS = 10000;
+
+/**
+ * @typedef {object} KeySession
+ * @property {() => string} state
+ * @property {() => number} time
+ * @property {() => number} duration
+ * @property {() => void} pause
+ * @property {() => void} resume
+ * @property {(ms: number) => void} seek
+ * @property {() => unknown} next
+ * @property {() => void} previous
+ */
+
+/**
+ * @param {KeySession} session
+ * @returns {{ onKey: (action: string) => boolean }} `onKey` returns true when it took the action.
+ */
+export function createMusicKeys(session) {
+  const seekBy = ms => {
+    const to = session.time() + ms;
+    const end = session.duration();
+    session.seek(Math.max(0, end > 0 ? Math.min(to, end) : to));
+  };
+  /** @type {Record<string, () => void>} */
+  const actions = {
+    playpause: () => (session.state() === 'paused' ? session.resume() : session.pause()),
+    ff: () => seekBy(SEEK_MS),
+    rw: () => seekBy(-SEEK_MS),
+    nexttrack: () => session.next(),
+    prevtrack: () => session.previous(),
+  };
+  return {
+    onKey(action) {
+      if (session.state() === 'stopped' || !Object.prototype.hasOwnProperty.call(actions, action)) return false;
+      actions[action]();
+      return true;
+    },
+  };
+}
+
+/** The app's music keys, on the app's music session. */
+export const musicKeys = createMusicKeys(music);

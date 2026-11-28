@@ -15,6 +15,7 @@ import * as nav from './nav.js';
 import * as store from './util/store.js';
 import { initMusic } from './music/session.js';
 import { realTimers } from './util/timers.js';
+import { musicKeys } from './music/keys.js';
 import { createAudioPlayer } from './platform/player.js';
 
 function goHome() {
@@ -83,7 +84,7 @@ export function boot() {
     timers: realTimers,
   });
   registerKeys(registry.keys);
-  router.init(document.getElementById('app'), registry.onKey);
+  router.init(document.getElementById('app'), registry.onKey, musicKeys.onKey);
   initInput({ document });
   if (__DEV__) window.__ss = { router, session, nav };
   log('boot', __VERSION__, navigator.userAgent);

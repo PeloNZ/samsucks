@@ -24,6 +24,10 @@ const KEYMAP = {
   413: 'stop',
   417: 'ff',
   412: 'rw',
+  10232: 'prevtrack',
+  10233: 'nexttrack',
+  66: 'prevtrack',
+  78: 'nexttrack',
   427: 'pageup',
   428: 'pagedown',
   33: 'pageup',
@@ -66,12 +70,13 @@ export function actionsFor(e) {
 }
 
 /**
- * Maps the extra keys' codes to their actions, then registers every key with the TV.
+ * Maps the extra keys' codes to their actions, then registers every key the TV supports with one registerKeyBatch call.
  * @param {{ name: string, code: number, action: string }[]} [extra]
  */
 export function registerKeys(extra = []) {
   for (const k of extra) KEYMAP[k.code] = k.action;
   if (!isTizen()) return;
+  // Back, the arrows, Enter and Exit always reach the app and cannot be registered. Volume and channel keys stay with the TV.
   const keys = [
     'MediaPlayPause',
     'MediaPlay',
@@ -79,8 +84,8 @@ export function registerKeys(extra = []) {
     'MediaStop',
     'MediaFastForward',
     'MediaRewind',
-    'ChannelUp',
-    'ChannelDown',
+    'MediaTrackNext',
+    'MediaTrackPrevious',
     'ColorF0Red',
     'ColorF1Green',
     'ColorF2Yellow',
@@ -89,12 +94,16 @@ export function registerKeys(extra = []) {
     ...'0123456789',
     ...extra.map(k => k.name),
   ];
-  for (const k of keys) {
-    try {
-      tizen.tvinputdevice.registerKey(k);
-    } catch (e) {
-      warn('registerKey failed', k);
-    }
+  try {
+    const supported = tizen.tvinputdevice.getSupportedKeys().map(k => k.name);
+    const names = keys.filter(k => supported.indexOf(k) >= 0);
+    tizen.tvinputdevice.registerKeyBatch(
+      names,
+      () => {},
+      e => warn('registerKeyBatch failed', e && e.name),
+    );
+  } catch (e) {
+    warn('registerKeyBatch failed', e && e.name);
   }
 }
 

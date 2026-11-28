@@ -14,15 +14,20 @@ const stack = [];
 let root = null;
 /** @type {((action: string) => boolean | void) | null} */
 let globalKey = null;
+/** @type {((action: string) => boolean | void) | null} */
+let priorityKey = null;
 
 /**
  * @param {HTMLElement} container
- * @param {(action: string) => boolean | void} [onGlobalKey]
+ * @param {(action: string) => boolean | void} [onGlobalKey]  Runs when the top screen does not take the key.
+ * @param {(action: string) => boolean | void} [onPriorityKey]  Runs before the top screen on every key.
  */
-export function init(container, onGlobalKey) {
+export function init(container, onGlobalKey, onPriorityKey) {
   root = container;
   globalKey = onGlobalKey || null;
+  priorityKey = onPriorityKey || null;
   setHandler(action => {
+    if (priorityKey && priorityKey(action) === true) return true;
     const top = stack[stack.length - 1];
     if (top && top.onKey && top.onKey(action) === true) return true;
     if (globalKey && globalKey(action) === true) return true;

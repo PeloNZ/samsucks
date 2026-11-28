@@ -656,6 +656,26 @@ const scenarios = {
       'Enter on Pause pauses: the button reads Play',
       await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Play"]') !== null),
     );
+    // Ticket 10: the media keys work from now-playing; the router offers them to every screen first.
+    await key(' '); // Play/Pause key resumes
+    t.expect(
+      'the Play/Pause key resumes: the button reads Pause',
+      await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Pause"]') !== null),
+    );
+    await key(' ');
+    t.expect(
+      'the Play/Pause key pauses: the button reads Play',
+      await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Play"]') !== null),
+    );
+    await key('n'); // next track key
+    t.expect('the next-track key plays the second track', await title('Test Track 2'));
+    await key('b'); // previous track key, a moment into the track
+    t.expect('the previous-track key plays the first track again', await title('Test Track 1'));
+    await key(' ');
+    t.expect(
+      'the Play/Pause key pauses again',
+      await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Play"]') !== null),
+    );
     t.expect('"Playing from" names the album', (await np('.np-from')) === 'Playing from Test Album One');
     t.expect('the seek bar shows the track length', (await np('.np-total')) === '0:02');
     t.expect(
