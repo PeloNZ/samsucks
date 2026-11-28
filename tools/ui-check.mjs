@@ -133,6 +133,12 @@ function defaultFixtures(overrides = {}) {
         if (path === '/hubs') return file('hubs.json');
         if (path === '/hubs/sections/5') return file('section-hubs.json');
         if (path === '/library/sections/5/all') return file(url.searchParams.get('type') === '8' ? 'artists.json' : 'albums.json');
+        // Now-playing reads the album's colours from its metadata.
+        if (path === '/library/metadata/2001') {
+          const colors = { topLeft: '0a1a4f', topRight: '10286e', bottomLeft: '050b26', bottomRight: '081a3d' };
+          const album = { ratingKey: '2001', type: 'album', UltraBlurColors: colors };
+          return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: [album] } }) };
+        }
         if (path === '/library/metadata/2001/children')
           return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: ALBUM_TRACKS } }) };
         if (path === '/library/metadata/1001/children') {
@@ -757,6 +763,9 @@ const scenarios = {
     );
     await t.page.waitForTimeout(500);
     t.expect('Play all starts a track', trackRequests() > before);
+    t.expect('Play all opens now-playing', await t.until(() => document.querySelector('.nowplaying:not(.hidden)') !== null));
+    await key('Escape'); // music plays on under the artist page
+    t.expect('Back from now-playing shows the artist page', await t.until(() => document.querySelector('.artist:not(.hidden)') !== null));
     await key('ArrowDown'); // the albums row
     await key('Enter');
     t.expect(
