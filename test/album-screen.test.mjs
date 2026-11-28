@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { test } from 'node:test';
-import { installFakeDom } from './fake-dom.mjs';
+import { after, beforeEach, test } from 'node:test';
+import { FakeEl, installFakeDom } from './fake-dom.mjs';
 
 const dom = installFakeDom();
 
@@ -10,8 +10,17 @@ const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic, music } = await import('../app/js/music/session.js');
 const { AlbumScreen } = await import('../app/js/screens/album.js');
 const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
 
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+
+// A fresh stack for each test. Playing opens now-playing, whose clock stops when its screen leaves the stack.
+const reset = () => {
+  router.init(new FakeEl('div'));
+  router.reset({ el: new FakeEl('div') });
+};
+beforeEach(reset);
+after(reset);
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const fixture = name => JSON.parse(readFileSync(new URL('./fixtures/music/' + name, import.meta.url), 'utf8'));
@@ -205,4 +214,36 @@ test('Back is not handled, so the router returns to the previous screen and musi
   await flush();
   assert.equal(screen.onKey('back'), false);
   assert.equal(music.current().title, 'Track 1');
+});
+
+test('Play opens now-playing once the queue plays', async () => {
+  const { screen } = await open();
+  screen.onKey('enter');
+  assert.notEqual(router.top().name, 'nowplaying'); // the queue is not made yet
+  await flush();
+  assert.equal(router.top().name, 'nowplaying');
+});
+
+test('Shuffle and Enter on a track open now-playing too', async () => {
+  const shuffled = await open();
+  shuffled.screen.onKey('right');
+  shuffled.screen.onKey('enter');
+  await flush();
+  assert.equal(router.top().name, 'nowplaying');
+
+  reset();
+  const from = await open();
+  from.screen.onKey('down');
+  from.screen.onKey('enter');
+  await flush();
+  assert.equal(router.top().name, 'nowplaying');
+});
+
+test('a play that fails opens nothing', async t => {
+  t.mock.method(console, 'error', () => {});
+  const { screen } = await open();
+  globalThis.fetch = async () => ({ ok: false, status: 500, text: async () => '' });
+  screen.onKey('enter');
+  await flush();
+  assert.notEqual(router.top().name, 'nowplaying');
 });
