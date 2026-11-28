@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { test } from 'node:test';
-import { installFakeDom } from './fake-dom.mjs';
+import { after, afterEach, test } from 'node:test';
+import { FakeEl, installFakeDom } from './fake-dom.mjs';
 
 installFakeDom();
 
@@ -61,6 +61,14 @@ function startRouter() {
   router.init(root, null);
   initInput({ document: globalThis.document, raf: cb => cb() });
 }
+
+// Playing opens now-playing, whose clock stops when its screen leaves the stack.
+const reset = () => {
+  startRouter();
+  router.reset({ el: new FakeEl('div') });
+};
+afterEach(reset);
+after(reset);
 
 async function open() {
   const calls = fakePlex();
@@ -124,4 +132,14 @@ test('Down moves to the albums row; Right then Enter opens the second album page
   assert.equal(router.top(), screen);
   inject('up');
   assert.equal(screen.el.find('artist-play').classList.contains('focus'), true);
+});
+
+test('Enter on Play all opens now-playing once the queue plays', async () => {
+  const { screen } = await open();
+  startRouter();
+  router.reset(screen);
+  inject('enter');
+  assert.equal(router.top(), screen); // the queue is not made yet
+  await flush();
+  assert.equal(router.top().name, 'nowplaying');
 });
