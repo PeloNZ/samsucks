@@ -169,11 +169,12 @@ export class Server {
   }
 
   timeline(params) {
-    return request(this.uri + '/:/timeline', { token: this.token, params, timeout: 8000 }).catch(() => {});
+    return request(this.uri + '/:/timeline', { method: 'POST', token: this.token, params, timeout: 8000 }).catch(() => {});
   }
 
   scrobble(ratingKey) {
     return request(this.uri + '/:/scrobble', {
+      method: 'PUT',
       token: this.token,
       params: { identifier: 'com.plexapp.plugins.library', key: ratingKey },
     });
