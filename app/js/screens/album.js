@@ -170,9 +170,9 @@ function TrackPage(src) {
 
   function start(source) {
     music
-      .play(Object.assign({ album }, source))
+      .play(Object.assign({}, src.play, source))
       .then(() => music.current() && router.top() === screen && openNowPlaying())
-      .catch(e => error('album play failed', album.title, e));
+      .catch(e => error('track page play failed', src.name, src.title, e));
   }
 
   const screen = {

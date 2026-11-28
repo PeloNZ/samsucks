@@ -162,7 +162,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       const mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
       if (gen !== generation) return;
       queueId = mc.playQueueID;
-      source = album;
+      source = album || artist || playlist;
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
         error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'source', target);
