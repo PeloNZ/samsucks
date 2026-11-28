@@ -1,0 +1,168 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const { Server } = await import('../app/js/plex/server.js');
+const { initClient } = await import('../app/js/plex/client.js');
+const { createMusicSession } = await import('../app/js/music/session.js');
+
+initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+
+const fixture = name => JSON.parse(readFileSync(new URL('./fixtures/music/' + name, import.meta.url), 'utf8'));
+// One real queue item (ticket 01 probe); the fake queue copies it with new ids.
+const ITEM = fixture('play-queue-album.json').MediaContainer.Metadata[0];
+
+function track(n) {
+  return {
+    ...ITEM,
+    playQueueItemID: 1000 + n,
+    ratingKey: String(500 + n),
+    key: '/library/metadata/' + (500 + n),
+    title: 'Track ' + n,
+    Media: [{ ...ITEM.Media[0], Part: [{ ...ITEM.Media[0].Part[0], key: '/library/parts/' + n + '/file.mp3' }] }],
+  };
+}
+
+// A fake Plex play queue behind fetch, with the window rules from the probe (probe.md rows 1, 3, 6, 7):
+// POST answers 10 items each side of the selected item; GET answers `window` items each side of `center`.
+function fakePlex({ tracks = 7 } = {}) {
+  const calls = [];
+  let queue = null;
+  const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
+  const windowAt = (center, size) => {
+    const at = queue.items.findIndex(t => t.playQueueItemID === center);
+    return queue.items.slice(Math.max(0, at - size), at + size + 1);
+  };
+  globalThis.fetch = async (url, init = {}) => {
+    const u = new URL(String(url));
+    calls.push({ method: init.method || 'GET', path: u.pathname, params: Object.fromEntries(u.searchParams) });
+    if (init.method === 'POST' && u.pathname === '/playQueues') {
+      const items = Array.from({ length: tracks }, (_, i) => track(i + 1));
+      const key = u.searchParams.get('key');
+      const selected = (key && items.find(t => t.key === key)) || items[0];
+      queue = { id: 77, items, selected: selected.playQueueItemID };
+      return reply({ playQueueID: 77, playQueueSelectedItemID: queue.selected, playQueueTotalCount: tracks, Metadata: windowAt(queue.selected, 10) });
+    }
+    if (u.pathname === '/playQueues/77') {
+      const center = Number(u.searchParams.get('center')) || queue.selected;
+      const size = Number(u.searchParams.get('window')) || 10;
+      return reply({ playQueueID: 77, playQueueSelectedItemID: queue.selected, playQueueTotalCount: tracks, Metadata: windowAt(center, size) });
+    }
+    return { ok: false, status: 404, text: async () => '' };
+  };
+  return { calls };
+}
+
+function fakeAudio() {
+  const audio = { opened: [], stops: 0, listener: null };
+  audio.create = listener => {
+    audio.listener = listener;
+    return {
+      open(url) {
+        audio.opened.push(url);
+      },
+      stop() {
+        audio.stops++;
+      },
+    };
+  };
+  return audio;
+}
+
+function memoryStore() {
+  const data = new Map();
+  return {
+    data,
+    get: (key, fallback) => (data.has(key) ? data.get(key) : fallback),
+    set(key, value) {
+      if (value === undefined) data.delete(key);
+      else data.set(key, value);
+    },
+  };
+}
+
+function fakeDoc() {
+  const listeners = {};
+  return {
+    hidden: false,
+    addEventListener(type, fn) {
+      (listeners[type] = listeners[type] || []).push(fn);
+    },
+    fire(type) {
+      for (const fn of listeners[type] || []) fn();
+    },
+  };
+}
+
+const ALBUM = { ratingKey: '32270', type: 'album', title: '1' };
+
+function setup(opts) {
+  const plex = fakePlex(opts);
+  const audio = fakeAudio();
+  const store = memoryStore();
+  const doc = fakeDoc();
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  const music = createMusicSession({ getServer: () => server, getUserId: () => 9, store, createAudio: audio.create, doc });
+  return { music, plex, audio, store, doc };
+}
+
+test('playing an album creates an audio play queue for it and opens its first track', async () => {
+  const { music, plex, audio } = setup();
+  await music.play({ album: ALBUM });
+  const post = plex.calls.find(c => c.method === 'POST');
+  assert.equal(post.path, '/playQueues');
+  assert.equal(post.params.type, 'audio');
+  assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32270');
+  assert.deepEqual(audio.opened, ['http://pms:32400/library/parts/1/file.mp3?X-Plex-Token=tok']);
+  assert.equal(music.current().title, 'Track 1');
+});
+
+test('playing from a track sends its key and opens that track', async () => {
+  const { music, plex, audio } = setup();
+  await music.play({ album: ALBUM, track: { key: '/library/metadata/504' } });
+  assert.equal(plex.calls.find(c => c.method === 'POST').params.key, '/library/metadata/504');
+  assert.deepEqual(audio.opened, ['http://pms:32400/library/parts/4/file.mp3?X-Plex-Token=tok']);
+  assert.equal(music.current().title, 'Track 4');
+});
+
+test('shuffle creates the queue with shuffle=1', async () => {
+  const { music, plex } = setup();
+  await music.play({ album: ALBUM, shuffle: true });
+  assert.equal(plex.calls.find(c => c.method === 'POST').params.shuffle, '1');
+});
+
+test('when a track ends the next one opens', async () => {
+  const { music, audio } = setup();
+  await music.play({ album: ALBUM });
+  await audio.listener.onEnd();
+  assert.equal(audio.opened[1], 'http://pms:32400/library/parts/2/file.mp3?X-Plex-Token=tok');
+  assert.equal(music.current().title, 'Track 2');
+});
+
+test('the queue, the current item, the user and the server are stored, and the item follows the track', async () => {
+  const { music, audio, store } = setup();
+  await music.play({ album: ALBUM });
+  assert.deepEqual(store.get('musicQueue'), { queueId: 77, itemId: 1001, userId: 9, serverId: 'm1' });
+  await audio.listener.onEnd();
+  assert.equal(store.get('musicQueue').itemId, 1002);
+});
+
+test('near the end of the window the session reads 50 items each side of the current item', async () => {
+  const { music, plex, audio } = setup({ tracks: 40 });
+  await music.play({ album: ALBUM });
+  for (let n = 1; n < 12; n++) await audio.listener.onEnd();
+  const reads = plex.calls.filter(c => c.path === '/playQueues/77');
+  assert.ok(reads.length >= 1);
+  assert.equal(reads[0].params.window, '50');
+  assert.ok(reads.every(r => r.params.center), 'every read names its center');
+  assert.equal(music.current().title, 'Track 12');
+  assert.equal(audio.opened[11], 'http://pms:32400/library/parts/12/file.mp3?X-Plex-Token=tok');
+});
+
+test('a queue the first answer holds whole makes no window read', async () => {
+  const { music, plex, audio } = setup({ tracks: 7 });
+  await music.play({ album: ALBUM });
+  for (let n = 1; n < 7; n++) await audio.listener.onEnd();
+  assert.equal(plex.calls.filter(c => c.path === '/playQueues/77').length, 0);
+  assert.equal(music.current().title, 'Track 7');
+});

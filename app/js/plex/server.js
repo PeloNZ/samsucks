@@ -64,6 +64,28 @@ export class Server {
     return withQuery(this.uri + path, Object.assign({ 'X-Plex-Token': this.token }, params));
   }
 
+  /**
+   * Makes an audio play queue on the server (`POST /playQueues`). The answer holds a window of items around the selected one.
+   * @param {{ uri: string, key?: string, shuffle?: boolean }} source  `key` selects the first item; `shuffle` starts it shuffled.
+   */
+  async createPlayQueue({ uri, key, shuffle }) {
+    const json = await request(this.uri + '/playQueues', {
+      method: 'POST',
+      token: this.token,
+      params: { type: 'audio', uri, key, shuffle: shuffle ? 1 : undefined },
+    });
+    return json.MediaContainer || json;
+  }
+
+  /**
+   * A window of a play queue: up to `window` items on each side of the item `center`.
+   * @param {number} id
+   * @param {{ window: number, center: number }} at
+   */
+  playQueue(id, { window, center }) {
+    return this.get('/playQueues/' + id, { window, center });
+  }
+
   async sections() {
     const mc = await this.get('/library/sections', null, { maxAge: 300000 });
     return (mc.Directory || []).filter(d => registry.acceptsSection(d));
