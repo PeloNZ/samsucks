@@ -188,6 +188,8 @@ Desktop keys:
 | S | stop |
 | F | fast-forward |
 | R | rewind |
+| N | next track (music) |
+| B | previous track (music) |
 | 1 | red |
 | 2 | green |
 | 3 | yellow |
