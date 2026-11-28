@@ -80,7 +80,7 @@ async function open() {
     getServer: () => server,
     getUserId: () => 7,
     store: { get: (_k, fallback) => fallback, set() {} },
-    createAudio: () => ({ open: url => opened.push(url), stop() {} }),
+    createAudio: () => ({ open: url => opened.push(url), stop() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
   const screen = ArtistScreen(ARTIST);

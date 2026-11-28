@@ -2,7 +2,8 @@
 import * as router from './router.js';
 import { connection } from './connection.js';
 import { registry } from './features/index.js';
-import { warn } from './util/log.js';
+import { error, warn } from './util/log.js';
+import { music } from './music/session.js';
 import { AlbumScreen, PlaylistScreen } from './screens/album.js';
 import { ArtistScreen } from './screens/artist.js';
 import { DetailScreen } from './screens/detail.js';
@@ -91,6 +92,18 @@ export function openSearch() {
 
 export function openNowPlaying() {
   router.push(NowPlayingScreen());
+}
+
+/**
+ * Plays a music source, then opens now-playing, unless the user left the screen that asked for it while the queue was made.
+ * @param {import('./music/session.js').PlaySource} source
+ */
+export function playMusic(source) {
+  const asker = router.top();
+  return music
+    .play(source)
+    .then(() => music.current() && router.top() === asker && openNowPlaying())
+    .catch(e => error('music play failed', source.kind, source.item.title, e));
 }
 
 export function openSettings() {

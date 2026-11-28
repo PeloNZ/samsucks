@@ -6,8 +6,7 @@ import { createPool } from '../ui/pool.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
-import { openNowPlaying } from '../nav.js';
-import * as router from '../router.js';
+import { playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
@@ -170,12 +169,7 @@ function TrackPage(src) {
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
   const off = music.onChange(markPlaying);
 
-  function start(source) {
-    music
-      .play(Object.assign({}, src.play, source))
-      .then(() => music.current() && router.top() === screen && openNowPlaying())
-      .catch(e => error('track page play failed', src.name, src.title, e));
-  }
+  const start = source => playMusic(Object.assign({}, src.play, source));
 
   const screen = {
     el,

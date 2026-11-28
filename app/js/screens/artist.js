@@ -3,8 +3,7 @@
 import { h, toggleClass } from '../util/dom.js';
 import { Row } from '../ui/row.js';
 import { session } from '../session.js';
-import { music } from '../music/session.js';
-import { openItem } from '../nav.js';
+import { openItem, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 const PHOTO = 360;
@@ -56,7 +55,7 @@ export function ArtistScreen(artist) {
           break;
         case 'enter':
           if (zone === 'row') albums.select();
-          else music.play({ kind: 'artist', item: artist }).catch(e => error('artist play failed', artist.title, e));
+          else playMusic({ kind: 'artist', item: artist });
           break;
         default:
           return false;
