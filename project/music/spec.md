@@ -196,11 +196,11 @@ The tickets are in `project/music/issues/`. Ticket 01 is a server probe, ticket 
 
 ## Out of scope
 
-- Gapless playback. AVPlay has no gapless call. Plan for a small gap.
+- Gapless playback. AVPlay has no gapless call. The gap between tracks is about 250–300 ms on the NU7090 (`tv-spike.md`).
 - Mix Builders, Guest DJ, Sonic Sage and Aural Fixations.
 - Radio that needs Plex Pass: track, album and artist radio, Sonically Similar, Sonic Adventure.
 - Lyrics, equaliser, visualisers and downloads.
-- Background play while `background-support` is `disable`.
+- Background play. The TV pauses AVPlay when the app is hidden, with `background-support` `enable` or `disable` (`tv-spike.md`). Music stops when the user leaves the app.
 - A screen-saver block.
 - Music rows on the main Home.
 - Audiobook features such as chapters.
@@ -213,4 +213,6 @@ The probe (`project/music/probe.md`) answered the rest. These stay open.
 - How a Mix Builder item looks in `hub.music.stations`. The probed server has no Plex Pass and no Mix Builder. A radio station has `radio: "1"`, `type: "playlist"` and a `tv.plex://station/` guid; no field was seen that names a Mix Builder.
 - Whether another client (another client ID, or Plexamp on the same account) removes the app's stored queue. The server removed the older queue each time the same client ID made a new one. The probe used one client ID. A queue 26 minutes old and 21 minutes idle was still there; no limit was seen.
 - Where the play count starts between 48 % and 91 % of a track on `POST /:/timeline`.
+- Whether the screen saver or the TV's auto power-off stops music. The TV spike did not test it.
+- Whether AVPlay plays OGG, Opus or WMA. The probed server holds none.
 - Whether AVPlay on a TV plays the transcoded aac `mpegts` HLS or the mp3 stream. The probe checked the server's answers, not playback.

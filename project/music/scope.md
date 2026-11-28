@@ -25,9 +25,9 @@ Ticket 01 (server probe) and ticket 02 (TV spike on the NU7090) in `project/musi
 
 ## Out of scope
 
-- Gapless playback. AVPlay has no gapless call. Plan for a small gap.
+- Gapless playback. AVPlay has no gapless call. The gap is about 250–300 ms on the NU7090 (`tv-spike.md`).
 - Music over photos.
-- Background play while `background-support` is `disable`. Music stops when the user leaves the app.
+- Background play. The TV pauses AVPlay when the app is hidden, with either `background-support` value. Music stops when the user leaves the app.
 - Photos (see `project/photos/scope.md`).
 
 ## Perf
