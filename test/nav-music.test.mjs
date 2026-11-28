@@ -15,7 +15,8 @@ const router = await import('../app/js/router.js');
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
-const ITEM = JSON.parse(readFileSync(new URL('./fixtures/music/play-queue-album.json', import.meta.url), 'utf8')).MediaContainer.Metadata[0];
+const ITEM = JSON.parse(readFileSync(new URL('./fixtures/music/play-queue-album.json', import.meta.url), 'utf8')).MediaContainer
+  .Metadata[0];
 const ALBUM = { ratingKey: '32270', type: 'album', title: '1' };
 
 // Now-playing's clock stops when its screen leaves the stack.

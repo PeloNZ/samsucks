@@ -74,7 +74,14 @@ test('media keys while a video plays go to the video screen and never act on mus
   const audio = await startMusic(t);
   const player = screenFor({ screen: 'player', item: { type: 'movie', ratingKey: '9' }, opts: {} });
   const seen = [];
-  const video = { el: new FakeEl('div'), onKey: action => (seen.push(action), true) }; // stands in for the video screen's key handler
+  // Stands in for the video screen's key handler.
+  const video = {
+    el: new FakeEl('div'),
+    onKey(action) {
+      seen.push(action);
+      return true;
+    },
+  };
   router.init(new FakeEl('div'), null, musicKeys.onKey);
   initInput({ document: globalThis.document, raf: cb => cb() });
   router.reset(video);

@@ -671,7 +671,9 @@ test('a track the timeline already counted at its end is not scrobbled', async (
 
 // Probe rows 18 and 21: the server counts a play once a `playing` report passes 90 %, and a scrobble counts it again.
 test('a track the server counted in a 10 s report is not scrobbled at its end', async () => {
-  const { music, audio, timers, plex } = setup({ timelineAnswer: p => (p.state === 'playing' && Number(p.time) > 0 ? 'complete' : 'ignore') });
+  const { music, audio, timers, plex } = setup({
+    timelineAnswer: p => (p.state === 'playing' && Number(p.time) > 0 ? 'complete' : 'ignore'),
+  });
   await music.play({ kind: 'album', item: ALBUM });
   audio.now = ITEM.duration * 0.95;
   timers.tick();

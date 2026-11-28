@@ -271,7 +271,7 @@ test('moving through a long Up next list creates no DOM nodes and keeps the focu
 const BLUE = { topLeft: '0a1a4f', topRight: '10286e', bottomLeft: '050b26', bottomRight: '081a3d' };
 const RED = { topLeft: '4b0c07', topRight: '141314', bottomLeft: '0b0b0b', bottomRight: '356e05' };
 
-test('the backdrop uses the UltraBlurColors of the current track\'s album and follows a track change', async () => {
+test("the backdrop uses the UltraBlurColors of the current track's album and follows a track change", async () => {
   const { screen } = await open({ n: 3, albumOf: i => (i === 0 ? 'A' : 'B'), colors: { A: BLUE, B: RED } });
   await flush();
   assert.deepEqual(currentColors(), BLUE);
