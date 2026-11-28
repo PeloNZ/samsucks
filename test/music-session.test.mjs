@@ -25,8 +25,10 @@ function track(n) {
 
 // A fake Plex play queue behind fetch, with the window rules from the probe (probe.md rows 1, 3, 6, 7):
 // POST answers 10 items each side of the selected item; GET answers `window` items each side of `center`.
-function fakePlex({ tracks = 7 } = {}) {
+// With `holdReads`, each window read waits until the test calls `release()`.
+function fakePlex({ tracks = 7, holdReads = false } = {}) {
   const calls = [];
+  const held = [];
   let queue = null;
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
   const windowAt = (center, size) => {
@@ -49,6 +51,7 @@ function fakePlex({ tracks = 7 } = {}) {
       });
     }
     if (u.pathname === '/playQueues/77') {
+      if (holdReads) await new Promise(resolve => held.push(resolve));
       const center = Number(u.searchParams.get('center')) || queue.selected;
       const size = Number(u.searchParams.get('window')) || 10;
       return reply({
@@ -60,7 +63,11 @@ function fakePlex({ tracks = 7 } = {}) {
     }
     return { ok: false, status: 404, text: async () => '' };
   };
-  return { calls };
+  const release = async () => {
+    for (const resolve of held.splice(0)) resolve();
+    await new Promise(resolve => setImmediate(resolve));
+  };
+  return { calls, release };
 }
 
 function fakeAudio() {
@@ -264,4 +271,25 @@ test('opening any other screen leaves music playing', async () => {
   await music.play({ album: ALBUM });
   screenFor({ screen: 'detail', item: { type: 'movie' } }, { detail: () => ({}) });
   assert.equal(music.current().title, 'Track 1');
+});
+
+test('a stop while the session waits for a window read at the end of its window plays nothing after the stop', async () => {
+  const { music, plex, audio } = setup({ tracks: 40, holdReads: true });
+  await music.play({ album: ALBUM });
+  for (let n = 1; n < 11; n++) await audio.listener.onEnd(); // Track 11: the last item the POST answer holds
+  const ended = audio.listener.onEnd(); // waits for the held window read
+  music.stop();
+  await plex.release();
+  await ended;
+  assert.equal(music.current(), null);
+  assert.equal(audio.opened.length, 11);
+});
+
+test('a new play while a window read is pending reads the window of the new queue', async () => {
+  const { music, plex } = setup({ tracks: 40, holdReads: true });
+  await music.play({ album: ALBUM }); // its window read stays pending
+  await music.play({ album: ALBUM, track: { key: '/library/metadata/520' } });
+  const reads = plex.calls.filter(c => c.path === '/playQueues/77');
+  assert.equal(reads.length, 2);
+  assert.equal(reads[1].params.center, '1020');
 });

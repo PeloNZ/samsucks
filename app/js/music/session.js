@@ -41,6 +41,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let generation = 0;
   /** @type {Promise<void> | null} */
   let reading = null;
+  let readingGen = 0;
   /** @type {Set<() => void>} */
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
@@ -78,23 +79,27 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   // so every read names its center.
   function refill() {
     if (atEnd) return Promise.resolve();
-    if (reading) return reading;
+    // A read for an earlier play or stop never answers this one, so only a read of this generation is shared.
+    if (reading && readingGen === generation) return reading;
     const gen = generation;
     const centerId = items[index].playQueueItemID;
-    reading = getServer()
+    const read = getServer()
       .playQueue(queueId, { window: WINDOW, center: centerId })
       .then(
         mc => {
-          reading = null;
           if (gen === generation) hold(mc.Metadata, centerId, WINDOW, items[index].playQueueItemID);
         },
-        // Not .finally: Chromium 56 lacks it. A failed read leaves the window as it was.
         e => {
-          reading = null;
-          error('music window read failed', queueId, e);
+          if (gen === generation) error('music window read failed', queueId, e);
         },
-      );
-    return reading;
+      )
+      // Not .finally: Chromium 56 lacks it. A failed read leaves the window as it was.
+      .then(() => {
+        if (reading === read) reading = null;
+      });
+    reading = read;
+    readingGen = gen;
+    return read;
   }
 
   function refillIfNear() {
@@ -115,7 +120,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   });
 
   async function next() {
+    const gen = generation;
     if (index + 1 >= items.length) await refill();
+    if (gen !== generation) return; // a stop or a new play came while the window read ran
     if (index + 1 >= items.length) return stop();
     playIndex(index + 1);
     refillIfNear();
