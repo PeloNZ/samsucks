@@ -79,6 +79,8 @@ export function NowPlayingScreen() {
   // The focused row sits third from the top once the list scrolls.
   function renderList(changedQueue) {
     queue = music.upNext();
+    if (!queue.length) zone = 'buttons';
+    focus = Math.max(0, Math.min(focus, queue.length - 1));
     const first = zone === 'list' ? Math.max(0, Math.min(focus - 2, queue.length - VISIBLE)) : 0;
     if (changedQueue) pool.invalidate();
     pool.show(first, Math.min(queue.length, first + POOL));
@@ -113,16 +115,16 @@ export function NowPlayingScreen() {
       coverPath = path;
       cover.src = session.server.image(path, COVER, COVER);
     }
-    setText(from, 'Playing from ' + (album && album.title));
+    setText(from, album && album.title ? 'Playing from ' + album.title : '');
     setText(title, item.title);
     const albumTitle = item.parentTitle && item.parentTitle + (item.parentYear ? ' (' + item.parentYear + ')' : '');
     setText(meta, [item.grandparentTitle, albumTitle].filter(Boolean).join(' · '));
     const label = music.state() === 'paused' ? 'Play' : 'Pause';
     buttonEls[1].setAttribute('aria-label', label);
     setText(buttonEls[1], label);
-    buttonEls.forEach((b, i) => toggleClass(b, 'focus', zone === 'buttons' && i === button));
     tick();
-    renderList(changedQueue);
+    renderList(changedQueue); // it may move focus back to the buttons
+    buttonEls.forEach((b, i) => toggleClass(b, 'focus', zone === 'buttons' && i === button));
   }
   render(true);
 

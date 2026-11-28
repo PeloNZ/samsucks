@@ -6,6 +6,7 @@ import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
 import { openNowPlaying } from '../nav.js';
+import * as router from '../router.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
@@ -119,11 +120,11 @@ export function AlbumScreen(album) {
   function start(source) {
     music
       .play(Object.assign({ album }, source))
-      .then(() => music.current() && openNowPlaying())
+      .then(() => music.current() && router.top() === screen && openNowPlaying())
       .catch(e => error('album play failed', album.title, e));
   }
 
-  return {
+  const screen = {
     el,
     name: 'album',
     ambience,
@@ -172,4 +173,5 @@ export function AlbumScreen(album) {
       return true;
     },
   };
+  return screen;
 }

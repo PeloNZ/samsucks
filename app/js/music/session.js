@@ -105,7 +105,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       .playQueue(queueId, { window: WINDOW, center: centerId })
       .then(
         mc => {
-          if (gen === generation) hold(mc.Metadata, centerId, WINDOW, items[index].playQueueItemID);
+          if (gen !== generation) return;
+          hold(mc.Metadata, centerId, WINDOW, items[index].playQueueItemID);
+          changed(); // Up next is longer now
         },
         e => {
           if (gen === generation) error('music window read failed', queueId, e);
@@ -250,7 +252,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     },
 
     /**
-     * Calls `fn` when the current item changes, playback pauses or resumes, or playback stops.
+     * Calls `fn` when the current item changes, playback pauses or resumes, playback stops, or a window read changes the held items.
      * @param {() => void} fn
      * @returns {() => void} Unsubscribes.
      */

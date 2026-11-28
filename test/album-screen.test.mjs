@@ -96,6 +96,7 @@ async function open(list = tracks(7)) {
     doc: { hidden: false, addEventListener() {} },
   });
   const screen = AlbumScreen(ALBUM);
+  router.push(screen);
   await flush();
   return { screen, calls, audio };
 }
@@ -250,7 +251,6 @@ test('a play that fails opens nothing', async t => {
 
 test('Back while the queue is made leaves the screen below alone when the play answers', async () => {
   const { screen } = await open();
-  router.push(screen);
   screen.onKey('enter');
   router.back();
   await flush();

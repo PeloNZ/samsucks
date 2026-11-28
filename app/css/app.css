@@ -1668,7 +1668,6 @@ html.fast .track-track {
   background: var(--cream);
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 500ms linear;
 }
 .np-times {
   display: flex;
