@@ -73,8 +73,8 @@ function fakeAudio() {
 }
 
 // Plays an album of `n` tracks and opens now-playing on top of a base screen, as the router does.
-async function open({ n = 8, album = ALBUM } = {}) {
-  fakePlex(tracks(n));
+async function open({ n = 8, album = ALBUM, bare = false } = {}) {
+  fakePlex(bare ? tracks(n).map(t => ({ ...t, parentTitle: undefined, parentYear: undefined })) : tracks(n));
   const audio = fakeAudio();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   session.server = server;
@@ -120,6 +120,18 @@ test('now-playing shows the cover at 600 px, the title, "Artist · Album (year)"
   assert.equal(text(screen, 'np-title'), 'Track 1');
   assert.equal(text(screen, 'np-meta'), 'Marlow Quay · Salt Flats (2019)');
   assert.equal(text(screen, 'np-from'), 'Playing from Salt Flats');
+});
+
+test('a track with no album title or year shows the artist alone', async () => {
+  const { screen } = await open({ bare: true });
+  assert.equal(text(screen, 'np-meta'), 'Marlow Quay');
+});
+
+test('an album with no year shows "Artist · Album"', async () => {
+  const { screen } = await open();
+  music.current().parentYear = undefined;
+  screen.onKey('left'); // renders again
+  assert.equal(text(screen, 'np-meta'), 'Marlow Quay · Salt Flats');
 });
 
 test('the buttons are Previous, Pause and Next, each with an aria-label, and focus starts on Pause', async () => {
