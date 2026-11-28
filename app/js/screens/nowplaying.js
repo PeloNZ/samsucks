@@ -115,7 +115,8 @@ export function NowPlayingScreen() {
     const album = music.source();
     setText(from, 'Playing from ' + (album && album.title));
     setText(title, item.title);
-    setText(meta, item.grandparentTitle + ' · ' + item.parentTitle + (item.parentYear ? ' (' + item.parentYear + ')' : ''));
+    const albumTitle = item.parentTitle && item.parentTitle + (item.parentYear ? ' (' + item.parentYear + ')' : '');
+    setText(meta, [item.grandparentTitle, albumTitle].filter(Boolean).join(' · '));
     const label = music.state() === 'paused' ? 'Play' : 'Pause';
     buttonEls[1].setAttribute('aria-label', label);
     setText(buttonEls[1], label);

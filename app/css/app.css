@@ -1614,6 +1614,156 @@ html.fast .track-track {
   overflow: hidden;
 }
 
+/* ---------- now-playing ---------- */
+
+.np-cover {
+  position: absolute;
+  left: 96px;
+  top: 150px;
+  width: 600px;
+  height: 600px;
+  border-radius: 12px;
+  background: rgba(255, 247, 230, 0.08);
+}
+.np-info {
+  position: absolute;
+  left: 776px;
+  top: 150px;
+  width: 1048px;
+}
+.np-from {
+  font: 500 28px var(--body);
+  color: var(--dim);
+}
+.np-title {
+  margin-top: 8px;
+  font: 700 64px / 1.1 var(--display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-meta {
+  margin-top: 8px;
+  font: 500 28px var(--body);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-bar {
+  position: relative;
+  margin-top: 40px;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(255, 247, 230, 0.16);
+}
+/* The fill is full width and scales from the left, so only a transform changes. */
+.np-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 500ms linear;
+}
+.np-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font: 500 24px var(--body);
+  color: var(--dim);
+}
+.np-buttons {
+  margin-top: 20px;
+  height: 72px;
+  white-space: nowrap;
+}
+.np-up {
+  margin-top: 36px;
+  font: 600 30px var(--display);
+  color: var(--dim);
+}
+.np-list {
+  position: relative;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.np-rows {
+  transition: transform 180ms ease-out;
+}
+html.fast .np-rows {
+  transition-duration: 90ms;
+}
+.np-row {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1008px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  font: 500 26px var(--body);
+  color: var(--cream);
+  background: rgba(255, 247, 230, 0.08);
+}
+.np-row-num {
+  width: 64px;
+  color: var(--dim);
+}
+.np-row-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-row-artist,
+.np-row-time {
+  margin-left: 24px;
+  color: var(--dim);
+}
+.np-row-artist {
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-row.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.np-row.focus .np-row-num,
+.np-row.focus .np-row-artist,
+.np-row.focus .np-row-time {
+  color: var(--bg);
+}
+/* The scroll indicator: a thumb as tall as the visible share of the list, moved by transform. */
+.np-scroll {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  border-radius: 3px;
+  background: rgba(255, 247, 230, 0.12);
+  opacity: 0;
+}
+.np-scroll.on {
+  opacity: 1;
+}
+.np-scroll-thumb {
+  width: 100%;
+  border-radius: 3px;
+  background: var(--cream);
+  transition: transform 180ms ease-out;
+}
+
 /* ---------- dev ---------- */
 
 .hud {
