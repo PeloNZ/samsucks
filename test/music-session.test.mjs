@@ -279,3 +279,13 @@ test('a jump to another track while a queue plays makes a new queue from that tr
   await audio.listener.onEnd();
   assert.equal(music.current().title, 'Track 6');
 });
+
+test('a queue answer without its selected item plays nothing, logs it and does not throw', async t => {
+  const logged = t.mock.method(console, 'error', () => {});
+  const { music, audio } = setup();
+  globalThis.fetch = async () => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: { size: 0, playQueueID: 78 } }) });
+  await music.play({ album: ALBUM });
+  assert.deepEqual(audio.opened, []);
+  assert.equal(music.current(), null);
+  assert.match(logged.mock.calls.map(c => c.arguments.join(' ')).join('\n'), /play queue has no selected item/);
+});

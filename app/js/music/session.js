@@ -145,6 +145,10 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       if (gen !== generation) return;
       queueId = mc.playQueueID;
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
+      if (index < 0) {
+        error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'uri', albumUri(server, album));
+        return stop();
+      }
       playIndex(index);
       refillIfNear();
     },
