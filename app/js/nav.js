@@ -21,6 +21,7 @@ const SCREENS = {
   artist: ArtistScreen,
   detail: DetailScreen,
   player: PlayerScreen,
+  'now-playing': NowPlayingScreen,
   library: LibraryScreen,
   music: MusicScreen,
   playlist: PlaylistScreen,
@@ -40,8 +41,16 @@ export function screenFor(route, table = SCREENS) {
   return build(route.item, route.opts);
 }
 
+const QUEUE_KINDS = ['album', 'artist', 'playlist'];
+
 /** @param {import('./features/registry.js').Route | null} route */
 function openRoute(route) {
+  // A now-playing route with an item means: play the item, then show now-playing.
+  if (route && route.screen === 'now-playing' && route.item) {
+    if (QUEUE_KINDS.indexOf(route.item.type) < 0) warn('no queue for item type', route.item.type);
+    else playMusic({ ...route.opts, kind: route.item.type, item: route.item });
+    return;
+  }
   const screen = screenFor(route);
   if (screen) router.push(screen);
 }
@@ -91,7 +100,7 @@ export function openSearch() {
 }
 
 export function openNowPlaying() {
-  router.push(NowPlayingScreen());
+  openRoute({ screen: 'now-playing', item: undefined });
 }
 
 /**
