@@ -7,7 +7,7 @@ installFakeDom();
 
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
-const { initMusic } = await import('../app/js/music/session.js');
+const { initMusic, music } = await import('../app/js/music/session.js');
 const { PlaylistScreen } = await import('../app/js/screens/album.js');
 const { session } = await import('../app/js/session.js');
 
@@ -138,4 +138,11 @@ test('Enter on a track plays the playlist from that track', async () => {
   assert.equal(post.params.playlistID, '83597');
   assert.equal(post.params.key, '/library/metadata/702');
   assert.deepEqual(playing(screen), ['Song 2']);
+});
+
+test('a track playing from another source is not marked, though the playlist holds it', async () => {
+  const { screen } = await open();
+  await music.play({ kind: 'album', item: { ratingKey: '32270' } }); // its queue starts with the playlist's first song
+  assert.equal(music.current().title, 'Song 1');
+  assert.deepEqual(playing(screen), []);
 });
