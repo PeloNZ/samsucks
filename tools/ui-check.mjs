@@ -63,7 +63,7 @@ const RESOURCES = [
 ];
 
 /** Answers for plex.tv and the server. `fixture(url, method)` returns { status, body, type } or null. */
-// Ticket 06: the first test album holds two 1 s tracks. Each track file is the same generated WAV.
+// Ticket 06: the first test album holds two 2 s tracks. Each track file is the same generated WAV.
 const ALBUM_TRACKS = [1, 2].map(n => ({
   type: 'track',
   ratingKey: String(3000 + n),
@@ -73,11 +73,11 @@ const ALBUM_TRACKS = [1, 2].map(n => ({
   grandparentTitle: 'Test Artist One',
   index: n,
   parentIndex: 1,
-  duration: 1000,
+  duration: 2000,
   Media: [{ Part: [{ key: '/library/parts/' + n + '/track.wav' }] }],
 }));
 
-// 1 s of a quiet 440 Hz tone: 8 kHz, mono, 16-bit PCM.
+// A quiet 440 Hz tone: 8 kHz, mono, 16-bit PCM.
 function wav(seconds) {
   const rate = 8000;
   const n = rate * seconds;
@@ -97,7 +97,7 @@ function wav(seconds) {
   for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(1000 * Math.sin((2 * Math.PI * 440 * i) / rate)), 44 + i * 2);
   return b;
 }
-const WAV_1S = wav(1);
+const WAV_2S = wav(2);
 
 function defaultFixtures(overrides = {}) {
   let genreFailures = 1; // The first genre list request fails: the library scenario checks the retry.
@@ -130,7 +130,7 @@ function defaultFixtures(overrides = {}) {
             body: JSON.stringify({ MediaContainer: { playQueueID: 9, playQueueSelectedItemID: 900, Metadata: items } }),
           };
         }
-        if (/^\/library\/parts\/\d+\/track\.wav$/.test(path)) return { status: 200, body: WAV_1S, type: 'audio/wav' };
+        if (/^\/library\/parts\/\d+\/track\.wav$/.test(path)) return { status: 200, body: WAV_2S, type: 'audio/wav' };
       }
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
       if (path === '/hubs') return { status: 200, body: '{"MediaContainer":{"Hub":[]}}' };
@@ -625,22 +625,50 @@ const scenarios = {
     );
     await t.shot('album');
     await key('Enter'); // Play
+
+    // Ticket 08: Play opens now-playing. The tracks last 2 s, so the checks pause first.
+    const np = sel => t.text('.nowplaying ' + sel);
+    const title = want => t.until(w => (document.querySelector('.nowplaying .np-title') || {}).textContent === w, want);
+    t.expect('Play opens now-playing', await t.until(() => document.querySelector('.nowplaying:not(.hidden)') !== null));
+    t.expect('now-playing shows the first track', await title('Test Track 1'));
+    await key('Enter'); // Pause, focused first
     t.expect(
-      'Play starts the first track',
-      await t.until(() => (document.querySelector('.album .track-row.playing .track-title') || {}).textContent === 'Test Track 1'),
+      'Enter on Pause pauses: the button reads Play',
+      await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Play"]') !== null),
     );
-    await t.shot('album-playing');
+    t.expect('"Playing from" names the album', (await np('.np-from')) === 'Playing from Test Album One');
+    t.expect('the seek bar shows the track length', (await np('.np-total')) === '0:02');
     t.expect(
-      'the next track follows when one ends',
-      await t.until(() => (document.querySelector('.album .track-row.playing .track-title') || {}).textContent === 'Test Track 2'),
+      'Up next lists the second track',
+      (await t.page.$$eval('.nowplaying .np-row-title', els => els.map(e => e.textContent).filter(Boolean))).join() === 'Test Track 2',
     );
     t.expect(
-      'Play created a play queue for the album',
-      seen.some(u => /^\/playQueues\?.*library%2Fmetadata%2F2001/.test(u)),
+      'the now-playing cover is 600 by 600',
+      /width=600&height=600/.test(await t.page.$eval('.nowplaying .np-cover', e => e.src)),
     );
+    await t.shot('now-playing');
+    t.expect('Play created a play queue for the album', seen.some(u => /^\/playQueues\?.*library%2Fmetadata%2F2001/.test(u)));
+
+    await key('ArrowRight');
+    await key('Enter'); // Next
+    t.expect('Next plays the second track', await title('Test Track 2'));
+    t.expect('the second track file was requested', seen.some(u => u.startsWith('/library/parts/2/track.wav')));
+    await key('ArrowLeft');
+    await key('ArrowLeft');
+    await key('Enter'); // Previous, a moment into the track: the track before it
+    t.expect('Previous plays the first track again', await title('Test Track 1'));
+    await key('ArrowRight');
+    await key('Enter'); // Pause
+    await key('ArrowDown'); // Up next
     t.expect(
-      'the second track file was requested',
-      seen.some(u => u.startsWith('/library/parts/2/track.wav')),
+      'Down from the buttons focuses the first Up next row',
+      await t.until(() => (document.querySelector('.nowplaying .np-row.focus .np-row-title') || {}).textContent === 'Test Track 2'),
+    );
+    await key('Enter');
+    t.expect('Enter on an Up next row jumps to it', await title('Test Track 2'));
+    t.expect(
+      'after the last track the screen closes and the album page shows',
+      await t.until(() => document.querySelector('.album:not(.hidden)') !== null && document.querySelector('.nowplaying') === null),
     );
     await key('Escape');
     t.expect(

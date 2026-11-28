@@ -127,7 +127,7 @@ test('now-playing shows the cover at 600 px, the title, "Artist · Album (year)"
 
 test('a track with no cover uses the cover of the album it plays from, and with neither shows no picture', async () => {
   const withAlbumCover = await open({ noThumb: true, album: { ...ALBUM, thumb: '/library/metadata/32270/thumb/9' } });
-  assert.match(withAlbumCover.screen.el.find('np-cover').src, /thumb%2F9.*width=600/);
+  assert.match(withAlbumCover.screen.el.find('np-cover').src, /width=600&height=600.*thumb%2F9/);
   const none = await open({ noThumb: true });
   assert.equal(none.screen.el.find('np-cover').src, undefined);
 });

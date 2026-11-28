@@ -107,12 +107,12 @@ export function NowPlayingScreen() {
   function render(changedQueue) {
     const item = music.current();
     if (!item) return;
-    const path = item.parentThumb || item.thumb;
-    if (path !== coverPath) {
+    const album = music.source();
+    const path = item.parentThumb || item.thumb || (album && album.thumb);
+    if (path && path !== coverPath) {
       coverPath = path;
       cover.src = session.server.image(path, COVER, COVER);
     }
-    const album = music.source();
     setText(from, 'Playing from ' + (album && album.title));
     setText(title, item.title);
     const albumTitle = item.parentTitle && item.parentTitle + (item.parentYear ? ' (' + item.parentYear + ')' : '');

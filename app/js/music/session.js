@@ -22,7 +22,7 @@ import { error } from '../util/log.js';
 /**
  * What to play: an album from its first track, from `track`, or shuffled.
  * @typedef {object} PlaySource
- * @property {{ ratingKey: string, title?: string, UltraBlurColors?: any }} album
+ * @property {{ ratingKey: string, title?: string, thumb?: string, UltraBlurColors?: any }} album
  * @property {{ key: string }} [track]
  * @property {boolean} [shuffle]
  */
