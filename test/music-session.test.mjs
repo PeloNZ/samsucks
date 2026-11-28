@@ -143,6 +143,17 @@ test('playing from a track sends its key and opens that track', async () => {
   assert.equal(music.current().title, 'Track 4');
 });
 
+test('playing an artist creates an audio play queue for the artist and opens its first track', async () => {
+  const { music, plex, audio } = setup();
+  await music.play({ artist: { ratingKey: '32223' } });
+  const post = plex.calls.find(c => c.method === 'POST');
+  assert.equal(post.params.type, 'audio');
+  assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32223');
+  assert.equal(post.params.key, undefined);
+  assert.equal(audio.opened.length, 1);
+  assert.equal(music.current().title, 'Track 1');
+});
+
 test('shuffle creates the queue with shuffle=1', async () => {
   const { music, plex } = setup();
   await music.play({ album: ALBUM, shuffle: true });
