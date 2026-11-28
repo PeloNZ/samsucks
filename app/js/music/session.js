@@ -60,6 +60,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let paused = false;
   /** The item that has an open timeline report, or null. */
   let live = null;
+  /** Items whose timeline answers said the server counted the play. */
+  const counted = new WeakSet();
   let reportTimer = null;
   /** @type {QueueSource | null} What the queue was made from. */
   let source = null;
@@ -81,6 +83,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     paused = false;
     const item = items[i];
     closeItem(player ? player.time() : 0, false);
+    counted.delete(item);
     store.set(STORE_KEY, { queueId, itemId: item.playQueueItemID, userId: getUserId(), serverId: server.id });
     if (!player) {
       player = createAudio({
@@ -114,14 +117,19 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
         time: Math.floor(time),
         duration: Math.floor(item.duration || 0),
       });
-      return Promise.resolve(sent).catch(() => {});
+      return Promise.resolve(sent)
+        .catch(() => {})
+        .then(answer => {
+          if (answer && answer.MediaContainer && answer.MediaContainer.playbackState === 'complete') counted.add(item);
+          return answer;
+        });
     } catch (e) {
       return Promise.resolve();
     }
   }
 
   // Ends the timeline report of the live item with a `stopped` report. After a natural end the report is at the
-  // item's full length, and the server counts the play; if its answer does not say so, the item is scrobbled.
+  // item's full length, and the server counts the play. The item is scrobbled only when no answer for it said so.
   function closeItem(time, ended) {
     if (!live) return;
     const item = live;
@@ -131,9 +139,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     const server = getServer();
     const sent = report('stopped', item, ended ? item.duration || 0 : time);
     if (!ended) return;
-    sent.then(answer => {
-      const counted = answer && answer.MediaContainer && answer.MediaContainer.playbackState === 'complete';
-      if (counted) return;
+    sent.then(() => {
+      if (counted.has(item)) return;
       try {
         Promise.resolve(server.scrobble(item.ratingKey)).catch(() => {});
       } catch (e) {
