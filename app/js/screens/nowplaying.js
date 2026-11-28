@@ -1,11 +1,17 @@
 // Now-playing (layout A): the cover, what plays, the buttons and the Up next list. Reads and drives the music session.
-import { h, setText, toggleClass } from '../util/dom.js';
+import { h, setText, setTransform, toggleClass } from '../util/dom.js';
+import { createPool } from '../ui/pool.js';
+import { clock } from '../util/format.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
 
 const COVER = 600;
 const LABELS = ['Previous', 'Pause', 'Next'];
+const ROW_H = 60;
+const VISIBLE = 5; // Up next rows in view
+const LIST_H = VISIBLE * ROW_H;
+const POOL = VISIBLE + 2;
 
 export function NowPlayingScreen() {
   const el = h('div', 'screen nowplaying');
@@ -24,10 +30,66 @@ export function NowPlayingScreen() {
     return b;
   });
 
+  h('div', 'np-up', info).textContent = 'Up next';
+  const list = h('div', 'np-list', info);
+  list.style.height = LIST_H + 'px';
+  const track = h('div', 'np-rows', list);
+  const rowEls = [];
+  for (let i = 0; i < POOL; i++) {
+    const row = h('div', 'np-row', track);
+    rowEls.push({
+      el: row,
+      num: h('span', 'np-row-num', row),
+      title: h('span', 'np-row-title', row),
+      artist: h('span', 'np-row-artist', row),
+      time: h('span', 'np-row-time', row),
+    });
+    row.style.visibility = 'hidden';
+  }
+  const bar = h('div', 'np-scroll', list);
+  const thumb = h('div', 'np-scroll-thumb', bar);
+
+  let queue = [];
+  let zone = 'buttons'; // 'buttons' or 'list'
+  let focus = 0; // focused Up next row
+  let shownLength = -1;
+
+  const pool = createPool(POOL, {
+    onAssign: (slot, i) => {
+      const row = rowEls[slot];
+      const it = queue[i];
+      row.el.style.visibility = '';
+      setTransform(row.el, 'translateY(' + i * ROW_H + 'px)');
+      setText(row.num, i + 1);
+      setText(row.title, it.title);
+      setText(row.artist, it.grandparentTitle);
+      setText(row.time, clock(it.duration));
+    },
+    onHide: slot => {
+      rowEls[slot].el.style.visibility = 'hidden';
+    },
+  });
+
+  // The focused row sits third from the top once the list scrolls.
+  function renderList(changedQueue) {
+    queue = music.upNext();
+    const first = zone === 'list' ? Math.max(0, Math.min(focus - 2, queue.length - VISIBLE)) : 0;
+    if (changedQueue) pool.invalidate();
+    pool.show(first, Math.min(queue.length, first + POOL));
+    setTransform(track, 'translateY(' + -first * ROW_H + 'px)');
+    toggleClass(bar, 'on', queue.length > VISIBLE);
+    if (queue.length !== shownLength) {
+      shownLength = queue.length;
+      thumb.style.height = Math.min(1, VISIBLE / Math.max(1, queue.length)) * LIST_H + 'px';
+    }
+    setTransform(thumb, 'translateY(' + (first / Math.max(1, queue.length)) * LIST_H + 'px)');
+    rowEls.forEach((row, slot) => toggleClass(row.el, 'focus', zone === 'list' && row.el.style.visibility === '' && slot === (focus % POOL)));
+  }
+
   let button = 1; // 0 Previous, 1 Play/Pause, 2 Next
   let coverPath = '';
 
-  function render() {
+  function render(changedQueue) {
     const item = music.current();
     if (!item) return;
     const path = item.parentThumb || item.thumb;
@@ -42,11 +104,12 @@ export function NowPlayingScreen() {
     const label = music.state() === 'paused' ? 'Play' : 'Pause';
     buttonEls[1].setAttribute('aria-label', label);
     setText(buttonEls[1], label);
-    buttonEls.forEach((b, i) => toggleClass(b, 'focus', i === button));
+    buttonEls.forEach((b, i) => toggleClass(b, 'focus', zone === 'buttons' && i === button));
+    renderList(changedQueue);
   }
-  render();
+  render(true);
 
-  const off = music.onChange(render);
+  const off = music.onChange(() => render(true));
 
   return {
     el,
@@ -54,6 +117,28 @@ export function NowPlayingScreen() {
     ambience,
     destroy: off,
     onKey(action) {
+      if (zone === 'list') {
+        switch (action) {
+          case 'up':
+            if (focus === 0) zone = 'buttons';
+            else focus--;
+            break;
+          case 'down':
+            focus = Math.min(queue.length - 1, focus + 1);
+            break;
+          case 'left':
+          case 'right':
+            break;
+          case 'enter':
+            zone = 'buttons';
+            music.jump(queue[focus].playQueueItemID);
+            return true;
+          default:
+            return false;
+        }
+        render(false);
+        return true;
+      }
       switch (action) {
         case 'left':
           button = Math.max(0, button - 1);
@@ -62,7 +147,12 @@ export function NowPlayingScreen() {
           button = Math.min(2, button + 1);
           break;
         case 'up':
+          break;
         case 'down':
+          if (queue.length) {
+            zone = 'list';
+            focus = 0;
+          }
           break;
         case 'enter':
           if (button === 0) music.previous();
@@ -74,7 +164,7 @@ export function NowPlayingScreen() {
         default:
           return false;
       }
-      render();
+      render(false);
       return true;
     },
   };
