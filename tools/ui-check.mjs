@@ -670,7 +670,13 @@ const scenarios = {
     t.expect('the artist page shows the name', (await t.text('.artist .artist-name')) === 'Test Artist One');
     t.expect(
       'the albums row reads "Artist · year"',
-      await t.until(() => [...document.querySelectorAll('.artist .tile-sub')].map(e => e.textContent).filter(Boolean).join() === 'Test Artist One · 1997,Test Artist One · 2003'),
+      await t.until(
+        () =>
+          [...document.querySelectorAll('.artist .tile-sub')]
+            .map(e => e.textContent)
+            .filter(Boolean)
+            .join() === 'Test Artist One · 1997,Test Artist One · 2003',
+      ),
     );
     await t.shot('artist');
     const trackRequests = () => seen.filter(u => u.startsWith('/library/parts/1/track.wav')).length;
@@ -681,10 +687,7 @@ const scenarios = {
       seen.some(u => /^\/playQueues\?.*library%2Fmetadata%2F1001/.test(u)),
     );
     await t.page.waitForTimeout(500);
-    t.expect(
-      'Play all starts a track',
-      trackRequests() > before,
-    );
+    t.expect('Play all starts a track', trackRequests() > before);
     await key('ArrowDown'); // the albums row
     await key('Enter');
     t.expect(
@@ -693,7 +696,10 @@ const scenarios = {
     );
     await key('Escape');
     await key('Escape');
-    t.expect('Back from the artist page returns to the Artists grid', await t.until(() => document.querySelector('.music:not(.hidden)') !== null));
+    t.expect(
+      'Back from the artist page returns to the Artists grid',
+      await t.until(() => document.querySelector('.music:not(.hidden)') !== null),
+    );
 
     await key('Escape');
     t.expect(

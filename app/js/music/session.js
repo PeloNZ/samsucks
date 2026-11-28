@@ -56,9 +56,15 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
 
-  // The `uri` of the source: the metadata item of the album or the artist.
-  const sourceUri = (server, { album, artist }) =>
-    'server://' + server.id + '/com.plexapp.plugins.library/library/metadata/' + (album || artist).ratingKey;
+  /**
+   * The `uri` of the source: the metadata item of the album or the artist.
+   * @param {import('../plex/server.js').Server} server
+   * @param {PlaySource} source
+   */
+  function sourceUri(server, { album, artist }) {
+    const item = /** @type {{ ratingKey: string }} */ (album || artist);
+    return 'server://' + server.id + '/com.plexapp.plugins.library/library/metadata/' + item.ratingKey;
+  }
 
   function playIndex(i) {
     const server = getServer();

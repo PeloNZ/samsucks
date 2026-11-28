@@ -80,7 +80,7 @@ async function open() {
   return { screen, calls, opened };
 }
 
-test("the artist page shows the name and the artist's albums as tiles reading \"Artist · year\"", async () => {
+test('the artist page shows the name and the artist\'s albums as tiles reading "Artist · year"', async () => {
   const { screen, calls } = await open();
   assert.equal(screen.el.find('artist-name').textContent, 'The Beatles');
   assert.equal(calls.filter(c => c.path === '/library/metadata/32223/children').length, 1);
