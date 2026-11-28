@@ -22,6 +22,11 @@ test('capabilitiesFor picks the row at or below an in-between version', () => {
   assert.equal(capabilitiesFor('5.3').version, '5.0');
 });
 
+// The codecs heard on the NU7090 (project/music/tv-spike.md). Plex reports WAV and AIFF as pcm.
+test('the 4.0 music direct-play list holds the codecs the TV spike heard', () => {
+  assert.deepEqual(Object.keys(capabilitiesFor('4.0').audioOnly).sort(), ['aac', 'alac', 'ape', 'flac', 'mp2', 'mp3', 'pcm']);
+});
+
 test('deviceCapabilities gives a browser the 4.0 row', () => {
   assert.equal(deviceCapabilities().version, '4.0');
 });

@@ -182,23 +182,79 @@ function videoBackend(container, listener) {
   };
 }
 
+// Music on the TV: audio-only AVPlay. No display rect and no <object>: nothing is drawn.
+function avplayAudio(listener) {
+  const av = webapis.avplay;
+  let opened = false;
+  let current = '';
+  let generation = 0; // each open and stop ends the answers due to the open before it
+  const api = {
+    open(url) {
+      api.stop();
+      current = url;
+      const gen = ++generation;
+      try {
+        av.open(url);
+        opened = true;
+        av.setListener({
+          onstreamcompleted: () => listener.onEnd(),
+          onerror: e => listener.onError('avplay ' + e),
+        });
+        av.prepareAsync(
+          () => gen === generation && av.play(),
+          e => gen === generation && listener.onError('avplay prepare ' + ((e && e.name) || e)),
+        );
+      } catch (e) {
+        // AVPlay throws a WebAPIException for a bad URL or state.
+        listener.onError('avplay open ' + ((e && e.name) || e));
+      }
+    },
+    // seekTo() cannot reach 0 (FLAC lands at 287 ms, ALAC at 650 ms), so a restart reopens the track.
+    restart() {
+      if (opened) api.open(current);
+    },
+    // Only while music holds AVPlay: after a stop, a video may own it.
+    stop() {
+      generation++;
+      if (!opened) return;
+      opened = false;
+      try {
+        av.stop();
+      } catch (e) {}
+      try {
+        av.close();
+      } catch (e) {}
+    },
+  };
+  return api;
+}
+
 /**
- * Music player: one `<audio>` element, not in the DOM. The TV uses it too.
+ * Music player: audio-only AVPlay on the TV, one `<audio>` element (not in the DOM) elsewhere.
  * @param {import('../music/session.js').AudioListener} listener
  * @returns {import('../music/session.js').AudioPlayer}
  */
 export function createAudioPlayer(listener) {
+  if (typeof webapis !== 'undefined' && webapis.avplay) return avplayAudio(listener);
   const a = document.createElement('audio');
   a.addEventListener('ended', () => listener.onEnd());
   a.addEventListener('error', () => {
     if (a.getAttribute('src')) listener.onError('audio error ' + (a.error && a.error.code));
   });
+  const start = () => {
+    const started = a.play(); // a Promise since Chromium 50
+    // A stop or a new open aborts the pending play; that is not a failure.
+    if (started && started.catch) started.catch(e => e.name !== 'AbortError' && listener.onError('audio play ' + e.name));
+  };
   return {
     open(url) {
       a.src = url;
-      const started = a.play(); // a Promise since Chromium 50
-      // A stop or a new open aborts the pending play; that is not a failure.
-      if (started && started.catch) started.catch(e => e.name !== 'AbortError' && listener.onError('audio play ' + e.name));
+      start();
+    },
+    restart() {
+      if (!a.getAttribute('src')) return;
+      a.currentTime = 0;
+      start();
     },
     stop() {
       a.pause();

@@ -9,14 +9,16 @@
  * @property {Record<string, number | '4k'>} video  Video codecs; '4k' means 4K files only.
  * @property {Record<string, number>} hevcContainers  Containers that carry HEVC.
  * @property {Record<string, number>} audio  Audio codecs inside a video file.
- * @property {Record<string, number>} audioOnly  Formats for music files (per-year support unverified).
+ * @property {Record<string, number>} audioOnly  Plex `audioCodec` values of music files AVPlay plays directly (checked on Tizen 4.0 only).
  */
 
 const CONTAINERS = { mp4: 1, m4v: 1, mov: 1, mkv: 1, webm: 1, ts: 1, mpegts: 1, avi: 1 };
 const HEVC_CONTAINERS = { mkv: 1, mp4: 1, ts: 1 };
 // No DTS on any year (Plex converts the audio to AC3 through HLS).
 const AUDIO = { aac: 1, ac3: 1, eac3: 1, mp3: 1, mp2: 1, flac: 1, opus: 1, vorbis: 1, pcm: 1 };
-const AUDIO_ONLY = { mp3: 1, aac: 1, flac: 1, alac: 1, ogg: 1, wav: 1, wma: 1, aiff: 1, ape: 1 };
+// Music codecs heard on the NU7090 (project/music/tv-spike.md); Plex names WAV and AIFF `pcm`.
+// OGG, Vorbis, Opus and WMA are untested, so they are not listed.
+const AUDIO_ONLY = { mp3: 1, aac: 1, flac: 1, alac: 1, mp2: 1, pcm: 1, ape: 1 };
 const BASE_VIDEO = { h264: 1, hevc: 1, mpeg4: 1, mpeg2video: 1, vc1: 1 };
 
 /**

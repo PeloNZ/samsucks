@@ -33,7 +33,7 @@ Close and open take 70–120 ms; prepare takes 140–210 ms. The first time even
 
 Heard on the NU7090: `mp3`, `aac` (mp4), `flac`, `alac` (mp4), `mp2`, `pcm` (wav, aiff), `ape`.
 
-Plex reports WAV and AIFF as `audioCodec: pcm`. `AUDIO_ONLY` in `app/js/platform/capabilities.js` holds `ogg`, `wav`, `wma` and `aiff` but not `mp2` or `pcm`. Ticket 07 sets the list from this table. `ogg`, `vorbis`, `opus` and `wma` are untested.
+Plex reports WAV and AIFF as `audioCodec: pcm`. `AUDIO_ONLY` in `app/js/platform/capabilities.js` holds this list. `ogg`, `vorbis`, `opus` and `wma` are untested.
 
 ## What this changes
 

@@ -5,6 +5,7 @@ import { error } from '../util/log.js';
 /**
  * @typedef {object} AudioPlayer
  * @property {(url: string) => void} open  Opens and plays the URL.
+ * @property {() => void} restart          Plays the open track from its start; does nothing after a stop.
  * @property {() => void} stop             Stops and releases the media.
  */
 
