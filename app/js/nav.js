@@ -4,6 +4,7 @@ import { connection } from './connection.js';
 import { registry } from './features/index.js';
 import { warn } from './util/log.js';
 import { AlbumScreen } from './screens/album.js';
+import { ArtistScreen } from './screens/artist.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
 import { MusicScreen } from './screens/music.js';
@@ -15,6 +16,7 @@ import { UsersScreen } from './screens/users.js';
 // The one table from screen id to screen constructor. A route from a feature names a screen by id.
 const SCREENS = {
   album: AlbumScreen,
+  artist: ArtistScreen,
   detail: DetailScreen,
   player: PlayerScreen,
   library: LibraryScreen,
