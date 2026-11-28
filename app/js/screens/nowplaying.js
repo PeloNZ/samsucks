@@ -21,6 +21,11 @@ export function NowPlayingScreen() {
   const from = h('div', 'np-from', info);
   const title = h('h1', 'np-title', info);
   const meta = h('div', 'np-meta', info);
+  const bar = h('div', 'np-bar', info);
+  const fill = h('div', 'np-bar-fill', bar);
+  const times = h('div', 'np-times', info);
+  const elapsed = h('span', 'np-elapsed', times);
+  const total = h('span', 'np-total', times);
   const buttons = h('div', 'np-buttons', info);
   const buttonEls = LABELS.map(label => {
     const b = h('div', 'btn np-button', buttons);
@@ -46,8 +51,8 @@ export function NowPlayingScreen() {
     });
     row.style.visibility = 'hidden';
   }
-  const bar = h('div', 'np-scroll', list);
-  const thumb = h('div', 'np-scroll-thumb', bar);
+  const scroll = h('div', 'np-scroll', list);
+  const thumb = h('div', 'np-scroll-thumb', scroll);
 
   let queue = [];
   let zone = 'buttons'; // 'buttons' or 'list'
@@ -77,7 +82,7 @@ export function NowPlayingScreen() {
     if (changedQueue) pool.invalidate();
     pool.show(first, Math.min(queue.length, first + POOL));
     setTransform(track, 'translateY(' + -first * ROW_H + 'px)');
-    toggleClass(bar, 'on', queue.length > VISIBLE);
+    toggleClass(scroll, 'on', queue.length > VISIBLE);
     if (queue.length !== shownLength) {
       shownLength = queue.length;
       thumb.style.height = Math.min(1, VISIBLE / Math.max(1, queue.length)) * LIST_H + 'px';
@@ -88,6 +93,15 @@ export function NowPlayingScreen() {
 
   let button = 1; // 0 Previous, 1 Play/Pause, 2 Next
   let coverPath = '';
+
+  // The seek bar fills by scale, so the clock moves no layout.
+  function tick() {
+    const ms = music.time();
+    const length = music.duration();
+    setText(elapsed, clock(ms));
+    setText(total, clock(length));
+    setTransform(fill, 'scaleX(' + (length ? Math.min(1, ms / length) : 0) + ')');
+  }
 
   function render(changedQueue) {
     const item = music.current();
@@ -105,9 +119,16 @@ export function NowPlayingScreen() {
     buttonEls[1].setAttribute('aria-label', label);
     setText(buttonEls[1], label);
     buttonEls.forEach((b, i) => toggleClass(b, 'focus', zone === 'buttons' && i === button));
+    tick();
     renderList(changedQueue);
   }
   render(true);
+
+  let timer = 0;
+  const stopClock = () => {
+    clearInterval(timer);
+    timer = 0;
+  };
 
   const off = music.onChange(() => render(true));
 
@@ -115,7 +136,16 @@ export function NowPlayingScreen() {
     el,
     name: 'nowplaying',
     ambience,
-    destroy: off,
+    onShow() {
+      stopClock();
+      timer = setInterval(tick, 500);
+      tick();
+    },
+    onHide: stopClock,
+    destroy() {
+      stopClock();
+      off();
+    },
     onKey(action) {
       if (zone === 'list') {
         switch (action) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { after, beforeEach, test } from 'node:test';
 import { FakeEl, installFakeDom } from './fake-dom.mjs';
 
 const dom = installFakeDom();
@@ -92,6 +92,14 @@ async function open({ n = 8, album = ALBUM } = {}) {
   router.push(screen);
   return { screen, audio };
 }
+
+// Leaving the shown screen stops its clock. It runs before a test mocks timers, so the process can exit.
+const leave = () => {
+  router.init(new FakeEl('div'));
+  router.reset({ el: new FakeEl('div') });
+};
+beforeEach(leave);
+after(leave);
 
 const text = (screen, cls) => screen.el.find(cls).textContent;
 const rows = screen =>
