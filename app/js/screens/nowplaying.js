@@ -16,7 +16,7 @@ const POOL = VISIBLE + 2;
 
 export function NowPlayingScreen() {
   const el = h('div', 'screen nowplaying');
-  const ambience = useAmbience((music.source() && music.source().item.UltraBlurColors) || currentColors());
+  const ambience = useAmbience(currentColors());
   const cover = h('img', 'np-cover', el);
   const info = h('div', 'np-info', el);
   const fromEl = h('div', 'np-from', info);
@@ -94,6 +94,20 @@ export function NowPlayingScreen() {
     rowEls.forEach((row, slot) => toggleClass(row.el, 'focus', zone === 'list' && row.el.style.visibility === '' && slot === focus % POOL));
   }
 
+  // A queue item has no colours, so the current track's album gives them. With none the backdrop stays as it is.
+  let colorsFor = '';
+  function followAlbumColors(item) {
+    const key = item.parentRatingKey;
+    if (!key || key === colorsFor) return;
+    colorsFor = key;
+    session.server.metadata(key).then(
+      album => {
+        if (colorsFor === key && album && album.UltraBlurColors) ambience.set(album.UltraBlurColors);
+      },
+      () => {},
+    );
+  }
+
   let button = 1; // 0 Previous, 1 Play/Pause, 2 Next
   let coverPath = '';
 
@@ -109,6 +123,7 @@ export function NowPlayingScreen() {
   function render(changedQueue) {
     const item = music.current();
     if (!item) return;
+    followAlbumColors(item);
     const from = music.source();
     const path = item.parentThumb || item.thumb || (from && from.item.thumb);
     if (path && path !== coverPath) {
