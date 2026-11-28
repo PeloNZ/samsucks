@@ -247,3 +247,12 @@ test('a play that fails opens nothing', async t => {
   await flush();
   assert.notEqual(router.top().name, 'nowplaying');
 });
+
+test('Back while the queue is made leaves the screen below alone when the play answers', async () => {
+  const { screen } = await open();
+  router.push(screen);
+  screen.onKey('enter');
+  router.back();
+  await flush();
+  assert.notEqual(router.top().name, 'nowplaying');
+});

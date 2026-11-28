@@ -295,6 +295,30 @@ test('a stop while another screen is on top closes nothing', async () => {
   assert.ok(screen);
 });
 
+test('when the queue shrinks under the focused row, focus stays on the last row and Enter jumps to it', async () => {
+  const { screen, audio } = await open({ n: 3 });
+  screen.onKey('down');
+  screen.onKey('down'); // Track 3, the last row
+  await audio.listener.onEnd(); // Track 2 plays; Up next holds Track 3 only
+  assert.equal(focused(screen), 'Track 3');
+  screen.onKey('enter');
+  assert.equal(music.current().title, 'Track 3');
+});
+
+test('when Up next empties under the list, focus returns to the buttons', async () => {
+  const { screen, audio } = await open({ n: 2 });
+  screen.onKey('down'); // Track 2
+  await audio.listener.onEnd(); // Track 2 plays; nothing is left
+  assert.equal(focused(screen), 'Pause');
+  screen.onKey('down');
+  assert.equal(focused(screen), 'Pause');
+});
+
+test('"Playing from" is empty when the album has no title', async () => {
+  const { screen } = await open({ album: { ratingKey: '32270' } });
+  assert.equal(text(screen, 'np-from'), '');
+});
+
 test('the seek bar shows 0:00 and the track length at the start', async () => {
   const { screen } = await open();
   assert.equal(text(screen, 'np-elapsed'), '0:00');

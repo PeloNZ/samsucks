@@ -468,3 +468,12 @@ test('the source is the album the queue was made from', async () => {
   await music.play({ album: { ...ALBUM, title: 'One' } });
   assert.equal(music.source().title, 'One');
 });
+
+test('a window read tells listeners, so a screen can show the longer Up next', async () => {
+  const { music } = setup({ tracks: 120 });
+  const lengths = [];
+  music.onChange(() => lengths.push(music.upNext().length));
+  await music.play({ album: ALBUM });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(lengths.at(-1), 50);
+});
