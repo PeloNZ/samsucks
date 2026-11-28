@@ -16,9 +16,10 @@ import { error } from '../util/log.js';
  */
 
 /**
- * What to play: an album from its first track, from `track`, or shuffled.
+ * What to play: the source (an album or an artist), from its first track or from `track`, or shuffled.
  * @typedef {object} PlaySource
- * @property {{ ratingKey: string }} album
+ * @property {{ ratingKey: string }} [album]
+ * @property {{ ratingKey: string }} [artist]
  * @property {{ key: string }} [track]
  * @property {boolean} [shuffle]
  */
@@ -55,7 +56,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
 
-  const albumUri = (server, album) => 'server://' + server.id + '/com.plexapp.plugins.library/library/metadata/' + album.ratingKey;
+  // The `uri` of the source: the metadata item of the album or the artist.
+  const sourceUri = (server, { album, artist }) =>
+    'server://' + server.id + '/com.plexapp.plugins.library/library/metadata/' + (album || artist).ratingKey;
 
   function playIndex(i) {
     const server = getServer();
@@ -139,15 +142,17 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
 
   return {
     /** @param {PlaySource} source */
-    async play({ album, track, shuffle }) {
+    async play(source) {
+      const { track, shuffle } = source;
       const gen = ++generation;
       const server = getServer();
-      const mc = await server.createPlayQueue({ uri: albumUri(server, album), key: track && track.key, shuffle });
+      const uri = sourceUri(server, source);
+      const mc = await server.createPlayQueue({ uri, key: track && track.key, shuffle });
       if (gen !== generation) return;
       queueId = mc.playQueueID;
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
-        error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'uri', albumUri(server, album));
+        error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'uri', uri);
         return stop();
       }
       playIndex(index);
