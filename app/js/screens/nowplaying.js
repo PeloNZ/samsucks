@@ -96,13 +96,16 @@ export function NowPlayingScreen() {
 
   // A queue item has no colours, so the current track's album gives them. With none the backdrop stays as it is.
   let colorsFor = '';
+  let colors = null;
   function followAlbumColors(item) {
     const key = item.parentRatingKey;
     if (!key || key === colorsFor) return;
     colorsFor = key;
     session.server.metadata(key).then(
       album => {
-        if (colorsFor === key && album && album.UltraBlurColors) ambience.set(album.UltraBlurColors);
+        if (colorsFor !== key || !album || !album.UltraBlurColors) return;
+        colors = album.UltraBlurColors;
+        if (router.top() === screen) ambience.set(colors); // under another screen it shows on return
       },
       () => {},
     );
@@ -159,6 +162,7 @@ export function NowPlayingScreen() {
     name: 'nowplaying',
     ambience,
     onShow() {
+      if (colors) ambience.set(colors);
       stopClock();
       timer = setInterval(tick, 500);
       tick();
