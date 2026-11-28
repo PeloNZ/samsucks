@@ -26,7 +26,7 @@ function track(n) {
 // A fake Plex play queue behind fetch, with the window rules from the probe (probe.md rows 1, 3, 6, 7):
 // POST answers 10 items each side of the selected item; GET answers `window` items each side of `center`.
 // With `holdReads`, each window read waits until the test calls `release()`.
-// `timelineAnswer` is the playbackState the fake server answers to a timeline; `failReports` makes timeline and scrobble calls fail.
+// `timelineAnswer` is the playbackState the fake server answers to a timeline, or a function from a report's parameters to it; `failReports` makes timeline and scrobble calls fail.
 function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false } = {}) {
   const calls = [];
   const held = [];
@@ -64,7 +64,8 @@ function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports =
     }
     if (u.pathname === '/:/timeline' || u.pathname === '/:/scrobble') {
       if (failReports) throw new Error('network down');
-      const body = u.pathname === '/:/timeline' && timelineAnswer ? { playbackState: timelineAnswer } : null;
+      const answer = typeof timelineAnswer === 'function' ? timelineAnswer(Object.fromEntries(u.searchParams)) : timelineAnswer;
+      const body = u.pathname === '/:/timeline' && answer ? { playbackState: answer } : null;
       return { ok: true, text: async () => (body ? JSON.stringify({ MediaContainer: body }) : '') };
     }
     return { ok: false, status: 404, text: async () => '' };
@@ -651,6 +652,18 @@ test('a track that ends reports stopped at its full length and is scrobbled once
 test('a track the timeline already counted at its end is not scrobbled', async () => {
   const { music, audio, plex } = setup({ timelineAnswer: 'complete' });
   await music.play({ kind: 'album', item: ALBUM });
+  await audio.listener.onEnd();
+  await flush();
+  assert.equal(plex.calls.filter(c => c.path === '/:/scrobble').length, 0);
+});
+
+// Probe rows 18 and 21: the server counts a play once a `playing` report passes 90 %, and a scrobble counts it again.
+test('a track the server counted in a 10 s report is not scrobbled at its end', async () => {
+  const { music, audio, timers, plex } = setup({ timelineAnswer: p => (p.state === 'playing' && Number(p.time) > 0 ? 'complete' : 'ignore') });
+  await music.play({ kind: 'album', item: ALBUM });
+  audio.now = ITEM.duration * 0.95;
+  timers.tick();
+  await flush();
   await audio.listener.onEnd();
   await flush();
   assert.equal(plex.calls.filter(c => c.path === '/:/scrobble').length, 0);
