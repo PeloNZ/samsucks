@@ -219,3 +219,39 @@ test('filterValues asks the section route of the filter with the active token an
     { key: '12', title: 'Drama' },
   ]);
 });
+
+test('playlists asks for audio playlists, one page, and returns the total and items', async () => {
+  const calls = fakeFetch(() => json({ size: 2, totalSize: 9, Metadata: [{ ratingKey: '1' }, { ratingKey: '2' }] }));
+  const res = await freshServer().playlists(140, 140);
+  assert.match(calls[0], /^http:\/\/pms:32400\/playlists\?/);
+  assert.match(calls[0], /[?&]playlistType=audio(&|$)/);
+  assert.match(calls[0], /X-Plex-Container-Start=140(&|$)/);
+  assert.match(calls[0], /X-Plex-Container-Size=140(&|$)/);
+  assert.equal(res.total, 9);
+  assert.deepEqual(
+    res.items.map(i => i.ratingKey),
+    ['1', '2'],
+  );
+});
+
+test('createPlayQueue with a playlistID sends playlistID and no uri', async () => {
+  let sent;
+  globalThis.fetch = async (url, init) => {
+    sent = { url: String(url), method: init.method };
+    return json({ playQueueID: 1186, Metadata: [] });
+  };
+  await freshServer().createPlayQueue({ playlistID: '83597', key: '/library/metadata/32271', shuffle: true });
+  assert.equal(sent.method, 'POST');
+  assert.match(sent.url, /^http:\/\/pms:32400\/playQueues\?/);
+  assert.match(sent.url, /[?&]type=audio(&|$)/);
+  assert.match(sent.url, /[?&]playlistID=83597(&|$)/);
+  assert.match(sent.url, /[?&]shuffle=1(&|$)/);
+  assert.doesNotMatch(sent.url, /uri=/);
+});
+
+test('playlistItems reads the playlist tracks', async () => {
+  const calls = fakeFetch(() => json({ size: 1, Metadata: [{ ratingKey: '32271' }] }));
+  const tracks = await freshServer().playlistItems('83597');
+  assert.match(calls[0], /^http:\/\/pms:32400\/playlists\/83597\/items(\?|$)/);
+  assert.equal(tracks[0].ratingKey, '32271');
+});

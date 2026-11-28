@@ -66,13 +66,13 @@ export class Server {
 
   /**
    * Makes an audio play queue on the server (`POST /playQueues`). The answer holds a window of items around the selected one.
-   * @param {{ uri: string, key?: string, shuffle?: boolean }} source  `key` selects the first item; `shuffle` starts it shuffled.
+   * @param {{ uri?: string, playlistID?: string, key?: string, shuffle?: boolean }} source  `uri` or `playlistID` names what to play; `key` selects the first item; `shuffle` starts it shuffled.
    */
-  async createPlayQueue({ uri, key, shuffle }) {
+  async createPlayQueue({ uri, playlistID, key, shuffle }) {
     const json = await request(this.uri + '/playQueues', {
       method: 'POST',
       token: this.token,
-      params: { type: 'audio', uri, key, shuffle: shuffle ? 1 : undefined },
+      params: { type: 'audio', uri, playlistID, key, shuffle: shuffle ? 1 : undefined },
     });
     return json.MediaContainer || json;
   }
@@ -140,6 +140,22 @@ export class Server {
     const item = (mc.Metadata || [])[0];
     if (item && mc.OnDeck && mc.OnDeck.Metadata) item.onDeck = mc.OnDeck.Metadata[0];
     return item;
+  }
+
+  /**
+   * One page of the audio playlists on the server, every section.
+   * @param {number} start
+   * @param {number} size
+   */
+  async playlists(start, size) {
+    const mc = await this.get('/playlists', { playlistType: 'audio', 'X-Plex-Container-Start': start, 'X-Plex-Container-Size': size });
+    return { total: mc.totalSize != null ? mc.totalSize : mc.size, items: mc.Metadata || [] };
+  }
+
+  /** The tracks of a playlist, in playlist order. */
+  async playlistItems(ratingKey) {
+    const mc = await this.get('/playlists/' + ratingKey + '/items');
+    return mc.Metadata || [];
   }
 
   async children(ratingKey) {
