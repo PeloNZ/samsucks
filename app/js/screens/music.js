@@ -1,6 +1,7 @@
-// The Music tab: a tab bar over Discover rows or one pooled grid. The tabs are Discover, Albums and Artists.
+// The Music tab: a tab bar over Discover rows or one pooled grid. The tabs are Discover, Albums, Artists and Playlists.
 // Discover is the section's hubs (`GET /hubs/sections/{id}`) as rows, minus station and mix hubs.
 // Albums and Artists are each one `GET /library/sections/{id}/all?type=N&sort=titleSort`, loaded page by page.
+// Playlists is `GET /playlists?playlistType=audio`: every audio playlist on the server, not only this section's.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { Grid } from '../ui/grid.js';
 import { Row } from '../ui/row.js';
@@ -16,11 +17,14 @@ import { error } from '../util/log.js';
 const PAGE = 140;
 const GAP_X = 64; // six 240 px tiles fill the grid width
 
-/** Tabs in display order. `itemType` is the Plex item type a grid tab lists: 9 album, 8 artist. Discover has none. */
+const sectionItems = itemType => (section, start, size) => session.server.items(section.key, start, size, { sort: 'titleSort', type: itemType });
+
+/** Tabs in display order. A grid tab has `load(section, start, size)`, which answers `{ total, items }`. Discover has none. */
 const TABS = [
   { id: 'discover', label: 'Discover' },
-  { id: 'albums', label: 'Albums', itemType: 9, noun: 'albums', nounOne: 'album' },
-  { id: 'artists', label: 'Artists', itemType: 8, noun: 'artists', nounOne: 'artist' },
+  { id: 'albums', label: 'Albums', load: sectionItems(9), noun: 'albums', nounOne: 'album' },
+  { id: 'artists', label: 'Artists', load: sectionItems(8), noun: 'artists', nounOne: 'artist' },
+  { id: 'playlists', label: 'Playlists', load: (_section, start, size) => session.server.playlists(start, size), noun: 'playlists', nounOne: 'playlist' },
 ];
 
 export function MusicScreen(section) {
@@ -94,13 +98,13 @@ export function MusicScreen(section) {
   }
 
   async function loadPage(p) {
-    if (pages.has(p) || !TABS[tabIndex].itemType) return;
+    if (pages.has(p) || !TABS[tabIndex].load) return;
     if (grid.total && p * PAGE >= grid.total) return;
     pages.set(p, 'loading');
     const gen = generation;
     const tab = TABS[tabIndex];
     try {
-      const res = await session.server.items(section.key, p * PAGE, PAGE, { sort: 'titleSort', type: tab.itemType });
+      const res = await tab.load(section, p * PAGE, PAGE);
       if (gen !== generation) return;
       res.items.forEach((it, i) => {
         items[p * PAGE + i] = it;
@@ -123,7 +127,7 @@ export function MusicScreen(section) {
     rowsTrack.innerHTML = '';
     setText(count, '');
     grid.reset();
-    if (TABS[tabIndex].itemType) loadPage(0);
+    if (TABS[tabIndex].load) loadPage(0);
     else loadHubs();
     renderTabs();
   }
@@ -133,7 +137,7 @@ export function MusicScreen(section) {
       toggleClass(tabEl, 'on', i === tabIndex);
       toggleClass(tabEl, 'focus', zone === 'tabs' && i === tabIndex);
     });
-    const discover = !TABS[tabIndex].itemType;
+    const discover = !TABS[tabIndex].load;
     toggleClass(grid.el, 'hidden', discover);
     toggleClass(rowsClip, 'hidden', !discover);
     toggleClass(grid.ring, 'on', zone === 'grid');
@@ -200,7 +204,7 @@ export function MusicScreen(section) {
             pickTab(tabIndex + 1);
             return true;
           case 'down':
-            if (TABS[tabIndex].itemType) zone = 'grid';
+            if (TABS[tabIndex].load) zone = 'grid';
             else if (rows.length) zone = 'rows';
             renderTabs();
             return true;

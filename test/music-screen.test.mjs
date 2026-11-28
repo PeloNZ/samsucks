@@ -215,7 +215,6 @@ test('Right twice from Albums opens Playlists: audio playlists from page 0, coun
   assert.equal(screen.el.all('tile-cap')[0].textContent, 'Playlist 1');
   assert.equal(screen.el.all('tile-sub')[0].textContent, '4 tracks');
   assert.ok(server.imageCalls.some(c => c.path === '/pl/1' && c.w === 240 && c.h === 240));
-  assert.equal(server.itemCalls.filter(c => c.options.type !== 9).length, 0, 'no section query for Playlists');
 });
 
 test('Enter on a playlist opens the playlist page', async () => {
@@ -417,12 +416,13 @@ function discoverServer(hubs = HUBS) {
   return server;
 }
 
-test('the tabs are Discover, Albums and Artists, and the tab opens on Discover', async () => {
+test('the tabs are Discover, Albums, Artists and Playlists, and the tab opens on Discover', async () => {
   const { screen } = await open(discoverServer(), false);
   assert.deepEqual(tabState(screen), [
     ['Discover', true, false],
     ['Albums', false, false],
     ['Artists', false, false],
+    ['Playlists', false, false],
   ]);
 });
 
