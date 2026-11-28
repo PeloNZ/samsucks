@@ -72,7 +72,23 @@ const ALL_KEYS = [
   'Info',
   ...'0123456789',
 ];
-const NEVER = ['XF86Back', 'Back', 'Return', 'Exit', 'XF86Exit', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'VolumeUp', 'VolumeDown', 'VolumeMute', 'ChannelUp', 'ChannelDown'];
+const NEVER = [
+  'XF86Back',
+  'Back',
+  'Return',
+  'Exit',
+  'XF86Exit',
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+  'Enter',
+  'VolumeUp',
+  'VolumeDown',
+  'VolumeMute',
+  'ChannelUp',
+  'ChannelDown',
+];
 
 // A fake TV. `supported` is what getSupportedKeys() lists; `batches` holds the names of each registerKeyBatch call.
 function runRegisterKeys({ supported = ALL_KEYS, extra, failBatch = false } = {}) {
@@ -120,7 +136,10 @@ test('registerKeys skips a key getSupportedKeys does not list', () => {
 });
 
 test('registerKeys registers extra key names on a TV', () => {
-  const { batches } = runRegisterKeys({ supported: [...ALL_KEYS, 'ExtraKey'], extra: [{ name: 'ExtraKey', code: EXTRA_CODE, action: 'x' }] });
+  const { batches } = runRegisterKeys({
+    supported: [...ALL_KEYS, 'ExtraKey'],
+    extra: [{ name: 'ExtraKey', code: EXTRA_CODE, action: 'x' }],
+  });
   assert.ok(batches[0].includes('ExtraKey'));
   assert.ok(batches[0].includes('ColorF0Red'));
 });

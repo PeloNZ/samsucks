@@ -97,7 +97,11 @@ export function registerKeys(extra = []) {
   try {
     const supported = tizen.tvinputdevice.getSupportedKeys().map(k => k.name);
     const names = keys.filter(k => supported.indexOf(k) >= 0);
-    tizen.tvinputdevice.registerKeyBatch(names, () => {}, e => warn('registerKeyBatch failed', e && e.name));
+    tizen.tvinputdevice.registerKeyBatch(
+      names,
+      () => {},
+      e => warn('registerKeyBatch failed', e && e.name),
+    );
   } catch (e) {
     warn('registerKeyBatch failed', e && e.name);
   }
