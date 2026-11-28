@@ -30,9 +30,9 @@ export function AlbumScreen(album) {
   h('h1', 'album-title', info).textContent = album.title;
   h('div', 'album-meta', info).textContent = [album.parentTitle, album.year].filter(Boolean).join(' · ');
   const buttons = h('div', 'album-buttons', info);
-  const play = h('div', 'album-button', buttons);
+  const play = h('div', 'btn album-button', buttons);
   play.textContent = 'Play';
-  const shuffle = h('div', 'album-button', buttons);
+  const shuffle = h('div', 'btn album-button', buttons);
   shuffle.textContent = 'Shuffle';
 
   const list = h('div', 'track-list', info);
@@ -41,7 +41,14 @@ export function AlbumScreen(album) {
   const rows = [];
   for (let i = 0; i < POOL; i++) {
     const row = h('div', 'track-row', track);
-    rows.push({ el: row, index: -1, num: h('span', 'track-num', row), title: h('span', 'track-title', row), artist: h('span', 'track-artist', row), time: h('span', 'track-time', row) });
+    rows.push({
+      el: row,
+      index: -1,
+      num: h('span', 'track-num', row),
+      title: h('span', 'track-title', row),
+      artist: h('span', 'track-artist', row),
+      time: h('span', 'track-time', row),
+    });
     row.style.visibility = 'hidden';
   }
 

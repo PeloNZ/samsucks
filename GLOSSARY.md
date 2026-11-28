@@ -105,6 +105,18 @@ _Avoid_: Music screen (the code name), music library page
 A Plex library of section type `artist`. Audiobook libraries have the same type and show as music. The main Home shows no music rows.
 _Avoid_: artist library
 
+**Album page**:
+The screen that opens from an album tile. It shows the cover, title, "Artist · year", Play, Shuffle and a pooled track list. The playing track's row has a marker.
+_Avoid_: album detail
+
+**Music session**:
+The one object that plays music: the server play queue, the window of it the TV holds, the current item and the audio player. It lives outside any screen, so music keeps playing across navigation. Starting a video, leaving the app and a user switch stop it.
+_Avoid_: music player (the player is only the audio backend), now-playing (the screen in ticket 08)
+
+**Play queue window**:
+The part of a server play queue the TV holds: up to 50 items on each side of a center item (`GET /playQueues/{id}?window=50&center=…`). The music session reads a new window when the current item is within 10 items of its end.
+_Avoid_: queue page
+
 **Square tile**:
 The tile kind `square` that Music adds: 240 px by 240 px, six per row in a grid. Album, artist and track items use it.
 _Avoid_: cover tile

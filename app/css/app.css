@@ -629,6 +629,96 @@ html.fast .nav-track {
   height: 880px;
   overflow: hidden;
 }
+/* Album page: cover on the left, info and a pooled track list on the right. Rows move by transform. */
+.album-cover {
+  position: absolute;
+  left: 96px;
+  top: 180px;
+  width: 600px;
+  height: 600px;
+  border-radius: 12px;
+  background: rgba(255, 247, 230, 0.08);
+}
+.album-info {
+  position: absolute;
+  left: 776px;
+  top: 172px;
+  width: 1048px;
+}
+.album-title {
+  font: 700 64px / 1.1 var(--display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.album-meta {
+  margin-top: 12px;
+  font: 500 28px var(--body);
+  color: var(--dim);
+}
+.album-buttons {
+  margin: 32px 0 24px;
+}
+.track-list {
+  position: relative;
+  overflow: hidden;
+}
+.track-track {
+  transition: transform 180ms ease-out;
+}
+html.fast .track-track {
+  transition-duration: 90ms;
+}
+.track-row {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1048px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  font: 500 26px var(--body);
+  color: var(--cream);
+}
+.track-num {
+  width: 84px;
+  color: var(--dim);
+}
+.track-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-artist {
+  margin-left: 24px;
+  max-width: 280px;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-time {
+  margin-left: 24px;
+  color: var(--dim);
+}
+.track-row.playing .track-num,
+.track-row.playing .track-title {
+  color: var(--coral);
+}
+.track-row.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.track-row.focus .track-num,
+.track-row.focus .track-title,
+.track-row.focus .track-artist,
+.track-row.focus .track-time {
+  color: var(--bg);
+}
 .music .lib-count {
   margin-left: auto;
 }

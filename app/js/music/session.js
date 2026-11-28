@@ -83,12 +83,17 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     const centerId = items[index].playQueueItemID;
     reading = getServer()
       .playQueue(queueId, { window: WINDOW, center: centerId })
-      .then(mc => {
-        if (gen === generation) hold(mc.Metadata, centerId, WINDOW, items[index].playQueueItemID);
-      })
-      .finally(() => {
-        reading = null;
-      });
+      .then(
+        mc => {
+          reading = null;
+          if (gen === generation) hold(mc.Metadata, centerId, WINDOW, items[index].playQueueItemID);
+        },
+        // Not .finally: Chromium 56 lacks it. A failed read leaves the window as it was.
+        e => {
+          reading = null;
+          error('music window read failed', queueId, e);
+        },
+      );
     return reading;
   }
 

@@ -1,6 +1,6 @@
 // Music: the second feature module. Pure data and pure functions; imports no screen, router, session or DOM.
 // Audiobook libraries have the same Plex section type as Music and show as music.
-// Screens for the album, artist and now-playing ids do not exist yet; a route to one opens nothing.
+// Screens for the artist and now-playing ids do not exist yet; a route to one opens nothing.
 
 const joinParts = parts => parts.filter(Boolean).join(' · ');
 

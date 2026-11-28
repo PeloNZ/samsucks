@@ -18,7 +18,14 @@ const fixture = name => JSON.parse(readFileSync(new URL('./fixtures/music/' + na
 // One real track from the ticket 01 probe; the album's tracks copy it.
 const ITEM = fixture('play-queue-album.json').MediaContainer.Metadata[0];
 
-const ALBUM = { ratingKey: '32270', type: 'album', title: '1', parentTitle: 'The Beatles', year: 2000, thumb: '/library/metadata/32270/thumb/1' };
+const ALBUM = {
+  ratingKey: '32270',
+  type: 'album',
+  title: '1',
+  parentTitle: 'The Beatles',
+  year: 2000,
+  thumb: '/library/metadata/32270/thumb/1',
+};
 
 function tracks(n, { discs = 1, artist } = {}) {
   const perDisc = Math.ceil(n / discs);
@@ -72,13 +79,23 @@ async function open(list = tracks(7)) {
   session.server = server;
   session.userId = 7;
   const store = { get: (_k, fallback) => fallback, set() {} };
-  initMusic({ getServer: () => server, getUserId: () => 7, store, createAudio: audio.create, doc: { hidden: false, addEventListener() {} } });
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store,
+    createAudio: audio.create,
+    doc: { hidden: false, addEventListener() {} },
+  });
   const screen = AlbumScreen(ALBUM);
   await flush();
   return { screen, calls, audio };
 }
 
-const rowTexts = screen => screen.el.all('track-row').filter(r => r.style.visibility !== 'hidden').map(r => r.find('track-num').textContent + ' ' + r.find('track-title').textContent + ' ' + r.find('track-time').textContent);
+const rowTexts = screen =>
+  screen.el
+    .all('track-row')
+    .filter(r => r.style.visibility !== 'hidden')
+    .map(r => r.find('track-num').textContent + ' ' + r.find('track-title').textContent + ' ' + r.find('track-time').textContent);
 
 test('the album page shows the cover at 600 px, title, "Artist · year" and the numbered tracks with durations', async () => {
   const { screen } = await open();
@@ -88,7 +105,11 @@ test('the album page shows the cover at 600 px, title, "Artist · year" and the 
   assert.deepEqual(rowTexts(screen).slice(0, 2), ['1 Track 1 2:33', '2 Track 2 2:33']);
 });
 
-const playing = screen => screen.el.all('track-row').filter(r => r.classList.contains('playing')).map(r => r.find('track-title').textContent);
+const playing = screen =>
+  screen.el
+    .all('track-row')
+    .filter(r => r.classList.contains('playing'))
+    .map(r => r.find('track-title').textContent);
 
 test('Enter on Play plays the album from its first track and marks that row', async () => {
   const { screen, calls, audio } = await open();
@@ -126,7 +147,13 @@ test('Up from the first track returns to the buttons, on Play', async () => {
   screen.onKey('enter');
   await flush();
   assert.equal(calls.find(c => c.method === 'POST').params.key, undefined);
-  assert.equal(screen.el.all('focus').map(e => e.textContent).join(), 'Play');
+  assert.equal(
+    screen.el
+      .all('focus')
+      .map(e => e.textContent)
+      .join(),
+    'Play',
+  );
 });
 
 test('moving through a 60-track album creates no DOM nodes and keeps the focused track on screen', async () => {
@@ -151,7 +178,13 @@ test('an album with two discs numbers its tracks "disc-track"', async () => {
 
 test('a track shows its own artist only when it differs from the album artist', async () => {
   const { screen } = await open(tracks(2, { artist: i => (i === 0 ? 'Guest' : 'The Beatles') }));
-  assert.deepEqual(screen.el.all('track-artist').slice(0, 2).map(e => e.textContent), ['Guest', '']);
+  assert.deepEqual(
+    screen.el
+      .all('track-artist')
+      .slice(0, 2)
+      .map(e => e.textContent),
+    ['Guest', ''],
+  );
 });
 
 test('the marker follows the next track, and the page shows it again after Back and return', async () => {

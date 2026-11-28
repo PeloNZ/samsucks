@@ -63,6 +63,42 @@ const RESOURCES = [
 ];
 
 /** Answers for plex.tv and the server. `fixture(url, method)` returns { status, body, type } or null. */
+// Ticket 06: the first test album holds two 1 s tracks. Each track file is the same generated WAV.
+const ALBUM_TRACKS = [1, 2].map(n => ({
+  type: 'track',
+  ratingKey: String(3000 + n),
+  key: '/library/metadata/' + (3000 + n),
+  parentRatingKey: '2001',
+  title: 'Test Track ' + n,
+  grandparentTitle: 'Test Artist One',
+  index: n,
+  parentIndex: 1,
+  duration: 1000,
+  Media: [{ Part: [{ key: '/library/parts/' + n + '/track.wav' }] }],
+}));
+
+// 1 s of a quiet 440 Hz tone: 8 kHz, mono, 16-bit PCM.
+function wav(seconds) {
+  const rate = 8000;
+  const n = rate * seconds;
+  const b = Buffer.alloc(44 + n * 2);
+  b.write('RIFF', 0);
+  b.writeUInt32LE(36 + n * 2, 4);
+  b.write('WAVEfmt ', 8);
+  b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20);
+  b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(rate, 24);
+  b.writeUInt32LE(rate * 2, 28);
+  b.writeUInt16LE(2, 32);
+  b.writeUInt16LE(16, 34);
+  b.write('data', 36);
+  b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(1000 * Math.sin((2 * Math.PI * 440 * i) / rate)), 44 + i * 2);
+  return b;
+}
+const WAV_1S = wav(1);
+
 function defaultFixtures(overrides = {}) {
   let genreFailures = 1; // The first genre list request fails: the library scenario checks the retry.
   return (url, method) => {
@@ -85,6 +121,16 @@ function defaultFixtures(overrides = {}) {
         if (path === '/hubs') return file('hubs.json');
         if (path === '/hubs/sections/5') return file('section-hubs.json');
         if (path === '/library/sections/5/all') return file(url.searchParams.get('type') === '8' ? 'artists.json' : 'albums.json');
+        if (path === '/library/metadata/2001/children')
+          return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: ALBUM_TRACKS } }) };
+        if (path === '/playQueues' && method === 'POST') {
+          const items = ALBUM_TRACKS.map((tr, i) => ({ ...tr, playQueueItemID: 900 + i }));
+          return {
+            status: 200,
+            body: JSON.stringify({ MediaContainer: { playQueueID: 9, playQueueSelectedItemID: 900, Metadata: items } }),
+          };
+        }
+        if (/^\/library\/parts\/\d+\/track\.wav$/.test(path)) return { status: 200, body: WAV_1S, type: 'audio/wav' };
       }
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
       if (path === '/hubs') return { status: 200, body: '{"MediaContainer":{"Hub":[]}}' };
@@ -563,6 +609,44 @@ const scenarios = {
     const frame = await t.page.$eval('.music .tile-frame', e => e.style.width + ' ' + e.style.height);
     t.expect('the tiles are 240 px square', frame === '240px 240px');
     await t.shot('albums');
+
+    // Ticket 06: the album page plays the album, and the next track follows.
+    await key('ArrowDown'); // the grid, on the first album
+    await key('Enter');
+    t.expect('Enter on an album opens its page', await t.until(() => document.querySelector('.album:not(.hidden)') !== null));
+    t.expect('the album page shows the album title', (await t.text('.album .album-title')) === 'Test Album One');
+    t.expect(
+      'the album page lists its tracks',
+      await t.until(() => document.querySelectorAll('.album .track-row:not([style*="hidden"])').length === 2),
+    );
+    t.expect(
+      'the album cover is requested at 600 by 600',
+      seen.some(u => u.startsWith('/photo/:/transcode') && /width=600&height=600/.test(u)),
+    );
+    await t.shot('album');
+    await key('Enter'); // Play
+    t.expect(
+      'Play starts the first track',
+      await t.until(() => (document.querySelector('.album .track-row.playing .track-title') || {}).textContent === 'Test Track 1'),
+    );
+    await t.shot('album-playing');
+    t.expect(
+      'the next track follows when one ends',
+      await t.until(() => (document.querySelector('.album .track-row.playing .track-title') || {}).textContent === 'Test Track 2'),
+    );
+    t.expect(
+      'Play created a play queue for the album',
+      seen.some(u => /^\/playQueues\?.*library%2Fmetadata%2F2001/.test(u)),
+    );
+    t.expect(
+      'the second track file was requested',
+      seen.some(u => u.startsWith('/library/parts/2/track.wav')),
+    );
+    await key('Escape');
+    t.expect(
+      'Back from the album page returns to the Albums grid',
+      await t.until(() => document.querySelector('.music:not(.hidden)') !== null),
+    );
 
     await key('ArrowUp'); // first row: the tab bar
     await key('ArrowRight');

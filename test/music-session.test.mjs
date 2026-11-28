@@ -41,12 +41,22 @@ function fakePlex({ tracks = 7 } = {}) {
       const key = u.searchParams.get('key');
       const selected = (key && items.find(t => t.key === key)) || items[0];
       queue = { id: 77, items, selected: selected.playQueueItemID };
-      return reply({ playQueueID: 77, playQueueSelectedItemID: queue.selected, playQueueTotalCount: tracks, Metadata: windowAt(queue.selected, 10) });
+      return reply({
+        playQueueID: 77,
+        playQueueSelectedItemID: queue.selected,
+        playQueueTotalCount: tracks,
+        Metadata: windowAt(queue.selected, 10),
+      });
     }
     if (u.pathname === '/playQueues/77') {
       const center = Number(u.searchParams.get('center')) || queue.selected;
       const size = Number(u.searchParams.get('window')) || 10;
-      return reply({ playQueueID: 77, playQueueSelectedItemID: queue.selected, playQueueTotalCount: tracks, Metadata: windowAt(center, size) });
+      return reply({
+        playQueueID: 77,
+        playQueueSelectedItemID: queue.selected,
+        playQueueTotalCount: tracks,
+        Metadata: windowAt(center, size),
+      });
     }
     return { ok: false, status: 404, text: async () => '' };
   };
@@ -86,7 +96,8 @@ function fakeDoc() {
   return {
     hidden: false,
     addEventListener(type, fn) {
-      (listeners[type] = listeners[type] || []).push(fn);
+      if (!listeners[type]) listeners[type] = [];
+      listeners[type].push(fn);
     },
     fire(type) {
       for (const fn of listeners[type] || []) fn();
@@ -154,7 +165,10 @@ test('near the end of the window the session reads 50 items each side of the cur
   const reads = plex.calls.filter(c => c.path === '/playQueues/77');
   assert.ok(reads.length >= 1);
   assert.equal(reads[0].params.window, '50');
-  assert.ok(reads.every(r => r.params.center), 'every read names its center');
+  assert.ok(
+    reads.every(r => r.params.center),
+    'every read names its center',
+  );
   assert.equal(music.current().title, 'Track 12');
   assert.equal(audio.opened[11], 'http://pms:32400/library/parts/12/file.mp3?X-Plex-Token=tok');
 });
