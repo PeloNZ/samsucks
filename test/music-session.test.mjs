@@ -135,6 +135,17 @@ test('playing an album creates an audio play queue for it and opens its first tr
   assert.equal(music.current().title, 'Track 1');
 });
 
+test('playing a playlist creates the queue with its playlistID and no uri', async () => {
+  const { music, plex, audio } = setup();
+  await music.play({ playlist: { ratingKey: '83597' }, track: { key: '/library/metadata/503' }, shuffle: true });
+  const post = plex.calls.find(c => c.method === 'POST');
+  assert.equal(post.params.playlistID, '83597');
+  assert.equal(post.params.uri, undefined);
+  assert.equal(post.params.key, '/library/metadata/503');
+  assert.equal(post.params.shuffle, '1');
+  assert.deepEqual(audio.opened, ['http://pms:32400/library/parts/3/file.mp3?X-Plex-Token=tok']);
+});
+
 test('playing from a track sends its key and opens that track', async () => {
   const { music, plex, audio } = setup();
   await music.play({ album: ALBUM, track: { key: '/library/metadata/504' } });

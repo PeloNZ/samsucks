@@ -99,6 +99,18 @@ test('Enter or Play on a track names the now-playing screen', () => {
   assert.deepEqual(registry.type('track').play(track), { screen: 'now-playing', item: track, opts: {} });
 });
 
+const playlist = { type: 'playlist', ratingKey: '83597', title: 'Road trip', composite: '/playlists/83597/composite/1', leafCount: 3 };
+
+test('a playlist is a square tile with its composite cover and a track count; Enter opens the playlist page', () => {
+  const type = registry.type('playlist');
+  assert.equal(type.rowKind, 'square');
+  assert.equal(type.art(playlist, 'square'), '/playlists/83597/composite/1');
+  assert.equal(type.subtitle(playlist, 'square'), '3 tracks');
+  assert.equal(type.subtitle({ ...playlist, leafCount: 1 }, 'square'), '1 track');
+  assert.equal(type.subtitle({ type: 'playlist' }, 'square'), '');
+  assert.deepEqual(type.open(playlist), { screen: 'playlist', item: playlist });
+});
+
 // Which hub contexts are stations or mixes is unverified (ticket 01). The spec names `hub.music.stations`.
 test('a hub whose context or identifier holds "station" or "mix" is a station hub', () => {
   assert.equal(isStationHub({ context: 'hub.music.stations' }), true);

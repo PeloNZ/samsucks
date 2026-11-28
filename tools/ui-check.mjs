@@ -77,6 +77,18 @@ const ALBUM_TRACKS = [1, 2].map(n => ({
   Media: [{ Part: [{ key: '/library/parts/' + n + '/track.wav' }] }],
 }));
 
+// Ticket 14: one audio playlist; its tracks are the album's two.
+const PLAYLISTS = [
+  {
+    ratingKey: '9001',
+    type: 'playlist',
+    playlistType: 'audio',
+    title: 'Test Playlist',
+    leafCount: 2,
+    composite: '/playlists/9001/composite/1',
+  },
+];
+
 // 1 s of a quiet 440 Hz tone: 8 kHz, mono, 16-bit PCM.
 function wav(seconds) {
   const rate = 8000;
@@ -127,6 +139,10 @@ function defaultFixtures(overrides = {}) {
           const albums = JSON.parse(file('albums.json').body).MediaContainer.Metadata.filter(a => a.parentRatingKey === '1001');
           return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: albums } }) };
         }
+        if (path === '/playlists')
+          return { status: 200, body: JSON.stringify({ MediaContainer: { size: 1, totalSize: 1, Metadata: PLAYLISTS } }) };
+        if (path === '/playlists/9001/items')
+          return { status: 200, body: JSON.stringify({ MediaContainer: { size: 2, Metadata: ALBUM_TRACKS } }) };
         if (path === '/playQueues' && method === 'POST') {
           const items = ALBUM_TRACKS.map((tr, i) => ({ ...tr, playQueueItemID: 900 + i }));
           return {
@@ -581,7 +597,7 @@ const scenarios = {
     await key('Enter');
     t.expect('Enter on Music opens the Music tab', await t.until(() => document.querySelector('.music:not(.hidden)') !== null));
     const tabs = await t.page.$$eval('.music-tab', els => els.map(e => e.textContent));
-    t.expect('the tabs are Discover, Albums and Artists', tabs.join(',') === 'Discover,Albums,Artists');
+    t.expect('the tabs are Discover, Albums, Artists and Playlists', tabs.join(',') === 'Discover,Albums,Artists,Playlists');
     t.expect('Discover is the open tab', await t.until(() => document.querySelector('.music .music-tab.on').textContent === 'Discover'));
     t.expect(
       'Discover rows follow the server order, with no station, mix or empty hub',
@@ -698,6 +714,47 @@ const scenarios = {
     await key('Escape');
     t.expect(
       'Back from the artist page returns to the Artists grid',
+      await t.until(() => document.querySelector('.music:not(.hidden)') !== null),
+    );
+
+    // Ticket 14: the Playlists tab lists audio playlists; Play starts a track.
+    await key('ArrowUp'); // first row: the tab bar
+    await key('ArrowRight');
+    t.expect(
+      'the Playlists grid shows its count',
+      await t.until(() => document.querySelector('.music .lib-count').textContent === '1 playlist'),
+    );
+    t.expect(
+      'the playlist request is for audio playlists',
+      seen.some(u => /^\/playlists\?.*playlistType=audio/.test(u)),
+    );
+    t.expect('a playlist tile shows the name', (await t.text('.music .tile-cap')) === 'Test Playlist');
+    t.expect('a playlist tile reads its track count', (await t.text('.music .tile-sub')) === '2 tracks');
+    await t.shot('playlists');
+    await key('ArrowDown'); // the grid, on the first playlist
+    await key('Enter');
+    t.expect('Enter on a playlist opens its page', await t.until(() => document.querySelector('.album:not(.hidden)') !== null));
+    t.expect('the playlist page shows the playlist title', (await t.text('.album:not(.hidden) .album-title')) === 'Test Playlist');
+    t.expect(
+      'the playlist page lists its tracks',
+      await t.until(() => document.querySelectorAll('.album:not(.hidden) .track-row:not([style*="hidden"])').length === 2),
+    );
+    await t.shot('playlist');
+    await key('Enter'); // Play
+    t.expect(
+      'Play starts the first playlist track',
+      await t.until(
+        () => (document.querySelector('.album:not(.hidden) .track-row.playing .track-title') || {}).textContent === 'Test Track 1',
+      ),
+    );
+    t.expect(
+      'Play created a play queue for the playlist',
+      seen.some(u => /^\/playQueues\?.*playlistID=9001/.test(u)),
+    );
+    await t.shot('playlist-playing');
+    await key('Escape');
+    t.expect(
+      'Back from the playlist page returns to the Playlists grid',
       await t.until(() => document.querySelector('.music:not(.hidden)') !== null),
     );
 

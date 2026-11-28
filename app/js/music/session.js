@@ -16,10 +16,11 @@ import { error } from '../util/log.js';
  */
 
 /**
- * What to play: the source (an album or an artist), from its first track or from `track`, or shuffled.
+ * What to play: an album, an artist or a playlist, from its first track, from `track`, or shuffled. Name one of `album`, `artist` and `playlist`.
  * @typedef {object} PlaySource
  * @property {{ ratingKey: string }} [album]
  * @property {{ ratingKey: string }} [artist]
+ * @property {{ ratingKey: string }} [playlist]
  * @property {{ key: string }} [track]
  * @property {boolean} [shuffle]
  */
@@ -56,15 +57,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
 
-  /**
-   * The `uri` of the source: the metadata item of the album or the artist.
-   * @param {import('../plex/server.js').Server} server
-   * @param {PlaySource} source
-   */
-  function sourceUri(server, { album, artist }) {
-    const item = /** @type {{ ratingKey: string }} */ (album || artist);
-    return 'server://' + server.id + '/com.plexapp.plugins.library/library/metadata/' + item.ratingKey;
-  }
+  // The `uri` of a metadata item: an album or an artist.
+  const itemUri = (server, item) => 'server://' + server.id + '/com.plexapp.plugins.library/library/metadata/' + item.ratingKey;
 
   function playIndex(i) {
     const server = getServer();
@@ -148,17 +142,16 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
 
   return {
     /** @param {PlaySource} source */
-    async play(source) {
-      const { track, shuffle } = source;
+    async play({ album, artist, playlist, track, shuffle }) {
       const gen = ++generation;
       const server = getServer();
-      const uri = sourceUri(server, source);
-      const mc = await server.createPlayQueue({ uri, key: track && track.key, shuffle });
+      const target = playlist ? { playlistID: playlist.ratingKey } : { uri: itemUri(server, album || artist) };
+      const mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
       if (gen !== generation) return;
       queueId = mc.playQueueID;
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
-        error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'uri', uri);
+        error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'source', target);
         return stop();
       }
       playIndex(index);

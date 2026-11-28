@@ -1,4 +1,5 @@
 // The album page: cover, title, "Artist · year", Play and Shuffle, and a pooled track list.
+// The playlist page is the same page with a playlist's cover, title, tracks and numbering.
 // Play, Shuffle and Enter on a track start the music session and stay on the page; the playing track's row has a marker.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
@@ -21,14 +22,67 @@ function clock(ms) {
   return Math.floor(s / 60) + ':' + two(s % 60);
 }
 
+/**
+ * What a track page needs from its source.
+ * @typedef {object} TrackPageSource
+ * @property {string} name                        Screen name.
+ * @property {string} cover                       Plex image path.
+ * @property {string} title
+ * @property {string} meta
+ * @property {() => Promise<any[]>} load          The tracks, in display order.
+ * @property {(track: any, now: any) => boolean} isPlaying  True when `now`, the playing queue item, is this track of this page.
+ * @property {(track: any, i: number) => string | number} number  The number column of the track at position `i`.
+ * @property {(track: any) => string} artist      The artist column.
+ * @property {Record<string, any>} play           What `music.play` takes besides `track` and `shuffle`.
+ */
+
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+/** The album page. */
 export function AlbumScreen(album) {
+  let multiDisc = false;
+  return TrackPage({
+    name: 'album',
+    cover: album.thumb,
+    title: album.title,
+    meta: [album.parentTitle, album.year].filter(Boolean).join(' · '),
+    async load() {
+      const tracks = await session.server.children(album.ratingKey);
+      multiDisc = tracks.some(t => t.parentIndex > 1);
+      return tracks;
+    },
+    // The playing track is on this album and has this track's ratingKey.
+    isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
+    number: t => (multiDisc ? t.parentIndex + '-' + two(t.index) : t.index),
+    artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
+    play: { album },
+  });
+}
+
+/** The playlist page: tracks from any albums, numbered by place, each with its artist. */
+export function PlaylistScreen(playlist) {
+  return TrackPage({
+    name: 'playlist',
+    cover: playlist.composite || playlist.thumb,
+    title: playlist.title,
+    meta: plural(playlist.leafCount || 0, 'track', 'tracks'),
+    load: () => session.server.playlistItems(playlist.ratingKey),
+    isPlaying: (t, now) => now.ratingKey === t.ratingKey,
+    number: (_t, i) => i + 1,
+    artist: t => t.grandparentTitle || '',
+    play: { playlist },
+  });
+}
+
+/** @param {TrackPageSource} src */
+function TrackPage(src) {
   const el = h('div', 'screen album');
   const ambience = useAmbience();
   const cover = h('img', 'album-cover', el);
-  cover.src = session.server.image(album.thumb, COVER, COVER);
+  cover.src = session.server.image(src.cover, COVER, COVER);
   const info = h('div', 'album-info', el);
-  h('h1', 'album-title', info).textContent = album.title;
-  h('div', 'album-meta', info).textContent = [album.parentTitle, album.year].filter(Boolean).join(' · ');
+  h('h1', 'album-title', info).textContent = src.title;
+  h('div', 'album-meta', info).textContent = src.meta;
   const buttons = h('div', 'album-buttons', info);
   const play = h('div', 'btn album-button', buttons);
   play.textContent = 'Play';
@@ -54,15 +108,13 @@ export function AlbumScreen(album) {
 
   /** @type {any[]} */
   let tracks = [];
-  let multiDisc = false;
   let zone = 'buttons'; // 'buttons' or 'list'
   let button = 0; // 0 Play, 1 Shuffle
   let focus = 0; // focused track
 
-  // The playing track is on this album and has this track's ratingKey.
   function isPlaying(t) {
     const now = music.current();
-    return !!now && now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey;
+    return !!now && src.isPlaying(t, now);
   }
 
   function markPlaying() {
@@ -76,9 +128,9 @@ export function AlbumScreen(album) {
     toggleClass(row.el, 'playing', isPlaying(t));
     row.el.style.visibility = '';
     setTransform(row.el, 'translateY(' + i * ROW_H + 'px)');
-    setText(row.num, multiDisc ? t.parentIndex + '-' + two(t.index) : t.index);
+    setText(row.num, src.number(t, i));
     setText(row.title, t.title);
-    setText(row.artist, t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : '');
+    setText(row.artist, src.artist(t));
     setText(row.time, clock(t.duration));
   }
 
@@ -102,11 +154,10 @@ export function AlbumScreen(album) {
 
   async function load() {
     try {
-      tracks = await session.server.children(album.ratingKey);
-      multiDisc = tracks.some(t => t.parentIndex > 1);
+      tracks = await src.load();
       render();
     } catch (e) {
-      error('album tracks failed', album.title, e);
+      error('track page load failed', src.name, src.title, e);
     }
   }
   render();
@@ -116,12 +167,12 @@ export function AlbumScreen(album) {
   const off = music.onChange(markPlaying);
 
   function start(source) {
-    music.play(Object.assign({ album }, source)).catch(e => error('album play failed', album.title, e));
+    music.play(Object.assign({}, src.play, source)).catch(e => error('track page play failed', src.name, src.title, e));
   }
 
   return {
     el,
-    name: 'album',
+    name: src.name,
     ambience,
     destroy: off,
     onKey(action) {
