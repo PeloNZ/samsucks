@@ -115,6 +115,7 @@ function fakeServer() {
       return 'img:' + path;
     },
     sectionHubs: () => Promise.resolve([]),
+    children: () => Promise.resolve([]),
     items(sectionId, start, size, options) {
       s.itemCalls.push({ sectionId, start, size, options });
       const list = options.type === 9 ? ALBUMS : ARTISTS;
@@ -311,13 +312,12 @@ test('Music in the Home top bar opens the Music tab; Back returns to the main Ho
   assert.equal(music.el.parentNode, null, 'the Music screen is gone');
 });
 
-test('Enter on an album opens nothing yet', async t => {
-  t.mock.method(console, 'warn', () => {});
+test('Enter on an album opens the album page', async () => {
   startRouter();
   const { screen } = await open();
   router.reset(screen);
   inject('enter');
-  assert.equal(router.top(), screen);
+  assert.equal(router.top().name, 'album');
 });
 
 test('Enter on an artist opens nothing yet', async t => {
@@ -416,13 +416,12 @@ test('Down and Up move between Discover rows; Up from the first row enters the t
   assert.deepEqual(active(), [true, false, false]);
 });
 
-test('Enter on a Discover tile opens nothing yet', async t => {
-  t.mock.method(console, 'warn', () => {});
+test('Enter on an album tile in Discover opens the album page', async () => {
   startRouter();
   const { screen } = await open(discoverServer(), false);
   router.reset(screen);
   inject('enter');
-  assert.equal(router.top(), screen);
+  assert.equal(router.top().name, 'album');
 });
 
 test('Right in the tab bar from Discover opens Albums with its grid', async () => {

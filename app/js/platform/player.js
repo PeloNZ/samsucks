@@ -182,6 +182,32 @@ function videoBackend(container, listener) {
   };
 }
 
+/**
+ * Music player: one `<audio>` element, not in the DOM. The TV uses it too until audio-only AVPlay (ticket 07).
+ * @param {import('../music/session.js').AudioListener} listener
+ * @returns {import('../music/session.js').AudioPlayer}
+ */
+export function createAudioPlayer(listener) {
+  const a = document.createElement('audio');
+  a.addEventListener('ended', () => listener.onEnd());
+  a.addEventListener('error', () => {
+    if (a.getAttribute('src')) listener.onError('audio error ' + (a.error && a.error.code));
+  });
+  return {
+    open(url) {
+      a.src = url;
+      const started = a.play(); // a Promise since Chromium 50
+      // A stop or a new open aborts the pending play; that is not a failure.
+      if (started && started.catch) started.catch(e => e.name !== 'AbortError' && listener.onError('audio play ' + e.name));
+    },
+    stop() {
+      a.pause();
+      a.removeAttribute('src');
+      a.load(); // releases the media
+    },
+  };
+}
+
 export function createPlayer(container, listener) {
   if (typeof webapis !== 'undefined' && webapis.avplay) return avplayBackend(container, listener);
   return videoBackend(container, listener);
