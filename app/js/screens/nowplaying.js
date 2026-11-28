@@ -2,7 +2,8 @@
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
 import { clock } from '../util/format.js';
-import { useAmbience } from '../ui/backdrop.js';
+import { currentColors, useAmbience } from '../ui/backdrop.js';
+import * as router from '../router.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
 
@@ -15,7 +16,7 @@ const POOL = VISIBLE + 2;
 
 export function NowPlayingScreen() {
   const el = h('div', 'screen nowplaying');
-  const ambience = useAmbience();
+  const ambience = useAmbience((music.source() && music.source().UltraBlurColors) || currentColors());
   const cover = h('img', 'np-cover', el);
   const info = h('div', 'np-info', el);
   const from = h('div', 'np-from', info);
@@ -130,9 +131,12 @@ export function NowPlayingScreen() {
     timer = 0;
   };
 
-  const off = music.onChange(() => render(true));
+  const off = music.onChange(() => {
+    if (music.current()) render(true);
+    else if (router.top() === screen) router.back(); // playback stopped
+  });
 
-  return {
+  const screen = {
     el,
     name: 'nowplaying',
     ambience,
@@ -198,4 +202,5 @@ export function NowPlayingScreen() {
       return true;
     },
   };
+  return screen;
 }

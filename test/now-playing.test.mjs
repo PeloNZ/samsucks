@@ -252,8 +252,8 @@ test('the backdrop uses the UltraBlurColors of the album the queue plays from', 
 });
 
 test('an album with no UltraBlurColors leaves the current backdrop colour', async () => {
+  useAmbience(RED).restore(); // the screen below it
   const { screen } = await open();
-  useAmbience(RED).restore();
   screen.ambience.restore();
   assert.deepEqual(currentColors(), RED);
 });

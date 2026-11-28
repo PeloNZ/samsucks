@@ -103,6 +103,11 @@ export function setLegacyGradients(on) {
   }
 }
 
+/** The corner colors on screen now, or null when the fallback shows. */
+export function currentColors() {
+  return shared ? shared.colors || null : null;
+}
+
 export function legacyGradients() {
   return legacy;
 }
