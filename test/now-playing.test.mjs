@@ -11,6 +11,7 @@ const { initMusic, music } = await import('../app/js/music/session.js');
 const { NowPlayingScreen } = await import('../app/js/screens/nowplaying.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
+const { currentColors, useAmbience } = await import('../app/js/ui/backdrop.js');
 
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
@@ -239,6 +240,37 @@ test('moving through a long Up next list creates no DOM nodes and keeps the focu
   assert.equal(row.style.visibility, '');
   const top = px(row.style.transform) + px(screen.el.find('np-rows').style.transform);
   assert.ok(top >= 0 && top <= 240, 'row top ' + top);
+});
+
+const BLUE = { topLeft: '0a1a4f', topRight: '10286e', bottomLeft: '050b26', bottomRight: '081a3d' };
+const RED = { topLeft: '4b0c07', topRight: '141314', bottomLeft: '0b0b0b', bottomRight: '356e05' };
+
+test('the backdrop uses the UltraBlurColors of the album the queue plays from', async () => {
+  const { screen } = await open({ album: { ...ALBUM, UltraBlurColors: BLUE } });
+  screen.ambience.restore();
+  assert.deepEqual(currentColors(), BLUE);
+});
+
+test('an album with no UltraBlurColors leaves the current backdrop colour', async () => {
+  const { screen } = await open();
+  useAmbience(RED).restore();
+  screen.ambience.restore();
+  assert.deepEqual(currentColors(), RED);
+});
+
+test('when playback stops the screen closes and the screen below shows again', async () => {
+  const { screen } = await open();
+  music.stop();
+  assert.notEqual(router.top(), screen);
+});
+
+test('a stop while another screen is on top closes nothing', async () => {
+  const { screen } = await open();
+  const above = { el: new FakeEl('div') };
+  router.push(above);
+  music.stop();
+  assert.equal(router.top(), above);
+  assert.ok(screen);
 });
 
 test('the seek bar shows 0:00 and the track length at the start', async () => {
