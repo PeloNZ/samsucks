@@ -84,7 +84,27 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       });
     }
     player.open(server.url(item.Media[0].Part[0].key));
+    report('playing', item, 0);
     changed();
+  }
+
+  // Sends a timeline report for `item` and resolves with the server's answer. A report that fails never throws:
+  // playback goes on without it.
+  function report(state, item, time) {
+    try {
+      const sent = getServer().timeline({
+        ratingKey: item.ratingKey,
+        key: item.key,
+        identifier: 'com.plexapp.plugins.library',
+        playQueueItemID: item.playQueueItemID,
+        state,
+        time: Math.floor(time),
+        duration: Math.floor(item.duration || 0),
+      });
+      return Promise.resolve(sent).catch(() => {});
+    } catch (e) {
+      return Promise.resolve();
+    }
   }
 
   // Holds an answer's items and keeps `currentId` current. `size` is how many items each side of
@@ -132,6 +152,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   // Stops playback. The queue stays stored for resume.
   function stop() {
     generation++;
+    if (index >= 0) report('stopped', items[index], player.time());
     index = -1;
     paused = false;
     if (player) player.stop();
@@ -208,6 +229,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     pause() {
       if (index < 0 || paused) return;
       paused = true;
+      report('paused', items[index], player.time());
       player.pause();
       changed();
     },
@@ -215,6 +237,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     resume() {
       if (index < 0 || !paused) return;
       paused = false;
+      report('playing', items[index], player.time());
       player.resume();
       changed();
     },
