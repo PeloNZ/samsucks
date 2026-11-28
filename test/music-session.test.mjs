@@ -499,3 +499,11 @@ test('a window read tells listeners, so a screen can show the longer Up next', a
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(lengths.at(-1), 50);
 });
+
+test('the source is the artist or the playlist the queue was made from', async () => {
+  const { music } = setup();
+  await music.play({ artist: { ratingKey: '40', title: 'Artist A' } });
+  assert.equal(music.source().title, 'Artist A');
+  await music.play({ playlist: { ratingKey: '9001', title: 'Mix' } });
+  assert.equal(music.source().title, 'Mix');
+});
