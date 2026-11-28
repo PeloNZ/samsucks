@@ -16,9 +16,10 @@ import { error } from '../util/log.js';
  */
 
 /**
- * What to play: an album from its first track, from `track`, or shuffled.
+ * What to play: an album or a playlist, from its first track, from `track`, or shuffled. Name one of `album` and `playlist`.
  * @typedef {object} PlaySource
- * @property {{ ratingKey: string }} album
+ * @property {{ ratingKey: string }} [album]
+ * @property {{ ratingKey: string }} [playlist]
  * @property {{ key: string }} [track]
  * @property {boolean} [shuffle]
  */
@@ -139,15 +140,16 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
 
   return {
     /** @param {PlaySource} source */
-    async play({ album, track, shuffle }) {
+    async play({ album, playlist, track, shuffle }) {
       const gen = ++generation;
       const server = getServer();
-      const mc = await server.createPlayQueue({ uri: albumUri(server, album), key: track && track.key, shuffle });
+      const target = playlist ? { playlistID: playlist.ratingKey } : { uri: albumUri(server, album) };
+      const mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
       if (gen !== generation) return;
       queueId = mc.playQueueID;
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
-        error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'uri', albumUri(server, album));
+        error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'source', target);
         return stop();
       }
       playIndex(index);
