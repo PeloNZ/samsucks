@@ -56,7 +56,7 @@ export function ArtistScreen(artist) {
           break;
         case 'enter':
           if (zone === 'row') albums.select();
-          else music.play({ artist }).catch(e => error('artist play failed', artist.title, e));
+          else music.play({ kind: 'artist', item: artist }).catch(e => error('artist play failed', artist.title, e));
           break;
         default:
           return false;

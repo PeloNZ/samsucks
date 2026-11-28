@@ -16,10 +16,10 @@ const POOL = VISIBLE + 2;
 
 export function NowPlayingScreen() {
   const el = h('div', 'screen nowplaying');
-  const ambience = useAmbience((music.source() && music.source().UltraBlurColors) || currentColors());
+  const ambience = useAmbience((music.source() && music.source().item.UltraBlurColors) || currentColors());
   const cover = h('img', 'np-cover', el);
   const info = h('div', 'np-info', el);
-  const from = h('div', 'np-from', info);
+  const fromEl = h('div', 'np-from', info);
   const title = h('h1', 'np-title', info);
   const meta = h('div', 'np-meta', info);
   const bar = h('div', 'np-bar', info);
@@ -109,13 +109,13 @@ export function NowPlayingScreen() {
   function render(changedQueue) {
     const item = music.current();
     if (!item) return;
-    const album = music.source();
-    const path = item.parentThumb || item.thumb || (album && album.thumb);
+    const from = music.source();
+    const path = item.parentThumb || item.thumb || (from && from.item.thumb);
     if (path && path !== coverPath) {
       coverPath = path;
       cover.src = session.server.image(path, COVER, COVER);
     }
-    setText(from, album && album.title ? 'Playing from ' + album.title : '');
+    setText(fromEl, from && from.item.title ? 'Playing from ' + from.item.title : '');
     setText(title, item.title);
     const albumTitle = item.parentTitle && item.parentTitle + (item.parentYear ? ' (' + item.parentYear + ')' : '');
     setText(meta, [item.grandparentTitle, albumTitle].filter(Boolean).join(' · '));

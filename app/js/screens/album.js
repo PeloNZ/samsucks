@@ -35,7 +35,7 @@ function clock(ms) {
  * @property {(track: any, now: any) => boolean} isPlaying  True when `now`, the playing queue item, is this track of this page.
  * @property {(track: any, i: number) => string | number} number  The number column of the track at position `i`.
  * @property {(track: any) => string} artist      The artist column.
- * @property {Record<string, any>} play           What `music.play` takes besides `track` and `shuffle`.
+ * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
  */
 
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
@@ -57,7 +57,7 @@ export function AlbumScreen(album) {
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
     number: t => (multiDisc ? t.parentIndex + '-' + two(t.index) : t.index),
     artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
-    play: { album },
+    play: { kind: 'album', item: album },
   });
 }
 
@@ -72,7 +72,7 @@ export function PlaylistScreen(playlist) {
     isPlaying: (t, now) => now.ratingKey === t.ratingKey,
     number: (_t, i) => i + 1,
     artist: t => t.grandparentTitle || '',
-    play: { playlist },
+    play: { kind: 'playlist', item: playlist },
   });
 }
 

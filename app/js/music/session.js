@@ -20,13 +20,15 @@ import { error } from '../util/log.js';
  */
 
 /**
- * What to play: an album, an artist or a playlist, from its first track, from `track`, or shuffled. Name one of `album`, `artist` and `playlist`.
- * @typedef {object} PlaySource
- * @property {{ ratingKey: string, title?: string, thumb?: string, UltraBlurColors?: any }} [album]
- * @property {{ ratingKey: string, title?: string, thumb?: string, UltraBlurColors?: any }} [artist]
- * @property {{ ratingKey: string, title?: string, thumb?: string, UltraBlurColors?: any }} [playlist]
- * @property {{ key: string }} [track]
- * @property {boolean} [shuffle]
+ * What the queue is made from: an album, an artist or a playlist.
+ * @typedef {object} QueueSource
+ * @property {'album' | 'artist' | 'playlist'} kind
+ * @property {{ ratingKey: string, title?: string, thumb?: string, UltraBlurColors?: any }} item
+ */
+
+/**
+ * What to play: a source, from its first track, from `track`, or shuffled.
+ * @typedef {QueueSource & { track?: { key: string }, shuffle?: boolean }} PlaySource
  */
 
 /**
@@ -59,7 +61,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   /** The item that has an open timeline report, or null. */
   let live = null;
   let reportTimer = null;
-  /** The album the queue was made from. */
+  /** @type {QueueSource | null} What the queue was made from. */
   let source = null;
   let atEnd = false; // the held window reaches the end of the queue
   let generation = 0;
@@ -208,15 +210,15 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   }
 
   return {
-    /** @param {PlaySource} source */
-    async play({ album, artist, playlist, track, shuffle }) {
+    /** @param {PlaySource} request */
+    async play({ kind, item, track, shuffle }) {
       const gen = ++generation;
       const server = getServer();
-      const target = playlist ? { playlistID: playlist.ratingKey } : { uri: itemUri(server, album || artist) };
+      const target = kind === 'playlist' ? { playlistID: item.ratingKey } : { uri: itemUri(server, item) };
       const mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
       if (gen !== generation) return;
       queueId = mc.playQueueID;
-      source = album || artist || playlist;
+      source = { kind, item };
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
         error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'source', target);
@@ -300,7 +302,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       return index >= 0 ? items.slice(index + 1) : [];
     },
 
-    /** The album the queue was made from, or null before the first play. */
+    /** The album, artist or playlist the queue was made from, or null before the first play. */
     source() {
       return source;
     },
