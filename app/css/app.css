@@ -97,6 +97,36 @@ html.playing .ambience {
   display: none !important;
 }
 
+/* The chip: what plays, at the top right inside the 5 % safe margin. One element over every screen (ui/chip.js). */
+.chip {
+  position: absolute;
+  top: 54px;
+  right: 96px;
+  max-width: 480px;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 28px;
+  background: rgba(255, 247, 230, 0.12);
+  color: var(--cream);
+  font: 600 28px / 56px var(--body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+/* The Home top bar ends left of the chip: 96 px margin, 480 px chip, 24 px gap. */
+html.chip-shown .topbar {
+  right: 600px;
+}
+/* While the chip has focus, the page's own focus mark dims. */
+html.chip-focus #app .focus,
+html.chip-focus #app .ring {
+  opacity: 0.35;
+}
+
 #splash {
   position: absolute;
   top: 0;

@@ -861,7 +861,11 @@ const scenarios = {
       seen.some(u => /^\/playQueues\?.*playlistID=9001/.test(u)),
     );
     await t.shot('playlist-playing');
+    await key('Enter'); // Pause: the 2 s tracks would end before the chip checks
+    const chipReads = want =>
+      t.until(w => (e => e && !e.classList.contains('hidden') && e.textContent === w)(document.querySelector('.chip')), want);
     await key('Escape'); // now-playing
+    t.expect('Back with the chip: the playlist page shows the chip, paused', await chipReads('❚❚ Test Track 1 · Test Artist One'));
     await key('Escape');
     t.expect(
       'Back from the playlist page returns to the Playlists grid',
@@ -873,7 +877,19 @@ const scenarios = {
       'Back returns to the main Home',
       await t.until(() => document.querySelector('.home:not(.hidden)') !== null && document.querySelector('.music') === null),
     );
+    t.expect('the chip shows on the main Home', await chipReads('❚❚ Test Track 1 · Test Artist One'));
     await t.shot('home-again');
+    await key('ArrowUp'); // the top bar
+    await key('ArrowUp'); // the chip
+    t.expect('Up from the top bar focuses the chip', await t.until(() => document.querySelector('.chip.focus') !== null));
+    await t.shot('home-chip');
+    await key('Enter');
+    t.expect(
+      'Enter on the chip opens now-playing',
+      await t.until(() => document.querySelector('.nowplaying:not(.hidden)') !== null && document.querySelector('.chip.hidden') !== null),
+    );
+    await key('Escape');
+    t.expect('Back from now-playing returns to the main Home', await t.until(() => document.querySelector('.home:not(.hidden)') !== null));
   },
 
   // The PIN pad.

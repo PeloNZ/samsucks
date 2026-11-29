@@ -13,7 +13,8 @@ import { initClient } from './plex/client.js';
 import { initLog, log } from './util/log.js';
 import * as nav from './nav.js';
 import * as store from './util/store.js';
-import { initMusic } from './music/session.js';
+import { initMusic, music } from './music/session.js';
+import { createChip } from './ui/chip.js';
 import { realTimers } from './util/timers.js';
 import { musicKeys } from './music/keys.js';
 import { createAudioPlayer } from './platform/player.js';
@@ -84,7 +85,14 @@ export function boot() {
     timers: realTimers,
   });
   registerKeys(registry.keys);
-  router.init(document.getElementById('app'), registry.onKey, musicKeys.onKey);
+  // The chip takes Up that no screen took, and every key while it has focus (after the music keys).
+  const chip = createChip({ music, topName: () => (router.top() && router.top().name) || '', open: nav.openNowPlaying, doc: document });
+  router.onTopChange(chip.refresh);
+  router.init(
+    document.getElementById('app'),
+    action => registry.onKey(action) || chip.takeUp(action),
+    action => musicKeys.onKey(action) || chip.onKey(action),
+  );
   initInput({ document });
   if (__DEV__) window.__ss = { router, session, nav };
   log('boot', __VERSION__, navigator.userAgent);

@@ -45,6 +45,7 @@ export function createChip({ music, topName, open, doc }) {
     if (el.textContent !== text) el.textContent = text;
     el.setAttribute('aria-label', text ? 'Now playing: ' + text.slice(text.indexOf(' ') + 1) : '');
     el.classList.toggle('hidden', !shown);
+    doc.documentElement.classList.toggle('chip-shown', shown); // the Home top bar makes room (app.css)
     if (focused) setFocus(false); // a new screen or a stop takes focus back to the page
   }
 
