@@ -30,7 +30,7 @@ Spec: `project/music/spec.md` (Chip, decision Q22).
 
 After a relaunch the chip shows the stored queue's track, paused. Enter resumes it and opens now-playing.
 
-- The stored entry (`musicQueue`) now also holds the item's `title` and `artist`. The chip can then name the track at launch without a request.
+- The stored entry (`musicQueue`) also holds the item's `title` and `artist`, so the chip names the track at launch with no request, and the queue's `kind` and source title (`from`), so a resumed queue shows "Playing from" and a station resumes as a station.
 - `music.resumable()` returns `{ title, grandparentTitle }` while nothing plays and the entry belongs to this user and server. An entry for another user or server, or an older entry with no title, is cleared. Before a server is known it decides nothing.
 - `music.resumeStored()` reads `GET /playQueues/{id}?window=50` with no `center`. Timeline reports move the server's selection (probe row 20), so the selected item is the one that played last. It holds the window and plays that item. A 404 (probe row 28) clears the entry and tells listeners, so the chip hides. Any other error is logged and keeps the entry.
 - `nav.openMusic()` (the chip's Enter) opens now-playing at once when music plays. Otherwise it resumes first, and opens now-playing only if the user is still on the screen that asked.
@@ -44,4 +44,3 @@ Tests: `test/music-session.test.mjs` (the entry's fields, resumable for this use
 
 Chrome check (2026-11-29, the user's server): after playing from track 2, pausing and reloading, the chip on Home read "❚❚ Nitro (Youth Energy) · The …". Enter opened now-playing on that track with the rest of the album in Up next.
 
-Not built: "Playing from" is empty after a resume, because the entry keeps no source title.
