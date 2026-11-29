@@ -174,6 +174,7 @@ function defaultFixtures(overrides = {}) {
         }
         if (path === '/:/timeline' && method === 'POST') return file('timeline-ignored.json');
         if (path === '/:/scrobble' && method === 'PUT') return { status: 200, body: '', type: 'text/html' };
+        if (path === '/:/rate' && method === 'PUT') return { status: 200, body: '', type: 'text/html' };
         if (/^\/library\/parts\/\d+\/track\.wav$/.test(path)) return { status: 200, body: WAV_2S, type: 'audio/wav' };
       }
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
@@ -747,10 +748,17 @@ const scenarios = {
       repeatLabels.push(await t.text('.nowplaying .np-button.focus'));
     }
     t.expect('Repeat cycles Repeat all, Repeat one, Repeat', repeatLabels.join() === 'Repeat all,Repeat one,Repeat');
+    await key('ArrowRight');
+    await key('Enter'); // Star: rating starts at 1 star
+    await key('ArrowRight');
+    await key('Enter'); // save 2 stars
+    t.expect(
+      'Star sets a rating: 2 stars send rating 4',
+      (await t.until(() => (document.querySelector('.nowplaying .np-button.focus') || {}).textContent === '★★☆☆☆')) &&
+        seen.some(u => u.startsWith('/:/rate?') && /[?&]rating=4(&|$)/.test(u)),
+    );
     await t.shot('now-playing-buttons');
-    await key('ArrowLeft');
-    await key('ArrowLeft');
-    await key('ArrowLeft');
+    for (let i = 0; i < 4; i++) await key('ArrowLeft');
     await key('ArrowDown'); // Up next
     t.expect(
       'Down from the buttons focuses the first Up next row',
