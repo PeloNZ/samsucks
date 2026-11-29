@@ -33,3 +33,38 @@ test('an unknown name and an artist radio item get the default look', () => {
 test('an item that is not a station has no look', () => {
   assert.equal(stationLook({ type: 'playlist', title: 'Road trip' }), null);
 });
+
+const { installFakeDom } = await import('./fake-dom.mjs');
+installFakeDom();
+const { initInput } = await import('../app/js/input.js');
+initInput({ document: globalThis.document, raf: () => 0 });
+const { session } = await import('../app/js/session.js');
+const { createTile, fillTile } = await import('../app/js/ui/tile.js');
+
+const imageRequests = [];
+session.server = {
+  image: (path, w, h) => {
+    imageRequests.push(path);
+    return 'http://plex' + path + '?w=' + w + '&h=' + h;
+  },
+};
+
+test('a station tile shows its symbol on its colour with the title below and requests no image', () => {
+  const tile = createTile('square', { caption: true });
+  fillTile(tile, station('library'));
+  const art = tile.el.find('tile-art');
+  assert.equal(art.innerHTML, icons.libraryMusic);
+  assert.equal(art.style.background, '#1f2a3c');
+  assert.equal(art.style.color, 'var(--cream)');
+  assert.equal(art.style.display, '');
+  assert.equal(tile.el.find('tile-cap').textContent, 'library Radio');
+  assert.equal(tile.img._want, '', 'the cover is cleared, so nothing is requested');
+});
+
+test('a tile with a cover hides the art, also after it showed a station', () => {
+  const tile = createTile('square', { caption: true });
+  fillTile(tile, station('history'));
+  fillTile(tile, { type: 'album', ratingKey: '1', title: 'Album', thumb: '/library/metadata/1/thumb/1' });
+  assert.equal(tile.el.find('tile-art').style.display, 'none');
+  assert.ok(tile.img._want.includes('/library/metadata/1/thumb/1'));
+});
