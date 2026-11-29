@@ -30,7 +30,15 @@ function track(n) {
 // `failRate` makes `/:/rate` answer HTTP 500.
 // `failReads` makes every window read (`GET /playQueues/77`) fail. With `holdShuffle`, a shuffle or unshuffle waits
 // until the test calls `release()`.
-function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false, failRate = false, failReads = false, holdShuffle = false } = {}) {
+function fakePlex({
+  tracks = 7,
+  holdReads = false,
+  timelineAnswer,
+  failReports = false,
+  failRate = false,
+  failReads = false,
+  holdShuffle = false,
+} = {}) {
   const calls = [];
   const held = [];
   let queue = null;
@@ -59,7 +67,12 @@ function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports =
       // The answer is the queue as it was when the request arrived, even when it lands later.
       const center = Number(u.searchParams.get('center')) || queue.selected;
       const size = Number(u.searchParams.get('window')) || 10;
-      const mc = { playQueueID: 77, playQueueSelectedItemID: queue.selected, playQueueTotalCount: tracks, Metadata: windowAt(center, size) };
+      const mc = {
+        playQueueID: 77,
+        playQueueSelectedItemID: queue.selected,
+        playQueueTotalCount: tracks,
+        Metadata: windowAt(center, size),
+      };
       if (holdReads) await new Promise(resolve => held.push(resolve));
       if (failReads) return { ok: false, status: 500, text: async () => '' };
       return reply(mc);

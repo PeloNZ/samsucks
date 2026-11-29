@@ -167,7 +167,10 @@ function defaultFixtures(overrides = {}) {
         // After a shuffle the session reads the window around the track that plays.
         if (path === '/playQueues/9' && method === 'GET') {
           const items = ALBUM_TRACKS.map((tr, i) => ({ ...tr, playQueueItemID: 900 + i }));
-          return { status: 200, body: JSON.stringify({ MediaContainer: { playQueueID: 9, playQueueSelectedItemID: 900, Metadata: items } }) };
+          return {
+            status: 200,
+            body: JSON.stringify({ MediaContainer: { playQueueID: 9, playQueueSelectedItemID: 900, Metadata: items } }),
+          };
         }
         if (path === '/:/timeline' && method === 'POST') return file('timeline-ignored.json');
         if (path === '/:/scrobble' && method === 'PUT') return { status: 200, body: '', type: 'text/html' };
