@@ -8,7 +8,7 @@ installFakeDom();
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic } = await import('../app/js/music/session.js');
-const { openMusic, playItem, screenFor } = await import('../app/js/nav.js');
+const { openItem, openMusic, playItem, screenFor } = await import('../app/js/nav.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
 
@@ -111,4 +111,13 @@ test('opening music with a stored queue the server lost (404) clears it and stay
   await flush();
   assert.equal(router.top(), page);
   assert.equal(data.musicQueue, undefined);
+});
+
+test('Enter on a station tile makes a station queue from its key and opens now-playing', async () => {
+  const calls = setup();
+  openItem({ key: '/library/sections/5/stations/1', type: 'playlist', title: 'Library Radio', radio: '1' });
+  await flush();
+  const post = calls.find(c => c.method === 'POST');
+  assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/sections/5/stations/1');
+  assert.equal(router.top().name, 'nowplaying');
 });

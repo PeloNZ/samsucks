@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { registry } from '../app/js/features/index.js';
 import { present } from '../app/js/present.js';
-import { isStationHub } from '../app/js/features/music.js';
+import { isStation, isStationHub } from '../app/js/features/music.js';
 
 // Shapes follow the Plex API for music items. Not yet checked against the user's server (ticket 01).
 const artist = { type: 'artist', ratingKey: '10', title: 'Radiohead', thumb: '/a/thumb', art: '/a/art', childCount: 9 };
@@ -123,4 +123,27 @@ test('hubs for recent, played and added music are not station hubs', () => {
   assert.equal(isStationHub({ context: 'hub.music.recent.added', hubIdentifier: 'music.recent.added' }), false);
   assert.equal(isStationHub({ context: 'hub.music.recent.played' }), false);
   assert.equal(isStationHub({}), false);
+});
+
+// A real radio station item (probe.md row 12): a smart audio playlist with `radio: "1"` and a station key.
+const station = {
+  key: '/library/sections/5/stations/1',
+  type: 'playlist',
+  title: 'Library Radio',
+  playlistType: 'audio',
+  smart: true,
+  radio: '1',
+};
+
+test('a radio station is told apart from a playlist by radio "1"; anything else, a Mix Builder included, is not a station', () => {
+  assert.equal(isStation(station), true);
+  assert.equal(isStation(playlist), false);
+  // No Mix Builder was seen on a real server (probe.md row 12); this one is invented: a smart playlist without radio.
+  assert.equal(isStation({ ...station, radio: undefined, title: 'Mix Builder' }), false);
+});
+
+test('Enter on a station plays it as a station queue; Enter on a playlist still opens its page', () => {
+  const type = registry.type('playlist');
+  assert.deepEqual(type.open(station), { screen: 'now-playing', item: station, opts: { kind: 'station' } });
+  assert.deepEqual(type.open(playlist), { screen: 'playlist', item: playlist });
 });
