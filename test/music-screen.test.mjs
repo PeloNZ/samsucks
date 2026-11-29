@@ -406,6 +406,9 @@ test('the tab bar passes on keys it does not use', async () => {
 // Hand-written, from the Plex hub shape (ticket 01 has not checked it against a server).
 const HUBS = JSON.parse(readFileSync(new URL('./fixtures/music/section-hubs.json', import.meta.url), 'utf8')).MediaContainer.Hub;
 
+// The hubs without the station hub, for the tests about album rows.
+const ALBUM_HUBS = HUBS.filter(hub => hub.context !== 'hub.music.stations');
+
 function discoverServer(hubs = HUBS) {
   const server = fakeServer();
   server.hubCalls = [];
@@ -450,24 +453,27 @@ test('the Stations row holds the radio stations only, not Mix Builders', async (
   const { screen } = await open(discoverServer(hubs), false);
   const stationRow = screen.el.all('row')[0];
   assert.deepEqual(
-    stationRow.all('tile-cap').map(c => c.textContent).filter(Boolean),
+    stationRow
+      .all('tile-cap')
+      .map(c => c.textContent)
+      .filter(Boolean),
     HUBS.find(hub => hub.context === 'hub.music.stations').Metadata.map(m => m.title),
   );
 });
 
 test('with no station hub, Discover has no Stations row', async () => {
-  const { screen } = await open(discoverServer(HUBS.filter(hub => hub.context !== 'hub.music.stations')), false);
+  const { screen } = await open(discoverServer(ALBUM_HUBS), false);
   assert.equal(screen.el.all('row-title')[0].textContent, 'Recently Added');
 });
 
 test('Discover tiles are square with the album subtitle "Artist · year"', async () => {
-  const { screen } = await open(discoverServer(), false);
+  const { screen } = await open(discoverServer(ALBUM_HUBS), false);
   assert.notEqual(screen.el.find('tile-square'), null);
   assert.equal(screen.el.find('music-rows').all('tile-sub')[0].textContent, 'Test Artist One · 1997');
 });
 
 test('Down and Up move between Discover rows; Up from the first row enters the tab bar', async () => {
-  const { screen } = await open(discoverServer(), false);
+  const { screen } = await open(discoverServer(ALBUM_HUBS), false);
   const active = () => screen.el.all('row').map(r => r.classList.contains('active'));
   assert.deepEqual(active(), [true, false, false]);
   screen.onKey('down');
@@ -481,7 +487,7 @@ test('Down and Up move between Discover rows; Up from the first row enters the t
 
 test('Enter on an album tile in Discover opens the album page', async () => {
   startRouter();
-  const { screen } = await open(discoverServer(), false);
+  const { screen } = await open(discoverServer(ALBUM_HUBS), false);
   router.reset(screen);
   inject('enter');
   assert.equal(router.top().name, 'album');

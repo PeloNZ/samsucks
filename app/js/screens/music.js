@@ -1,5 +1,6 @@
 // The Music tab: a tab bar over Discover rows or one pooled grid. The tabs are Discover, Albums, Artists and Playlists.
-// Discover is the section's hubs (`GET /hubs/sections/{id}`) as rows, minus station and mix hubs.
+// Discover is a Stations row (radio stations only), then the section's other hubs (`GET /hubs/sections/{id}`) as
+// rows, minus station and mix hubs.
 // Albums and Artists are each one `GET /library/sections/{id}/all?type=N&sort=titleSort`, loaded page by page.
 // Playlists is `GET /playlists?playlistType=audio`: every audio playlist on the server, not only this section's.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
@@ -10,7 +11,7 @@ import { session } from '../session.js';
 import { prefetch } from '../ui/images.js';
 import { isFast } from '../input.js';
 import { registry } from '../features/index.js';
-import { isStationHub } from '../features/music.js';
+import { isStation, isStationHub } from '../features/music.js';
 import { openItem } from '../nav.js';
 import { error } from '../util/log.js';
 
@@ -81,16 +82,19 @@ export function MusicScreen(section) {
   async function loadHubs() {
     const gen = generation;
     try {
-      const hubs = await session.server.sectionHubs(section.key);
+      const hubs = await session.server.sectionHubs(section.key, { stations: true });
       if (gen !== generation) return;
       rowsTrack.innerHTML = '';
-      rows = hubs
-        .filter(hub => !isStationHub(hub) && hub.Metadata && hub.Metadata.length)
-        .map(hub => {
-          const row = new Row({ title: hub.title, kind: 'square', caption: true, items: hub.Metadata, onSelect: item => openItem(item) });
-          rowsTrack.appendChild(row.el);
-          return row;
-        });
+      const stationHub = hubs.find(hub => hub.context === 'hub.music.stations');
+      const stations = stationHub ? (stationHub.Metadata || []).filter(isStation) : [];
+      const shown = (stations.length ? [{ title: stationHub.title, Metadata: stations }] : []).concat(
+        hubs.filter(hub => !isStationHub(hub) && hub.Metadata && hub.Metadata.length),
+      );
+      rows = shown.map(hub => {
+        const row = new Row({ title: hub.title, kind: 'square', caption: true, items: hub.Metadata, onSelect: item => openItem(item) });
+        rowsTrack.appendChild(row.el);
+        return row;
+      });
       let y = 0;
       rows.forEach(r => {
         setTransform(r.el, 'translateY(' + y + 'px)');
