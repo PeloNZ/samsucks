@@ -189,6 +189,7 @@ export function MusicScreen(section) {
   // A library tab's new view: its labels, and an empty grid that the next pages fill.
   function drawView(own) {
     const labels = own.lib.labels;
+    setText(focusInfo, '');
     setText(sortEl, labels.sort);
     setText(activeEl, labels.filters.join(' · '));
     empty.setFilters(labels.filters);

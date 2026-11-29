@@ -35,6 +35,8 @@ export function LibraryScreen(section) {
   const emptyEl = empty.el;
   const panel = createFilterPanel(el, filterRows);
 
+  let letterShown = false; // the focus line shows a CH letter, until the next move
+
   const lib = createLibrary({
     server: session.server,
     store,
@@ -43,9 +45,9 @@ export function LibraryScreen(section) {
     itemType: entry.itemType,
     sorts: entry.sorts || [],
     filters: filterRows,
-    onChange: (what, page) => {
+    onChange: what => {
       if (what === 'view') drawView();
-      else if (what === 'page') drawPage(page);
+      else if (what === 'page') drawPage();
       else if (what === 'lists') panel.render();
     },
   });
@@ -62,6 +64,7 @@ export function LibraryScreen(section) {
       }
     },
     onFocus: item => {
+      letterShown = false;
       if (!item) {
         setText(focusInfo, '');
         return;
@@ -85,8 +88,7 @@ export function LibraryScreen(section) {
     grid.reset();
   }
 
-  /** @param {number} page */
-  function drawPage(page) {
+  function drawPage() {
     const showEmpty = lib.isEmpty;
     emptyEl.classList.toggle('hidden', !showEmpty);
     grid.el.classList.toggle('hidden', showEmpty);
@@ -94,8 +96,8 @@ export function LibraryScreen(section) {
     setText(count, lib.total + ' ' + (lib.total === 1 ? entry.nounOne : entry.noun));
     if (grid.total !== lib.total) grid.setTotal(lib.total);
     else grid.refresh();
-    // Page 0 fills the focus line once; a later page must not overwrite a CH letter shown there.
-    if (page === 0 && !showEmpty && grid.current()) grid.onFocus(grid.current(), grid.index);
+    // A page that holds the focused item fills the focus line, unless it shows a CH letter.
+    if (!letterShown && !showEmpty && grid.current()) grid.onFocus(grid.current(), grid.index);
   }
 
   lib.reload();
@@ -106,6 +108,7 @@ export function LibraryScreen(section) {
     if (to) {
       grid.focusIndex(to.index);
       setText(focusInfo, to.letter);
+      letterShown = true;
     } else grid.moveRows(dir * 3);
   }
 

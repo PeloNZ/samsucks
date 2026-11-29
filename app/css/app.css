@@ -787,6 +787,17 @@ html.fast .track-track {
 .music .lib-count {
   margin-left: auto;
 }
+/* The count sits at the right end; the sort and filter labels follow it, and a long filter label is cut. */
+.music .lib-sort {
+  margin-left: 24px;
+  white-space: nowrap;
+}
+.music .lib-active {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .lib-panel {
   position: absolute;
   right: 0;

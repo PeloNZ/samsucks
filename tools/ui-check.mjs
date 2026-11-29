@@ -718,7 +718,9 @@ const scenarios = {
     await t.press('4');
     // The row reads "Genre: A Cappella" before and after its list lands; Left works only on a loaded list.
     for (let i = 0; i < 60 && genreLists() <= listsBefore; i++) await t.page.waitForTimeout(50);
-    await t.page.waitForTimeout(150); // the answer lands after the request
+    // The Decade row reads "Decade: Any" once its list landed; the lists are asked for together, Genre first.
+    await t.until(() => [...document.querySelectorAll('.music .lib-panel.open .lib-row')].some(r => r.textContent === 'Decade: Any'));
+    await t.page.waitForTimeout(50);
     await key('ArrowLeft'); // Any
     await key('Escape');
     t.expect(
