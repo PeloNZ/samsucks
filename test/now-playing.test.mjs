@@ -43,20 +43,22 @@ function tracks(n, albumOf = () => ITEM.parentRatingKey) {
 // `rate` is the HTTP status `/:/rate` answers; `rates` collects the ratings sent.
 function fakePlex(list, colors = {}, rate = 200, rates = []) {
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
+  let shuffled = false;
   globalThis.fetch = async (url, init = {}) => {
     const u = new URL(String(url));
-    const items = list.map((t, i) => ({ ...t, playQueueItemID: 2000 + i }));
+    const natural = list.map((t, i) => ({ ...t, playQueueItemID: 2000 + i }));
+    // Shuffle keeps the selected first item first and reverses the rest; unshuffle restores the order (probe.md row 8).
+    const items = shuffled ? [natural[0], ...natural.slice(1).reverse()] : natural;
     if (init.method === 'POST' && u.pathname === '/playQueues') {
       return reply({ playQueueID: 88, playQueueSelectedItemID: 2000, Metadata: items.slice(0, 11) });
     }
-    // Shuffle keeps the selected first item first and reverses the rest; unshuffle restores the order (probe.md row 8).
     if (init.method === 'PUT' && /^\/playQueues\/88\/(un)?shuffle$/.test(u.pathname)) {
-      const on = !u.pathname.endsWith('/unshuffle');
-      const order = on ? [items[0], ...items.slice(1).reverse()] : items;
-      return reply({ playQueueID: 88, playQueueSelectedItemID: 2000, playQueueShuffled: on, Metadata: order.slice(0, 11) });
+      shuffled = !u.pathname.endsWith('/unshuffle');
+      const order = shuffled ? [natural[0], ...natural.slice(1).reverse()] : natural;
+      return reply({ playQueueID: 88, playQueueSelectedItemID: 2000, playQueueShuffled: shuffled, Metadata: order.slice(0, 11) });
     }
     if (u.pathname === '/playQueues/88') {
-      const at = Number(u.searchParams.get('center')) - 2000;
+      const at = items.findIndex(t => t.playQueueItemID === Number(u.searchParams.get('center')));
       const size = Number(u.searchParams.get('window'));
       return reply({ playQueueID: 88, playQueueSelectedItemID: 2000, Metadata: items.slice(Math.max(0, at - size), at + size + 1) });
     }

@@ -77,6 +77,10 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   /** @type {Promise<void> | null} */
   let reading = null;
   let readingGen = 0;
+  let order = 0; // goes up when the server reorders the queue: a read sent before then holds the old order
+  let readingOrder = 0;
+  /** @type {Promise<void> | null} The shuffle or unshuffle request that is pending. */
+  let reordering = null;
   /** @type {Set<() => void>} */
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
@@ -164,16 +168,21 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   // so every read names its center.
   function refill() {
     if (atEnd) return Promise.resolve();
-    // A read for an earlier play or stop never answers this one, so only a read of this generation is shared.
-    if (reading && readingGen === generation) return reading;
+    // A read for an earlier play, stop or queue order never answers this one, so only a read of the same generation
+    // and order is shared.
+    if (reading && readingGen === generation && readingOrder === order) return reading;
     const gen = generation;
+    const ord = order;
     const centerId = items[index].playQueueItemID;
     const read = getServer()
       .playQueue(queueId, { window: WINDOW, center: centerId })
       .then(
         mc => {
-          if (gen !== generation) return;
-          hold(mc.Metadata, centerId, WINDOW, items[index].playQueueItemID);
+          if (gen !== generation || ord !== order) return;
+          const currentId = items[index].playQueueItemID;
+          // The current item moved out of the read's window while it ran: keep the window held now.
+          if (!(mc.Metadata || []).some(it => it.playQueueItemID === currentId)) return;
+          hold(mc.Metadata, centerId, WINDOW, currentId);
           changed(); // Up next is longer now
         },
         e => {
@@ -186,6 +195,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       });
     reading = read;
     readingGen = gen;
+    readingOrder = ord;
     return read;
   }
 
@@ -212,6 +222,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     if (index < 0) return;
     const gen = generation;
     if (index + 1 >= items.length) await refill();
+    // A shuffle while the read ran dropped its answer: wait for the read of the new order.
+    if (index + 1 >= items.length && !atEnd && gen === generation) await refill();
     if (gen !== generation) return; // a stop or a new play came while the window read ran
     // Repeat-all restarts only at the real end of the queue, not after a window read that failed.
     if (index + 1 >= items.length) return repeat === 'all' && atEnd ? playFromStart() : stop();
@@ -383,16 +395,28 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
      * Shuffles the queue on the server, or puts it back in order. The current track plays on; Up next shows the new order.
      * The server keeps the current item selected, because each timeline report names it.
      */
-    async toggleShuffle() {
-      if (index < 0) return;
+    toggleShuffle() {
+      if (index < 0) return Promise.resolve();
+      if (reordering) return reordering; // a second press before the answer changes nothing
       const gen = generation;
-      const currentId = items[index].playQueueItemID;
-      const mc = await getServer().changePlayQueue(queueId, shuffled ? 'unshuffle' : 'shuffle');
-      if (gen !== generation) return;
-      shuffled = !!mc.playQueueShuffled;
-      hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, currentId);
-      changed();
-      refillIfNear();
+      // The answer's items are a window around the server's selection, which can lag the item that plays. So the
+      // session reads the window around the item that plays when the answer lands.
+      const run = getServer()
+        .changePlayQueue(queueId, shuffled ? 'unshuffle' : 'shuffle')
+        .then(mc => {
+          if (gen !== generation) return;
+          shuffled = !!mc.playQueueShuffled;
+          order++;
+          atEnd = false;
+          changed();
+          return refill();
+        });
+      const done = () => {
+        if (reordering === run) reordering = null;
+      };
+      reordering = run;
+      run.then(done, done);
+      return run;
     },
 
     /** The album, artist or playlist the queue was made from, or null before the first play. */
