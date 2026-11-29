@@ -78,9 +78,9 @@ export class Server {
   }
 
   /**
-   * A window of a play queue: up to `window` items on each side of the item `center`.
+   * A window of a play queue: up to `window` items on each side of the item `center`, or of the selected item without `center`.
    * @param {number} id
-   * @param {{ window: number, center: number }} at
+   * @param {{ window: number, center?: number }} at
    */
   playQueue(id, { window, center }) {
     return this.get('/playQueues/' + id, { window, center });

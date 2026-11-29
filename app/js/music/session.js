@@ -67,6 +67,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let source = null;
   let atEnd = false; // the held window reaches the end of the queue
   let shuffled = false;
+  /** @type {'off' | 'all' | 'one'} */
+  let repeat = 'off';
   let generation = 0;
   /** @type {Promise<void> | null} */
   let reading = null;
@@ -90,6 +92,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       player = createAudio({
         onEnd: () => {
           closeItem(0, true);
+          if (repeat === 'one') return playIndex(index);
           return next();
         },
         onError: message => {
@@ -203,8 +206,30 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     const gen = generation;
     if (index + 1 >= items.length) await refill();
     if (gen !== generation) return; // a stop or a new play came while the window read ran
-    if (index + 1 >= items.length) return stop();
+    if (index + 1 >= items.length) return repeat === 'all' ? playFromStart() : stop();
     playIndex(index + 1);
+    refillIfNear();
+  }
+
+  // Repeat-all: the server selects the queue's first item again; its answer holds no items, so a window read follows.
+  async function playFromStart() {
+    const gen = generation;
+    const server = getServer();
+    let mc;
+    try {
+      await server.changePlayQueue(queueId, 'reset');
+      mc = await server.playQueue(queueId, { window: WINDOW });
+    } catch (e) {
+      if (gen === generation) {
+        error('music queue reset failed', queueId, e);
+        stop();
+      }
+      return;
+    }
+    if (gen !== generation) return;
+    hold(mc.Metadata, mc.playQueueSelectedItemID, WINDOW, mc.playQueueSelectedItemID);
+    if (index < 0) return stop();
+    playIndex(index);
     refillIfNear();
   }
 
@@ -301,6 +326,17 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     /** The held items after the current one, in play order. */
     upNext() {
       return index >= 0 ? items.slice(index + 1) : [];
+    },
+
+    /** @returns {'off' | 'all' | 'one'} */
+    repeat() {
+      return repeat;
+    },
+
+    /** Repeat goes off, all, one, then off again. Repeat-one replays the current track; repeat-all plays the queue again after its last item. */
+    cycleRepeat() {
+      repeat = repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off';
+      changed();
     },
 
     /** True while the server holds the queue in a shuffled order. */
@@ -405,4 +441,8 @@ export const music = {
   source: () => (active ? active.source() : null),
   shuffled: () => (active ? active.shuffled() : false),
   toggleShuffle: () => (active ? active.toggleShuffle() : Promise.resolve()),
+  repeat: () => (active ? active.repeat() : 'off'),
+  cycleRepeat: () => {
+    if (active) active.cycleRepeat();
+  },
 };
