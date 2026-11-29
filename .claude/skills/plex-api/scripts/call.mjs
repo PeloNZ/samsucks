@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Read-only GET against a Plex server (or plex.tv) to check real responses.
 // Usage: node call.mjs <path> [key=value ...] [--url <base>] [--max <n>] [--raw]
-// --raw keeps every array item; token fields stay redacted. Reads PLEX_SERVER_URL (base URL) and PLEX_TOKEN from the environment. Never prints the token.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// --raw keeps every array item; token fields stay redacted. Reads PLEX_SERVER_URL (base URL) and PLEX_TOKEN from the environment,
+// then from the repo's .env when present. Variables already set win. Never prints the token.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const envFile = join(root, '..', '..', '..', '.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 const args = process.argv.slice(2);
 
 function take(flag) {
