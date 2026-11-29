@@ -41,7 +41,7 @@ export function screenFor(route, table = SCREENS) {
   return build(route.item, route.opts);
 }
 
-const QUEUE_KINDS = ['album', 'artist', 'playlist', 'station'];
+const QUEUE_KINDS = ['album', 'artist', 'playlist', 'station', 'track'];
 
 /** @param {import('./features/registry.js').Route | null} route */
 function openRoute(route) {

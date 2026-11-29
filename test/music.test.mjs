@@ -148,7 +148,11 @@ test('Enter on a station plays it as a station queue; Enter on a playlist still 
   assert.deepEqual(type.open(playlist), { screen: 'playlist', item: playlist });
 });
 
-test('the music feature shows artist, album and track hubs: the registry accepts the three hub types', () => {
-  for (const type of ['artist', 'album', 'track']) assert.equal(registry.acceptsHub({ type }), true, type);
-  assert.equal(registry.acceptsHub({ type: 'mood' }), false);
+test('Search accepts the artist, album and track hubs; the main Home still does not (Q15)', () => {
+  for (const type of ['artist', 'album', 'track']) {
+    assert.equal(registry.acceptsSearchHub({ type }), true, type);
+    assert.equal(registry.acceptsHub({ type }), false, type);
+  }
+  assert.equal(registry.acceptsSearchHub({ type: 'movie' }), true);
+  assert.equal(registry.acceptsSearchHub({ type: 'mood' }), false);
 });

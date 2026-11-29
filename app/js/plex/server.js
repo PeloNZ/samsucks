@@ -2,16 +2,17 @@
 import { registry } from '../features/index.js';
 import { request, withQuery, identity } from './client.js';
 
-// Keep the hubs some feature declares. A mixed hub loses items whose type is no declared hub type; a hub left empty is dropped.
-function keepHubs(hubs) {
+// Keep the hubs some feature declares (`accepts`, from the registry). A mixed hub loses items whose type is no declared
+// hub type; a hub left empty is dropped.
+function keepHubs(hubs, accepts = registry.acceptsHub) {
   const kept = [];
   for (const hub of hubs || []) {
-    if (!(hub.size > 0 && hub.Metadata && registry.acceptsHub(hub))) continue;
+    if (!(hub.size > 0 && hub.Metadata && accepts(hub))) continue;
     if (hub.type !== 'mixed') {
       kept.push(hub);
       continue;
     }
-    const Metadata = hub.Metadata.filter(m => registry.acceptsHub(m));
+    const Metadata = hub.Metadata.filter(m => accepts(m));
     if (Metadata.length) kept.push({ ...hub, Metadata, size: Metadata.length });
   }
   return kept;
@@ -181,7 +182,7 @@ export class Server {
 
   async search(q) {
     const mc = await this.get('/hubs/search', { query: q, limit: 30, includeCollections: 0 });
-    return keepHubs(mc.Hub);
+    return keepHubs(mc.Hub, registry.acceptsSearchHub);
   }
 
   // A timeline report or a scrobble that fails never throws: playback goes on without it.

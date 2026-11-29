@@ -26,6 +26,8 @@ export const isStationHub = hub => /station|mix/i.test((hub.context || '') + ' '
 export const music = {
   id: 'music',
   kinds: { square: { w: 240, h: 240, cols: 6 } },
+  // Global Search shows these hubs (Q13); the main Home shows no music (Q15), so they are not `hubTypes`.
+  searchHubTypes: ['artist', 'album', 'track'],
   sections: {
     artist: { itemType: 8, noun: 'artists', nounOne: 'artist', kind: 'square', screen: 'music' },
   },

@@ -70,7 +70,8 @@ const CORE_KINDS = {
  * @property {Record<string, TileKind>} [kinds]   Tile kinds this feature adds, by kind name.
  * @property {Record<string, TypeEntry>} [types]  Item types this feature declares, by Plex item type.
  * @property {Record<string, SectionEntry>} [sections]  Plex section types this feature shows, by section type.
- * @property {string[]} [hubTypes]               Plex hub types this feature shows.
+ * @property {string[]} [hubTypes]               Plex hub types this feature shows on the main Home and in Search.
+ * @property {string[]} [searchHubTypes]         Plex hub types this feature shows in Search only.
  * @property {RemoteKey[]} [keys]                Extra remote keys to register and map.
  * @property {(action: string) => boolean} [onKey]  Global key handler; runs when the top screen does not take the key. Return true when it took the key.
  */
@@ -90,7 +91,8 @@ const CORE_KINDS = {
  * @property {(itemType: string) => TypeEntry | null} type
  * @property {(dir: {type: string}) => boolean} acceptsSection
  * @property {(dir: {type: string}) => SectionEntry | null} section
- * @property {(hub: {type: string}) => boolean} acceptsHub
+ * @property {(hub: {type: string}) => boolean} acceptsHub        For the main Home.
+ * @property {(hub: {type: string}) => boolean} acceptsSearchHub  For Search: `hubTypes` and `searchHubTypes`.
  * @property {RemoteKey[]} keys                    All features' extra remote keys, in list order.
  * @property {(action: string) => boolean} onKey   Feature handlers in list order; the first true wins.
  */
@@ -116,6 +118,8 @@ export function createRegistry(features) {
   const sections = new Map();
   /** @type {Map<string, string>} */
   const hubTypes = new Map();
+  /** @type {Map<string, string>} */
+  const searchHubTypes = new Map();
   for (const feature of features) {
     for (const [name, entry] of Object.entries(feature.sections || {})) {
       claim(sectionOwners, 'Section type', name, feature.id);
@@ -133,6 +137,7 @@ export function createRegistry(features) {
       sections.set(name, entry);
     }
     for (const name of feature.hubTypes || []) claim(hubTypes, 'Hub type', name, feature.id);
+    for (const name of feature.searchHubTypes || []) claim(searchHubTypes, 'Search hub type', name, feature.id);
   }
   /** @type {Record<string, TileKind>} */
   const kinds = { ...CORE_KINDS };
@@ -156,6 +161,7 @@ export function createRegistry(features) {
     acceptsSection: dir => sections.has(dir.type),
     section: dir => sections.get(dir.type) || null,
     acceptsHub: hub => hubTypes.has(hub.type),
+    acceptsSearchHub: hub => hubTypes.has(hub.type) || searchHubTypes.has(hub.type),
     type: itemType => types.get(itemType) || null,
   };
 }

@@ -20,9 +20,10 @@ import { error } from '../util/log.js';
  */
 
 /**
- * What the queue is made from: an album, an artist, a playlist or a radio station. A station has a `key` and no ratingKey.
+ * What the queue is made from: an album, an artist, a playlist, a radio station or one track (a search result). A
+ * station has a `key` and no ratingKey.
  * @typedef {object} QueueSource
- * @property {'album' | 'artist' | 'playlist' | 'station'} kind
+ * @property {'album' | 'artist' | 'playlist' | 'station' | 'track'} kind
  * @property {{ ratingKey?: string, key?: string, title?: string, thumb?: string, UltraBlurColors?: any }} item
  */
 

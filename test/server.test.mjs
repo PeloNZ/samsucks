@@ -146,11 +146,11 @@ test('a mixed hub loses items whose type no feature declares; a hub left empty i
           size: 2,
           Metadata: [
             { type: 'movie', title: 'M' },
-            { type: 'artist', title: 'A' },
+            { type: 'mood', title: 'A' },
           ],
         },
-        { type: 'mixed', size: 1, Metadata: [{ type: 'artist', title: 'A' }] },
-        { type: 'artist', size: 1, Metadata: [{ type: 'artist', title: 'A' }] },
+        { type: 'mixed', size: 1, Metadata: [{ type: 'mood', title: 'A' }] },
+        { type: 'mood', size: 1, Metadata: [{ type: 'mood', title: 'A' }] },
       ],
     }),
   );
@@ -306,7 +306,14 @@ test('search keeps the artist, album and track hubs of a result, beside video hu
 });
 
 test('a search with no music hit keeps no music hub', async () => {
-  fakeFetch(() => json({ Hub: [{ type: 'movie', title: 'Movies', size: 1, Metadata: [{ type: 'movie', title: 'M' }] }, { type: 'artist', title: 'Artists', size: 0 }] }));
+  fakeFetch(() =>
+    json({
+      Hub: [
+        { type: 'movie', title: 'Movies', size: 1, Metadata: [{ type: 'movie', title: 'M' }] },
+        { type: 'artist', title: 'Artists', size: 0 },
+      ],
+    }),
+  );
   const found = await freshServer().search('m');
   assert.deepEqual(
     found.map(hub => hub.type),
