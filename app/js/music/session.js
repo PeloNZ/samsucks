@@ -66,6 +66,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   /** @type {QueueSource | null} What the queue was made from. */
   let source = null;
   let atEnd = false; // the held window reaches the end of the queue
+  let shuffled = false;
   let generation = 0;
   /** @type {Promise<void> | null} */
   let reading = null;
@@ -217,6 +218,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       if (gen !== generation) return;
       queueId = mc.playQueueID;
       source = { kind, item };
+      shuffled = !!mc.playQueueShuffled;
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
         error('play queue has no selected item', mc.playQueueID, 'size', mc.size, 'source', target);
@@ -301,6 +303,27 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       return index >= 0 ? items.slice(index + 1) : [];
     },
 
+    /** True while the server holds the queue in a shuffled order. */
+    shuffled() {
+      return shuffled;
+    },
+
+    /**
+     * Shuffles the queue on the server, or puts it back in order. The current track plays on; Up next shows the new order.
+     * The server keeps the current item selected, because each timeline report names it.
+     */
+    async toggleShuffle() {
+      if (index < 0) return;
+      const gen = generation;
+      const currentId = items[index].playQueueItemID;
+      const mc = await getServer().changePlayQueue(queueId, shuffled ? 'unshuffle' : 'shuffle');
+      if (gen !== generation) return;
+      shuffled = !!mc.playQueueShuffled;
+      hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, currentId);
+      changed();
+      refillIfNear();
+    },
+
     /** The album, artist or playlist the queue was made from, or null before the first play. */
     source() {
       return source;
@@ -380,4 +403,6 @@ export const music = {
   state: () => (active ? active.state() : 'stopped'),
   upNext: () => (active ? active.upNext() : []),
   source: () => (active ? active.source() : null),
+  shuffled: () => (active ? active.shuffled() : false),
+  toggleShuffle: () => (active ? active.toggleShuffle() : Promise.resolve()),
 };

@@ -86,6 +86,17 @@ export class Server {
     return this.get('/playQueues/' + id, { window, center });
   }
 
+  /**
+   * Shuffles (`'shuffle'`) or unshuffles (`'unshuffle'`) a play queue, or selects its first item again (`'reset'`).
+   * Shuffle and unshuffle answer a window around the selected item; reset answers no items.
+   * @param {number} id
+   * @param {'shuffle' | 'unshuffle' | 'reset'} action
+   */
+  async changePlayQueue(id, action) {
+    const json = await request(this.uri + '/playQueues/' + id + '/' + action, { method: 'PUT', token: this.token });
+    return json.MediaContainer || json;
+  }
+
   async sections() {
     const mc = await this.get('/library/sections', null, { maxAge: 300000 });
     return (mc.Directory || []).filter(d => registry.acceptsSection(d));
