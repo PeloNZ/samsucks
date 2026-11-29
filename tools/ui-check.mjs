@@ -826,7 +826,7 @@ const scenarios = {
     const repeatLabels = [];
     for (let i = 0; i < 3; i++) {
       await key('Enter'); // Repeat
-      repeatLabels.push(await t.text('.nowplaying .np-button.focus'));
+      repeatLabels.push(await t.page.$eval('.nowplaying .np-button.focus', e => e.getAttribute('aria-label')));
     }
     t.expect('Repeat cycles Repeat all, Repeat one, Repeat', repeatLabels.join() === 'Repeat all,Repeat one,Repeat');
     await key('ArrowRight');
