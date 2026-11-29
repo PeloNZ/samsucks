@@ -28,6 +28,7 @@ function track(n) {
 // With `holdReads`, each window read waits until the test calls `release()`.
 // `timelineAnswer` is the playbackState the fake server answers to a timeline, or a function from a report's parameters to it; `failReports` makes timeline and scrobble calls fail.
 // `failRate` makes `/:/rate` answer HTTP 500.
+// `stored` makes queue 77 exist before any POST, with item 3 selected, as a queue from an earlier app run.
 // `failReads` makes every window read (`GET /playQueues/77`) fail. With `holdShuffle`, a shuffle or unshuffle waits
 // until the test calls `release()`.
 function fakePlex({
@@ -38,10 +39,12 @@ function fakePlex({
   failRate = false,
   failReads = false,
   holdShuffle = false,
+  stored = false,
 } = {}) {
   const calls = [];
   const held = [];
   let queue = null;
+  if (stored) queue = { id: 77, items: Array.from({ length: tracks }, (_, i) => track(i + 1)), selected: 1003, shuffled: false };
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
   const windowAt = (center, size) => {
     const at = queue.items.findIndex(t => t.playQueueItemID === center);
@@ -63,6 +66,7 @@ function fakePlex({
         Metadata: windowAt(queue.selected, 10),
       });
     }
+    if (u.pathname === '/playQueues/77' && !queue) return { ok: false, status: 404, text: async () => '<html>404 Not Found</html>' };
     if (u.pathname === '/playQueues/77') {
       // The answer is the queue as it was when the request arrived, even when it lands later.
       const center = Number(u.searchParams.get('center')) || queue.selected;
@@ -186,11 +190,13 @@ function fakeTimers() {
   return timers;
 }
 
-function setup(opts) {
+// `entry` is a stored queue entry from an earlier app run.
+function setup(opts = {}) {
   const plex = fakePlex(opts);
   const timers = fakeTimers();
   const audio = fakeAudio();
   const store = memoryStore();
+  if (opts.entry) store.set('musicQueue', opts.entry);
   const doc = fakeDoc();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   const music = createMusicSession({ getServer: () => server, getUserId: () => 9, store, createAudio: audio.create, doc, timers });
@@ -257,7 +263,14 @@ test('when a track ends the next one opens', async () => {
 test('the queue, the current item, the user and the server are stored, and the item follows the track', async () => {
   const { music, audio, store } = setup();
   await music.play({ kind: 'album', item: ALBUM });
-  assert.deepEqual(store.get('musicQueue'), { queueId: 77, itemId: 1001, userId: 9, serverId: 'm1' });
+  assert.deepEqual(store.get('musicQueue'), {
+    queueId: 77,
+    itemId: 1001,
+    userId: 9,
+    serverId: 'm1',
+    title: 'Track 1',
+    artist: ITEM.grandparentTitle,
+  });
   await audio.listener.onEnd();
   assert.equal(store.get('musicQueue').itemId, 1002);
 });
@@ -990,4 +1003,41 @@ test('a shuffle still pending from an earlier queue does not block Shuffle on a 
   music.toggleShuffle();
   assert.equal(plex.calls.filter(c => c.method === 'PUT' && c.path === '/playQueues/77/shuffle').length, 2);
   await plex.release();
+});
+
+const ENTRY = { queueId: 77, itemId: 1003, userId: 9, serverId: 'm1', title: 'Track 3', artist: 'Marlow Quay' };
+
+test('a queue stored for this user and server can be resumed: it names its track, and nothing plays yet', () => {
+  const { music } = setup({ entry: ENTRY, stored: true });
+  assert.deepEqual(music.resumable(), { title: 'Track 3', grandparentTitle: 'Marlow Quay' });
+  assert.equal(music.state(), 'stopped');
+});
+
+test('a queue stored for another user or another server is ignored and cleared', () => {
+  for (const entry of [{ ...ENTRY, userId: 10 }, { ...ENTRY, serverId: 'm2' }]) {
+    const { music, store } = setup({ entry, stored: true });
+    assert.equal(music.resumable(), null);
+    assert.equal(store.get('musicQueue'), undefined);
+  }
+});
+
+test('resuming reads the stored queue around its selected item and plays that item', async () => {
+  const { music, plex, audio } = setup({ entry: ENTRY, stored: true });
+  await music.resumeStored();
+  const reads = plex.calls.filter(c => c.path === '/playQueues/77').map(c => c.method + ' ' + JSON.stringify(c.params));
+  assert.deepEqual(reads, ['GET {"window":"50"}']);
+  assert.equal(music.current().title, 'Track 3');
+  assert.deepEqual(audio.opened, ['http://pms:32400/library/parts/3/file.mp3?X-Plex-Token=tok']);
+  assert.deepEqual(music.upNext().map(t => t.title), ['Track 4', 'Track 5', 'Track 6', 'Track 7']);
+});
+
+test('a stored queue the server no longer has (404) is cleared, and listeners hear it', async () => {
+  const { music, store, audio } = setup({ entry: ENTRY });
+  let heard = 0;
+  music.onChange(() => heard++);
+  await music.resumeStored();
+  assert.equal(store.get('musicQueue'), undefined);
+  assert.equal(music.resumable(), null);
+  assert.equal(heard, 1);
+  assert.deepEqual(audio.opened, []);
 });
