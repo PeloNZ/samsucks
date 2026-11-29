@@ -126,3 +126,16 @@ test('a key the priority handler takes never reaches the top screen or the globa
   assert.deepEqual(seen, ['screen enter']);
   router.init(root, null);
 });
+
+test('top-change listeners hear every push, replace, reset and back, after the new top screen shows', () => {
+  const tops = [];
+  const off = router.onTopChange(() => tops.push(router.top().name));
+  const named = name => Object.assign(screen(name), { name });
+  router.reset(named('a'));
+  router.push(named('b'));
+  router.replace(named('c'));
+  router.back();
+  off();
+  router.push(named('d'));
+  assert.deepEqual(tops, ['a', 'b', 'c', 'a']);
+});
