@@ -13,6 +13,13 @@ const play = (item, opts) => ({ screen: 'now-playing', item, opts: opts || {} })
  * A real server's stations hub has the context `hub.music.stations`; a mix hub was not seen, so "mix" is a guess.
  * @param {{ context?: string, hubIdentifier?: string }} hub
  */
+/**
+ * True for a radio station: a smart audio playlist item with `radio: "1"` (probe.md row 12). Mix Builders, which need
+ * Plex Pass, are left out; none was seen on a real server, so `radio` is the only test.
+ * @param {{ radio?: string }} item
+ */
+export const isStation = item => item.radio === '1';
+
 export const isStationHub = hub => /station|mix/i.test((hub.context || '') + ' ' + (hub.hubIdentifier || ''));
 
 /** @type {import('./registry.js').Feature} */
@@ -39,7 +46,8 @@ export const music = {
     },
     playlist: {
       rowKind: 'square',
-      open: open('playlist'),
+      // A radio station has the playlist type; Enter plays it as a station queue.
+      open: item => (isStation(item) ? play(item, { kind: 'station' }) : { screen: 'playlist', item }),
       art: item => item.composite || item.thumb || '',
       subtitle: item => (item.leafCount ? trackCount(item.leafCount) : ''),
     },

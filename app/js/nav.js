@@ -41,14 +41,16 @@ export function screenFor(route, table = SCREENS) {
   return build(route.item, route.opts);
 }
 
-const QUEUE_KINDS = ['album', 'artist', 'playlist'];
+const QUEUE_KINDS = ['album', 'artist', 'playlist', 'station'];
 
 /** @param {import('./features/registry.js').Route | null} route */
 function openRoute(route) {
   // A now-playing route with an item means: play the item, then show now-playing.
+  // The route's `kind` option wins over the item type: a station has the playlist type.
   if (route && route.screen === 'now-playing' && route.item) {
-    if (QUEUE_KINDS.indexOf(route.item.type) < 0) warn('no queue for item type', route.item.type);
-    else playMusic({ ...route.opts, kind: route.item.type, item: route.item });
+    const kind = (route.opts && route.opts.kind) || route.item.type;
+    if (QUEUE_KINDS.indexOf(kind) < 0) warn('no queue for item type', kind);
+    else playMusic({ ...route.opts, kind, item: route.item });
     return;
   }
   const screen = screenFor(route);
