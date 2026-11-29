@@ -7,26 +7,12 @@ import { session } from '../session.js';
 import { prefetch } from '../ui/images.js';
 import { isFast } from '../input.js';
 import { openItem, playItem } from '../nav.js';
-import { error } from '../util/log.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
 import * as store from '../util/store.js';
-import {
-  restoreView,
-  dropMissing,
-  saveView,
-  viewParams,
-  viewLabels,
-  flipDirection,
-  cycleSort,
-  setFilter,
-  clearFilters,
-  canJumpByLetter,
-  sameFilters,
-  viewKey,
-} from '../library-view.js';
+import { createLibrary } from '../library.js';
+import { viewKey } from '../library-view.js';
 
-const PAGE = 140;
 export function LibraryScreen(section) {
   const el = h('div', 'screen library');
   const ambience = useAmbience();
@@ -37,26 +23,15 @@ export function LibraryScreen(section) {
   const activeEl = h('div', 'lib-active', head);
   const focusInfo = h('div', 'lib-focus', el);
   const hint = h('div', 'lib-hint', el);
-  let pages = new Map(); // page -> 'loading' | true
-  let items = [];
-  let letters = []; // [{ title: 'A', start: 0 }]
-  let generation = 0;
 
   const entry = registry.section(section);
   const hasSorts = !!(entry.sorts && entry.sorts.length);
-  const hasFilters = !!(entry.filters && entry.filters.length);
+  const filterRows = entry.filters || [];
   hint.innerHTML =
     (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') +
-    (hasFilters ? '<i class="key-blue"></i> Filters &nbsp;&nbsp; ' : '') +
+    (filterRows.length ? '<i class="key-blue"></i> Filters &nbsp;&nbsp; ' : '') +
     'CH ▲▼ Jump';
-  const savedKey = viewKey({
-    userId: session.userId == null ? 'none' : session.userId,
-    serverId: session.server.id,
-    sectionKey: section.key,
-  });
-  let view = restoreView(store.get(savedKey), section.type);
-  const save = () => store.set(savedKey, saveView(view));
-  const filterRows = entry.filters || [];
+  const tile = registry.kinds[entry.kind];
 
   // Empty state: shown when the first page has no item and a filter is on.
   const emptyEl = h('div', 'lib-empty hidden', el);
@@ -76,16 +51,27 @@ export function LibraryScreen(section) {
   clearRow.textContent = 'Clear filters';
   rows.push(clearRow);
   let panelIndex = 0;
-  let viewAtOpen = null;
-  // Server value list by filter id while the panel is open: 'loading', 'error' or an array.
-  let lists = {};
-  let panelGen = 0; // An answer from an earlier open of the panel is ignored.
-  const isOpen = () => panel.classList.contains('open');
+
+  const lib = createLibrary({
+    server: session.server,
+    store,
+    key: viewKey({ userId: session.userId == null ? 'none' : session.userId, serverId: session.server.id, sectionKey: section.key }),
+    sectionKey: section.key,
+    itemType: entry.itemType,
+    sorts: entry.sorts || [],
+    filters: filterRows,
+    onChange: what => {
+      if (what === 'view') drawView();
+      else if (what === 'page') drawPage();
+      else if (what === 'lists' && lib.open) renderPanel();
+    },
+  });
+
   function rowText(f) {
     if (f.kind !== 'value') return f.label;
-    const list = lists[f.id];
+    const list = lib.lists[f.id];
     if (list === 'error') return f.label + ': Could not load. Press Enter to retry';
-    const chosen = view.filters[f.id];
+    const chosen = lib.view.filters[f.id];
     if (Array.isArray(list)) return f.label + ': ' + (chosen ? chosen.title : 'Any');
     return f.label + (chosen ? ': ' + chosen.title : '');
   }
@@ -95,86 +81,41 @@ export function LibraryScreen(section) {
       if (i >= filterRows.length) return;
       const f = filterRows[i];
       setText(row, rowText(f));
-      if (f.kind === 'flag') row.classList.toggle('on', !!view.filters[f.id]);
+      if (f.kind === 'flag') row.classList.toggle('on', !!lib.view.filters[f.id]);
     });
-  }
-  async function loadList(f) {
-    const gen = panelGen;
-    lists[f.id] = 'loading';
-    let result;
-    try {
-      result = await session.server.filterValues(section.key, f.id);
-    } catch (e) {
-      error('library filter list failed', section.title, f.id, e);
-      result = 'error';
-    }
-    if (gen !== panelGen) return;
-    lists[f.id] = result;
-    if (Array.isArray(result)) {
-      const kept = dropMissing(view, { [f.id]: result });
-      if (Object.keys(kept.filters).length !== Object.keys(view.filters).length) {
-        view = kept;
-        viewAtOpen = dropMissing(viewAtOpen, { [f.id]: result });
-        save();
-        reload();
-      }
-    }
-    renderPanel();
-  }
-  function openPanel() {
-    viewAtOpen = view;
-    panelIndex = 0;
-    panelGen++;
-    lists = {};
-    filterRows.filter(f => f.kind === 'value').forEach(loadList);
-    renderPanel();
-    panel.classList.add('open');
-  }
-  function closePanel() {
-    panelGen++;
-    panel.classList.remove('open');
-    if (!sameFilters(view.filters, viewAtOpen.filters)) {
-      save();
-      reload();
-    }
-  }
-  function stepValue(f, dir) {
-    const list = lists[f.id];
-    if (!Array.isArray(list)) return;
-    const chosen = view.filters[f.id];
-    const at = chosen ? list.findIndex(v => v.key === chosen.key) + 1 : 0;
-    const next = Math.max(0, Math.min(list.length, at + dir));
-    view = setFilter(view, f.id, next ? list[next - 1] : null);
   }
   function panelKey(action) {
     const f = filterRows[panelIndex];
-    if (action === 'back' || action === 'blue') closePanel();
-    else if (action === 'up') panelIndex = Math.max(0, panelIndex - 1);
+    if (action === 'back' || action === 'blue') {
+      panel.classList.remove('open');
+      lib.closePanel();
+      return true;
+    }
+    if (action === 'up') panelIndex = Math.max(0, panelIndex - 1);
     else if (action === 'down') panelIndex = Math.min(rows.length - 1, panelIndex + 1);
     else if (action === 'left' || action === 'right') {
-      if (f && f.kind === 'value') stepValue(f, action === 'left' ? -1 : 1);
+      if (f && f.kind === 'value') lib.stepValue(f.id, action === 'left' ? -1 : 1);
     } else if (action === 'enter') {
-      if (!f) view = clearFilters(view);
-      else if (f.kind === 'flag') view = setFilter(view, f.id, view.filters[f.id] ? null : true);
-      else if (lists[f.id] === 'error') loadList(f);
+      if (!f) lib.clearFilters();
+      else if (f.kind === 'flag') lib.toggleFlag(f.id);
+      else if (lib.lists[f.id] === 'error') lib.retryList(f.id);
     }
-    if (isOpen()) renderPanel();
+    renderPanel();
     return true;
   }
-  const type = entry.itemType;
-  const tile = registry.kinds[entry.kind];
 
   const grid = new Grid({
     top: 200,
     height: 880,
-    getItem: i => items[i],
+    getItem: i => lib.item(i),
     onWarm: (start, end) => {
       if (isFast()) return;
       for (let i = start; i < end; i++) {
-        if (items[i]) prefetch(session.server.image(items[i].thumb, tile.w, tile.h));
+        const it = lib.item(i);
+        if (it) prefetch(session.server.image(it.thumb, tile.w, tile.h));
       }
     },
-    onFocus: (item, index) => {
+    onFocus: item => {
       if (!item) {
         setText(focusInfo, '');
         return;
@@ -183,87 +124,41 @@ export function LibraryScreen(section) {
       ambience.set(item.UltraBlurColors);
     },
     onSelect: item => openItem(item),
-    onNeed: (start, end) => {
-      for (let p = Math.floor(start / PAGE); p <= Math.floor(end / PAGE); p++) loadPage(p);
-    },
+    onNeed: (start, end) => lib.need(start, end),
   });
   el.appendChild(grid.el);
 
-  async function loadPage(p) {
-    if (pages.has(p)) return;
-    if (grid.total && p * PAGE >= grid.total) return;
-    pages.set(p, 'loading');
-    const gen = generation;
-    try {
-      const res = await session.server.items(section.key, p * PAGE, PAGE, { ...viewParams(view), type });
-      if (gen !== generation) return;
-      res.items.forEach((it, i) => {
-        items[p * PAGE + i] = it;
-      });
-      pages.set(p, true);
-      if (p === 0) {
-        const showEmpty = !res.items.length && viewLabels(view).filters.length > 0;
-        emptyEl.classList.toggle('hidden', !showEmpty);
-        grid.el.classList.toggle('hidden', showEmpty);
-        if (showEmpty) setText(focusInfo, '');
-      }
-      setText(count, res.total + ' ' + (res.total === 1 ? entry.nounOne : entry.noun));
-      if (grid.total !== res.total) {
-        grid.setTotal(res.total);
-      } else {
-        grid.refresh();
-      }
-      if (p === 0 && res.items[0]) grid.onFocus(grid.current(), grid.index);
-    } catch (e) {
-      pages.delete(p);
-      error('library page failed', section.title, p, e);
-    }
-  }
-
-  async function loadLetters() {
-    letters = [];
-    if (!canJumpByLetter(view)) return;
-    const gen = generation;
-    try {
-      const found = await session.server.firstCharacters(section.key, type);
-      if (gen !== generation) return;
-      let start = 0;
-      letters = found.map(d => {
-        const l = { title: d.title, start };
-        start += d.size;
-        return l;
-      });
-    } catch (e) {
-      /* letter jump just won't work */
-    }
-  }
-
-  function reload() {
-    generation++;
-    pages = new Map();
-    items = [];
-    const labels = viewLabels(view);
+  // A new view: the header labels, and an empty grid that the next pages fill.
+  function drawView() {
+    const labels = lib.labels;
     setText(sortEl, labels.sort);
     setText(activeEl, labels.filters.join(' · '));
     setText(emptyFilters, labels.filters.join(' · '));
     emptyEl.classList.add('hidden');
     grid.el.classList.remove('hidden');
     grid.reset();
-    loadPage(0);
-    loadLetters();
   }
-  reload();
+
+  function drawPage() {
+    const showEmpty = lib.isEmpty;
+    emptyEl.classList.toggle('hidden', !showEmpty);
+    grid.el.classList.toggle('hidden', showEmpty);
+    if (showEmpty) setText(focusInfo, '');
+    setText(count, lib.total + ' ' + (lib.total === 1 ? entry.nounOne : entry.noun));
+    if (grid.total !== lib.total) grid.setTotal(lib.total);
+    else grid.refresh();
+    if (!showEmpty && grid.current()) grid.onFocus(grid.current(), grid.index);
+  }
+
+  lib.reload();
+  drawView();
 
   function jump(dir) {
-    if (letters.length) {
-      const i = grid.index;
-      let li = letters.findIndex((l, k) => i >= l.start && (k === letters.length - 1 || i < letters[k + 1].start));
-      li = Math.max(0, Math.min(letters.length - 1, li + dir));
-      grid.focusIndex(letters[li].start);
-      setText(focusInfo, letters[li].title);
-    } else {
-      grid.moveRows(dir * 3);
-    }
+    const to = lib.jump(grid.index, dir);
+    if (to) {
+      grid.focusIndex(to.index);
+      setText(focusInfo, to.letter);
+    } else grid.moveRows(dir * 3);
   }
 
   return {
@@ -271,7 +166,7 @@ export function LibraryScreen(section) {
     name: 'library',
     ambience,
     onKey(action) {
-      if (isOpen()) return panelKey(action);
+      if (lib.open) return panelKey(action);
       switch (action) {
         case 'left':
           grid.move(-1, 0);
@@ -292,11 +187,8 @@ export function LibraryScreen(section) {
           jump(1);
           return true;
         case 'enter':
-          if (!emptyEl.classList.contains('hidden')) {
-            view = clearFilters(view);
-            save();
-            reload();
-          } else grid.select();
+          if (!emptyEl.classList.contains('hidden')) lib.clearFilters();
+          else grid.select();
           return true;
         case 'play':
         case 'playpause':
@@ -304,19 +196,18 @@ export function LibraryScreen(section) {
           return true;
         case 'yellow':
           if (!hasSorts) return false;
-          view = cycleSort(view);
-          save();
-          reload();
+          lib.cycleSort();
           return true;
         case 'green':
           if (!hasSorts) return false;
-          view = flipDirection(view);
-          save();
-          reload();
+          lib.flipDirection();
           return true;
         case 'blue':
           if (!filterRows.length) return false;
-          openPanel();
+          panelIndex = 0;
+          lib.openPanel();
+          renderPanel();
+          panel.classList.add('open');
           return true;
         case 'back':
           if (grid.row > 2) {

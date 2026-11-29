@@ -69,8 +69,8 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
   function change(next) {
     view = next;
     save();
-    onChange('view');
     reload();
+    onChange('view'); // after the reload, so a screen that resets its grid finds page 0 already asked for
   }
 
   function reload() {
@@ -103,8 +103,8 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
         view = kept;
         viewAtOpen = dropMissing(viewAtOpen, { [f.id]: result });
         save();
-        onChange('view');
         reload();
+        onChange('view');
       }
     }
     onChange('lists');
@@ -220,8 +220,8 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
       lists = {};
       if (sameFilters(view.filters, viewAtOpen.filters)) return;
       save();
-      onChange('view');
       reload();
+      onChange('view');
     },
     /** @param {string} id */
     toggleFlag(id) {
