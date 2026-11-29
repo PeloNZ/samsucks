@@ -2,7 +2,7 @@
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
 import { clock } from '../util/format.js';
-import { next, pauseBars, playArrow, previous } from '../ui/icons.js';
+import { next, pauseBars, playArrow, previous, repeat as repeatIcon, repeatOne, shuffle } from '../ui/icons.js';
 import { currentColors, useAmbience } from '../ui/backdrop.js';
 import * as router from '../router.js';
 import { session } from '../session.js';
@@ -49,6 +49,7 @@ export function NowPlayingScreen() {
   });
   setIcon(buttonEls[0], previous);
   setIcon(buttonEls[2], next);
+  setIcon(buttonEls[3], shuffle);
   const note = h('div', 'np-note', info); // a message about the last action, such as a refused rating
 
   h('div', 'np-up', info).textContent = 'Up next';
@@ -177,7 +178,7 @@ export function NowPlayingScreen() {
     toggleClass(buttonEls[3], 'on', shuffled);
     const repeat = music.repeat();
     buttonEls[4].setAttribute('aria-label', REPEAT_LABELS[repeat]);
-    setText(buttonEls[4], REPEAT_LABELS[repeat]);
+    setIcon(buttonEls[4], repeat === 'one' ? repeatOne : repeatIcon);
     toggleClass(buttonEls[4], 'on', repeat !== 'off');
     if (draft && draftFor !== item.playQueueItemID) draft = 0; // a draft rates only the track it began on
     const stars = draft || music.stars();
