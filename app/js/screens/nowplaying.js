@@ -159,7 +159,9 @@ export function NowPlayingScreen() {
     setText(buttonEls[STAR], '★★★★★'.slice(0, stars) + '☆☆☆☆☆'.slice(stars));
     buttonEls[STAR].setAttribute('aria-label', stars ? 'Rating: ' + stars + ' of 5 stars' : 'Rating: not rated');
     toggleClass(buttonEls[STAR], 'rating', draft > 0);
-    if (noteFor !== item.playQueueItemID) setText(note, ''); // a note is about the track it was shown for
+    const notice = music.notice(); // a track that could not play; it stays until a track plays to its end
+    if (notice) setText(note, notice);
+    else if (noteFor !== item.playQueueItemID) setText(note, ''); // a note is about the track it was shown for
     tick();
     renderList(changedQueue); // it may move focus back to the buttons
     buttonEls.forEach((b, i) => toggleClass(b, 'focus', zone === 'buttons' && i === button));

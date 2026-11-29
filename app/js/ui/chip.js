@@ -19,7 +19,7 @@ const PAGES = ['home', 'music', 'album', 'artist', 'playlist'];
  * Makes the one chip element and adds it to the page. The app calls `refresh` when the top screen changes, `takeUp`
  * with a key no screen took, and `onKey` before the screen with every key.
  * @param {object} deps
- * @param {{ current: () => any, state: () => 'playing' | 'paused' | 'stopped', resumable: () => any, onChange: (fn: () => void) => () => void }} deps.music
+ * @param {{ current: () => any, state: () => 'playing' | 'paused' | 'stopped', resumable: () => any, notice: () => string, onChange: (fn: () => void) => () => void }} deps.music
  * @param {() => string} deps.topName  The name of the top screen.
  * @param {() => void} deps.open  Opens now-playing; with nothing playing, resumes the stored queue first.
  * @param {Document} deps.doc
@@ -39,8 +39,9 @@ export function createChip({ music, topName, open, doc }) {
     doc.documentElement.classList.toggle('chip-focus', on);
   }
 
-  // What plays now; with nothing playing, the stored queue's track, shown paused.
-  const textNow = () => (music.current() ? chipText(music.current(), music.state()) : chipText(music.resumable(), 'paused'));
+  // What plays now; with nothing playing, the message after playback errors, else the stored queue's track, paused.
+  const textNow = () =>
+    music.current() ? chipText(music.current(), music.state()) : music.notice() || chipText(music.resumable(), 'paused');
 
   function write(text) {
     if (el.textContent === text) return;
