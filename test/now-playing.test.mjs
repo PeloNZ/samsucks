@@ -90,7 +90,7 @@ function fakeAudio() {
 }
 
 // Plays an album of `n` tracks and opens now-playing on top of a base screen, as the router does.
-async function open({ n = 8, album = ALBUM, bare = false, noThumb = false, albumOf, colors, userRating, rate = 200 } = {}) {
+async function open({ n = 8, album = ALBUM, kind = 'album', bare = false, noThumb = false, albumOf, colors, userRating, rate = 200 } = {}) {
   let list = tracks(n, albumOf);
   if (userRating !== undefined) list = list.map(t => ({ ...t, userRating }));
   if (bare) list = list.map(t => ({ ...t, parentTitle: undefined, parentYear: undefined }));
@@ -107,7 +107,7 @@ async function open({ n = 8, album = ALBUM, bare = false, noThumb = false, album
     createAudio: audio.create,
     doc: { hidden: false, addEventListener() {} },
   });
-  await music.play({ kind: 'album', item: album });
+  await music.play({ kind, item: album });
   await flush();
   router.init(new FakeEl('div'));
   router.reset({ el: new FakeEl('div') });
@@ -518,4 +518,15 @@ test('after a playback error now-playing shows "Can\'t play on this device" over
   await flush();
   assert.equal(text(screen, 'np-title'), 'Track 2');
   assert.equal(text(screen, 'np-note'), "Can't play on this device");
+});
+
+test('for a station, Shuffle and Repeat are hidden and focus skips them', async () => {
+  const { screen } = await open({ kind: 'station', album: { key: '/library/sections/5/stations/1', title: 'Library Radio', radio: '1' } });
+  assert.ok(button(screen, 3).classList.contains('hidden'));
+  assert.ok(button(screen, 4).classList.contains('hidden'));
+  screen.onKey('right');
+  screen.onKey('right');
+  assert.equal(focused(screen), 'Rating: not rated');
+  screen.onKey('left');
+  assert.equal(focused(screen), 'Next');
 });
