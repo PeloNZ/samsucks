@@ -1188,3 +1188,49 @@ test('a station the server will not make a queue for shows "Can\'t play on this 
   await assert.rejects(music.play({ kind: 'station', item: STATION }));
   assert.equal(music.notice(), "Can't play on this device");
 });
+
+test('a stop while a play waits for its queue does not block a later resume', async () => {
+  const { music, plex } = setup({ entry: ENTRY, stored: true });
+  const playing = music.play({ kind: 'album', item: ALBUM });
+  music.stop();
+  await playing;
+  await music.resumeStored();
+  assert.ok(plex.calls.some(c => c.method === 'GET' && c.path === '/playQueues/77'));
+});
+
+test('the error message and count end when the user stops or moves on: errors count only in a row', async () => {
+  const { music, audio } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  audio.listener.onError('decode failed'); // Track 1 fails; Track 2 plays
+  audio.listener.onError('decode failed'); // Track 2 fails; Track 3 plays
+  await flush();
+  await music.next(); // the user moves on: Track 4
+  assert.equal(music.notice(), '');
+  audio.listener.onError('decode failed'); // Track 4 fails: one in a row
+  await flush();
+  assert.equal(music.state(), 'playing');
+  music.stop();
+  assert.equal(music.notice(), '');
+});
+
+test('leave() stops music and forgets the ratings, repeat and message of the user who leaves; the stored queue stays', async () => {
+  const { music, store } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  await music.rate(5);
+  music.cycleRepeat();
+  music.leave();
+  assert.equal(music.state(), 'stopped');
+  assert.equal(music.repeat(), 'off');
+  assert.equal(store.get('musicQueue').queueId, 77);
+  await music.play({ kind: 'album', item: ALBUM });
+  assert.equal(music.stars(), 0);
+});
+
+test('a skip to a track that needs a transcode stops the old track before the transcode is ready', async () => {
+  const { music, audio } = setup({ canPlay: NOT_TRACK_2 });
+  await music.play({ kind: 'album', item: ALBUM });
+  const stopsBefore = audio.stops;
+  music.next(); // Track 2: the decision has not answered yet
+  assert.equal(audio.stops, stopsBefore + 1);
+  await flush();
+});

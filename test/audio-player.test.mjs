@@ -436,3 +436,18 @@ test('in a browser, seek sets the position and time reads it, both in ms', () =>
   assert.equal(el.currentTime, 90.5);
   assert.equal(player.time(), 90500);
 });
+
+test('an AVPlay error or end event from an earlier open is ignored', () => {
+  const fake = fakeAvplay();
+  const heard = listener();
+  const player = createAudioPlayer(heard);
+  player.open('http://pms/a.flac');
+  const old = fake.listener;
+  player.open('http://pms/b.flac');
+  old.onerror('PLAYER_ERROR_INVALID_STATE');
+  old.onstreamcompleted();
+  player.stop();
+  fake.listener.onerror('PLAYER_ERROR_INVALID_STATE'); // after a stop, too
+  assert.deepEqual(heard.errors, []);
+  assert.equal(heard.ends, 0);
+});
