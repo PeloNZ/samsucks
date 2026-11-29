@@ -27,7 +27,8 @@ function track(n) {
 // POST answers 10 items each side of the selected item; GET answers `window` items each side of `center`.
 // With `holdReads`, each window read waits until the test calls `release()`.
 // `timelineAnswer` is the playbackState the fake server answers to a timeline, or a function from a report's parameters to it; `failReports` makes timeline and scrobble calls fail.
-function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false } = {}) {
+// `failRate` makes `/:/rate` answer HTTP 500.
+function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false, failRate = false } = {}) {
   const calls = [];
   const held = [];
   let queue = null;
@@ -85,6 +86,10 @@ function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports =
     if (init.method === 'PUT' && u.pathname === '/playQueues/77/reset') {
       queue.selected = queue.items[0].playQueueItemID;
       return reply({ playQueueID: 77, size: 0, playQueueTotalCount: tracks });
+    }
+    // `/:/rate` answers 200 with an empty text/html body (probe.md row 22).
+    if (init.method === 'PUT' && u.pathname === '/:/rate') {
+      return failRate ? { ok: false, status: 500, text: async () => '' } : { ok: true, text: async () => '' };
     }
     if (u.pathname === '/:/timeline' || u.pathname === '/:/scrobble') {
       // The server's selection follows the item a timeline names (probe.md row 20).
@@ -805,4 +810,29 @@ test('with repeat one, the end of a track opens it again and makes no queue call
   ]);
   assert.equal(music.current().title, 'Track 1');
   assert.equal(plex.calls.filter(c => c.path.startsWith('/playQueues/')).length, 0);
+});
+
+test('rating the current track 1 star sends rating 2 and 5 stars send 10, with its key and the library identifier', async () => {
+  const { music, plex } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  assert.equal(music.stars(), 0);
+  await music.rate(1);
+  await music.rate(5);
+  const rates = plex.calls.filter(c => c.path === '/:/rate');
+  assert.deepEqual(
+    rates.map(c => [c.method, c.params.identifier, c.params.key, c.params.rating]),
+    [
+      ['PUT', 'com.plexapp.plugins.library', '501', '2'],
+      ['PUT', 'com.plexapp.plugins.library', '501', '10'],
+    ],
+  );
+  assert.equal(music.stars(), 5);
+});
+
+test('a rating the server refuses restores the old rating and rejects', async () => {
+  const { music } = setup({ failRate: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  music.current().userRating = 6;
+  await assert.rejects(music.rate(2));
+  assert.equal(music.stars(), 3);
 });
