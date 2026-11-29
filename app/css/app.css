@@ -1712,6 +1712,11 @@ html.fast .track-track {
   height: 72px;
   white-space: nowrap;
 }
+.np-button.on::before {
+  content: "●";
+  margin-right: 12px;
+  color: var(--coral);
+}
 .np-up {
   margin-top: 36px;
   font: 600 30px var(--display);

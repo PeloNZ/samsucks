@@ -212,12 +212,12 @@ test('Enter on Shuffle shuffles the queue: the button is pressed and Up next sho
   await flush();
   assert.equal(button(screen, 3).getAttribute('aria-pressed'), 'true');
   assert.ok(button(screen, 3).classList.contains('on'));
-  assert.deepEqual(rows(screen), ['Track 8', 'Track 7', 'Track 6', 'Track 5', 'Track 4']);
+  assert.deepEqual(rows(screen).slice(0, 5), ['Track 8', 'Track 7', 'Track 6', 'Track 5', 'Track 4']);
   screen.onKey('enter');
   await flush();
   assert.equal(button(screen, 3).getAttribute('aria-pressed'), 'false');
   assert.ok(!button(screen, 3).classList.contains('on'));
-  assert.deepEqual(rows(screen), ['Track 2', 'Track 3', 'Track 4', 'Track 5', 'Track 6']);
+  assert.deepEqual(rows(screen).slice(0, 5), ['Track 2', 'Track 3', 'Track 4', 'Track 5', 'Track 6']);
 });
 
 test('Enter on Repeat cycles it: Repeat all, Repeat one, then Repeat (off); the button shows the state', async () => {

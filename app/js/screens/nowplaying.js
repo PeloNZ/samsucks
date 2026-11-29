@@ -6,9 +6,11 @@ import { currentColors, useAmbience } from '../ui/backdrop.js';
 import * as router from '../router.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
+import { error } from '../util/log.js';
 
 const COVER = 600;
-const LABELS = ['Previous', 'Pause', 'Next'];
+const LABELS = ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat'];
+const REPEAT_LABELS = { off: 'Repeat', all: 'Repeat all', one: 'Repeat one' };
 const ROW_H = 60;
 const VISIBLE = 5; // Up next rows in view
 const LIST_H = VISIBLE * ROW_H;
@@ -111,7 +113,7 @@ export function NowPlayingScreen() {
     );
   }
 
-  let button = 1; // 0 Previous, 1 Play/Pause, 2 Next
+  let button = 1; // 0 Previous, 1 Play/Pause, 2 Next, 3 Shuffle, 4 Repeat
   let coverPath = '';
 
   // The seek bar fills by scale, so the clock moves no layout.
@@ -140,6 +142,13 @@ export function NowPlayingScreen() {
     const label = music.state() === 'paused' ? 'Play' : 'Pause';
     buttonEls[1].setAttribute('aria-label', label);
     setText(buttonEls[1], label);
+    const shuffled = music.shuffled();
+    buttonEls[3].setAttribute('aria-pressed', String(shuffled));
+    toggleClass(buttonEls[3], 'on', shuffled);
+    const repeat = music.repeat();
+    buttonEls[4].setAttribute('aria-label', REPEAT_LABELS[repeat]);
+    setText(buttonEls[4], REPEAT_LABELS[repeat]);
+    toggleClass(buttonEls[4], 'on', repeat !== 'off');
     tick();
     renderList(changedQueue); // it may move focus back to the buttons
     buttonEls.forEach((b, i) => toggleClass(b, 'focus', zone === 'buttons' && i === button));
@@ -200,7 +209,7 @@ export function NowPlayingScreen() {
           button = Math.max(0, button - 1);
           break;
         case 'right':
-          button = Math.min(2, button + 1);
+          button = Math.min(LABELS.length - 1, button + 1);
           break;
         case 'up':
           break;
@@ -215,7 +224,9 @@ export function NowPlayingScreen() {
           else if (button === 1) {
             if (music.state() === 'paused') music.resume();
             else music.pause();
-          } else music.next();
+          } else if (button === 2) music.next();
+          else if (button === 3) music.toggleShuffle().catch(e => error('music shuffle failed', e));
+          else music.cycleRepeat();
           return true;
         default:
           return false;
