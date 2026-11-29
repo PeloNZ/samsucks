@@ -117,7 +117,8 @@ export function NowPlayingScreen() {
 
   let button = 1; // 0 Previous, 1 Play/Pause, 2 Next, 3 Shuffle, 4 Repeat, 5 Star
   let draft = 0; // stars chosen while rating (1 to 5); 0 when not rating
-  let noteFor = null; // the item the note belongs to
+  let draftFor = 0; // the playQueueItemID of the track the draft rates
+  let noteFor = 0; // the playQueueItemID of the track the note is about
   let coverPath = '';
 
   // The seek bar fills by scale, so the clock moves no layout.
@@ -153,11 +154,12 @@ export function NowPlayingScreen() {
     buttonEls[4].setAttribute('aria-label', REPEAT_LABELS[repeat]);
     setText(buttonEls[4], REPEAT_LABELS[repeat]);
     toggleClass(buttonEls[4], 'on', repeat !== 'off');
+    if (draft && draftFor !== item.playQueueItemID) draft = 0; // a draft rates only the track it began on
     const stars = draft || music.stars();
     setText(buttonEls[STAR], '★★★★★'.slice(0, stars) + '☆☆☆☆☆'.slice(stars));
     buttonEls[STAR].setAttribute('aria-label', stars ? 'Rating: ' + stars + ' of 5 stars' : 'Rating: not rated');
     toggleClass(buttonEls[STAR], 'rating', draft > 0);
-    if (noteFor !== item) setText(note, ''); // a note is about the track it was shown for
+    if (noteFor !== item.playQueueItemID) setText(note, ''); // a note is about the track it was shown for
     tick();
     renderList(changedQueue); // it may move focus back to the buttons
     buttonEls.forEach((b, i) => toggleClass(b, 'focus', zone === 'buttons' && i === button));
@@ -185,7 +187,10 @@ export function NowPlayingScreen() {
       timer = setInterval(tick, 500);
       tick();
     },
-    onHide: stopClock,
+    onHide() {
+      stopClock();
+      draft = 0; // a draft does not wait under another screen
+    },
     destroy() {
       stopClock();
       off();
@@ -223,11 +228,13 @@ export function NowPlayingScreen() {
             break;
           case 'enter': {
             const stars = draft;
-            const item = music.current();
+            const itemId = draftFor;
             draft = 0;
             music.rate(stars).catch(e => {
               error('music rating failed', e);
-              noteFor = item;
+              const now = music.current();
+              if (!now || now.playQueueItemID !== itemId) return; // the track changed: the note would be about another
+              noteFor = itemId;
               setText(note, "Couldn't save the rating");
             });
             break;
@@ -269,6 +276,8 @@ export function NowPlayingScreen() {
           else if (button === 4) music.cycleRepeat();
           else {
             draft = Math.max(1, music.stars());
+            draftFor = music.current().playQueueItemID;
+            setText(note, '');
             render(false);
           }
           return true;
