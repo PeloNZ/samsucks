@@ -28,7 +28,8 @@ Spec: `project/music/spec.md` (Search, decision Q13).
 Global Search shows artist, album and track results as rows of square tiles. Enter on an artist or album opens its page; Enter on a track plays it.
 
 - The music feature declares the three hub types as `searchHubTypes`, not `hubTypes`. The registry used `hubTypes` for both the main Home and Search, and the main Home shows no music (Q15). So the registry has `acceptsSearchHub` (`hubTypes` plus `searchHubTypes`, with the same clash check), and `Server.search` uses it. `plex/server.js` holds no music type list. This differs from the ticket's wording ("through `hubTypes`") for that reason.
-- Rows take their tile kind from the item type's `rowKind` (square for music).
+- Rows take their tile kind from the hub type's `rowKind` (square for music). A `mixed` search hub would show music items in poster tiles; no real search answer seen so far held one.
+- A one-track queue shows no "Playing from" on now-playing.
 - A track result's Enter is a now-playing route with `kind: 'track'`. `nav.js` accepts `track` as a queue kind, and the session makes the queue from the track's `uri`.
 - Search is a chip page now (ticket 11). Up from its input goes to the chip, and the search bar ends left of the chip while it shows. The input hint reads "Search movies, shows and music". The Music tab has no Search tab.
 
