@@ -28,6 +28,7 @@ function track(n) {
 // With `holdReads`, each window read waits until the test calls `release()`.
 // `timelineAnswer` is the playbackState the fake server answers to a timeline, or a function from a report's parameters to it; `failReports` makes timeline and scrobble calls fail.
 // `failRate` makes `/:/rate` answer HTTP 500.
+// `refuseTranscode` makes the transcode decision answer 2000 (probe.md row 24).
 // `stored` makes queue 77 exist before any POST, with item 3 selected, as a queue from an earlier app run.
 // `failReads` makes every window read (`GET /playQueues/77`) fail. With `holdShuffle`, a shuffle or unshuffle waits
 // until the test calls `release()`.
@@ -40,6 +41,7 @@ function fakePlex({
   failReads = false,
   holdShuffle = false,
   stored = false,
+  refuseTranscode = false,
 } = {}) {
   const calls = [];
   const held = [];
@@ -105,6 +107,11 @@ function fakePlex({
       queue.selected = queue.items[0].playQueueItemID;
       return reply({ playQueueID: 77, size: 0, playQueueTotalCount: tracks });
     }
+    if (u.pathname === '/audio/:/transcode/universal/decision') {
+      const name = refuseTranscode ? 'transcode-decision-no-profile.json' : 'transcode-decision-ok.json';
+      return { ok: true, text: async () => readFileSync(new URL('./fixtures/music/' + name, import.meta.url), 'utf8') };
+    }
+    if (u.pathname === '/audio/:/transcode/universal/stop') return { ok: true, text: async () => '' };
     // `/:/rate` answers 200 with an empty text/html body (probe.md row 22).
     if (init.method === 'PUT' && u.pathname === '/:/rate') {
       return failRate ? { ok: false, status: 500, text: async () => '' } : { ok: true, text: async () => '' };
@@ -199,7 +206,15 @@ function setup(opts = {}) {
   if (opts.entry) store.set('musicQueue', opts.entry);
   const doc = fakeDoc();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
-  const music = createMusicSession({ getServer: () => server, getUserId: () => 9, store, createAudio: audio.create, doc, timers });
+  const music = createMusicSession({
+    getServer: () => server,
+    getUserId: () => 9,
+    store,
+    createAudio: audio.create,
+    doc,
+    timers,
+    canPlay: opts.canPlay,
+  });
   // The timeline reports sent so far, as their query parameters.
   const reports = () => plex.calls.filter(c => c.path === '/:/timeline').map(c => c.params);
   return { music, plex, audio, store, doc, timers, reports };
@@ -308,10 +323,11 @@ test('after the last track playback stops, nothing is current, and the stored qu
   assert.equal(store.get('musicQueue').itemId, 1002);
 });
 
-test('a track that fails to play stops playback and opens nothing more', async () => {
-  const { music, audio } = setup();
+test('a failed last track stops playback and opens nothing more', async () => {
+  const { music, audio } = setup({ tracks: 1 });
   await music.play({ kind: 'album', item: ALBUM });
   audio.listener.onError('MEDIA_ERR_SRC_NOT_SUPPORTED');
+  await new Promise(resolve => setImmediate(resolve));
   assert.equal(music.current(), null);
   assert.equal(audio.stops, 1);
   assert.equal(audio.opened.length, 1);
@@ -1046,4 +1062,83 @@ test('a stored queue the server no longer has (404) is cleared, and listeners he
   assert.equal(music.resumable(), null);
   assert.equal(heard, 1);
   assert.deepEqual(audio.opened, []);
+});
+
+// Track 2 has a codec this device cannot play; the others play directly.
+const NOT_TRACK_2 = item => item.title !== 'Track 2';
+const transcodeCalls = plex => plex.calls.filter(c => c.path.startsWith('/audio/:/transcode/universal/'));
+
+test('a track the device cannot play asks the server for an mp3 transcode, after a decision for the same session', async () => {
+  const { music, plex, audio } = setup({ canPlay: NOT_TRACK_2 });
+  await music.play({ kind: 'album', item: ALBUM });
+  assert.equal(transcodeCalls(plex).length, 0); // Track 1 plays directly
+  await music.next();
+  await flush();
+  const [decision] = transcodeCalls(plex);
+  assert.equal(decision.path, '/audio/:/transcode/universal/decision');
+  assert.equal(decision.params.path, '/library/metadata/502');
+  assert.equal(decision.params.protocol, 'http');
+  assert.match(decision.params['X-Plex-Client-Profile-Extra'], /type=musicProfile.*protocol=http.*container=mp3.*audioCodec=mp3/);
+  const opened = new URL(audio.opened.at(-1));
+  assert.equal(opened.pathname, '/audio/:/transcode/universal/start.mp3');
+  assert.equal(opened.searchParams.get('session'), decision.params.session);
+  assert.equal(opened.searchParams.get('X-Plex-Token'), 'tok');
+});
+
+test('leaving a transcoded track stops its transcode session on the server', async () => {
+  const { music, plex } = setup({ canPlay: NOT_TRACK_2 });
+  await music.play({ kind: 'album', item: ALBUM });
+  await music.next();
+  await flush();
+  const session = transcodeCalls(plex)[0].params.session;
+  await music.next(); // Track 3 plays directly
+  await flush();
+  const stops = transcodeCalls(plex).filter(c => c.path.endsWith('/stop'));
+  assert.deepEqual(
+    stops.map(c => c.params.session),
+    [session],
+  );
+});
+
+test('a playback error shows "Can\'t play on this device" and plays the next item', async () => {
+  const { music, audio } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  audio.listener.onError('decode failed');
+  await flush();
+  assert.equal(music.notice(), "Can't play on this device");
+  assert.equal(music.current().title, 'Track 2');
+});
+
+test('a transcode the server refuses counts as a playback error: the message shows and the next item plays', async () => {
+  const { music } = setup({ canPlay: NOT_TRACK_2, refuseTranscode: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  await music.next();
+  await flush();
+  assert.equal(music.notice(), "Can't play on this device");
+  assert.equal(music.current().title, 'Track 3');
+});
+
+test('three errors in a row stop playback, and the message stays', async () => {
+  const { music, audio } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  for (let n = 0; n < 3; n++) {
+    audio.listener.onError('decode failed');
+    await flush();
+  }
+  assert.equal(music.state(), 'stopped');
+  assert.equal(music.notice(), "Can't play on this device");
+});
+
+test('a track that plays to its end clears the message and the count of errors', async () => {
+  const { music, audio } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  audio.listener.onError('decode failed');
+  audio.listener.onError('decode failed');
+  await flush();
+  await audio.listener.onEnd(); // Track 3 played to its end
+  assert.equal(music.notice(), '');
+  audio.listener.onError('decode failed');
+  audio.listener.onError('decode failed');
+  await flush();
+  assert.equal(music.state(), 'playing');
 });
