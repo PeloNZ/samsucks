@@ -96,7 +96,7 @@ export function boot() {
     action => musicKeys.onKey(action) || chip.onKey(action),
   );
   initInput({ document });
-  if (__DEV__) window.__ss = { router, session, nav };
+  if (__DEV__) window.__ss = { router, session, nav, music };
   log('boot', __VERSION__, navigator.userAgent);
   if (!isTizen()) {
     fitWindow();

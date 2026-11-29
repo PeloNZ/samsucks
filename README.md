@@ -291,6 +291,19 @@ modules. esbuild lowers new syntax but adds no polyfills. A release bundle holds
 Ruled out by A/B testing on the TV: hero image masks, the focus ring's shadow,
 poster fade-ins, row opacity changes, and per-tile compositor layers. None made a
 measurable difference.
+
+Music, measured on a 2018 NU7090 (Tizen 4.0, Chromium 56) on 2026-11-30, three `__bench` runs each:
+
+| Screen | fps | p50 | p95 | max |
+| --- | --- | --- | --- | --- |
+| Music, Discover | 50–54 | 17 ms | 24–50 ms | 72–78 ms |
+| Music, Albums grid | 54–56 | 17 ms | 23–26 ms | 26–60 ms |
+| Now-playing | 59–61 | 17 ms | 17–19 ms | 21–54 ms |
+| Home | 24–28 | 34–35 ms | 82–102 ms | 132–157 ms |
+| Movies grid | 47–49 | 17–20 ms | 36–43 ms | 58–82 ms |
+
+Home and the Movies grid match the build before the music work. The gap between two tracks is about 400 ms
+(398–423 ms by the player clock).
 </details>
 
 <details>

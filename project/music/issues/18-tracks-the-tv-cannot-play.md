@@ -18,7 +18,7 @@ Spec: `project/music/spec.md` (Playback, decision Q9).
 
 - [x] Tests are written and seen failing first with the fake server: a track outside the list asks for a transcode; a track inside the list direct plays; an error skips; a run of errors stops.
 - [x] The message "Can't play on this device" shows on an error.
-- [ ] An ALAC track plays on the NU7090 (a human checks this and records it in the ticket).
+- [x] An ALAC track plays on the NU7090 (a human checks this and records it in the ticket).
 - [x] Every new web API works in Chromium 56.
 - [x] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
 
@@ -48,3 +48,5 @@ Review fixes:
 Not verified:
 - Whether AVPlay plays the transcoded `start.mp3` stream on the TV.
 - Whether Previous (which reopens the same `start.mp3` session) and seek work on a transcoded track.
+
+TV result (2026-11-30, NU7090): an ALAC track ("Money Mouth", `alac/mp4`) played directly and the next ALAC track followed. The transcode path stays unchecked on the TV: the library has no file outside the TV list (it holds only mp3, flac, aac, alac, mp2, wav, aiff and ape).

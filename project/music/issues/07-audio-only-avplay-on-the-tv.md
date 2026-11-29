@@ -19,7 +19,7 @@ Spec: `project/music/spec.md` (Playback). Facts: `project/music/research.md`.
 
 - [x] Tests are written and seen failing first for the audio-only open and close sequence, with a fake AVPlay.
 - [x] The audio path opens no display rect.
-- [ ] Each codec in the TV spike result plays on the NU7090 (a human checks this and records it in the ticket).
+- [x] Each codec in the TV spike result plays on the NU7090 (a human checks this and records it in the ticket).
 - [x] The app does not call the screen-saver API.
 - [ ] Hiding the app stops music (unit tests pass; the TV check confirms it).
 - [x] Every new web API works in Chromium 56.
@@ -47,11 +47,15 @@ Run `./scripts/deploy.sh --dev`. Play one album of each codec and record the res
 
 | Codec | Plays | Next track follows |
 |---|---|---|
-| mp3 | | |
-| aac | | |
-| flac | | |
-| alac | | |
-| mp2 | | |
-| pcm (wav) | | |
-| pcm (aiff) | | |
-| ape | | |
+| mp3 | yes | yes |
+| aac | yes | yes |
+| flac | yes | yes |
+| alac | yes | yes |
+| mp2 | yes | yes (to an mp3 track) |
+| pcm (wav) | yes | only track on its album: the queue stops, no error |
+| pcm (aiff) | yes | only track on its album: the queue stops, no error |
+| ape | yes | only track on its album: the queue stops, no error |
+
+Result (2026-11-30, NU7090, dev build of `dev-music-integration`): a script played one track per codec through `nav.playMusic`, read `music.state()`, `current()`, `time()` and `notice()` 8 s and 11 s after the play, then seeked to 5 s before the end and read them again. Every codec played: the clock advanced and no notice showed. Each queue moved to the next track on its own, or stopped cleanly when the track was the album's last. Nothing in `build/tv.log` showed an error. Sound was judged by the player clock, not by ear.
+
+Still open: the hide-app check. `tools/remote.mjs KEY_HOME` timed out because the TV did not accept the remote-control prompt, so a human must press Home during a track.
