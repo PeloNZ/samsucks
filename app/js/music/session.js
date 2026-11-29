@@ -602,6 +602,14 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       if (index < 0) return Promise.resolve();
       if (reordering) return reordering; // a second press before the answer changes nothing
       const gen = generation;
+      // The user's server answers 404 to shuffle and unshuffle on an album queue (2026-11-29), while an artist queue
+      // shuffles. Then a new queue from the same source starts at the playing track, shuffled or not (probe.md row 6).
+      // The track starts again from its beginning.
+      const rebuild = e => {
+        const from = source;
+        if (gen !== generation || !(e && e.status === 404) || !from || !from.item.ratingKey || index < 0) throw e;
+        return this.play({ kind: from.kind, item: from.item, track: { key: items[index].key }, shuffle: !shuffled });
+      };
       // The answer's items are a window around the server's selection, which can lag the item that plays. So the
       // session reads the window around the item that plays when the answer lands.
       const run = getServer()
@@ -621,7 +629,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
             heldOrder = order;
             changed();
           });
-        });
+        }, rebuild);
       const done = () => {
         if (reordering === run) reordering = null;
       };
