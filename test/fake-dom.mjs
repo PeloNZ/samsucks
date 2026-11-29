@@ -39,6 +39,8 @@ export class FakeEl {
     delete this.attrs[k];
   }
   addEventListener() {}
+  focus() {}
+  blur() {}
   appendChild(c) {
     this.children.push(c);
     c.parentNode = this;
