@@ -47,7 +47,7 @@ function clearLogo(item) {
  * @returns {Presentation}
  */
 export function present(item, kind) {
-  const type = registry.type(item.type) || {};
+  const type = /** @type {import('./features/registry.js').TypeEntry} */ (registry.type(item.type) || {});
   const field = name => (type[name] || DEFAULT[name])(item, kind);
   const backdrop = isBackdrop(kind);
   const onTile = !backdrop;
