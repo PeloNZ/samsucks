@@ -121,3 +121,13 @@ test('a screen change or a stop takes focus off the chip', () => {
   assert.ok(!el.classList.contains('focus'));
   assert.ok(!html.classList.contains('chip-focus'));
 });
+
+test('while the chip shows, <html> carries chip-shown, so a top bar can make room for it', () => {
+  const { music, html, go } = setup();
+  assert.ok(html.classList.contains('chip-shown'));
+  go('nowplaying');
+  assert.ok(!html.classList.contains('chip-shown'));
+  go('home');
+  music.set(null, 'stopped');
+  assert.ok(!html.classList.contains('chip-shown'));
+});
