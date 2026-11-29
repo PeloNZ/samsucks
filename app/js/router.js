@@ -16,6 +16,19 @@ let root = null;
 let globalKey = null;
 /** @type {((action: string) => boolean | void) | null} */
 let beforeScreenKey = null;
+/** @type {Set<() => void>} */
+const topListeners = new Set();
+const topChanged = () => topListeners.forEach(fn => fn());
+
+/**
+ * Calls `fn` each time another screen comes to the top, after it shows.
+ * @param {() => void} fn
+ * @returns {() => void} Unsubscribes.
+ */
+export function onTopChange(fn) {
+  topListeners.add(fn);
+  return () => topListeners.delete(fn);
+}
 
 /**
  * @param {HTMLElement} container
@@ -59,6 +72,7 @@ export function push(screen) {
   stack.push(screen);
   root.appendChild(screen.el);
   reveal(screen);
+  topChanged();
 }
 
 /** @param {Screen} screen */
@@ -89,6 +103,7 @@ export function back() {
   }
   destroy(stack.pop());
   reveal(stack[stack.length - 1]);
+  topChanged();
 }
 
 /** @returns {Screen | undefined} */
