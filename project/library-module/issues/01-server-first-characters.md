@@ -1,6 +1,6 @@
 # 01: Named `Server` method for the letter index
 
-Status: claimed
+Status: resolved
 Blocked by: bug 08 (`project/bugs/issues/08-filter-panel-reloads-on-key-order.md`)
 Parent: `project/library-module/spec.md` (decision 7)
 
@@ -13,8 +13,14 @@ Parent: `project/library-module/spec.md` (decision 7)
 
 ## Acceptance criteria
 
-- [ ] A failing test first in `test/server.test.mjs`: the method asks `/library/sections/<key>/firstCharacter` with the `type` parameter and returns `[{ title, size }]`; an answer with no `Directory` returns `[]`. Take the response shape from `test/fixtures/library-filters/` (add a `firstCharacter` fixture there if none exists; shape from the Plex docs, as in library-filters ticket 01).
-- [ ] `test/library.test.mjs` fake server offers `firstCharacters` in place of the raw `get` letter answer. All letter tests stay and pass.
-- [ ] No caller outside `plex/server.js` reads `Directory` for this route.
-- [ ] `tsc -p jsconfig.json` reports zero errors.
-- [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] A failing test first in `test/server.test.mjs`: the method asks `/library/sections/<key>/firstCharacter` with the `type` parameter and returns `[{ title, size }]`; an answer with no `Directory` returns `[]`. Take the response shape from `test/fixtures/library-filters/` (add a `firstCharacter` fixture there if none exists; shape from the Plex docs, as in library-filters ticket 01).
+- [x] `test/library.test.mjs` fake server offers `firstCharacters` in place of the raw `get` letter answer. All letter tests stay and pass.
+- [x] No caller outside `plex/server.js` reads `Directory` for this route.
+- [x] `tsc -p jsconfig.json` reports zero errors.
+- [x] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+`Server.firstCharacters(sectionKey, type)` asks `GET /library/sections/{key}/firstCharacter?type=` and returns `[{ title, size }]`; an answer with no `Directory` gives `[]`. `screens/library.js` `loadLetters` calls it and builds the `start` offsets from `size`; it reads no Plex field name. No caller outside `plex/server.js` reads `Directory` for this route.
+
+Tests: two in `test/server.test.mjs` (the request with `type` and the answer from `test/fixtures/library-filters/first-characters.json`; no `Directory`). The `test/library.test.mjs` fake server offers `firstCharacters` in place of the raw `get`; every letter test stays and passes. check.sh and tsc pass.
