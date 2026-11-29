@@ -40,4 +40,11 @@ Chrome check (2026-11-29, the user's server): real tracks still play directly in
 
 Run `./scripts/deploy.sh --dev`. Play an ALAC album: it should play directly. Then play one file the TV does not list (for example OGG or WMA, if the library has one): it should play through the transcode. Record both here. A file that fails should show "Can't play on this device" and move on.
 
-Not verified: whether AVPlay plays the transcoded `start.mp3` stream on the TV.
+Review fixes:
+- A skip to a track that needs a transcode stops the old track first, so it cannot play on, end or fail while the server makes its decision.
+- AVPlay ignores an error or end event from an earlier open or after a stop (`app/js/platform/player.js`), so one bad file cannot skip two items.
+- "In a row" means in a row: a user's Next, Previous, jump, stop or new play ends the run and the message. A run of errors, or an error on the last item, still keeps the message.
+
+Not verified:
+- Whether AVPlay plays the transcoded `start.mp3` stream on the TV.
+- Whether Previous (which reopens the same `start.mp3` session) and seek work on a transcoded track.
