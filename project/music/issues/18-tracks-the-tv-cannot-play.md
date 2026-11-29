@@ -1,6 +1,6 @@
 # 18: Tracks the TV cannot play
 
-Status: ready-for-human
+Status: resolved
 Blocked by: 07
 
 ## What to build
@@ -50,3 +50,5 @@ Not verified:
 - Whether Previous (which reopens the same `start.mp3` session) and seek work on a transcoded track.
 
 TV result (2026-11-30, NU7090): an ALAC track ("Money Mouth", `alac/mp4`) played directly and the next ALAC track followed. The transcode path stays unchecked on the TV: the library has no file outside the TV list (it holds only mp3, flac, aac, alac, mp2, wav, aiff and ape).
+
+Resolved by the user's decision (2026-11-30): the transcode path stays a "Not verified" line in `spec.md`, checked against the server only.
