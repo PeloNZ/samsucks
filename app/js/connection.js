@@ -266,7 +266,7 @@ export function createConnection({ auth, store, timers }) {
           persist: false,
           token: 'user',
           activate() {
-            music.stop(); // the stored queue stays: it resumes for the user who played it, and is cleared for any other
+            music.leave(); // the stored queue stays: it resumes for the user who played it, and is cleared for any other
             session.token = token;
             session.user = { title: user.title, thumb: user.thumb };
             session.userId = user.id;

@@ -201,8 +201,9 @@ function avplayAudio(listener) {
         av.open(url);
         opened = true;
         av.setListener({
-          onstreamcompleted: () => listener.onEnd(),
-          onerror: e => listener.onError('avplay ' + e),
+          // An event for an earlier open or after a stop is about a track the session has left.
+          onstreamcompleted: () => gen === generation && listener.onEnd(),
+          onerror: e => gen === generation && listener.onError('avplay ' + e),
         });
         av.prepareAsync(
           () => {

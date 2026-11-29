@@ -132,6 +132,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     const play = { item, counted: false };
     if (canPlay(item)) player.open(server.url(item.Media[0].Part[0].key));
     else {
+      player.stop(); // the old track must not play on, or end, while the server prepares this one
       const id = 'samsucks-music-' + Date.now() + '-' + ++transcodeSeq;
       transcode = id;
       server.startMusicTranscode(item, id).then(
@@ -264,14 +265,22 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     error('music track failed', items[index].ratingKey, message);
     failures++;
     notice = CANT_PLAY;
-    if (failures >= MAX_FAILURES) return stop();
+    if (failures >= MAX_FAILURES) return stop(true);
     closeItem(player.time(), false);
-    next();
+    next(true);
   }
 
-  // Stops playback. The queue stays stored for resume.
-  function stop() {
+  // A move the user asked for ends the error message and the run of errors.
+  function userMove() {
+    failures = 0;
+    notice = '';
+  }
+
+  // Stops playback. The queue stays stored for resume. `keepNotice` keeps the message of the errors that stopped it.
+  function stop(keepNotice) {
     generation++;
+    starting = false;
+    if (!keepNotice) userMove();
     reordering = null; // a shuffle answer for this queue no longer counts
     closeItem(player ? player.time() : 0, false);
     index = -1;
@@ -298,7 +307,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     if (doc.hidden) stop();
   });
 
-  async function next() {
+  // `afterError`: the session moves on from a track that failed, so a stop at the queue end keeps the message.
+  async function next(afterError) {
     if (index < 0) return;
     const gen = generation;
     if (index + 1 >= items.length) await refill();
@@ -306,7 +316,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     if (index + 1 >= items.length && !atEnd && gen === generation) await refill();
     if (gen !== generation) return; // a stop or a new play came while the window read ran
     // Repeat-all restarts only at the real end of the queue, not after a window read that failed.
-    if (index + 1 >= items.length) return repeat === 'all' && atEnd ? playFromStart() : stop();
+    if (index + 1 >= items.length) return repeat === 'all' && atEnd ? playFromStart() : stop(afterError === true);
     playIndex(index + 1);
     refillIfNear();
   }
@@ -373,7 +383,21 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       refillIfNear();
     },
 
-    stop,
+    /** Stops playback. The queue stays stored for resume. */
+    stop: () => stop(),
+
+    /**
+     * Stops music and forgets the state of the user who leaves: ratings, repeat, shuffle, source and message. The stored
+     * queue stays; it resumes only for the user who played it.
+     */
+    leave() {
+      stop();
+      ratings.clear();
+      repeat = 'off';
+      shuffled = false;
+      source = null;
+      changed();
+    },
 
     /**
      * The track of the queue stored by an earlier app run, while nothing plays: `{ title, grandparentTitle }`, or null.
@@ -423,7 +447,10 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     },
 
     /** Plays the next item; after the last item playback stops. */
-    next,
+    next() {
+      userMove();
+      return next();
+    },
 
     /**
      * Within 3 s of the start of an item, plays the item before it; later in an item, or on the first held item,
@@ -431,6 +458,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
      */
     previous() {
       if (index < 0) return;
+      userMove();
       if (index === 0 || player.time() > RESTART_AFTER) {
         player.restart();
         if (paused) {
@@ -450,6 +478,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     jump(itemId) {
       const i = items.findIndex(it => it.playQueueItemID === itemId);
       if (index < 0 || i < 0) return;
+      userMove();
       playIndex(i);
       refillIfNear();
     },
@@ -590,8 +619,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     /** Stops playback and removes the stored queue: it belongs to the user who leaves. */
     clear() {
       store.set(STORE_KEY, undefined); // first, so the listeners that stop() tells see no stored queue
-      stop();
-      ratings.clear();
+      this.leave();
     },
 
     /**
@@ -637,6 +665,9 @@ export const music = {
   },
   clear: () => {
     if (active) active.clear();
+  },
+  leave: () => {
+    if (active) active.leave();
   },
   /** @param {() => void} fn */
   onChange: fn => (active ? active.onChange(fn) : () => {}),
