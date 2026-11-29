@@ -1,6 +1,6 @@
 # 22: Icon buttons on now-playing
 
-Status: ready-for-agent
+Status: resolved
 
 ## What to build
 
@@ -52,3 +52,14 @@ The six now-playing buttons (Previous, Play/Pause, Next, Shuffle, Repeat, Star) 
 - Changing the Star button.
 - Changing button order, focus rules or what each button does.
 - A tooltip or label under the focused button (decided: icons only).
+
+## Answer
+
+Previous, Play/Pause, Next, Shuffle and Repeat show Material Symbols Rounded icons and no text; Star keeps its glyphs.
+
+- `app/js/ui/icons.js`: `materialPaths` holds Google's path data unchanged, under the Apache 2.0 comment; `previous`, `next`, `playArrow`, `pauseBars`, `shuffle`, `repeat` and `repeatOne` are built from it with `viewBox="0 -960 960 960"` and `fill="currentColor"`. `play` and `pause` keep `viewBox="0 0 24 24"`.
+- `NOTICE` at the repo root: the Apache 2.0 attribution for Material Symbols.
+- `app/js/screens/nowplaying.js`: the buttons come from one table (label, icon, toggle). A state change swaps the button's markup through `setHtml`, which writes only on change. Play/Pause shows `playArrow` while paused and `pauseBars` while playing; Repeat shows `repeat` for off and all, `repeatOne` for one. Each button keeps its `aria-label` with the state wording.
+- `app/css/app.css`: `.np-toggle` is dim, `.np-toggle.on` is coral; the `●` dot is gone. `.np-icon` (the five icon buttons) sets the 40 px icon and padding; Star keeps the plain button size.
+
+Tests: `test/now-playing.test.mjs` (no text in the five buttons, `aria-label` per state, icon or class per state, only the icon buttons take `np-icon`, Star unchanged); `test/now-playing-icons.test.mjs` (icon shape, NOTICE). ui-check `music`: the five buttons show an icon and no text; Repeat cycles its `aria-label`; screenshot `08-now-playing-buttons.png` shows the icons. check.sh and tsc pass.

@@ -1,6 +1,6 @@
 # 24: Track numbers in Up next for an album
 
-Status: ready-for-agent
+Status: resolved
 
 ## What to build
 
@@ -45,3 +45,12 @@ Now-playing's Up next numbers each row with its place in the list (1, 2, 3 ...).
 - Numbers on album, playlist or search screens.
 - Showing the disc as a heading or a separate column.
 - Changing the order of Up next.
+
+## Answer
+
+Up next numbers an album queue by track number, `2-03` on a multi-disc album; other queues keep the list position.
+
+- `app/js/util/format.js`: `trackLabel(item, multiDisc)` returns `3`, `2-03` (with `pad`, as Chromium 56 has no `padStart`) or `''` for an item with no `index`. `isMultiDisc(tracks)` is true when any track has a `parentIndex` other than 1. The album page uses both, so the two screens label a track the same way.
+- `app/js/screens/nowplaying.js`: a row shows `trackLabel` when `source().kind` is `album`, else its position. One `server.children(parentRatingKey)` request per album key decides multi-disc; until it answers, and when it fails (logged with `error`), rows show the plain number. A reply for an earlier album is dropped. A resumed queue keeps its kind (`music/session.js`).
+
+Tests: `test/track-label.test.mjs` (one-disc, multi-disc, no `padStart`, shuffled, no `index`, `isMultiDisc`); `test/now-playing.test.mjs` (track numbers in an album queue, disc-track after a two-disc reply, plain numbers when the request fails, one request across track changes, none for a playlist queue, shuffled album). ui-check `music`: Up next shows track number 2 for the second track. check.sh and tsc pass.

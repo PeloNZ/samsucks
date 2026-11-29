@@ -1,6 +1,6 @@
 # 23: Images on station tiles
 
-Status: ready-for-agent
+Status: resolved
 
 ## What to build
 
@@ -55,3 +55,14 @@ Station items from `GET /hubs/sections/{id}?includeStations=1` have no `thumb` o
 - Plexamp's or Plex's artwork (decided: the app draws its own).
 - Collages of album covers from the station's tracks.
 - Art for playlists, Mix Builders or other items without a thumb.
+
+## Answer
+
+A station tile with no image shows a flat colour and a 112 px Material symbol, chosen by the `guid` name; the caption stays below.
+
+- `app/js/features/music.js`: `stationLook(item)` next to `isStation` returns `{ bg, symbol, color }` (the `Look` typedef in `registry.js`), or null for a non-station. `library`, `deep-cuts`, `history` and `album` take the table's looks; any other name, and artist radio, take `--raised` with a coral `radio`. Only own names of the table match (`constructor` gets the default).
+- The `playlist` type declares `look: stationLook`; `present()` returns `look` when the item has no art.
+- `app/js/ui/tile.js`: each tile builds one `.tile-art` div, svg and path when the pool is made. A fill with a look sets the path data from `materialPaths`, the background and the colour, each only on change, and requests no image. A scroll creates no node.
+- `app/js/ui/icons.js` and `NOTICE`: `libraryMusic`, `diamond`, `history`, `album`, `radio`.
+
+Tests: `test/station-art.test.mjs` (the four looks, the default for an unknown name and for artist radio, a station tile with its symbol, colours and caption and no image request, a refill with another station creates no node, a cover hides the art). ui-check `music`: the Discover station tile shows a drawn symbol and no cover; screenshot `02-discover.png` shows Library Radio. check.sh and tsc pass. Only Library Radio is in the ui-check fixture; the other looks are covered by unit tests.
