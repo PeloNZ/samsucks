@@ -320,3 +320,21 @@ test('a search with no music hit keeps no music hub', async () => {
     ['movie'],
   );
 });
+
+test('firstCharacters asks for the letter index of a section with its type and returns [{ title, size }]', async () => {
+  const body = readFileSync(new URL('./fixtures/library-filters/first-characters.json', import.meta.url), 'utf8');
+  const calls = fakeFetch(() => json(JSON.parse(body).MediaContainer));
+  const letters = await freshServer().firstCharacters('1', 1);
+  assert.match(calls[0], /^http:\/\/pms:32400\/library\/sections\/1\/firstCharacter\?/);
+  assert.match(calls[0], /[?&]type=1(&|$)/);
+  assert.deepEqual(letters, [
+    { title: 'A', size: 4 },
+    { title: 'B', size: 7 },
+    { title: 'T', size: 2 },
+  ]);
+});
+
+test('firstCharacters returns [] for an answer with no Directory', async () => {
+  fakeFetch(() => json({ size: 0 }));
+  assert.deepEqual(await freshServer().firstCharacters('1', 1), []);
+});
