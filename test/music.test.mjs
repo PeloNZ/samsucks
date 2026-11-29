@@ -161,7 +161,15 @@ test('the music section offers its own sorts and filters for albums (9) and arti
   const { views } = registry.section({ type: 'artist' });
   assert.deepEqual(
     views[9].sorts.map(s => s.key),
-    ['titleSort', 'artist.titleSort,album.titleSort,album.index,album.id,album.originallyAvailableAt', 'originallyAvailableAt', 'addedAt', 'lastViewedAt', 'viewCount', 'userRating'],
+    [
+      'titleSort',
+      'artist.titleSort,album.titleSort,album.index,album.id,album.originallyAvailableAt',
+      'originallyAvailableAt',
+      'addedAt',
+      'lastViewedAt',
+      'viewCount',
+      'userRating',
+    ],
   );
   assert.deepEqual(
     views[8].sorts.map(s => s.key),

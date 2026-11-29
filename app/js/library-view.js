@@ -30,7 +30,8 @@ export function defaultView(type, reg = registry) {
 
 /** Plex query parameters for an items request. */
 export function viewParams(view, reg = registry) {
-  const params = { sort: view.desc ? view.sort + ':desc' : view.sort };
+  const sort = sortsOf(view.type, reg).find(s => s.key === view.sort);
+  const params = { sort: !view.desc ? view.sort : sort && sort.descKey ? sort.descKey : view.sort + ':desc' };
   for (const f of filtersOf(view.type, reg)) {
     const value = view.filters[f.id];
     if (value) params[f.id] = f.kind === 'flag' ? '1' : value.key;

@@ -22,6 +22,45 @@ export const isStation = item => item.radio === '1';
 
 export const isStationHub = hub => /station|mix/i.test((hub.context || '') + ' ' + (hub.hubIdentifier || ''));
 
+// Sorts and filters of the Albums (9) and Artists (8) tabs, from the lists the server offers (probe.md, ticket 21).
+// The Artist sort is the server's compound key; its descending form puts `:desc` after the artist.
+/** @type {import('./registry.js').SortEntry[]} */
+const albumSorts = [
+  { key: 'titleSort', label: 'A–Z', natural: 'asc' },
+  {
+    key: 'artist.titleSort,album.titleSort,album.index,album.id,album.originallyAvailableAt',
+    descKey: 'artist.titleSort:desc,album.titleSort,album.index,album.id,album.originallyAvailableAt',
+    label: 'Artist',
+    natural: 'asc',
+  },
+  { key: 'originallyAvailableAt', label: 'Release date', natural: 'desc' },
+  { key: 'addedAt', label: 'Recently added', natural: 'desc' },
+  { key: 'lastViewedAt', label: 'Recently played', natural: 'desc' },
+  { key: 'viewCount', label: 'Most played', natural: 'desc' },
+  { key: 'userRating', label: 'Rating', natural: 'desc' },
+];
+/** @type {import('./registry.js').SortEntry[]} */
+const artistSorts = [
+  { key: 'titleSort', label: 'A–Z', natural: 'asc' },
+  { key: 'addedAt', label: 'Recently added', natural: 'desc' },
+  { key: 'lastViewedAt', label: 'Recently played', natural: 'desc' },
+  { key: 'viewCount', label: 'Most played', natural: 'desc' },
+];
+/** @param {string} id @param {string} label @returns {import('./registry.js').FilterEntry} */
+const valueFilter = (id, label) => ({ id, label, kind: 'value' });
+const albumFilters = [
+  valueFilter('genre', 'Genre'),
+  valueFilter('style', 'Style'),
+  valueFilter('mood', 'Mood'),
+  valueFilter('decade', 'Decade'),
+];
+const artistFilters = [
+  valueFilter('genre', 'Genre'),
+  valueFilter('style', 'Style'),
+  valueFilter('mood', 'Mood'),
+  valueFilter('country', 'Country'),
+];
+
 /** @type {import('./registry.js').Feature} */
 export const music = {
   id: 'music',
@@ -29,7 +68,14 @@ export const music = {
   // Global Search shows these hubs (Q13); the main Home shows no music (Q15), so they are not `hubTypes`.
   searchHubTypes: ['artist', 'album', 'track'],
   sections: {
-    artist: { itemType: 8, noun: 'artists', nounOne: 'artist', kind: 'square', screen: 'music' },
+    artist: {
+      itemType: 8,
+      noun: 'artists',
+      nounOne: 'artist',
+      kind: 'square',
+      screen: 'music',
+      views: { 9: { sorts: albumSorts, filters: albumFilters }, 8: { sorts: artistSorts, filters: artistFilters } },
+    },
   },
   types: {
     artist: {

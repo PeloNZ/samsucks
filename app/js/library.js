@@ -89,7 +89,7 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
     lists[f.id] = 'loading';
     let result;
     try {
-      result = await server.filterValues(sectionKey, f.id);
+      result = await server.filterValues(sectionKey, f.id, itemType);
     } catch (e) {
       error('library filter list failed', sectionKey, f.id, e);
       result = 'error';

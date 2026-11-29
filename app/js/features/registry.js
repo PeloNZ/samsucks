@@ -32,11 +32,14 @@
  * @property {string} screen           Library screen id; navigation holds the table.
  * @property {SortEntry[]} [sorts]     Sorts the library offers, in cycle order.
  * @property {FilterEntry[]} [filters] Filters the library offers, in panel order; none means no filter key.
+ * @property {Record<number, { sorts: SortEntry[], filters: FilterEntry[] }>} [views]  Sorts and filters per listed item
+ *   type, for a section that lists more than one (Music: albums 9, artists 8). Each one is a separate library.
  */
 
 /**
  * @typedef {object} SortEntry
  * @property {string} key      Plex sort field; the query sends it bare for ascending and as `key:desc` for descending.
+ * @property {string} [descKey] The descending form when it is not `key:desc` (a compound sort, probe.md).
  * @property {string} label
  * @property {'asc'|'desc'} natural  Direction a fresh sort starts in.
  */
@@ -124,16 +127,23 @@ export function createRegistry(features) {
     for (const [name, entry] of Object.entries(feature.sections || {})) {
       claim(sectionOwners, 'Section type', name, feature.id);
       const own = `feature "${feature.id}" section "${name}"`;
-      unique(
-        (entry.sorts || []).map(s => s.key),
-        'Sort key',
-        own,
-      );
-      unique(
-        (entry.filters || []).map(f => f.id),
-        'Filter id',
-        own,
-      );
+      /** @type {[string, { sorts?: SortEntry[], filters?: FilterEntry[] }][]} */
+      const lists = [
+        [own, entry],
+        ...Object.entries(entry.views || {}).map(([t, v]) => /** @type {[string, any]} */ ([own + ' type ' + t, v])),
+      ];
+      for (const [where, view] of lists) {
+        unique(
+          (view.sorts || []).map(s => s.key),
+          'Sort key',
+          where,
+        );
+        unique(
+          (view.filters || []).map(f => f.id),
+          'Filter id',
+          where,
+        );
+      }
       sections.set(name, entry);
     }
     for (const name of feature.hubTypes || []) {

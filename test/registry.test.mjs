@@ -184,13 +184,33 @@ test('a section entry can hold its sorts and filters per item type; a repeated s
   const sorts = [{ key: 'titleSort', label: 'A–Z', natural: 'asc' }];
   const music = {
     id: 'm',
-    sections: { artist: { itemType: 8, views: { 9: { sorts, filters: [] }, 8: { sorts: [...sorts, { key: 'addedAt', label: 'Added', natural: 'desc' }], filters: [] } } } },
+    sections: {
+      artist: {
+        itemType: 8,
+        views: { 9: { sorts, filters: [] }, 8: { sorts: [...sorts, { key: 'addedAt', label: 'Added', natural: 'desc' }], filters: [] } },
+      },
+    },
   };
   const entry = createRegistry([music]).section({ type: 'artist' });
   assert.equal(entry.views[9].sorts.length, 1);
   assert.equal(entry.views[8].sorts.length, 2);
   const twice = { id: 'm', sections: { artist: { views: { 9: { sorts: [...sorts, ...sorts], filters: [] } } } } };
   assert.throws(() => createRegistry([twice]), /titleSort/);
-  const sameFilter = { id: 'm', sections: { artist: { views: { 8: { sorts, filters: [{ id: 'genre', kind: 'value' }, { id: 'genre', kind: 'value' }] } } } } };
+  const sameFilter = {
+    id: 'm',
+    sections: {
+      artist: {
+        views: {
+          8: {
+            sorts,
+            filters: [
+              { id: 'genre', kind: 'value' },
+              { id: 'genre', kind: 'value' },
+            ],
+          },
+        },
+      },
+    },
+  };
   assert.throws(() => createRegistry([sameFilter]), /genre/);
 });

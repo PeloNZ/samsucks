@@ -155,11 +155,12 @@ export class Server {
   /**
    * The values one filter offers in one section, for the active user.
    * @param {string|number} sectionId
-   * @param {string} filterId  'genre', 'contentRating' or 'collection'
+   * @param {string} filterId  A filter id the section's registry entry lists, such as 'genre', 'decade' or 'country'.
+   * @param {number} [type]  The listed item type, for a section that lists more than one: album genres differ from artist genres.
    * @returns {Promise<{ key: string, title: string }[]>}
    */
-  async filterValues(sectionId, filterId) {
-    const mc = await this.get('/library/sections/' + sectionId + '/' + filterId);
+  async filterValues(sectionId, filterId, type) {
+    const mc = await this.get('/library/sections/' + sectionId + '/' + filterId, type ? { type } : undefined);
     return (mc.Directory || []).map(d => ({ key: String(d.key), title: d.title }));
   }
 
