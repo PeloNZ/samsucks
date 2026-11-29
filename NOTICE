@@ -16,4 +16,4 @@ License for the specific language governing permissions and limitations under
 the License.
 
 Source: https://github.com/google/material-design-icons
-Used in: app/js/ui/icons.js (previous, next, playArrow, pauseBars, shuffle, repeat, repeatOne)
+Used in: app/js/ui/icons.js (previous, next, playArrow, pauseBars, shuffle, repeat, repeatOne, libraryMusic, diamond, history, album, radio)
