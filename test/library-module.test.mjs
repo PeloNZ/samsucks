@@ -484,3 +484,29 @@ test('a value list request carries the item type of the library', async () => {
   await flush();
   assert.deepEqual(seen, [1, 1, 1]);
 });
+
+test('a saved value dropped while the panel holds unsaved edits saves and loads the view without those edits', async () => {
+  const saved = { v: 1, sort: 'titleSort', desc: false, filters: { genre: { key: '99', title: 'Gone' } } };
+  const server = listServer({ genre: GENRES }, { heldLists: true });
+  const { lib, store } = make({ server, filters: THREE, store: memoryStore({ [KEY]: saved }) });
+  lib.reload();
+  await flush();
+  lib.openPanel();
+  lib.toggleFlag('unwatched'); // an edit in the draft, before the genre list lands
+  await server.releaseLists();
+  assert.deepEqual(store.get(KEY).filters, {});
+  assert.equal(server.itemCalls.at(-1).options.unwatched, undefined);
+  assert.deepEqual(lib.labels.filters, []);
+  assert.equal(lib.view.filters.unwatched, true); // the draft keeps the edit
+  lib.toggleFlag('unwatched');
+  lib.closePanel();
+  await flush();
+  assert.deepEqual(store.get(KEY).filters, {});
+});
+
+test('a store key without the lib. prefix is refused, because sign-out would not remove it', () => {
+  assert.throws(
+    () => createLibrary({ server: fakeServer(), store: memoryStore(), key: 'music.1', sectionKey: '1', itemType: 1, sorts: SORTS, filters: [], onChange() {} }),
+    /lib\./,
+  );
+});

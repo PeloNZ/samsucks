@@ -714,3 +714,19 @@ test('sign-out removes every saved library entry and keeps unrelated keys', asyn
   signOut();
   assert.deepEqual([...memory.keys()], ['ss.unrelated']);
 });
+
+test('a CH letter jump keeps its letter in the focus line when the page it lands on arrives later', async () => {
+  const many = Array.from({ length: 300 }, (_, i) => ({ ...MOVIES[0], ratingKey: 'm' + i, title: 'Movie ' + i }));
+  const server = fakeServer({
+    reply: call => ({ total: 300, items: many.slice(call.start, call.start + call.size) }),
+    letters: [
+      { size: 200, key: 'A', title: 'A' },
+      { size: 100, key: 'B', title: 'B' },
+    ],
+  });
+  const screen = await open(server);
+  screen.onKey('pagedown'); // to B, at index 200: page 1 is not loaded yet
+  assert.equal(screen.el.find('lib-focus').textContent, 'B');
+  await flush();
+  assert.equal(screen.el.find('lib-focus').textContent, 'B');
+});
