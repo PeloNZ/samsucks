@@ -27,12 +27,37 @@ function memoryStore(initial = {}) {
   };
 }
 
-function fakeServer() {
-  return {
-    items: () => Promise.resolve({ total: 0, items: [] }),
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const movie = n => ({ ratingKey: String(n), title: 'Movie ' + n });
+
+// `total` items on the server. `held` makes each items answer wait for `release()`; `fail` makes the next answer fail.
+function fakeServer({ total = 300, held = false } = {}) {
+  const s = {
+    itemCalls: [],
+    pending: [],
+    fail: 0,
+    items(sectionKey, start, size, options) {
+      s.itemCalls.push({ sectionKey, start, size, options });
+      const answer = () => {
+        if (s.fail > 0) {
+          s.fail--;
+          return Promise.reject(new Error('500'));
+        }
+        const items = [];
+        for (let i = start; i < Math.min(total, start + size); i++) items.push(movie(i));
+        return Promise.resolve({ total, items });
+      };
+      if (!held) return answer();
+      return new Promise(resolve => s.pending.push(() => resolve(answer())));
+    },
+    release() {
+      for (const go of s.pending.splice(0)) go();
+      return flush();
+    },
     firstCharacters: () => Promise.resolve([]),
     filterValues: () => Promise.resolve([]),
   };
+  return s;
 }
 
 function make({ store = memoryStore(), sorts = SORTS, filters = FILTERS, server = fakeServer() } = {}) {
@@ -109,4 +134,77 @@ test('each library takes its own sorts: a second set gives a different default',
   const { lib } = make({ sorts: albums, filters: [] });
   assert.deepEqual(lib.params, { sort: 'artist.titleSort' });
   assert.equal(lib.hasFilters, false);
+});
+
+test('need() asks for the pages that cover a range, once each, with the view parameters and the item type', async () => {
+  const { lib, server, changes } = make({ server: fakeServer() });
+  lib.need(0, 10);
+  lib.need(5, 150); // page 0 is loaded; page 1 is new
+  await flush();
+  assert.deepEqual(
+    server.itemCalls.map(c => [c.sectionKey, c.start, c.size, c.options]),
+    [
+      ['1', 0, 140, { sort: 'titleSort', type: 1 }],
+      ['1', 140, 140, { sort: 'titleSort', type: 1 }],
+    ],
+  );
+  assert.equal(lib.total, 300);
+  assert.equal(lib.item(141).title, 'Movie 141');
+  assert.ok(changes.includes('page'));
+});
+
+test('a view change reloads from page 0, and an answer for the old view is ignored', async () => {
+  const server = fakeServer({ held: true });
+  const { lib } = make({ server });
+  lib.reload();
+  lib.cycleSort(); // reloads with the new sort
+  await server.release();
+  assert.deepEqual(
+    server.itemCalls.map(c => c.options.sort),
+    ['titleSort', 'addedAt:desc'],
+  );
+  assert.equal(lib.item(0).title, 'Movie 0');
+  assert.equal(server.itemCalls.length, 2);
+});
+
+test('an answer for an older reload is ignored', async () => {
+  const server = fakeServer({ held: true });
+  const { lib, changes } = make({ server });
+  lib.reload();
+  const first = server.pending.shift();
+  lib.reload();
+  first();
+  await flush();
+  assert.equal(lib.item(0), undefined);
+  assert.ok(!changes.includes('page'));
+  await server.release();
+  assert.equal(lib.item(0).title, 'Movie 0');
+});
+
+test('a failed page can be asked for again', async () => {
+  const server = fakeServer();
+  server.fail = 1;
+  const { lib } = make({ server });
+  lib.need(0, 10);
+  await flush();
+  assert.equal(lib.item(0), undefined);
+  lib.need(0, 10);
+  await flush();
+  assert.equal(lib.item(0).title, 'Movie 0');
+});
+
+test('isEmpty: no item on page 0 with a filter on; no filter, or any item, is not empty', async () => {
+  const saved = { v: 1, sort: 'titleSort', desc: false, filters: { unwatched: true } };
+  const empty = make({ server: fakeServer({ total: 0 }), store: memoryStore({ [KEY]: saved }) });
+  empty.lib.reload();
+  await flush();
+  assert.equal(empty.lib.isEmpty, true);
+  const bare = make({ server: fakeServer({ total: 0 }) });
+  bare.lib.reload();
+  await flush();
+  assert.equal(bare.lib.isEmpty, false);
+  const some = make({ server: fakeServer({ total: 3 }), store: memoryStore({ [KEY]: saved }) });
+  some.lib.reload();
+  await flush();
+  assert.equal(some.lib.isEmpty, false);
 });
