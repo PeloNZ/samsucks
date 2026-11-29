@@ -1021,7 +1021,8 @@ test('a shuffle still pending from an earlier queue does not block Shuffle on a 
   await plex.release();
 });
 
-const ENTRY = { queueId: 77, itemId: 1003, userId: 9, serverId: 'm1', title: 'Track 3', artist: 'Marlow Quay' };
+// The entry names item 1002; the server's selection (item 1003) moved on with the last timeline report, and wins.
+const ENTRY = { queueId: 77, itemId: 1002, userId: 9, serverId: 'm1', title: 'Track 3', artist: 'Marlow Quay' };
 
 test('a queue stored for this user and server can be resumed: it names its track, and nothing plays yet', () => {
   const { music } = setup({ entry: ENTRY, stored: true });

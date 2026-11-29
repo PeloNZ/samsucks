@@ -94,6 +94,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   /** @type {string | null} The id of the server transcode that serves the open track. */
   let transcode = null;
   let transcodeSeq = 0;
+  let starting = false; // a play waits for its queue
   /** @type {Set<() => void>} */
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
@@ -342,7 +343,13 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       notice = '';
       const server = getServer();
       const target = kind === 'playlist' ? { playlistID: item.ratingKey } : { uri: itemUri(server, item) };
-      const mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
+      starting = true;
+      let mc;
+      try {
+        mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
+      } finally {
+        if (gen === generation) starting = false;
+      }
       if (gen !== generation) return;
       queueId = mc.playQueueID;
       source = { kind, item };
@@ -373,7 +380,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
      * is the one that played last. A queue the server no longer has (404) is cleared.
      */
     async resumeStored() {
-      const entry = index < 0 ? storedEntry() : null;
+      // A play that waits for its queue wins: the user chose it after the stored queue.
+      const entry = index < 0 && !starting ? storedEntry() : null;
       if (!entry) return;
       const gen = ++generation;
       reordering = null;
@@ -565,9 +573,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
 
     /** Stops playback and removes the stored queue: it belongs to the user who leaves. */
     clear() {
+      store.set(STORE_KEY, undefined); // first, so the listeners that stop() tells see no stored queue
       stop();
       ratings.clear();
-      store.set(STORE_KEY, undefined);
     },
 
     /**

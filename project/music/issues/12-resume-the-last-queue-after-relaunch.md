@@ -34,7 +34,8 @@ After a relaunch the chip shows the stored queue's track, paused. Enter resumes 
 - `music.resumable()` returns `{ title, grandparentTitle }` while nothing plays and the entry belongs to this user and server. An entry for another user or server, or an older entry with no title, is cleared. Before a server is known it decides nothing.
 - `music.resumeStored()` reads `GET /playQueues/{id}?window=50` with no `center`. Timeline reports move the server's selection (probe row 20), so the selected item is the one that played last. It holds the window and plays that item. A 404 (probe row 28) clears the entry and tells listeners, so the chip hides. Any other error is logged and keeps the entry.
 - `nav.openMusic()` (the chip's Enter) opens now-playing at once when music plays. Otherwise it resumes first, and opens now-playing only if the user is still on the screen that asked.
-- Sign-out and a Home user switch already clear the entry (ticket 06, `test/connection.test.mjs`).
+- Sign-out clears the entry. A Home user switch stops music and keeps the entry: picking the same user at the next launch resumes it, and for any other user `resumable()` clears it (`test/connection.test.mjs`). The switch used to clear the entry, so a Home account (which picks a user at every launch) could never resume.
+- A resume while a play waits for its queue does nothing: the play the user chose wins.
 - How long the server keeps a queue: the probe saw no time limit (row 27). A new queue from the same client ID replaces the old one.
 
 Tests: `test/music-session.test.mjs` (the entry's fields, resumable for this user and server, cleared for another, resume reads and plays, 404 clears), `test/chip.test.mjs` (a stored track shows paused) and `test/nav-music.test.mjs` (resume then now-playing; a 404 stays on the page). check.sh and tsc pass.
