@@ -124,5 +124,5 @@ test('detail subtitle is the episode label with title, or the tagline', () => {
 
 test('unused fields are empty or zero', () => {
   const p = present(movie, 'poster');
-  assert.deepEqual(p, { art: '/m/thumb', logo: '', title: 'Heat', subtitle: '1995', meta: '', badge: '', progress: 0 });
+  assert.deepEqual(p, { art: '/m/thumb', look: null, logo: '', title: 'Heat', subtitle: '1995', meta: '', badge: '', progress: 0 });
 });

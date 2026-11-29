@@ -1,10 +1,11 @@
 // Poster / landscape tiles. A tile node is created once and re-filled as it is
 // recycled; fill() only touches the DOM for fields that changed.
-import { h, setText, show, setTransform, toggleClass } from '../util/dom.js';
+import { h, setHtml, setStyle, setText, show, setTransform, toggleClass } from '../util/dom.js';
 import { load } from './images.js';
 import { session } from '../session.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
+import * as icons from './icons.js';
 
 export function createTile(kind, { caption = false } = {}) {
   const size = registry.kinds[kind];
@@ -14,6 +15,7 @@ export function createTile(kind, { caption = false } = {}) {
   frame.style.height = size.h + 'px';
   const img = h('img', 'tile-img', frame);
   const ph = h('div', 'tile-ph', frame);
+  const art = h('div', 'tile-art', frame);
   img.alt = '';
   const badge = h('div', 'tile-badge', frame);
   const bar = h('div', 'tile-bar', frame);
@@ -26,7 +28,7 @@ export function createTile(kind, { caption = false } = {}) {
     sub = h('div', 'tile-sub', el);
     sub.style.width = size.w + 'px';
   }
-  return { el, img, ph, badge, bar, fill, cap, sub, kind, size, item: null };
+  return { el, img, ph, art, badge, bar, fill, cap, sub, kind, size, item: null };
 }
 
 export function fillTile(tile, item) {
@@ -35,6 +37,7 @@ export function fillTile(tile, item) {
   if (!item) {
     load(tile.img, '');
     setText(tile.ph, '');
+    show(tile.art, false);
     show(tile.bar, false);
     show(tile.badge, false);
     if (tile.cap) {
@@ -47,8 +50,16 @@ export function fillTile(tile, item) {
   const server = session.server;
   const p = present(item, kind);
   // The web layer is 1920x1080, so tile size is exactly the pixels we need.
-  load(tile.img, server ? server.image(p.art, tile.size.w, tile.size.h) : '');
+  // An item with no image shows the art the app draws for it, when its type has some.
+  const drawn = !p.art && p.look ? p.look : null;
+  load(tile.img, server && !drawn ? server.image(p.art, tile.size.w, tile.size.h) : '');
   setText(tile.ph, p.title);
+  show(tile.art, !!drawn);
+  if (drawn) {
+    setHtml(tile.art, icons[drawn.symbol]);
+    setStyle(tile.art, 'background', drawn.bg);
+    setStyle(tile.art, 'color', drawn.color);
+  }
 
   show(tile.bar, p.progress > 0.01);
   if (p.progress > 0.01) setTransform(tile.fill, 'scaleX(' + p.progress.toFixed(3) + ')');

@@ -497,6 +497,20 @@ html.fast .amb-layer {
   font: 600 28px / 1.05 var(--display);
   color: var(--dim);
 }
+.tile-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tile-art svg {
+  width: 112px;
+  height: 112px;
+}
 .tile-img {
   position: absolute;
   top: 0;

@@ -120,6 +120,7 @@ export const music = {
       // A radio station has the playlist type; Enter plays it as a station queue.
       open: item => (isStation(item) ? play(item, { kind: 'station' }) : { screen: 'playlist', item }),
       art: item => item.composite || item.thumb || '',
+      look: stationLook,
       subtitle: item => (item.leafCount ? trackCount(item.leafCount) : ''),
     },
     track: {

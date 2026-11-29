@@ -15,6 +15,21 @@ export function setText(el, value) {
   }
 }
 
+export function setHtml(el, html) {
+  if (el._h !== html) {
+    el._h = html;
+    el.innerHTML = html;
+  }
+}
+
+export function setStyle(el, prop, value) {
+  const key = '_s_' + prop;
+  if (el[key] !== value) {
+    el[key] = value;
+    el.style[prop] = value;
+  }
+}
+
 export function setTransform(el, value) {
   if (el._tf !== value) {
     el._tf = value;
