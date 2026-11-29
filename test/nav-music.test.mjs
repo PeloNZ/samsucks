@@ -8,7 +8,7 @@ installFakeDom();
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic } = await import('../app/js/music/session.js');
-const { playItem, screenFor } = await import('../app/js/nav.js');
+const { openMusic, playItem, screenFor } = await import('../app/js/nav.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
 
@@ -62,4 +62,47 @@ test('Play on an album tile makes its queue and opens now-playing', async () => 
   await flush();
   assert.equal(calls.find(c => c.method === 'POST').params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32270');
   assert.equal(router.top().name, 'nowplaying');
+});
+
+// A store that holds a queue entry from an earlier app run; `status` is the HTTP status of the queue read.
+function storedSetup(status) {
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const u = new URL(String(url));
+    calls.push({ method: init.method || 'GET', path: u.pathname });
+    if (u.pathname === '/playQueues/55' && status === 200) {
+      const reply = { playQueueID: 55, playQueueSelectedItemID: 3000, Metadata: [{ ...ITEM, playQueueItemID: 3000 }] };
+      return { ok: true, text: async () => JSON.stringify({ MediaContainer: reply }) };
+    }
+    return { ok: false, status: 404, text: async () => '' };
+  };
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  const data = { musicQueue: { queueId: 55, itemId: 3000, userId: 7, serverId: 'm1', title: ITEM.title, artist: 'A' } };
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (k, fallback) => (k in data ? data[k] : fallback), set: (k, v) => (v === undefined ? delete data[k] : (data[k] = v)) },
+    createAudio: () => ({ open() {}, stop() {}, time: () => 0 }),
+    doc: { hidden: false, addEventListener() {} },
+  });
+  reset();
+  return { calls, data };
+}
+
+test('opening music with a stored queue and nothing playing resumes the queue, then opens now-playing', async () => {
+  const { calls } = storedSetup(200);
+  openMusic();
+  await flush();
+  assert.ok(calls.some(c => c.path === '/playQueues/55'));
+  assert.equal(router.top().name, 'nowplaying');
+});
+
+test('opening music with a stored queue the server lost (404) clears it and stays on the page', async () => {
+  const { data } = storedSetup(404);
+  const page = router.top();
+  openMusic();
+  await flush();
+  assert.equal(router.top(), page);
+  assert.equal(data.musicQueue, undefined);
 });
