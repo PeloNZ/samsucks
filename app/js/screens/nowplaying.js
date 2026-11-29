@@ -1,7 +1,7 @@
 // Now-playing (layout A): the cover, what plays, the buttons and the Up next list. Reads and drives the music session.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
-import { clock } from '../util/format.js';
+import { clock, trackLabel } from '../util/format.js';
 import { next, pauseBars, playArrow, previous, repeat as repeatIcon, repeatOne, shuffle } from '../ui/icons.js';
 import { currentColors, useAmbience } from '../ui/backdrop.js';
 import * as router from '../router.js';
@@ -74,6 +74,8 @@ export function NowPlayingScreen() {
   const thumb = h('div', 'np-scroll-thumb', scroll);
 
   let queue = [];
+  let queueKind = ''; // what the queue was made from
+  let multiDisc = false; // the album of an album queue has more than one disc
   let zone = 'buttons'; // 'buttons' or 'list'
   let focus = 0; // focused Up next row
   let shownLength = -1;
@@ -84,7 +86,7 @@ export function NowPlayingScreen() {
       const it = queue[i];
       row.el.style.visibility = '';
       setTransform(row.el, 'translateY(' + i * ROW_H + 'px)');
-      setText(row.num, i + 1);
+      setText(row.num, trackLabel(it, queueKind, multiDisc, i + 1));
       setText(row.title, it.title);
       setText(row.artist, it.grandparentTitle);
       setText(row.time, clock(it.duration));
@@ -97,6 +99,8 @@ export function NowPlayingScreen() {
   // The focused row sits third from the top once the list scrolls.
   function renderList(changedQueue) {
     queue = music.upNext();
+    const from = music.source();
+    queueKind = from ? from.kind : '';
     if (!queue.length) zone = 'buttons';
     focus = Math.max(0, Math.min(focus, queue.length - 1));
     const first = zone === 'list' ? Math.max(0, Math.min(focus - 2, queue.length - VISIBLE)) : 0;
@@ -129,6 +133,24 @@ export function NowPlayingScreen() {
     );
   }
 
+  // One request per album decides the disc labels. Until it answers, and when it fails, rows show the plain track number.
+  let discsFor = '';
+  function followAlbumDiscs(item) {
+    const from = music.source();
+    const key = item.parentRatingKey;
+    if (!from || from.kind !== 'album' || !key || key === discsFor) return;
+    discsFor = key;
+    multiDisc = false;
+    session.server.children(key).then(
+      tracks => {
+        if (discsFor !== key) return;
+        multiDisc = tracks.some(t => t.parentIndex && t.parentIndex !== 1);
+        if (multiDisc && music.current()) render(true);
+      },
+      e => error('album tracks failed', key, e),
+    );
+  }
+
   let button = 1; // 0 Previous, 1 Play/Pause, 2 Next, 3 Shuffle, 4 Repeat, 5 Star
 
   // The next shown button in direction `dir`; at either end focus stays.
@@ -156,6 +178,7 @@ export function NowPlayingScreen() {
     const item = music.current();
     if (!item) return;
     followAlbumColors(item);
+    followAlbumDiscs(item);
     const from = music.source();
     const path = item.parentThumb || item.thumb || (from && from.item.thumb);
     if (path && path !== coverPath) {

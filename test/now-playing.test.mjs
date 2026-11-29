@@ -623,7 +623,7 @@ test('an album queue asks for the album tracks once, not per track change', asyn
   await music.next();
   await flush();
   assert.deepEqual(childrenAsked, [ITEM.parentRatingKey]);
-  assert.equal(numbers(screen)[0], '3');
+  assert.equal(numbers(screen)[0], '1-03');
 });
 
 test('a playlist queue numbers rows by list position and asks nothing', async () => {
