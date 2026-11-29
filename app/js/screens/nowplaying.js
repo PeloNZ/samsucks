@@ -116,6 +116,14 @@ export function NowPlayingScreen() {
   }
 
   let button = 1; // 0 Previous, 1 Play/Pause, 2 Next, 3 Shuffle, 4 Repeat, 5 Star
+
+  // The next shown button in direction `dir`; at either end focus stays.
+  function step(from, dir) {
+    for (let b = from + dir; b >= 0 && b < LABELS.length; b += dir) {
+      if (!buttonEls[b].classList.contains('hidden')) return b;
+    }
+    return from;
+  }
   let draft = 0; // stars chosen while rating (1 to 5); 0 when not rating
   let draftFor = 0; // the playQueueItemID of the track the draft rates
   let noteFor = 0; // the playQueueItemID of the track the note is about
@@ -147,6 +155,11 @@ export function NowPlayingScreen() {
     const label = music.state() === 'paused' ? 'Play' : 'Pause';
     buttonEls[1].setAttribute('aria-label', label);
     setText(buttonEls[1], label);
+    // A station has no order to shuffle and no end to repeat.
+    const station = music.continuous();
+    toggleClass(buttonEls[3], 'hidden', station);
+    toggleClass(buttonEls[4], 'hidden', station);
+    if (station && (button === 3 || button === 4)) button = 2;
     const shuffled = music.shuffled();
     buttonEls[3].setAttribute('aria-pressed', String(shuffled));
     toggleClass(buttonEls[3], 'on', shuffled);
@@ -255,10 +268,10 @@ export function NowPlayingScreen() {
       }
       switch (action) {
         case 'left':
-          button = Math.max(0, button - 1);
+          button = step(button, -1);
           break;
         case 'right':
-          button = Math.min(LABELS.length - 1, button + 1);
+          button = step(button, 1);
           break;
         case 'up':
           break;

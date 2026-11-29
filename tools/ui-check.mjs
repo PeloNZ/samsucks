@@ -625,18 +625,29 @@ const scenarios = {
     t.expect('the tabs are Discover, Albums, Artists and Playlists', tabs.join(',') === 'Discover,Albums,Artists,Playlists');
     t.expect('Discover is the open tab', await t.until(() => document.querySelector('.music .music-tab.on').textContent === 'Discover'));
     t.expect(
-      'Discover rows follow the server order, with no station, mix or empty hub',
+      'Discover opens with the Stations row, then the hubs in server order, with no mix or empty hub',
       await t.until(
         () =>
           [...document.querySelectorAll('.music .music-rows .row-title')].map(e => e.textContent).join(',') ===
-          'Recently Added,Recently Played,Popular',
+          'Stations,Recently Added,Recently Played,Popular',
       ),
     );
     t.expect(
-      'the hub request is for the Music section',
-      seen.some(u => /^\/hubs\/sections\/5(\?|$)/.test(u)),
+      'the hub request is for the Music section, with stations',
+      seen.some(u => /^\/hubs\/sections\/5\?/.test(u) && /includeStations=1/.test(u)),
     );
     await t.shot('discover');
+    await key('Enter'); // the first station
+    t.expect(
+      'a station plays: its queue comes from the station key, and now-playing hides Shuffle and Repeat',
+      (await t.until(() => document.querySelector('.nowplaying:not(.hidden)') !== null)) &&
+        seen.some(u => /^\/playQueues\?/.test(u) && /stations%2F1/.test(u)) &&
+        (await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Shuffle"]').classList.contains('hidden'))),
+    );
+    await t.shot('station-playing');
+    await key('Enter'); // Pause, so the station does not play through the checks below
+    await key('Escape');
+    t.expect('Back from the station returns to Discover', await t.until(() => document.querySelector('.music:not(.hidden)') !== null));
 
     await key('ArrowUp'); // first row: the tab bar
     await key('ArrowRight');
