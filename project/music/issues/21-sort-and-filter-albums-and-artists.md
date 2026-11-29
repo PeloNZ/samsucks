@@ -1,6 +1,6 @@
 # 21: Sort and filter on the Albums and Artists tabs
 
-Status: claimed
+Status: resolved
 Blocked by: 04, library-module 05 (`project/library-module/issues/05-panel-draft-and-filter-lists.md`)
 
 ## What to build
@@ -36,13 +36,30 @@ Spec: `project/music/spec.md` (Albums, Artists). Update its line "Albums and Art
 
 ## Acceptance criteria
 
-- [ ] Step 1 fixtures exist and `probe.md` records the sorts and filters the server lists for types 9 and 8.
-- [ ] Tests are written and seen failing first, through `createLibrary` with a fake server and an in-memory store, no DOM: Albums and Artists start on A–Z ascending; a sort, direction or filter change on one tab does not change the other; each tab restores its own saved view; the items request sends `type` and the tab's sort and filters; a filter value list request sends `type`.
-- [ ] A registry test: a music section offers different sorts per item type; Movies and TV entries are unchanged.
-- [ ] Screen test: yellow, green and blue do nothing on Discover; on Albums and Artists they act and the hint line shows them; no new DOM nodes on reload or panel moves.
-- [ ] CH▲/CH▼ jump by letter on A–Z ascending with no filter, and by page otherwise.
-- [ ] The `music` ui-check scenario checks: sort on Albums, a genre filter on Albums, the count changes, Artists keeps A–Z.
-- [ ] Existing Movies and TV library tests pass unchanged.
-- [ ] `GLOSSARY.md` has entries for new terms.
-- [ ] Every new web API and CSS feature works in Chromium 56.
-- [ ] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] Step 1 fixtures exist and `probe.md` records the sorts and filters the server lists for types 9 and 8.
+- [x] Tests are written and seen failing first, through `createLibrary` with a fake server and an in-memory store, no DOM: Albums and Artists start on A–Z ascending; a sort, direction or filter change on one tab does not change the other; each tab restores its own saved view; the items request sends `type` and the tab's sort and filters; a filter value list request sends `type`.
+- [x] A registry test: a music section offers different sorts per item type; Movies and TV entries are unchanged.
+- [x] Screen test: yellow, green and blue do nothing on Discover; on Albums and Artists they act and the hint line shows them; no new DOM nodes on reload or panel moves.
+- [x] CH▲/CH▼ jump by letter on A–Z ascending with no filter, and by page otherwise.
+- [x] The `music` ui-check scenario checks: sort on Albums, a genre filter on Albums, the count changes, Artists keeps A–Z.
+- [x] Existing Movies and TV library tests pass unchanged.
+- [x] `GLOSSARY.md` has entries for new terms.
+- [x] Every new web API and CSS feature works in Chromium 56.
+- [x] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+The Albums and Artists tabs sort, filter and jump like a Movies or TV library, each with its own saved view.
+
+Step 1 (2026-11-29): the server's lists were read through the app's dev build in Chrome (LAN access, GET only; no token in the session). Fixtures `test/fixtures/music/library-sorts-*.json`, `library-filters-*.json`, `library-genre-*.json` and `library-decade-albums.json`; the results are in `probe.md` ("Sorts and filters"). Changes from the starting table: albums have no `year` sort, so Year became Release date (`originallyAvailableAt`); the Artist sort is the server's compound key `artist.titleSort,album.titleSort,album.index,album.id,album.originallyAvailableAt`, whose descending form (`descKey`) puts `:desc` after the artist. Every filter in the table exists on both types.
+
+- `app/js/features/music.js`: the `artist` section entry has `views: { 9: { sorts, filters }, 8: { sorts, filters } }`. Albums: A–Z, Artist, Release date, Recently added, Recently played, Most played, Rating; Genre, Style, Mood, Decade. Artists: A–Z, Recently added, Recently played, Most played; Genre, Style, Mood, Country. All filters are value filters.
+- Registry: `SectionEntry.views` is documented; the clash check covers each view's sort keys and filter ids. `SortEntry.descKey` is new, and `viewParams` sends it for the descending order. Movies and TV are unchanged.
+- `Server.filterValues(sectionId, filterId, type)` sends `type`; `createLibrary` passes its item type, so the Albums genre list holds album genres.
+- `screens/music.js`: one `createLibrary` per library tab, made when the screen opens, kept for its life. Store key `lib.{user}.{server}.{section}.{type}`, which sign-out removes with the other `lib.` keys. Yellow, green and blue act on Albums and Artists (from the tab bar or the grid) and do nothing on Discover and Playlists. CH jumps by letter on A–Z ascending with no filter (`firstCharacters` with the tab's type), else by page. The hint line, the count, the sort and filter labels, the empty state with "Clear filters" and the filter panel come from `ui/library-parts.js`, which the Movies/TV library screen now uses too; nothing is copied from `screens/library.js`. Playlists keeps its own loader.
+- While the chip shows, the Music header ends left of it.
+- `GLOSSARY.md`: Library, and the Library view and Music tab entries; `spec.md` names the Albums and Artists libraries.
+
+Tests: `test/music-screen.test.mjs` (keys and hint on Discover and Albums; Artists keeps A–Z; each tab restores its view; value lists with type 9; CH by letter; no new DOM node on reload or panel moves); `test/library-module.test.mjs` (value lists carry the item type); `test/registry.test.mjs` (per-type views and their clash check); `test/music.test.mjs` (the music views; Movies has none); `test/library-view.test.mjs` (`descKey`); `test/server.test.mjs` (`filterValues` with `type`). One Music test changed: yellow on the Albums tab bar now acts. Existing Movies and TV library tests pass unchanged. ui-check `music`: sort on Albums, a genre filter on Albums, the count changes, Artists keeps A–Z; ui-check `library` passes. check.sh and tsc pass.
+
+Chrome check (2026-11-29, the user's server): yellow sorted the 1394 albums by artist; blue showed Genre, Style, Mood and Decade; the genre "Alt. Rock" left 2 albums, and the header read "Artist ▲ Alt. Rock". The test's saved views were removed from that browser afterwards.
