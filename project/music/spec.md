@@ -57,7 +57,7 @@ The user's server has no Plex Pass. Every feature in v1 must work without one.
 
 ### Albums, Artists, Playlists
 
-- Albums and Artists are grids from `GET /library/sections/{id}/all?type=9|8&sort=titleSort`.
+- Albums and Artists are libraries (`createLibrary`) of item type 9 and 8: grids from `GET /library/sections/{id}/all?type=9|8`, each with its own sorts, filters and saved Library view. Yellow, green, blue and CH act as in a Movies or TV library.
 - Playlists is a grid from `GET /playlists?playlistType=audio`. The spec has no section filter, so the grid lists every audio playlist.
 
 ### Album, artist and playlist pages

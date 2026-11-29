@@ -91,14 +91,18 @@ _Avoid_: DIRECT table, profile
 The fixed set of tiles that a row or grid reuses as the user scrolls. Each pool slot shows one item at a time.
 _Avoid_: tile cache, virtual list
 
+**Library**:
+One list of a Plex library section that the user browses as a grid: a Movies or TV section, or one item type of a Music section (Albums, Artists). It holds a Library view, the loaded pages, the letter index and, while the filter panel is open, a draft of the filters (`createLibrary`, `app/js/library.js`).
+_Avoid_: section (the Plex API name), library screen (the UI)
+
 **Library view**:
-The sort and filter state of one library: sort field, direction and filter values. It is saved per user, server and library.
+The sort and filter state of one library: sort field, direction and filter values. It is saved per user, server and library; the Albums and Artists tabs of one Music section each have their own.
 _Avoid_: library state, library settings
 
 ## Music
 
 **Music tab**:
-The screen that opens from a Music library in the Home top bar. It has a tab bar over one pooled grid. The built tabs are Albums and Artists; Back returns to the main Home.
+The screen that opens from a Music library in the Home top bar. Its tabs are Discover (a Stations row, then the section's hubs), Albums, Artists and Playlists. Albums and Artists are libraries with their own sorts, filters and saved views. Back returns to the main Home.
 _Avoid_: Music screen (the code name), music library page
 
 **Music section**:
@@ -116,6 +120,18 @@ _Avoid_: music player (the player is only the audio backend), now-playing (the s
 **Play queue window**:
 The part of a server play queue the TV holds: up to 50 items on each side of a center item (`GET /playQueues/{id}?window=50&center=…`). The music session reads a new window when the current item is within 10 items of its end.
 _Avoid_: queue page
+
+**Station**:
+A radio station of a Music section: an item of the `hub.music.stations` hub with `radio: "1"`. It plays as a continuous queue that the server fills as it plays, so it has no end, no Shuffle and no Repeat. Mix Builders, which need Plex Pass, are not stations.
+_Avoid_: mix, radio (alone)
+
+**Chip**:
+The one element at the top right of the music pages, Home and Search that shows what plays ("♪ title · artist", ❚❚ when paused), or the stored queue's track, or the message after playback errors. Up from the top of a page moves focus to it; Enter opens now-playing.
+_Avoid_: mini player, now-playing bar
+
+**Stored queue**:
+The music session's note of the last queue (queue id, item, user, server, track, kind and source title). It lets the chip offer the queue after a relaunch, for the user and server that played it; another user's or server's is cleared.
+_Avoid_: saved queue, history
 
 **Square tile**:
 The tile kind `square` that Music adds: 240 px by 240 px, six per row in a grid. Album, artist and track items use it.
