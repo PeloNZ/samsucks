@@ -19,7 +19,20 @@ const AUDIO = { aac: 1, ac3: 1, eac3: 1, mp3: 1, mp2: 1, flac: 1, opus: 1, vorbi
 // Music codecs heard on the NU7090 (project/music/tv-spike.md); Plex names WAV and AIFF `pcm`.
 // OGG, Vorbis, Opus and WMA are untested, so they are not listed.
 const AUDIO_ONLY = { mp3: 1, aac: 1, flac: 1, alac: 1, mp2: 1, pcm: 1, ape: 1 };
+// Music codecs a desktop browser's <audio> plays. WAV is `pcm` in a `wav` container; AIFF, ALAC, APE and MP2 are not played.
+const BROWSER_AUDIO_ONLY = { mp3: 1, aac: 1, flac: 1, opus: 1, vorbis: 1 };
 const BASE_VIDEO = { h264: 1, hevc: 1, mpeg4: 1, mpeg2video: 1, vc1: 1 };
+
+/**
+ * True when this device plays a music file directly; any other file plays through a server transcode.
+ * @param {{ audioCodec?: string, container?: string } | undefined} media  The track's `Media[0]`.
+ * @param {boolean} onTv  AVPlay on a Samsung TV; false for `<audio>` in a browser.
+ */
+export function musicDirectPlay(media, onTv) {
+  const codec = (media && media.audioCodec) || '';
+  if (onTv) return AUDIO_ONLY[codec] === 1;
+  return BROWSER_AUDIO_ONLY[codec] === 1 || (codec === 'pcm' && media.container === 'wav');
+}
 
 /**
  * @param {string} version

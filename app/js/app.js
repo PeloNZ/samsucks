@@ -18,6 +18,7 @@ import { createChip } from './ui/chip.js';
 import { realTimers } from './util/timers.js';
 import { musicKeys } from './music/keys.js';
 import { createAudioPlayer } from './platform/player.js';
+import { musicDirectPlay } from './platform/capabilities.js';
 
 function goHome() {
   router.reset(HomeScreen());
@@ -83,6 +84,7 @@ export function boot() {
     createAudio: createAudioPlayer,
     doc: document,
     timers: realTimers,
+    canPlay: item => musicDirectPlay(item.Media && item.Media[0], isTizen()),
   });
   registerKeys(registry.keys);
   // The chip takes Up that no screen took, and every key while it has focus (after the music keys).
