@@ -781,6 +781,11 @@ const scenarios = {
       (await t.page.$$eval('.nowplaying .np-row-title', els => els.map(e => e.textContent).filter(Boolean))).join() === 'Test Track 2',
     );
     t.expect('the now-playing cover is 600 by 600', /width=600&height=600/.test(await t.page.$eval('.nowplaying .np-cover', e => e.src)));
+    t.expect(
+      'Previous, Play/Pause, Next, Shuffle and Repeat show an icon and no text',
+      (await t.page.$$eval('.nowplaying .np-button', els => els.slice(0, 5).map(e => (e.querySelector('svg') ? 'icon' : 'none') + ':' + e.textContent))).join() ===
+        'icon:,icon:,icon:,icon:,icon:',
+    );
     await t.shot('now-playing');
     t.expect(
       'Play created a play queue for the album',
