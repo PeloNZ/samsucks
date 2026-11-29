@@ -661,6 +661,13 @@ const scenarios = {
       'the hub request is for the Music section, with stations',
       seen.some(u => /^\/hubs\/sections\/5\?/.test(u) && /includeStations=1/.test(u)),
     );
+    t.expect(
+      'the station tiles show a drawn symbol and no cover',
+      await t.until(() => {
+        const tile = document.querySelector('.music .music-rows .tile');
+        return tile && tile.querySelector('.tile-art svg') && getComputedStyle(tile.querySelector('.tile-art')).display !== 'none';
+      }),
+    );
     await t.shot('discover');
     await key('Enter'); // the first station
     t.expect(
