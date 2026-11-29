@@ -98,6 +98,17 @@ export class Server {
     return json.MediaContainer || json;
   }
 
+  /**
+   * The letter index of a section: how many items start with each first character, in A–Z order.
+   * @param {string} sectionKey
+   * @param {number|string} type  Plex item type of the listed items.
+   * @returns {Promise<{ title: string, size: number }[]>}
+   */
+  async firstCharacters(sectionKey, type) {
+    const mc = await this.get('/library/sections/' + sectionKey + '/firstCharacter', { type });
+    return (mc.Directory || []).map(d => ({ title: d.title, size: d.size }));
+  }
+
   async sections() {
     const mc = await this.get('/library/sections', null, { maxAge: 300000 });
     return (mc.Directory || []).filter(d => registry.acceptsSection(d));

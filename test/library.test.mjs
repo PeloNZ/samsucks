@@ -108,7 +108,7 @@ function fakeServer({
 } = {}) {
   const s = {
     itemCalls: [],
-    getCalls: [],
+    letterCalls: [],
     valueCalls: [],
     filterValues(sectionId, filterId) {
       const call = { sectionId, filterId };
@@ -125,10 +125,11 @@ function fakeServer({
       s.itemCalls.push(call);
       return Promise.resolve(reply(call));
     },
-    async get(path, params) {
-      s.getCalls.push({ path, params });
-      if (letterReply) return letterReply();
-      return { Directory: letters };
+    // The letter index, as Server.firstCharacters answers it. `letters` and `letterReply` hold the Plex Directory shape.
+    async firstCharacters(sectionKey, type) {
+      s.letterCalls.push({ sectionKey, type });
+      const mc = letterReply ? await letterReply() : { Directory: letters };
+      return (mc.Directory || []).map(d => ({ title: d.title, size: d.size }));
     },
   };
   return s;

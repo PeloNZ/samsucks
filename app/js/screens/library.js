@@ -225,10 +225,10 @@ export function LibraryScreen(section) {
     if (!canJumpByLetter(view)) return;
     const gen = generation;
     try {
-      const mc = await session.server.get('/library/sections/' + section.key + '/firstCharacter', { type });
+      const found = await session.server.firstCharacters(section.key, type);
       if (gen !== generation) return;
       let start = 0;
-      letters = (mc.Directory || []).map(d => {
+      letters = found.map(d => {
         const l = { title: d.title, start };
         start += d.size;
         return l;
