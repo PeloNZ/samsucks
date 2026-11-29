@@ -409,8 +409,8 @@ const HUBS = JSON.parse(readFileSync(new URL('./fixtures/music/section-hubs.json
 function discoverServer(hubs = HUBS) {
   const server = fakeServer();
   server.hubCalls = [];
-  server.sectionHubs = id => {
-    server.hubCalls.push(id);
+  server.sectionHubs = (id, options) => {
+    server.hubCalls.push([id, options]);
     return Promise.resolve(hubs);
   };
   return server;
@@ -426,18 +426,38 @@ test('the tabs are Discover, Albums, Artists and Playlists, and the tab opens on
   ]);
 });
 
-test('Discover asks the server for the section hubs, and for no grid page', async () => {
+test('Discover asks the server for the section hubs with the station hub, and for no grid page', async () => {
   const { server } = await open(discoverServer(), false);
-  assert.deepEqual(server.hubCalls, ['5']);
+  assert.deepEqual(server.hubCalls, [['5', { stations: true }]]);
   assert.equal(server.itemCalls.length, 0);
 });
 
-test('Discover rows follow the server order; station, mix and empty hubs are absent', async () => {
+test('Discover opens with the Stations row, then the other hubs in server order; mix and empty hubs are absent', async () => {
   const { screen } = await open(discoverServer(), false);
   assert.deepEqual(
     screen.el.all('row-title').map(t => t.textContent),
-    ['Recently Added', 'Recently Played', 'Popular'],
+    ['Stations', 'Recently Added', 'Recently Played', 'Popular'],
   );
+});
+
+test('the Stations row holds the radio stations only, not Mix Builders', async () => {
+  // The Mix Builder item is invented: none was seen on a real server (probe.md row 12).
+  const hubs = HUBS.map(hub =>
+    hub.context === 'hub.music.stations'
+      ? { ...hub, Metadata: [...hub.Metadata, { key: '/library/sections/5/stations/9', type: 'playlist', title: 'Mix Builder' }] }
+      : hub,
+  );
+  const { screen } = await open(discoverServer(hubs), false);
+  const stationRow = screen.el.all('row')[0];
+  assert.deepEqual(
+    stationRow.all('tile-cap').map(c => c.textContent).filter(Boolean),
+    HUBS.find(hub => hub.context === 'hub.music.stations').Metadata.map(m => m.title),
+  );
+});
+
+test('with no station hub, Discover has no Stations row', async () => {
+  const { screen } = await open(discoverServer(HUBS.filter(hub => hub.context !== 'hub.music.stations')), false);
+  assert.equal(screen.el.all('row-title')[0].textContent, 'Recently Added');
 });
 
 test('Discover tiles are square with the album subtitle "Artist · year"', async () => {
