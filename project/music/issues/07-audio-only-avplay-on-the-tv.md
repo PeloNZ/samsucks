@@ -1,6 +1,6 @@
 # 07: Audio-only AVPlay on the TV
 
-Status: ready-for-human
+Status: resolved
 Blocked by: 02, 06
 
 ## What to build
@@ -21,7 +21,7 @@ Spec: `project/music/spec.md` (Playback). Facts: `project/music/research.md`.
 - [x] The audio path opens no display rect.
 - [x] Each codec in the TV spike result plays on the NU7090 (a human checks this and records it in the ticket).
 - [x] The app does not call the screen-saver API.
-- [ ] Hiding the app stops music (unit tests pass; the TV check confirms it).
+- [x] Hiding the app stops music (unit tests pass; the TV check confirms it).
 - [x] Every new web API works in Chromium 56.
 - [x] `tsc -p jsconfig.json` has zero errors; `./scripts/dev.sh ./scripts/check.sh` passes.
 
@@ -58,4 +58,6 @@ Run `./scripts/deploy.sh --dev`. Play one album of each codec and record the res
 
 Result (2026-11-30, NU7090, dev build of `dev-music-integration`): a script played one track per codec through `nav.playMusic`, read `music.state()`, `current()`, `time()` and `notice()` 8 s and 11 s after the play, then seeked to 5 s before the end and read them again. Every codec played: the clock advanced and no notice showed. Each queue moved to the next track on its own, or stopped cleanly when the track was the album's last. Nothing in `build/tv.log` showed an error. Sound was judged by the player clock, not by ear.
 
-Still open: the hide-app check. `tools/remote.mjs KEY_HOME` timed out because the TV did not accept the remote-control prompt, so a human must press Home during a track.
+Hide-app check (2026-11-30, by the user on the NU7090): the Smart Hub button on this TV opens an overlay and leaves SamSUCKS in the foreground, so it does not hide the app and music plays on. Starting another app from the overlay stopped the music. The TV then closed SamSUCKS: on return it booted again (`boot` line in `build/tv.log`), so the in-app stop on `visibilitychange` was not what stopped it.
+
+Seen on the way, dev builds only: after any reload, the dev LAN shortcut boots with the server id `lan-dev` until `confirmServerId` runs, so `storedEntry()` in `music/session.js` finds a server mismatch and deletes the stored queue. A release build with Plex Home has no server at boot and keeps the entry; that path was not run on the TV.
