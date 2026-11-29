@@ -1,6 +1,6 @@
 # 21: Sort and filter on the Albums and Artists tabs
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 04, library-module 05 (`project/library-module/issues/05-panel-draft-and-filter-lists.md`)
 
 ## What to build

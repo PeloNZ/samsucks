@@ -1,6 +1,6 @@
 # 01: Named `Server` method for the letter index
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: bug 08 (`project/bugs/issues/08-filter-panel-reloads-on-key-order.md`)
 Parent: `project/library-module/spec.md` (decision 7)
 

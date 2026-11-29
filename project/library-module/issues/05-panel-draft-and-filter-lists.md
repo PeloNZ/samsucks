@@ -1,6 +1,6 @@
 # 05: `createLibrary` owns the panel draft and the filter lists
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 04
 Parent: `project/library-module/spec.md` (decisions 1, 4, 5)
 

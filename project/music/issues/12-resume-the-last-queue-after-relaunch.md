@@ -1,6 +1,6 @@
 # 12: Resume the last queue after relaunch
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 11
 
 ## What to build

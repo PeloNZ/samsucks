@@ -1,6 +1,6 @@
 # 04: `createLibrary` owns the letter index and the jump
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 03
 Parent: `project/library-module/spec.md` (decisions 1, 6)
 

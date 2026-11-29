@@ -1,6 +1,6 @@
 # 17: Star rating on now-playing
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 08
 
 ## What to build

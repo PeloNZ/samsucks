@@ -1,6 +1,6 @@
 # 03: `createLibrary` owns paging, total, empty state and stale answers
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 02
 Parent: `project/library-module/spec.md` (decisions 1, 4)
 

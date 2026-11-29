@@ -1,6 +1,6 @@
 # 18: Tracks the TV cannot play
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 07
 
 ## What to build

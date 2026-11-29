@@ -1,6 +1,6 @@
 # 19: Global Search music results
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 06, 13
 
 ## What to build

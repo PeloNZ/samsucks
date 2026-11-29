@@ -1,6 +1,6 @@
 # 15: Stations row
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 05, 09
 
 ## What to build

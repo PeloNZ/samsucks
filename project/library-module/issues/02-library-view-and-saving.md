@@ -1,6 +1,6 @@
 # 02: `createLibrary` owns the Library view and saving
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 01
 Parent: `project/library-module/spec.md` (decisions 1, 3, 4, 8)
 

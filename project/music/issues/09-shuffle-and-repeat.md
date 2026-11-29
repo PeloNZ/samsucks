@@ -1,6 +1,6 @@
 # 09: Shuffle and repeat
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 08
 
 ## What to build

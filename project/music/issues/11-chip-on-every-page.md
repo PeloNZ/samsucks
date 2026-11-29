@@ -1,6 +1,6 @@
 # 11: Chip on every page
 
-Status: ready-for-agent
+Status: claimed
 Blocked by: 08
 
 ## What to build
