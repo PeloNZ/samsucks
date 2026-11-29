@@ -40,7 +40,7 @@ const defaultStationLook = { bg: 'var(--raised)', symbol: 'radio', color: 'var(-
 export const stationLook = item => {
   if (!isStation(item)) return null;
   const name = /^tv\.plex:\/\/station\/(.+)$/.exec(item.guid || '');
-  return (name && stationLooks[name[1]]) || defaultStationLook;
+  return (name && Object.prototype.hasOwnProperty.call(stationLooks, name[1]) && stationLooks[name[1]]) || defaultStationLook;
 };
 
 export const isStationHub = hub => /station|mix/i.test((hub.context || '') + ' ' + (hub.hubIdentifier || ''));
