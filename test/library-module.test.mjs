@@ -292,3 +292,181 @@ test('a failed letters answer leaves no letters and says nothing', async () => {
   await flush();
   assert.equal(lib.jump(0, 1), null);
 });
+
+const GENRES = [
+  { key: '11', title: 'Comedy' },
+  { key: '12', title: 'Drama' },
+];
+const THREE = [
+  { id: 'unwatched', label: 'Unwatched only', kind: 'flag' },
+  { id: 'genre', label: 'Genre', kind: 'value' },
+  { id: 'collection', label: 'Collection', kind: 'value' },
+  { id: 'contentRating', label: 'Content rating', kind: 'value' },
+];
+
+// A server whose value lists are `values[id]`; a function value is called and may throw. With `heldLists` each list
+// waits for `releaseLists()`.
+function listServer(values, { heldLists = false } = {}) {
+  const server = fakeServer();
+  server.valueCalls = [];
+  server.listPending = [];
+  server.filterValues = (sectionKey, id) => {
+    server.valueCalls.push({ sectionKey, id });
+    const answer = () => (typeof values[id] === 'function' ? values[id]() : values[id] || []);
+    if (!heldLists) {
+      try {
+        return Promise.resolve(answer());
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    }
+    return new Promise((resolve, reject) =>
+      server.listPending.push(() => {
+        try {
+          resolve(answer());
+        } catch (e) {
+          reject(e);
+        }
+      }),
+    );
+  };
+  server.releaseLists = () => {
+    for (const go of server.listPending.splice(0)) go();
+    return flush();
+  };
+  return server;
+}
+
+test('opening the panel asks for one list per value filter; lists show loading, then the values', async () => {
+  const server = listServer({ genre: GENRES, collection: [], contentRating: [] }, { heldLists: true });
+  const { lib, changes } = make({ server, filters: THREE });
+  lib.openPanel();
+  assert.equal(lib.open, true);
+  assert.deepEqual(
+    server.valueCalls.map(c => [c.sectionKey, c.id]),
+    [
+      ['1', 'genre'],
+      ['1', 'collection'],
+      ['1', 'contentRating'],
+    ],
+  );
+  assert.equal(lib.lists.genre, 'loading');
+  await server.releaseLists();
+  assert.deepEqual(lib.lists.genre, GENRES);
+  assert.ok(changes.includes('lists'));
+});
+
+test('a failed list reads error, and retryList asks again while the other lists keep working', async () => {
+  let fails = 1;
+  const server = listServer({
+    genre: () => {
+      if (fails-- > 0) throw new Error('500');
+      return GENRES;
+    },
+    collection: [{ key: '31', title: 'Disney' }],
+  });
+  const { lib } = make({ server, filters: THREE });
+  lib.openPanel();
+  await flush();
+  assert.equal(lib.lists.genre, 'error');
+  assert.equal(lib.lists.collection.length, 1);
+  lib.retryList('genre');
+  await flush();
+  assert.deepEqual(lib.lists.genre, GENRES);
+});
+
+test('stepValue moves a value filter through Any and the list; Any removes that filter and keeps the others', async () => {
+  const server = listServer({ genre: GENRES, collection: [{ key: '31', title: 'Disney' }] });
+  const { lib } = make({ server, filters: THREE });
+  lib.openPanel();
+  await flush();
+  lib.stepValue('genre', 1);
+  lib.stepValue('collection', 1);
+  assert.deepEqual(lib.view.filters.genre, GENRES[0]);
+  lib.stepValue('genre', 1);
+  assert.deepEqual(lib.view.filters.genre, GENRES[1]);
+  lib.stepValue('genre', 1); // stays on the last value
+  assert.deepEqual(lib.view.filters.genre, GENRES[1]);
+  lib.stepValue('genre', -1);
+  lib.stepValue('genre', -1); // Any
+  assert.equal(lib.view.filters.genre, undefined);
+  assert.deepEqual(lib.view.filters.collection, { key: '31', title: 'Disney' });
+});
+
+test('three value filters set in the panel close into one items request and one save', async () => {
+  const server = listServer({ genre: GENRES, collection: [{ key: '31', title: 'Disney' }], contentRating: [{ key: 'PG', title: 'PG' }] });
+  const { lib, store } = make({ server, filters: THREE });
+  lib.reload();
+  await flush();
+  const before = server.itemCalls.length;
+  lib.openPanel();
+  await flush();
+  lib.stepValue('genre', 1);
+  lib.stepValue('collection', 1);
+  lib.stepValue('contentRating', 1);
+  lib.closePanel();
+  await flush();
+  assert.equal(lib.open, false);
+  assert.equal(server.itemCalls.length, before + 1);
+  assert.deepEqual(server.itemCalls.at(-1).options, { sort: 'titleSort', genre: '11', collection: '31', contentRating: 'PG', type: 1 });
+  assert.deepEqual(store.get(KEY).filters.genre, GENRES[0]);
+});
+
+test('closing with no change makes no request and no save, even after a flag goes on and off', async () => {
+  const server = listServer({ genre: GENRES });
+  const { lib, store } = make({ server, filters: THREE });
+  lib.reload();
+  await flush();
+  const before = server.itemCalls.length;
+  lib.openPanel();
+  await flush();
+  lib.toggleFlag('unwatched');
+  lib.toggleFlag('unwatched');
+  lib.closePanel();
+  await flush();
+  assert.equal(server.itemCalls.length, before);
+  assert.equal(store.get(KEY), undefined);
+});
+
+test('clearFilters in the panel takes every filter off; closing reloads once', async () => {
+  const saved = { v: 1, sort: 'titleSort', desc: false, filters: { unwatched: true, genre: GENRES[0] } };
+  const server = listServer({ genre: GENRES });
+  const { lib } = make({ server, filters: THREE, store: memoryStore({ [KEY]: saved }) });
+  lib.reload();
+  await flush();
+  const before = server.itemCalls.length;
+  lib.openPanel();
+  await flush();
+  lib.clearFilters();
+  assert.deepEqual(lib.view.filters, {});
+  assert.equal(server.itemCalls.length, before); // nothing reloads while the panel is open
+  lib.closePanel();
+  await flush();
+  assert.equal(server.itemCalls.length, before + 1);
+});
+
+test('a list answer that lands after the panel closed is ignored', async () => {
+  const server = listServer({ genre: GENRES }, { heldLists: true });
+  const { lib } = make({ server, filters: THREE });
+  lib.openPanel();
+  lib.closePanel();
+  await server.releaseLists();
+  assert.equal(lib.lists.genre, undefined);
+});
+
+test('a saved value the server no longer lists is dropped, with one save and one reload', async () => {
+  const saved = { v: 1, sort: 'titleSort', desc: false, filters: { genre: { key: '99', title: 'Gone' } } };
+  const server = listServer({ genre: GENRES });
+  const { lib, store } = make({ server, filters: THREE, store: memoryStore({ [KEY]: saved }) });
+  lib.reload();
+  await flush();
+  const before = server.itemCalls.length;
+  lib.openPanel();
+  await flush();
+  assert.equal(lib.view.filters.genre, undefined);
+  assert.deepEqual(store.get(KEY).filters, {});
+  assert.equal(server.itemCalls.length, before + 1);
+  lib.closePanel(); // the drop is already saved: closing changes nothing more
+  await flush();
+  assert.equal(server.itemCalls.length, before + 1);
+});
