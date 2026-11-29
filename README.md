@@ -129,7 +129,7 @@ stations come from the server, and no Plex Pass is needed. Now-playing shows the
 queue and a star rating; a small chip at the top of the music pages, Home and Search shows what
 plays and takes you back to it. After a restart the chip offers to pick up where you left off.
 Music search results appear in the main Search. A track the TV can't decode streams as MP3 from
-the server. Music stops when you leave the app (Samsung pauses it anyway).
+the server (checked against the server, not yet on a TV). Music stops when you leave the app (Samsung pauses it anyway).
 
 ## Why it's fast
 

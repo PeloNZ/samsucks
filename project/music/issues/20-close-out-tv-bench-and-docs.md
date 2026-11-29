@@ -27,7 +27,7 @@ A human measures the finished feature on the NU7090 and the docs match the code.
 The docs part is done; the TV measurements are open for a human.
 
 Done (2026-11-29, branch `dev-music-integration`):
-- `spec.md` "Not verified" holds only open questions: Mix Builders, another client removing the stored queue, the play-count threshold, the screen saver and auto power-off, OGG, Opus and WMA on AVPlay, the transcoded mp3 stream on the TV, and shuffle from the app with an account token.
+- `spec.md` "Not verified" holds only open questions: Mix Builders, another client removing the stored queue, the play-count threshold, the screen saver and auto power-off, OGG, Opus and WMA on AVPlay, the transcoded mp3 stream on the TV, and shuffle on a playlist queue.
 - `GLOSSARY.md` has Library, Station, Chip and Stored queue, and the Music tab, Library view and Music session entries match the code.
 - `CLAUDE.md` (architecture) names the music session, the chip, `createLibrary`, `ui/library-parts.js`, `musicDirectPlay` and the registry's `views` and `searchHubTypes`.
 - `README.md` describes music and the keys.
