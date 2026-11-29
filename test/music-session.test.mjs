@@ -135,14 +135,19 @@ function fakePlex({
 }
 
 function fakeAudio() {
-  const audio = { opened: [], stops: 0, listener: null, calls: [], now: 0 };
+  // `order` lists opens and pauses in the order they came: a real player's open plays, whatever came before it.
+  const audio = { opened: [], stops: 0, listener: null, calls: [], now: 0, order: [] };
   audio.create = listener => {
     audio.listener = listener;
     return {
       open(url) {
         audio.opened.push(url);
+        audio.order.push('open');
       },
-      pause: () => audio.calls.push('pause'),
+      pause: () => {
+        audio.calls.push('pause');
+        audio.order.push('pause');
+      },
       resume: () => audio.calls.push('resume'),
       restart: () => audio.calls.push('restart'),
       seek: ms => audio.calls.push('seek ' + ms),
@@ -285,6 +290,8 @@ test('the queue, the current item, the user and the server are stored, and the i
     serverId: 'm1',
     title: 'Track 1',
     artist: ITEM.grandparentTitle,
+    kind: 'album',
+    from: '1',
   });
   await audio.listener.onEnd();
   assert.equal(store.get('musicQueue').itemId, 1002);
@@ -1233,4 +1240,36 @@ test('a skip to a track that needs a transcode stops the old track before the tr
   music.next(); // Track 2: the decision has not answered yet
   assert.equal(audio.stops, stopsBefore + 1);
   await flush();
+});
+
+test('a stored station resumes as a station: continuous, with its name in "Playing from"', async () => {
+  const { music } = setup({ entry: { ...ENTRY, kind: 'station', from: 'Library Radio' }, stored: true });
+  music.cycleRepeat();
+  music.cycleRepeat(); // repeat-one, hidden for a station
+  await music.resumeStored();
+  assert.equal(music.continuous(), true);
+  assert.deepEqual(music.source(), { kind: 'station', item: { title: 'Library Radio' } });
+});
+
+test('a new play that fails leaves the queue that plays as it was, with no message', async () => {
+  const { music, audio } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) =>
+    init.method === 'POST' ? { ok: false, status: 500, text: async () => '' } : realFetch(url, init);
+  await assert.rejects(music.play({ kind: 'station', item: STATION }));
+  assert.equal(music.notice(), '');
+  assert.equal(music.continuous(), false);
+  await audio.listener.onEnd();
+  assert.equal(music.current().title, 'Track 2');
+});
+
+test('a pause while a transcode is prepared keeps the track paused when it opens', async () => {
+  const { music, audio } = setup({ canPlay: NOT_TRACK_2 });
+  await music.play({ kind: 'album', item: ALBUM });
+  music.next(); // Track 2 needs a transcode
+  music.pause();
+  await flush();
+  assert.equal(music.state(), 'paused');
+  assert.equal(audio.order.at(-1), 'pause'); // the transcode opened, then paused
 });
