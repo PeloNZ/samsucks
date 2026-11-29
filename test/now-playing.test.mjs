@@ -23,11 +23,13 @@ const ITEM = fixture('play-queue-album.json').MediaContainer.Metadata[0];
 
 const ALBUM = { ratingKey: '32270', type: 'album', title: 'Salt Flats' };
 
-function tracks(n, albumOf = () => ITEM.parentRatingKey) {
+function tracks(n, albumOf = () => ITEM.parentRatingKey, discOf = () => 1) {
   return Array.from({ length: n }, (_, i) => ({
     ...ITEM,
     parentRatingKey: albumOf(i),
     playQueueItemID: 2000 + i,
+    index: i + 1,
+    parentIndex: discOf(i),
     ratingKey: String(500 + i + 1),
     key: '/library/metadata/' + (500 + i + 1),
     title: 'Track ' + (i + 1),
@@ -42,7 +44,7 @@ function tracks(n, albumOf = () => ITEM.parentRatingKey) {
 // Plex behind fetch: a play queue of `list`. The POST answer holds the first 11 items; a read holds `window` each side.
 // `colors` maps an album's ratingKey to the UltraBlurColors its metadata holds; a queue item has none.
 // `rate` is the HTTP status `/:/rate` answers; `rates` collects the ratings sent.
-function fakePlex(list, colors = {}, rate = 200, rates = []) {
+function fakePlex(list, colors = {}, rate = 200, rates = [], children = () => []) {
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
   let shuffled = false;
   globalThis.fetch = async (url, init = {}) => {
@@ -66,6 +68,12 @@ function fakePlex(list, colors = {}, rate = 200, rates = []) {
     if (init.method === 'PUT' && u.pathname === '/:/rate') {
       rates.push(u.searchParams.get('rating'));
       return { ok: rate === 200, status: rate, text: async () => '' };
+    }
+    const kids = u.pathname.match(/^\/library\/metadata\/(\w+)\/children$/);
+    if (kids) {
+      const answer = children(kids[1]);
+      if (answer instanceof Error) return { ok: false, status: 500, text: async () => '' };
+      return reply({ Metadata: answer });
     }
     const album = u.pathname.match(/^\/library\/metadata\/(\w+)$/);
     if (album && colors[album[1]]) return reply({ Metadata: [{ ratingKey: album[1], type: 'album', UltraBlurColors: colors[album[1]] }] });
@@ -91,13 +99,18 @@ function fakeAudio() {
 }
 
 // Plays an album of `n` tracks and opens now-playing on top of a base screen, as the router does.
-async function open({ n = 8, album = ALBUM, kind = 'album', bare = false, noThumb = false, albumOf, colors, userRating, rate = 200 } = {}) {
-  let list = tracks(n, albumOf);
+async function open({ n = 8, album = ALBUM, kind = 'album', bare = false, noThumb = false, albumOf, discOf, colors, userRating, rate = 200, children } = {}) {
+  let list = tracks(n, albumOf, discOf);
   if (userRating !== undefined) list = list.map(t => ({ ...t, userRating }));
   if (bare) list = list.map(t => ({ ...t, parentTitle: undefined, parentYear: undefined }));
   if (noThumb) list = list.map(t => ({ ...t, thumb: undefined, parentThumb: undefined }));
   const rates = [];
-  fakePlex(list, colors, rate, rates);
+  const childrenAsked = [];
+  const answer = key => {
+    childrenAsked.push(key);
+    return children ? children(key) : [];
+  };
+  fakePlex(list, colors, rate, rates, answer);
   const audio = fakeAudio();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   session.server = server;
@@ -114,7 +127,7 @@ async function open({ n = 8, album = ALBUM, kind = 'album', bare = false, noThum
   router.reset({ el: new FakeEl('div') });
   const screen = NowPlayingScreen();
   router.push(screen);
-  return { screen, audio, rates };
+  return { screen, audio, rates, childrenAsked };
 }
 
 // Leaving the shown screen stops its clock. It runs before a test mocks timers, so the process can exit.
@@ -132,6 +145,11 @@ const rows = screen =>
     .all('np-row')
     .filter(r => r.style.visibility !== 'hidden')
     .map(r => r.find('np-row-title').textContent);
+const numbers = screen =>
+  screen.el
+    .all('np-row')
+    .filter(r => r.style.visibility !== 'hidden')
+    .map(r => r.find('np-row-num').textContent);
 const focused = screen =>
   screen.el
     .all('focus')
@@ -576,4 +594,48 @@ test('for a station, Shuffle and Repeat are hidden and focus skips them', async 
 test('a queue of one track from Search shows no "Playing from"', async () => {
   const { screen } = await open({ kind: 'track', album: { ratingKey: '501', title: 'Track 1', type: 'track' } });
   assert.equal(text(screen, 'np-from'), '');
+});
+
+const twoDiscs = [{ parentIndex: 1 }, { parentIndex: 2 }];
+
+test('an album queue numbers Up next rows by track number', async () => {
+  const { screen } = await open({ n: 4, children: () => [{ parentIndex: 1 }] });
+  await flush();
+  assert.deepEqual(numbers(screen), ['2', '3', '4']);
+});
+
+test('a multi-disc album numbers Up next rows disc-track once the children reply arrives', async () => {
+  const { screen } = await open({ n: 4, discOf: i => (i < 2 ? 1 : 2), children: () => twoDiscs });
+  assert.deepEqual(numbers(screen), ['2', '3', '4']); // until the reply: the plain track number
+  await flush();
+  assert.deepEqual(numbers(screen), ['1-02', '2-03', '2-04']);
+});
+
+test('Up next keeps plain track numbers when the children request fails', async () => {
+  const { screen } = await open({ n: 4, discOf: i => (i < 2 ? 1 : 2), children: () => new Error('down') });
+  await flush();
+  assert.deepEqual(numbers(screen), ['2', '3', '4']);
+});
+
+test('an album queue asks for the album tracks once, not per track change', async () => {
+  const { screen, childrenAsked } = await open({ n: 6, children: () => twoDiscs });
+  await flush();
+  await music.next();
+  await flush();
+  assert.deepEqual(childrenAsked, [ITEM.parentRatingKey]);
+  assert.equal(numbers(screen)[0], '3');
+});
+
+test('a playlist queue numbers rows by list position and asks nothing', async () => {
+  const { screen, childrenAsked } = await open({ n: 4, kind: 'playlist', album: { ratingKey: '9', type: 'playlist', title: 'Mix' }, children: () => twoDiscs });
+  await flush();
+  assert.deepEqual(numbers(screen), ['1', '2', '3']);
+  assert.deepEqual(childrenAsked, []);
+});
+
+test('a shuffled album queue shows each track its own number', async () => {
+  const { screen } = await open({ n: 4, children: () => [{ parentIndex: 1 }] });
+  await music.toggleShuffle();
+  await flush();
+  assert.deepEqual(numbers(screen), ['4', '3', '2']);
 });
