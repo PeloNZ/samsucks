@@ -156,3 +156,25 @@ test('Search accepts the artist, album and track hubs; the main Home still does 
   assert.equal(registry.acceptsSearchHub({ type: 'movie' }), true);
   assert.equal(registry.acceptsSearchHub({ type: 'mood' }), false);
 });
+
+test('the music section offers its own sorts and filters for albums (9) and artists (8), from the server lists', () => {
+  const { views } = registry.section({ type: 'artist' });
+  assert.deepEqual(
+    views[9].sorts.map(s => s.key),
+    ['titleSort', 'artist.titleSort,album.titleSort,album.index,album.id,album.originallyAvailableAt', 'originallyAvailableAt', 'addedAt', 'lastViewedAt', 'viewCount', 'userRating'],
+  );
+  assert.deepEqual(
+    views[8].sorts.map(s => s.key),
+    ['titleSort', 'addedAt', 'lastViewedAt', 'viewCount'],
+  );
+  assert.deepEqual(
+    views[9].filters.map(f => f.id),
+    ['genre', 'style', 'mood', 'decade'],
+  );
+  assert.deepEqual(
+    views[8].filters.map(f => f.id),
+    ['genre', 'style', 'mood', 'country'],
+  );
+  assert.ok([...views[9].filters, ...views[8].filters].every(f => f.kind === 'value'));
+  assert.equal(registry.section({ type: 'movie' }).views, undefined);
+});

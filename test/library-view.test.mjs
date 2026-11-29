@@ -160,3 +160,11 @@ test('sameFilters ignores key order and tells a changed value, a missing id and 
   assert.equal(sameFilters({ genre: drama }, { genre: drama, unwatched: true }), false);
   assert.equal(sameFilters({ unwatched: true }, {}), false);
 });
+
+test('a sort with a descKey sends it for the descending order; ascending sends the key', () => {
+  const key = 'artist.titleSort,album.titleSort,album.index';
+  const descKey = 'artist.titleSort:desc,album.titleSort,album.index';
+  const reg = { section: () => ({ sorts: [{ key, label: 'Artist', natural: 'asc', descKey }], filters: [] }) };
+  assert.deepEqual(viewParams({ type: 'x', sort: key, desc: false, filters: {} }, reg), { sort: key });
+  assert.deepEqual(viewParams({ type: 'x', sort: key, desc: true, filters: {} }, reg), { sort: descKey });
+});

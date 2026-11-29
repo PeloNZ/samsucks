@@ -470,3 +470,17 @@ test('a saved value the server no longer lists is dropped, with one save and one
   await flush();
   assert.equal(server.itemCalls.length, before + 1);
 });
+
+test('a value list request carries the item type of the library', async () => {
+  const server = listServer({ genre: GENRES });
+  const { lib } = make({ server, filters: THREE });
+  const seen = [];
+  const plain = server.filterValues;
+  server.filterValues = (sectionKey, id, type) => {
+    seen.push(type);
+    return plain(sectionKey, id);
+  };
+  lib.openPanel();
+  await flush();
+  assert.deepEqual(seen, [1, 1, 1]);
+});

@@ -338,3 +338,11 @@ test('firstCharacters returns [] for an answer with no Directory', async () => {
   fakeFetch(() => json({ size: 0 }));
   assert.deepEqual(await freshServer().firstCharacters('1', 1), []);
 });
+
+test('filterValues sends the item type when given, so an album list and an artist list differ', async () => {
+  const calls = fakeFetch(() => json({ Directory: [] }));
+  await freshServer().filterValues('5', 'genre', 9);
+  await freshServer().filterValues('1', 'genre');
+  assert.match(calls[0], /\/library\/sections\/5\/genre\?.*type=9/);
+  assert.doesNotMatch(calls[1], /type=/);
+});
