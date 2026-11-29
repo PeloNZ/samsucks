@@ -9,7 +9,8 @@ import { music } from '../music/session.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
-const LABELS = ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat'];
+const LABELS = ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat', 'Star'];
+const STAR = 5; // index of the Star button
 const REPEAT_LABELS = { off: 'Repeat', all: 'Repeat all', one: 'Repeat one' };
 const ROW_H = 60;
 const VISIBLE = 5; // Up next rows in view
@@ -37,6 +38,7 @@ export function NowPlayingScreen() {
     b.textContent = label;
     return b;
   });
+  const note = h('div', 'np-note', info); // a message about the last action, such as a refused rating
 
   h('div', 'np-up', info).textContent = 'Up next';
   const list = h('div', 'np-list', info);
@@ -113,7 +115,9 @@ export function NowPlayingScreen() {
     );
   }
 
-  let button = 1; // 0 Previous, 1 Play/Pause, 2 Next, 3 Shuffle, 4 Repeat
+  let button = 1; // 0 Previous, 1 Play/Pause, 2 Next, 3 Shuffle, 4 Repeat, 5 Star
+  let draft = 0; // stars chosen while rating (1 to 5); 0 when not rating
+  let noteFor = null; // the item the note belongs to
   let coverPath = '';
 
   // The seek bar fills by scale, so the clock moves no layout.
@@ -149,6 +153,11 @@ export function NowPlayingScreen() {
     buttonEls[4].setAttribute('aria-label', REPEAT_LABELS[repeat]);
     setText(buttonEls[4], REPEAT_LABELS[repeat]);
     toggleClass(buttonEls[4], 'on', repeat !== 'off');
+    const stars = draft || music.stars();
+    setText(buttonEls[STAR], '★★★★★'.slice(0, stars) + '☆☆☆☆☆'.slice(stars));
+    buttonEls[STAR].setAttribute('aria-label', stars ? 'Rating: ' + stars + ' of 5 stars' : 'Rating: not rated');
+    toggleClass(buttonEls[STAR], 'rating', draft > 0);
+    if (noteFor !== item) setText(note, ''); // a note is about the track it was shown for
     tick();
     renderList(changedQueue); // it may move focus back to the buttons
     buttonEls.forEach((b, i) => toggleClass(b, 'focus', zone === 'buttons' && i === button));
@@ -204,6 +213,37 @@ export function NowPlayingScreen() {
         render(false);
         return true;
       }
+      if (draft) {
+        switch (action) {
+          case 'left':
+            draft = Math.max(1, draft - 1);
+            break;
+          case 'right':
+            draft = Math.min(5, draft + 1);
+            break;
+          case 'enter': {
+            const stars = draft;
+            const item = music.current();
+            draft = 0;
+            music.rate(stars).catch(e => {
+              error('music rating failed', e);
+              noteFor = item;
+              setText(note, "Couldn't save the rating");
+            });
+            break;
+          }
+          case 'back':
+            draft = 0;
+            break;
+          case 'up':
+          case 'down':
+            break;
+          default:
+            return false;
+        }
+        render(false);
+        return true;
+      }
       switch (action) {
         case 'left':
           button = Math.max(0, button - 1);
@@ -226,7 +266,11 @@ export function NowPlayingScreen() {
             else music.pause();
           } else if (button === 2) music.next();
           else if (button === 3) music.toggleShuffle().catch(e => error('music shuffle failed', e));
-          else music.cycleRepeat();
+          else if (button === 4) music.cycleRepeat();
+          else {
+            draft = Math.max(1, music.stars());
+            render(false);
+          }
           return true;
         default:
           return false;
