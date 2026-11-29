@@ -914,30 +914,49 @@ test('reconnect routes a plex.tv 401 by the token it used: users for a Home user
   await assert.rejects(t.connection.reconnect(), e => e.route === 'login');
 });
 
-// The music session's queue belongs to the user who leaves. Only the store is observed here;
-// test/music-session.test.mjs covers that clear() also stops playback.
-async function musicWithStoredQueue() {
-  const { initMusic } = await import('../app/js/music/session.js');
-  const musicStore = memoryStore({ musicQueue: { queueId: 77, itemId: 1001, userId: 9, serverId: 'a' } });
+// A stored music queue belongs to the user who played it (`userId`). The music session reads the active user and
+// server from the session, as app.js wires it.
+async function musicWithStoredQueue(userId = 9) {
+  const { initMusic, music } = await import('../app/js/music/session.js');
+  const musicStore = memoryStore({ musicQueue: { queueId: 77, itemId: 1001, userId, serverId: 'a', title: 'T', artist: 'A' } });
   const doc = { hidden: false, addEventListener() {} };
-  initMusic({ getServer: () => null, getUserId: () => null, store: musicStore, createAudio: () => ({ open() {}, stop() {} }), doc });
-  return musicStore;
+  initMusic({
+    getServer: () => session.server,
+    getUserId: () => session.userId,
+    store: musicStore,
+    createAudio: () => ({ open() {}, stop() {} }),
+    doc,
+  });
+  return { musicStore, music };
 }
 
-test('a Home user switch removes the stored music queue', async () => {
+test('a Home user switch to another user ignores and clears the stored music queue', async () => {
   emptySession();
-  const musicStore = await musicWithStoredQueue();
+  const { musicStore, music } = await musicWithStoredQueue(9);
   const t = setup({}, { token: 'acct' });
   session.accountToken = 'acct';
   t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
   await t.clock.advance(0);
   assert.equal(t.kinds().at(-1), 'done');
+  assert.equal(music.resumable(), null);
   assert.equal(musicStore.get('musicQueue'), undefined);
+});
+
+test('picking the user who stored the music queue keeps it to resume', async () => {
+  emptySession();
+  const t = setup({}, { token: 'acct' });
+  const { musicStore, music } = await musicWithStoredQueue(t.auth.users[1].id);
+  session.accountToken = 'acct';
+  t.connection.switchUser(t.auth.users[1], undefined, t.onStatus);
+  await t.clock.advance(0);
+  assert.equal(t.kinds().at(-1), 'done');
+  assert.equal(musicStore.get('musicQueue').queueId, 77);
+  assert.deepEqual(music.resumable(), { title: 'T', grandparentTitle: 'A' });
 });
 
 test('a switch that needs a PIN leaves the stored music queue', async () => {
   emptySession();
-  const musicStore = await musicWithStoredQueue();
+  const { musicStore } = await musicWithStoredQueue();
   const t = setup({}, { token: 'acct' });
   session.accountToken = 'acct';
   t.connection.switchUser({ ...t.auth.users[1], protected: true }, undefined, t.onStatus);
@@ -947,7 +966,7 @@ test('a switch that needs a PIN leaves the stored music queue', async () => {
 
 test('signOut removes the stored music queue', async () => {
   const { signOut } = await import('../app/js/session.js');
-  const musicStore = await musicWithStoredQueue();
+  const { musicStore } = await musicWithStoredQueue();
   signOut();
   assert.equal(musicStore.get('musicQueue'), undefined);
 });

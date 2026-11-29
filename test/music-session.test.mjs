@@ -1142,3 +1142,12 @@ test('a track that plays to its end clears the message and the count of errors',
   await flush();
   assert.equal(music.state(), 'playing');
 });
+
+test('a resume while a new play waits for its queue does nothing; the new play wins', async () => {
+  const { music, plex } = setup({ entry: ENTRY, stored: true });
+  const playing = music.play({ kind: 'album', item: ALBUM });
+  await music.resumeStored();
+  await playing;
+  assert.equal(music.current().title, 'Track 1');
+  assert.equal(plex.calls.filter(c => c.method === 'GET' && c.path === '/playQueues/77').length, 0);
+});
