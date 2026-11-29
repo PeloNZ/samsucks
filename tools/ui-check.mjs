@@ -175,6 +175,15 @@ function defaultFixtures(overrides = {}) {
         if (path === '/:/timeline' && method === 'POST') return file('timeline-ignored.json');
         if (path === '/:/scrobble' && method === 'PUT') return { status: 200, body: '', type: 'text/html' };
         if (path === '/:/rate' && method === 'PUT') return { status: 200, body: '', type: 'text/html' };
+        // Search: an Albums hub with the first test album, and a mood hub the app drops.
+        if (path === '/hubs/search') {
+          const album = JSON.parse(file('albums.json').body).MediaContainer.Metadata.find(a => a.ratingKey === '2001');
+          const Hub = [
+            { hubIdentifier: 'album', title: 'Albums', type: 'album', size: 1, Metadata: [album] },
+            { hubIdentifier: 'mood', title: 'Moods', type: 'mood', size: 1, Metadata: [{ type: 'mood', title: 'Rowdy' }] },
+          ];
+          return { status: 200, body: JSON.stringify({ MediaContainer: { size: 2, Hub } }) };
+        }
         if (/^\/library\/parts\/\d+\/track\.wav$/.test(path)) return { status: 200, body: WAV_2S, type: 'audio/wav' };
       }
       if (path === '/library/sections') return { status: 200, body: '{"MediaContainer":{"Directory":[]}}' };
@@ -901,6 +910,28 @@ const scenarios = {
     );
     await key('Escape');
     t.expect('Back from now-playing returns to the main Home', await t.until(() => document.querySelector('.home:not(.hidden)') !== null));
+
+    await key('ArrowRight'); // the top bar: Search
+    await key('Enter');
+    t.expect('Search opens', await t.until(() => document.querySelector('.search:not(.hidden)') !== null));
+    await t.page.waitForTimeout(100); // the input takes focus 50 ms after the screen shows
+    await t.page.keyboard.type('test');
+    await key('Enter');
+    t.expect(
+      'a search returns an album row with square tiles; the mood hub is dropped',
+      await t.until(
+        () =>
+          [...document.querySelectorAll('.search .row-title')].map(e => e.textContent).join(',') === 'Albums' &&
+          document.querySelector('.search .tile-square') !== null,
+      ),
+    );
+    await t.shot('search-music');
+    await key('ArrowDown'); // the results arrived after Enter: Down moves from the input to them
+    await key('Enter');
+    t.expect(
+      'Enter on the album result opens the album page',
+      await t.until(() => (document.querySelector('.album:not(.hidden) .album-title') || {}).textContent === 'Test Album One'),
+    );
   },
 
   // The PIN pad.

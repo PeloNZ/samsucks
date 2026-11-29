@@ -20,7 +20,7 @@ export function SearchScreen() {
   icon.innerHTML = icons.search;
   const input = h('input', 'search-input', bar);
   input.type = 'text';
-  input.placeholder = 'Search movies and shows';
+  input.placeholder = 'Search movies, shows and music';
   input.setAttribute('autocomplete', 'off');
   const status = h('div', 'search-status', el);
   const clip = h('div', 'search-rows', el);
@@ -129,7 +129,7 @@ export function SearchScreen() {
           input.blur();
           return false;
         }
-        return true;
+        return action !== 'up'; // Up goes to the chip (app.js), which takes the keys from the input
       }
       const row = rows[rowIndex];
       switch (action) {

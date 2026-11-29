@@ -13,7 +13,7 @@ export function chipText(track, state) {
 }
 
 /** The screens the chip shows on: the music pages and the other screens that can open now-playing. */
-const PAGES = ['home', 'music', 'album', 'artist', 'playlist'];
+const PAGES = ['home', 'music', 'album', 'artist', 'playlist', 'search'];
 
 /**
  * Makes the one chip element and adds it to the page. The app calls `refresh` when the top screen changes, `takeUp`
