@@ -12,6 +12,7 @@ const { NowPlayingScreen } = await import('../app/js/screens/nowplaying.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
 const { currentColors, useAmbience } = await import('../app/js/ui/backdrop.js');
+const icons = await import('../app/js/ui/icons.js');
 
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
@@ -124,6 +125,7 @@ const leave = () => {
 beforeEach(leave);
 after(leave);
 
+const button = (screen, i) => screen.el.all('np-button')[i];
 const text = (screen, cls) => screen.el.find(cls).textContent;
 const rows = screen =>
   screen.el
@@ -170,11 +172,20 @@ test('the buttons are Previous, Pause, Next, Shuffle, Repeat and Star, each with
     buttons.map(b => b.getAttribute('aria-label')),
     ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat', 'Rating: not rated'],
   );
+  assert.equal(focused(screen), 'Pause');
+});
+
+test('Previous, Play/Pause, Next, Shuffle and Repeat show an icon and no text; Star keeps its glyphs', async () => {
+  const { screen } = await open();
+  const buttons = screen.el.all('np-button');
   assert.deepEqual(
     buttons.map(b => b.textContent),
-    ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat', '☆☆☆☆☆'],
+    ['', '', '', '', '', '☆☆☆☆☆'],
   );
-  assert.equal(focused(screen), 'Pause');
+  assert.deepEqual(
+    buttons.slice(0, 3).map(b => b.innerHTML),
+    [icons.previous, icons.pauseBars, icons.next],
+  );
 });
 
 test('Enter on Pause pauses and the button reads Play; Enter again resumes', async () => {
@@ -184,7 +195,16 @@ test('Enter on Pause pauses and the button reads Play; Enter again resumes', asy
   assert.equal(screen.el.all('np-button')[1].getAttribute('aria-label'), 'Play');
   screen.onKey('enter');
   assert.deepEqual(audio.calls, ['pause', 'resume']);
-  assert.equal(screen.el.all('np-button')[1].textContent, 'Pause');
+  assert.equal(screen.el.all('np-button')[1].getAttribute('aria-label'), 'Pause');
+});
+
+test('Play/Pause shows the pause icon while playing and the play icon while paused', async () => {
+  const { screen } = await open();
+  assert.equal(button(screen, 1).innerHTML, icons.pauseBars);
+  screen.onKey('enter');
+  assert.equal(button(screen, 1).innerHTML, icons.playArrow);
+  screen.onKey('enter');
+  assert.equal(button(screen, 1).innerHTML, icons.pauseBars);
 });
 
 test('Right then Enter plays the next track and the screen shows it', async () => {
@@ -210,8 +230,6 @@ test('focus does not wrap on the buttons', async () => {
   for (let i = 0; i < 6; i++) screen.onKey('right');
   assert.equal(focused(screen), 'Rating: not rated');
 });
-
-const button = (screen, i) => screen.el.all('np-button')[i];
 
 test('Enter on Shuffle shuffles the queue: the button is pressed and Up next shows the new order; Enter again unshuffles', async () => {
   const { screen } = await open();
@@ -425,7 +443,7 @@ test('a destroyed screen stops reading the position and no longer hears the sess
   t.mock.timers.tick(2000);
   music.pause();
   assert.equal(text(screen, 'np-elapsed'), '0:00');
-  assert.equal(screen.el.all('np-button')[1].textContent, 'Pause');
+  assert.equal(screen.el.all('np-button')[1].getAttribute('aria-label'), 'Pause');
 });
 
 const toStar = screen => {
