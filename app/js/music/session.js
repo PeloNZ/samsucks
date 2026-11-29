@@ -20,10 +20,10 @@ import { error } from '../util/log.js';
  */
 
 /**
- * What the queue is made from: an album, an artist or a playlist.
+ * What the queue is made from: an album, an artist, a playlist or a radio station. A station has a `key` and no ratingKey.
  * @typedef {object} QueueSource
- * @property {'album' | 'artist' | 'playlist'} kind
- * @property {{ ratingKey: string, title?: string, thumb?: string, UltraBlurColors?: any }} item
+ * @property {'album' | 'artist' | 'playlist' | 'station'} kind
+ * @property {{ ratingKey?: string, key?: string, title?: string, thumb?: string, UltraBlurColors?: any }} item
  */
 
 /**
@@ -95,6 +95,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let transcode = null;
   let transcodeSeq = 0;
   let starting = false; // a play waits for its queue
+  let continuous = false; // a station: the server adds items as it plays, so the queue has no end and no repeat
   /** @type {Set<() => void>} */
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
@@ -122,7 +123,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
           closeItem(0, true);
           failures = 0;
           if (notice) setNotice('');
-          if (repeat === 'one') return playIndex(index);
+          if (repeat === 'one' && !continuous) return playIndex(index);
           return next();
         },
         onError: message => failed(message),
@@ -200,7 +201,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     items = metadata || [];
     for (const it of items) if (ratings.has(it.ratingKey)) it.userRating = ratings.get(it.ratingKey);
     const center = items.findIndex(it => it.playQueueItemID === centerId);
-    atEnd = items.length - 1 - center < size;
+    atEnd = !continuous && items.length - 1 - center < size;
     index = items.findIndex(it => it.playQueueItemID === currentId);
   }
 
@@ -342,17 +343,26 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       failures = 0;
       notice = '';
       const server = getServer();
-      const target = kind === 'playlist' ? { playlistID: item.ratingKey } : { uri: itemUri(server, item) };
+      const target =
+        kind === 'playlist'
+          ? { playlistID: item.ratingKey }
+          : kind === 'station'
+            ? { uri: 'server://' + server.id + '/com.plexapp.plugins.library' + item.key }
+            : { uri: itemUri(server, item) };
       starting = true;
       let mc;
       try {
         mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
+      } catch (e) {
+        if (gen === generation) setNotice(CANT_PLAY);
+        throw e;
       } finally {
         if (gen === generation) starting = false;
       }
       if (gen !== generation) return;
       queueId = mc.playQueueID;
       source = { kind, item };
+      continuous = kind === 'station';
       shuffled = !!mc.playQueueShuffled;
       hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
@@ -401,6 +411,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       if (gen !== generation) return;
       queueId = entry.queueId;
       source = null;
+      continuous = false; // a resumed station reads on until a window read finds the end
       shuffled = !!mc.playQueueShuffled;
       hold(mc.Metadata, mc.playQueueSelectedItemID, WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
@@ -523,6 +534,11 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     cycleRepeat() {
       repeat = repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off';
       changed();
+    },
+
+    /** True for a station queue: it has no end, and Shuffle and Repeat do not apply. */
+    continuous() {
+      return continuous;
     },
 
     /** True while the server holds the queue in a shuffled order. */
@@ -648,6 +664,7 @@ export const music = {
   source: () => (active ? active.source() : null),
   resumable: () => (active ? active.resumable() : null),
   notice: () => (active ? active.notice() : ''),
+  continuous: () => (active ? active.continuous() : false),
   resumeStored: () => (active ? active.resumeStored() : Promise.resolve()),
   shuffled: () => (active ? active.shuffled() : false),
   toggleShuffle: () => (active ? active.toggleShuffle() : Promise.resolve()),

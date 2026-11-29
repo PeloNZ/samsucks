@@ -107,8 +107,13 @@ export class Server {
     return keepHubs(mc.Hub);
   }
 
-  async sectionHubs(sectionId) {
-    const mc = await this.get('/hubs/sections/' + sectionId, { count: 24 });
+  /**
+   * @param {string} sectionId
+   * @param {{ stations?: boolean }} [options]  `stations` adds `includeStations=1`, the only way to get the station hub
+   *   (unofficial; probe.md rows 10 and 11).
+   */
+  async sectionHubs(sectionId, { stations = false } = {}) {
+    const mc = await this.get('/hubs/sections/' + sectionId, { count: 24, includeStations: stations ? 1 : undefined });
     // The section's own screen shows these, so no feature has to declare their hub type.
     return (mc.Hub || []).filter(hub => hub.size > 0 && hub.Metadata);
   }
