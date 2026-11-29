@@ -506,7 +506,17 @@ test('a saved value dropped while the panel holds unsaved edits saves and loads 
 
 test('a store key without the lib. prefix is refused, because sign-out would not remove it', () => {
   assert.throws(
-    () => createLibrary({ server: fakeServer(), store: memoryStore(), key: 'music.1', sectionKey: '1', itemType: 1, sorts: SORTS, filters: [], onChange() {} }),
+    () =>
+      createLibrary({
+        server: fakeServer(),
+        store: memoryStore(),
+        key: 'music.1',
+        sectionKey: '1',
+        itemType: 1,
+        sorts: SORTS,
+        filters: [],
+        onChange() {},
+      }),
     /lib\./,
   );
 });

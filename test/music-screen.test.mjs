@@ -123,6 +123,22 @@ function fakeServer() {
       s.playlistCalls.push({ start, size });
       return Promise.resolve({ total: PLAYLISTS.length, items: PLAYLISTS.slice(start, start + size) });
     },
+    filterCalls: [],
+    letterCalls: [],
+    filterValues(sectionId, filterId, type) {
+      s.filterCalls.push({ sectionId, filterId, type });
+      return Promise.resolve([
+        { key: '11', title: 'Rock' },
+        { key: '12', title: 'Jazz' },
+      ]);
+    },
+    firstCharacters(sectionKey, type) {
+      s.letterCalls.push({ sectionKey, type });
+      return Promise.resolve([
+        { title: 'A', size: 30 },
+        { title: 'B', size: 30 },
+      ]);
+    },
     items(sectionId, start, size, options) {
       s.itemCalls.push({ sectionId, start, size, options });
       const list = options.type === 9 ? ALBUMS : ARTISTS;
@@ -524,4 +540,99 @@ test('Up on the tab bar is left to the app, so the chip can take focus', async (
   const { screen } = await open();
   screen.onKey('up');
   assert.equal(screen.onKey('up'), false);
+});
+
+// Ticket 21: the Albums and Artists tabs sort and filter like a Movies or TV library, each with its own saved view.
+const lastItems = server => server.itemCalls[server.itemCalls.length - 1].options;
+const ARTIST_SORT = 'artist.titleSort,album.titleSort,album.index,album.id,album.originallyAvailableAt';
+
+test('yellow, green and blue do nothing on Discover, and Discover shows no key hint', async () => {
+  const { screen } = await open(discoverServer(ALBUM_HUBS), false);
+  for (const key of ['yellow', 'green', 'blue']) assert.equal(screen.onKey(key), false, key);
+  assert.equal(screen.el.find('lib-hint').innerHTML, '');
+});
+
+test('on Albums the hint shows the colour keys; yellow cycles the sort and green flips it, and each reload asks again', async () => {
+  const { screen, server } = await open();
+  assert.match(screen.el.find('lib-hint').innerHTML, /Sort.*Direction.*Filters.*CH/);
+  assert.equal(screen.el.find('lib-sort').textContent, 'A–Z ▲');
+  assert.equal(screen.onKey('yellow'), true);
+  await flush();
+  assert.deepEqual(lastItems(server), { sort: ARTIST_SORT, type: 9 });
+  assert.equal(screen.el.find('lib-sort').textContent, 'Artist ▲');
+  screen.onKey('green');
+  await flush();
+  assert.equal(lastItems(server).sort, 'artist.titleSort:desc,album.titleSort,album.index,album.id,album.originallyAvailableAt');
+});
+
+test('a sort change on Albums leaves Artists on A–Z ascending', async () => {
+  const { screen, server } = await open();
+  screen.onKey('yellow');
+  await flush();
+  screen.onKey('up'); // the tab bar
+  screen.onKey('right'); // Artists
+  await flush();
+  assert.deepEqual(lastItems(server), { sort: 'titleSort', type: 8 });
+  assert.equal(screen.el.find('lib-sort').textContent, 'A–Z ▲');
+});
+
+test('each tab restores its own saved view on its first items request', async () => {
+  const saved = { 'ss.lib.7.srv.5.9': JSON.stringify({ v: 1, sort: 'addedAt', desc: true, filters: { genre: { key: '11', title: 'Rock' } } }) };
+  const plain = globalThis.localStorage;
+  globalThis.localStorage = { ...plain, getItem: k => (k in saved ? saved[k] : null), setItem: (k, v) => (saved[k] = v) };
+  try {
+    const { screen, server } = await open();
+    assert.deepEqual(server.itemCalls[0].options, { sort: 'addedAt:desc', genre: '11', type: 9 });
+    screen.onKey('up');
+    screen.onKey('right');
+    await flush();
+    assert.deepEqual(lastItems(server), { sort: 'titleSort', type: 8 });
+  } finally {
+    globalThis.localStorage = plain;
+  }
+});
+
+test('blue opens the panel on Albums; each value list request carries type 9; a genre closes into one request', async () => {
+  const { screen, server } = await open();
+  const calls = server.itemCalls.length;
+  assert.equal(screen.onKey('blue'), true);
+  await flush();
+  assert.deepEqual(
+    server.filterCalls.map(c => [c.sectionId, c.filterId, c.type]),
+    [
+      ['5', 'genre', 9],
+      ['5', 'style', 9],
+      ['5', 'mood', 9],
+      ['5', 'decade', 9],
+    ],
+  );
+  assert.equal(screen.el.find('lib-panel').all('lib-row')[0].textContent, 'Genre: Any');
+  screen.onKey('right'); // Rock
+  screen.onKey('back');
+  await flush();
+  assert.equal(server.itemCalls.length, calls + 1);
+  assert.deepEqual(lastItems(server), { sort: 'titleSort', genre: '11', type: 9 });
+  assert.equal(screen.el.find('lib-active').textContent, 'Rock');
+});
+
+test('CH on Albums jumps by letter from the album letter index, and by page in any other order', async () => {
+  const { screen, server } = await open();
+  assert.deepEqual(server.letterCalls, [{ sectionKey: '5', type: 9 }]);
+  screen.onKey('pagedown');
+  assert.equal(screen.el.find('lib-focus').textContent, 'B');
+});
+
+test('a reload and moves in the panel create no DOM node', async () => {
+  const { screen } = await open();
+  screen.onKey('yellow');
+  await flush();
+  const before = created;
+  screen.onKey('yellow');
+  await flush();
+  screen.onKey('blue');
+  await flush();
+  screen.onKey('down');
+  screen.onKey('right');
+  screen.onKey('up');
+  assert.equal(created, before);
 });
