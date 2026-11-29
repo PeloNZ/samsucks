@@ -40,7 +40,8 @@ function tracks(n, albumOf = () => ITEM.parentRatingKey) {
 
 // Plex behind fetch: a play queue of `list`. The POST answer holds the first 11 items; a read holds `window` each side.
 // `colors` maps an album's ratingKey to the UltraBlurColors its metadata holds; a queue item has none.
-function fakePlex(list, colors = {}) {
+// `rate` is the HTTP status `/:/rate` answers; `rates` collects the ratings sent.
+function fakePlex(list, colors = {}, rate = 200, rates = []) {
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
   globalThis.fetch = async (url, init = {}) => {
     const u = new URL(String(url));
@@ -58,6 +59,10 @@ function fakePlex(list, colors = {}) {
       const at = Number(u.searchParams.get('center')) - 2000;
       const size = Number(u.searchParams.get('window'));
       return reply({ playQueueID: 88, playQueueSelectedItemID: 2000, Metadata: items.slice(Math.max(0, at - size), at + size + 1) });
+    }
+    if (init.method === 'PUT' && u.pathname === '/:/rate') {
+      rates.push(u.searchParams.get('rating'));
+      return { ok: rate === 200, status: rate, text: async () => '' };
     }
     const album = u.pathname.match(/^\/library\/metadata\/(\w+)$/);
     if (album && colors[album[1]]) return reply({ Metadata: [{ ratingKey: album[1], type: 'album', UltraBlurColors: colors[album[1]] }] });
@@ -83,11 +88,13 @@ function fakeAudio() {
 }
 
 // Plays an album of `n` tracks and opens now-playing on top of a base screen, as the router does.
-async function open({ n = 8, album = ALBUM, bare = false, noThumb = false, albumOf, colors } = {}) {
+async function open({ n = 8, album = ALBUM, bare = false, noThumb = false, albumOf, colors, userRating, rate = 200 } = {}) {
   let list = tracks(n, albumOf);
+  if (userRating !== undefined) list = list.map(t => ({ ...t, userRating }));
   if (bare) list = list.map(t => ({ ...t, parentTitle: undefined, parentYear: undefined }));
   if (noThumb) list = list.map(t => ({ ...t, thumb: undefined, parentThumb: undefined }));
-  fakePlex(list, colors);
+  const rates = [];
+  fakePlex(list, colors, rate, rates);
   const audio = fakeAudio();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   session.server = server;
@@ -104,7 +111,7 @@ async function open({ n = 8, album = ALBUM, bare = false, noThumb = false, album
   router.reset({ el: new FakeEl('div') });
   const screen = NowPlayingScreen();
   router.push(screen);
-  return { screen, audio };
+  return { screen, audio, rates };
 }
 
 // Leaving the shown screen stops its clock. It runs before a test mocks timers, so the process can exit.
@@ -154,16 +161,16 @@ test('an album with no year shows "Artist · Album"', async () => {
   assert.equal(text(screen, 'np-meta'), 'Marlow Quay · Salt Flats');
 });
 
-test('the buttons are Previous, Pause, Next, Shuffle and Repeat, each with an aria-label, and focus starts on Pause', async () => {
+test('the buttons are Previous, Pause, Next, Shuffle, Repeat and Star, each with an aria-label, and focus starts on Pause', async () => {
   const { screen } = await open();
   const buttons = screen.el.all('np-button');
   assert.deepEqual(
     buttons.map(b => b.getAttribute('aria-label')),
-    ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat'],
+    ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat', 'Rating: not rated'],
   );
   assert.deepEqual(
     buttons.map(b => b.textContent),
-    ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat'],
+    ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat', '☆☆☆☆☆'],
   );
   assert.equal(focused(screen), 'Pause');
 });
@@ -199,7 +206,7 @@ test('focus does not wrap on the buttons', async () => {
   screen.onKey('left');
   assert.equal(focused(screen), 'Previous');
   for (let i = 0; i < 6; i++) screen.onKey('right');
-  assert.equal(focused(screen), 'Repeat');
+  assert.equal(focused(screen), 'Rating: not rated');
 });
 
 const button = (screen, i) => screen.el.all('np-button')[i];
@@ -417,4 +424,55 @@ test('a destroyed screen stops reading the position and no longer hears the sess
   music.pause();
   assert.equal(text(screen, 'np-elapsed'), '0:00');
   assert.equal(screen.el.all('np-button')[1].textContent, 'Pause');
+});
+
+const toStar = screen => {
+  for (let i = 0; i < 4; i++) screen.onKey('right');
+};
+
+test('the Star button shows the current rating of the track on open', async () => {
+  const { screen } = await open({ userRating: 6 });
+  assert.equal(button(screen, 5).textContent, '★★★☆☆');
+  assert.equal(button(screen, 5).getAttribute('aria-label'), 'Rating: 3 of 5 stars');
+});
+
+test('Enter on Star starts rating; Right and Left set 1 to 5 stars without wrapping; Enter sends the rating', async () => {
+  const { screen, rates } = await open();
+  toStar(screen);
+  screen.onKey('enter');
+  assert.equal(button(screen, 5).textContent, '★☆☆☆☆');
+  screen.onKey('left');
+  assert.equal(button(screen, 5).textContent, '★☆☆☆☆');
+  for (let i = 0; i < 6; i++) screen.onKey('right');
+  assert.equal(button(screen, 5).textContent, '★★★★★');
+  assert.deepEqual(rates, []);
+  screen.onKey('enter');
+  await flush();
+  assert.deepEqual(rates, ['10']);
+  assert.equal(button(screen, 5).getAttribute('aria-label'), 'Rating: 5 of 5 stars');
+  screen.onKey('left'); // rating is over: Left moves focus to Repeat
+  assert.equal(focused(screen), 'Repeat');
+});
+
+test('Back while rating keeps the old rating, sends nothing and stays on now-playing', async () => {
+  const { screen, rates } = await open({ userRating: 4 });
+  toStar(screen);
+  screen.onKey('enter');
+  screen.onKey('right');
+  assert.equal(screen.onKey('back'), true);
+  assert.equal(button(screen, 5).textContent, '★★☆☆☆');
+  assert.deepEqual(rates, []);
+});
+
+test('a rating the server refuses shows an error and the old rating', async () => {
+  const { screen, rates } = await open({ userRating: 4, rate: 500 });
+  toStar(screen);
+  screen.onKey('enter');
+  screen.onKey('right');
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  assert.deepEqual(rates, ['8']);
+  assert.equal(button(screen, 5).textContent, '★★☆☆☆');
+  assert.equal(text(screen, 'np-note'), "Couldn't save the rating");
 });
