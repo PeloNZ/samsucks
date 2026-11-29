@@ -222,3 +222,73 @@ test('isEmpty: no item on page 0 with a filter on; no filter, or any item, is no
   await flush();
   assert.equal(some.lib.isEmpty, false);
 });
+
+// A server whose letter index is `letters` ([{ title, size }]); with `heldLetters`, the answer waits for `releaseLetters()`.
+function letterServer(letters, { heldLetters = false } = {}) {
+  const server = fakeServer();
+  server.letterCalls = [];
+  server.letterPending = [];
+  server.firstCharacters = (sectionKey, type) => {
+    server.letterCalls.push({ sectionKey, type });
+    if (!heldLetters) return Promise.resolve(letters);
+    return new Promise(resolve => server.letterPending.push(() => resolve(letters)));
+  };
+  server.releaseLetters = () => {
+    for (const go of server.letterPending.splice(0)) go();
+    return flush();
+  };
+  return server;
+}
+const ABC = [
+  { title: 'A', size: 10 },
+  { title: 'B', size: 5 },
+  { title: 'C', size: 20 },
+];
+
+test('letters load only on the first sort, ascending, with no filter; a jump then goes letter to letter and stops at both ends', async () => {
+  const server = letterServer(ABC);
+  const { lib, changes } = make({ server });
+  lib.reload();
+  await flush();
+  assert.deepEqual(server.letterCalls, [{ sectionKey: '1', type: 1 }]);
+  assert.ok(changes.includes('letters'));
+  assert.deepEqual(lib.jump(0, 1), { index: 10, letter: 'B' });
+  assert.deepEqual(lib.jump(12, 1), { index: 15, letter: 'C' });
+  assert.deepEqual(lib.jump(20, 1), { index: 15, letter: 'C' });
+  assert.deepEqual(lib.jump(12, -1), { index: 0, letter: 'A' });
+  assert.deepEqual(lib.jump(3, -1), { index: 0, letter: 'A' });
+  lib.flipDirection();
+  await flush();
+  assert.equal(server.letterCalls.length, 1);
+  assert.equal(lib.jump(0, 1), null); // any other order jumps by page
+});
+
+test('a letters answer that lands after a sort change is ignored', async () => {
+  const server = letterServer(ABC, { heldLetters: true });
+  const { lib } = make({ server });
+  lib.reload();
+  lib.cycleSort();
+  await server.releaseLetters();
+  assert.equal(lib.jump(0, 1), null);
+});
+
+test('a letters answer that lands after a filter change is ignored', async () => {
+  const server = letterServer(ABC, { heldLetters: true });
+  const saved = { v: 1, sort: 'titleSort', desc: false, filters: {} };
+  const { lib } = make({ server, store: memoryStore({ [KEY]: saved }) });
+  lib.reload();
+  lib.openPanel();
+  lib.toggleFlag('unwatched');
+  lib.closePanel();
+  await server.releaseLetters();
+  assert.equal(lib.jump(0, 1), null);
+});
+
+test('a failed letters answer leaves no letters and says nothing', async () => {
+  const server = fakeServer();
+  server.firstCharacters = () => Promise.reject(new Error('500'));
+  const { lib } = make({ server });
+  lib.reload();
+  await flush();
+  assert.equal(lib.jump(0, 1), null);
+});
