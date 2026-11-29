@@ -156,6 +156,14 @@ function defaultFixtures(overrides = {}) {
             body: JSON.stringify({ MediaContainer: { playQueueID: 9, playQueueSelectedItemID: 900, Metadata: items } }),
           };
         }
+        // Shuffle and unshuffle answer a window around the selected item (probe.md row 8).
+        const reorder = /^\/playQueues\/9\/(shuffle|unshuffle)$/.exec(path);
+        if (reorder && method === 'PUT') {
+          const on = reorder[1] === 'shuffle';
+          const items = ALBUM_TRACKS.map((tr, i) => ({ ...tr, playQueueItemID: 900 + i }));
+          const mc = { playQueueID: 9, playQueueSelectedItemID: 900, playQueueShuffled: on, Metadata: items };
+          return { status: 200, body: JSON.stringify({ MediaContainer: mc }) };
+        }
         if (path === '/:/timeline' && method === 'POST') return file('timeline-ignored.json');
         if (path === '/:/scrobble' && method === 'PUT') return { status: 200, body: '', type: 'text/html' };
         if (/^\/library\/parts\/\d+\/track\.wav$/.test(path)) return { status: 200, body: WAV_2S, type: 'audio/wav' };
@@ -710,6 +718,31 @@ const scenarios = {
     t.expect('Previous plays the first track again', await title('Test Track 1'));
     await key('ArrowRight');
     await key('Enter'); // Pause
+    await key('ArrowRight');
+    await key('ArrowRight');
+    await key('Enter'); // Shuffle
+    t.expect(
+      'Shuffle shuffles the queue on the server and the button is pressed',
+      (await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Shuffle"][aria-pressed="true"]') !== null)) &&
+        seen.some(u => u.startsWith('/playQueues/9/shuffle')),
+    );
+    await key('Enter'); // Shuffle off
+    t.expect(
+      'Shuffle again unshuffles the queue',
+      (await t.until(() => document.querySelector('.nowplaying .np-button[aria-label="Shuffle"][aria-pressed="false"]') !== null)) &&
+        seen.some(u => u.startsWith('/playQueues/9/unshuffle')),
+    );
+    await key('ArrowRight');
+    const repeatLabels = [];
+    for (let i = 0; i < 3; i++) {
+      await key('Enter'); // Repeat
+      repeatLabels.push(await t.text('.nowplaying .np-button.focus'));
+    }
+    t.expect('Repeat cycles Repeat all, Repeat one, Repeat', repeatLabels.join() === 'Repeat all,Repeat one,Repeat');
+    await t.shot('now-playing-buttons');
+    await key('ArrowLeft');
+    await key('ArrowLeft');
+    await key('ArrowLeft');
     await key('ArrowDown'); // Up next
     t.expect(
       'Down from the buttons focuses the first Up next row',
