@@ -478,3 +478,36 @@ test('a rating the server refuses shows an error and the old rating', async () =
   assert.equal(button(screen, 5).textContent, '★★☆☆☆');
   assert.equal(text(screen, 'np-note'), "Couldn't save the rating");
 });
+
+test('a rating draft started on one track ends when the next track starts; Enter then rates nothing', async () => {
+  const { screen, audio, rates } = await open();
+  toStar(screen);
+  screen.onKey('enter');
+  screen.onKey('right');
+  await audio.listener.onEnd(); // Track 2 starts
+  await flush();
+  assert.equal(button(screen, 5).textContent, '☆☆☆☆☆');
+  screen.onKey('enter'); // starts a new draft for Track 2
+  assert.deepEqual(rates, []);
+});
+
+test('a rating that saves after a refused one clears the error note', async () => {
+  const { screen } = await open({ rate: 500 });
+  toStar(screen);
+  screen.onKey('enter');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(text(screen, 'np-note'), "Couldn't save the rating");
+  screen.onKey('enter');
+  assert.equal(text(screen, 'np-note'), ''); // a new draft clears it
+});
+
+test('a refusal that arrives after the track changed shows no note under the new track', async () => {
+  const { screen, audio } = await open({ rate: 500 });
+  toStar(screen);
+  screen.onKey('enter');
+  screen.onKey('enter'); // the rating request is on its way
+  await audio.listener.onEnd(); // Track 2 starts before the refusal lands
+  await flush();
+  assert.equal(text(screen, 'np-note'), '');
+});
