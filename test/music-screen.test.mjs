@@ -644,3 +644,12 @@ test('a reload and moves in the panel create no DOM node', async () => {
   screen.onKey('up');
   assert.equal(created, before);
 });
+
+test('a CH letter leaves the focus line when the view changes', async () => {
+  const { screen } = await open();
+  screen.onKey('pagedown');
+  assert.equal(screen.el.find('lib-focus').textContent, 'B');
+  screen.onKey('yellow');
+  await flush();
+  assert.equal(screen.el.find('lib-focus').textContent, '');
+});

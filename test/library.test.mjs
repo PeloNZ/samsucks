@@ -730,3 +730,14 @@ test('a CH letter jump keeps its letter in the focus line when the page it lands
   await flush();
   assert.equal(screen.el.find('lib-focus').textContent, 'B');
 });
+
+test('moving into a page that lands later fills the focus line when it lands', async () => {
+  const many = Array.from({ length: 300 }, (_, i) => ({ ...MOVIES[0], ratingKey: 'm' + i, title: 'Movie ' + i }));
+  const server = fakeServer({ reply: call => ({ total: 300, items: many.slice(call.start, call.start + call.size) }) });
+  const screen = await open(server);
+  screen.onKey('green'); // descending: CH jumps by page
+  await flush();
+  for (let i = 0; i < 30; i++) screen.onKey('pagedown'); // far past page 0, before later pages land
+  await flush();
+  assert.match(screen.el.find('lib-focus').textContent, /^Movie \d+ /);
+});
