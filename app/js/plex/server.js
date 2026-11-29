@@ -192,6 +192,19 @@ export class Server {
     });
   }
 
+  /**
+   * Sets the user's rating of an item: 0 to 10, two per star (`PUT /:/rate`).
+   * @param {string} ratingKey
+   * @param {number} rating
+   */
+  rate(ratingKey, rating) {
+    return request(this.uri + '/:/rate', {
+      method: 'PUT',
+      token: this.token,
+      params: { identifier: 'com.plexapp.plugins.library', key: ratingKey, rating },
+    });
+  }
+
   unscrobble(ratingKey) {
     return request(this.uri + '/:/unscrobble', {
       token: this.token,

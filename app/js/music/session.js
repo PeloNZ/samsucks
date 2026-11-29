@@ -328,6 +328,31 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       return index >= 0 ? items.slice(index + 1) : [];
     },
 
+    /** The current track's rating in whole stars, 0 to 5; 0 when unrated or when nothing plays. */
+    stars() {
+      return index >= 0 ? Math.round((items[index].userRating || 0) / 2) : 0;
+    },
+
+    /**
+     * Rates the current track `stars` stars (1 to 5); the server stores two points per star. The track shows the new
+     * rating at once; a refused rating puts the old one back and rejects.
+     * @param {number} stars
+     */
+    async rate(stars) {
+      if (index < 0) return;
+      const item = items[index];
+      const before = item.userRating;
+      item.userRating = stars * 2;
+      changed();
+      try {
+        await getServer().rate(item.ratingKey, stars * 2);
+      } catch (e) {
+        item.userRating = before;
+        changed();
+        throw e;
+      }
+    },
+
     /** @returns {'off' | 'all' | 'one'} */
     repeat() {
       return repeat;
@@ -442,6 +467,8 @@ export const music = {
   shuffled: () => (active ? active.shuffled() : false),
   toggleShuffle: () => (active ? active.toggleShuffle() : Promise.resolve()),
   repeat: () => (active ? active.repeat() : 'off'),
+  stars: () => (active ? active.stars() : 0),
+  rate: stars => (active ? active.rate(stars) : Promise.resolve()),
   cycleRepeat: () => {
     if (active) active.cycleRepeat();
   },
