@@ -48,6 +48,12 @@ function fakePlex(list, colors = {}) {
     if (init.method === 'POST' && u.pathname === '/playQueues') {
       return reply({ playQueueID: 88, playQueueSelectedItemID: 2000, Metadata: items.slice(0, 11) });
     }
+    // Shuffle keeps the selected first item first and reverses the rest; unshuffle restores the order (probe.md row 8).
+    if (init.method === 'PUT' && /^\/playQueues\/88\/(un)?shuffle$/.test(u.pathname)) {
+      const on = !u.pathname.endsWith('/unshuffle');
+      const order = on ? [items[0], ...items.slice(1).reverse()] : items;
+      return reply({ playQueueID: 88, playQueueSelectedItemID: 2000, playQueueShuffled: on, Metadata: order.slice(0, 11) });
+    }
     if (u.pathname === '/playQueues/88') {
       const at = Number(u.searchParams.get('center')) - 2000;
       const size = Number(u.searchParams.get('window'));
@@ -148,16 +154,16 @@ test('an album with no year shows "Artist · Album"', async () => {
   assert.equal(text(screen, 'np-meta'), 'Marlow Quay · Salt Flats');
 });
 
-test('the buttons are Previous, Pause and Next, each with an aria-label, and focus starts on Pause', async () => {
+test('the buttons are Previous, Pause, Next, Shuffle and Repeat, each with an aria-label, and focus starts on Pause', async () => {
   const { screen } = await open();
   const buttons = screen.el.all('np-button');
   assert.deepEqual(
     buttons.map(b => b.getAttribute('aria-label')),
-    ['Previous', 'Pause', 'Next'],
+    ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat'],
   );
   assert.deepEqual(
     buttons.map(b => b.textContent),
-    ['Previous', 'Pause', 'Next'],
+    ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat'],
   );
   assert.equal(focused(screen), 'Pause');
 });
@@ -192,8 +198,42 @@ test('focus does not wrap on the buttons', async () => {
   screen.onKey('left');
   screen.onKey('left');
   assert.equal(focused(screen), 'Previous');
-  for (let i = 0; i < 4; i++) screen.onKey('right');
-  assert.equal(focused(screen), 'Next');
+  for (let i = 0; i < 6; i++) screen.onKey('right');
+  assert.equal(focused(screen), 'Repeat');
+});
+
+const button = (screen, i) => screen.el.all('np-button')[i];
+
+test('Enter on Shuffle shuffles the queue: the button is pressed and Up next shows the new order; Enter again unshuffles', async () => {
+  const { screen } = await open();
+  screen.onKey('right');
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(button(screen, 3).getAttribute('aria-pressed'), 'true');
+  assert.ok(button(screen, 3).classList.contains('on'));
+  assert.deepEqual(rows(screen), ['Track 8', 'Track 7', 'Track 6', 'Track 5', 'Track 4']);
+  screen.onKey('enter');
+  await flush();
+  assert.equal(button(screen, 3).getAttribute('aria-pressed'), 'false');
+  assert.ok(!button(screen, 3).classList.contains('on'));
+  assert.deepEqual(rows(screen), ['Track 2', 'Track 3', 'Track 4', 'Track 5', 'Track 6']);
+});
+
+test('Enter on Repeat cycles it: Repeat all, Repeat one, then Repeat (off); the button shows the state', async () => {
+  const { screen } = await open();
+  for (let i = 0; i < 3; i++) screen.onKey('right');
+  const seen = [];
+  for (let i = 0; i < 3; i++) {
+    screen.onKey('enter');
+    const b = button(screen, 4);
+    seen.push([b.textContent, b.getAttribute('aria-label'), b.classList.contains('on')]);
+  }
+  assert.deepEqual(seen, [
+    ['Repeat all', 'Repeat all', true],
+    ['Repeat one', 'Repeat one', true],
+    ['Repeat', 'Repeat', false],
+  ]);
 });
 
 const px = value => Number(/-?\d+(\.\d+)?/.exec(value)[0]);
