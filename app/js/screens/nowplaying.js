@@ -50,6 +50,8 @@ export function NowPlayingScreen() {
   setIcon(buttonEls[0], previous);
   setIcon(buttonEls[2], next);
   setIcon(buttonEls[3], shuffle);
+  buttonEls[3].classList.add('np-toggle');
+  buttonEls[4].classList.add('np-toggle');
   const note = h('div', 'np-note', info); // a message about the last action, such as a refused rating
 
   h('div', 'np-up', info).textContent = 'Up next';
