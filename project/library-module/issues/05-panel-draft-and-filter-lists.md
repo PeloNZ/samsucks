@@ -33,3 +33,5 @@ Tests: 8 module tests (one list per value filter, error and retry, Any, three fi
 The module tests live in `test/library-module.test.mjs`, because `test/library.test.mjs` is still the screen test until ticket 06 renames it. The pure helpers stay in `library-view.js` until ticket 06 folds them in. `createLibrary` uses them through a small adapter that answers `section()` with the library's own sorts and filters. The screen moved to the module in one step after slice 05 (`b25f7c4`..HEAD), not slice by slice. Every screen test in `test/library.test.mjs` passes unchanged; none was dropped or shrunk.
 
 Open: the screen tests were kept whole, not shrunk; ticket 06 renames that file to `test/library-screen.test.mjs` and can trim the cases the module tests now cover.
+
+Review fixes: while the panel is open, the grid, the header labels and the store follow the view at open; the panel edits a draft. A saved value dropped while the draft holds edits saves and loads the view at open without them, so the store, the grid and the header stay in step.

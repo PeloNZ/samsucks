@@ -60,9 +60,9 @@ export function LibraryScreen(section) {
     itemType: entry.itemType,
     sorts: entry.sorts || [],
     filters: filterRows,
-    onChange: what => {
+    onChange: (what, page) => {
       if (what === 'view') drawView();
-      else if (what === 'page') drawPage();
+      else if (what === 'page') drawPage(page);
       else if (what === 'lists' && lib.open) renderPanel();
     },
   });
@@ -139,7 +139,8 @@ export function LibraryScreen(section) {
     grid.reset();
   }
 
-  function drawPage() {
+  /** @param {number} page */
+  function drawPage(page) {
     const showEmpty = lib.isEmpty;
     emptyEl.classList.toggle('hidden', !showEmpty);
     grid.el.classList.toggle('hidden', showEmpty);
@@ -147,7 +148,8 @@ export function LibraryScreen(section) {
     setText(count, lib.total + ' ' + (lib.total === 1 ? entry.nounOne : entry.noun));
     if (grid.total !== lib.total) grid.setTotal(lib.total);
     else grid.refresh();
-    if (!showEmpty && grid.current()) grid.onFocus(grid.current(), grid.index);
+    // Page 0 fills the focus line once; a later page must not overwrite a CH letter shown there.
+    if (page === 0 && !showEmpty && grid.current()) grid.onFocus(grid.current(), grid.index);
   }
 
   lib.reload();

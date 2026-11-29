@@ -11,6 +11,7 @@ import {
   sameFilters,
   saveView,
   setFilter,
+  VIEW_KEY_PREFIX,
   viewLabels,
   viewParams,
 } from './library-view.js';
@@ -27,11 +28,12 @@ const PAGE = 140; // items per request
  * @property {number} itemType  Plex type of the listed items.
  * @property {import('./features/registry.js').SortEntry[]} sorts  In cycle order; the first is the default.
  * @property {import('./features/registry.js').FilterEntry[]} filters
- * @property {(what: 'view' | 'page' | 'letters' | 'lists') => void} onChange
+ * @property {(what: 'view' | 'page' | 'letters' | 'lists', page?: number) => void} onChange  `page` names the page that landed.
  */
 
 /** @param {LibraryDeps} deps */
 export function createLibrary({ server, store, key, sectionKey, itemType, sorts, filters, onChange }) {
+  if (key.indexOf(VIEW_KEY_PREFIX) !== 0) throw new Error('Library store key "' + key + '" must start with "' + VIEW_KEY_PREFIX + '"');
   // The view helpers read a section's sorts and filters from a registry; this one answers with the library's own.
   // The helpers read only `section()`, so the object is cast to the registry type they name.
   const spec = /** @type {any} */ ({ section: () => ({ sorts, filters }) });
@@ -49,6 +51,8 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
   /** @type {Record<string, any>} */
   let lists = {}; // value list by filter id while the panel is open: 'loading', 'error' or the values
   let panelGen = 0; // an answer for an earlier open of the panel is ignored
+  // The view the grid shows and the store holds: while the panel is open, the view at open; its edits are a draft.
+  const committed = () => (open ? viewAtOpen : view);
 
   function read() {
     try {
@@ -60,7 +64,7 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
 
   function save() {
     try {
-      store.set(key, saveView(view));
+      store.set(key, saveView(committed()));
     } catch (e) {
       // A full or broken store: the view works for this visit.
     }
@@ -111,7 +115,7 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
   }
 
   async function loadLetters() {
-    if (!canJumpByLetter(view, spec)) return;
+    if (!canJumpByLetter(committed(), spec)) return;
     const gen = generation;
     try {
       const found = await server.firstCharacters(sectionKey, itemType);
@@ -133,7 +137,7 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
     pages.set(p, 'loading');
     const gen = generation;
     try {
-      const res = await server.items(sectionKey, p * PAGE, PAGE, { ...viewParams(view, spec), type: itemType });
+      const res = await server.items(sectionKey, p * PAGE, PAGE, { ...viewParams(committed(), spec), type: itemType });
       if (gen !== generation) return;
       res.items.forEach((it, i) => {
         items[p * PAGE + i] = it;
@@ -141,7 +145,7 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
       pages.set(p, true);
       total = res.total;
       if (p === 0) emptyPage = !res.items.length;
-      onChange('page');
+      onChange('page', p);
     } catch (e) {
       if (gen !== generation) return;
       pages.delete(p); // a later need() asks again
@@ -150,24 +154,25 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
   }
 
   return {
+    /** The view; while the panel is open, the panel's draft. */
     get view() {
       return view;
     },
     /** The header sort label and the labels of the active filters. */
     get labels() {
-      return viewLabels(view, spec);
+      return viewLabels(committed(), spec);
     },
     /** Plex query parameters for an items request. */
     get params() {
-      return viewParams(view, spec);
+      return viewParams(committed(), spec);
     },
     /** The one answer to "is any filter on?". */
     get hasFilters() {
-      return Object.keys(view.filters).length > 0;
+      return Object.keys(committed().filters).length > 0;
     },
     /** True when CH jumps by letter: the first sort, ascending, no filter. */
     get canJumpByLetter() {
-      return canJumpByLetter(view, spec);
+      return canJumpByLetter(committed(), spec);
     },
     /** The item at grid index `i`, or undefined while its page loads. */
     item: i => items[i],
@@ -176,7 +181,7 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
     },
     /** True when a filter is on and page 0 holds no item: the screen shows "Clear filters". */
     get isEmpty() {
-      return emptyPage && Object.keys(view.filters).length > 0;
+      return emptyPage && Object.keys(committed().filters).length > 0;
     },
     /** Loads the pages that cover grid indexes `start` to `end`. */
     need(start, end) {

@@ -31,3 +31,5 @@ Tests: 5 module tests (pages and parameters, a view change, a stale answer, a re
 The module tests live in `test/library-module.test.mjs`, because `test/library.test.mjs` is still the screen test until ticket 06 renames it. The pure helpers stay in `library-view.js` until ticket 06 folds them in. `createLibrary` uses them through a small adapter that answers `section()` with the library's own sorts and filters. The screen moved to the module in one step after slice 05 (`b25f7c4`..HEAD), not slice by slice. Every screen test in `test/library.test.mjs` passes unchanged; none was dropped or shrunk.
 
 Open: the screen tests were kept whole, not shrunk; ticket 06 renames that file to `test/library-screen.test.mjs` and can trim the cases the module tests now cover.
+
+Review fixes: `onChange('page', p)` names the page; the screen fills the focus line from page 0 only, so a CH letter stays when a later page lands. `createLibrary` refuses a store key without the `lib.` prefix, which sign-out removes.
