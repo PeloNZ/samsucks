@@ -38,3 +38,5 @@ Bench baseline for the human TV check: commit `cee50fd`, before this slice. Run 
 Tests: 7 module tests (defaults, flip, cycle with wrap, save under the key, restore, stale or malformed saves, a throwing store, a second sort set). check.sh and tsc pass.
 
 The module tests live in `test/library-module.test.mjs`, because `test/library.test.mjs` is still the screen test until ticket 06 renames it. The pure helpers stay in `library-view.js` until ticket 06 folds them in. `createLibrary` uses them through a small adapter that answers `section()` with the library's own sorts and filters. The screen moved to the module in one step after slice 05 (`b25f7c4`..HEAD), not slice by slice. Every screen test in `test/library.test.mjs` passes unchanged; none was dropped or shrunk.
+
+Open: the human TV bench. The baseline build is commit `cee50fd`; the bench was not run before the merge into `dev-music-integration`.
