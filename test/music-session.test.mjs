@@ -28,7 +28,8 @@ function track(n) {
 // With `holdReads`, each window read waits until the test calls `release()`.
 // `timelineAnswer` is the playbackState the fake server answers to a timeline, or a function from a report's parameters to it; `failReports` makes timeline and scrobble calls fail.
 // `failRate` makes `/:/rate` answer HTTP 500.
-function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false, failRate = false } = {}) {
+// `failReads` makes every window read (`GET /playQueues/77`) fail.
+function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false, failRate = false, failReads = false } = {}) {
   const calls = [];
   const held = [];
   let queue = null;
@@ -55,6 +56,7 @@ function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports =
     }
     if (u.pathname === '/playQueues/77') {
       if (holdReads) await new Promise(resolve => held.push(resolve));
+      if (failReads) return { ok: false, status: 500, text: async () => '' };
       const center = Number(u.searchParams.get('center')) || queue.selected;
       const size = Number(u.searchParams.get('window')) || 10;
       return reply({
@@ -835,4 +837,29 @@ test('a rating the server refuses restores the old rating and rejects', async ()
   music.current().userRating = 6;
   await assert.rejects(music.rate(2));
   assert.equal(music.stars(), 3);
+});
+
+test('with repeat one, a track the server counted in a 10 s report is not scrobbled when it ends and plays again', async () => {
+  const { music, audio, timers, plex } = setup({
+    timelineAnswer: p => (p.state === 'playing' && Number(p.time) > 0 ? 'complete' : 'ignore'),
+  });
+  await music.play({ kind: 'album', item: ALBUM });
+  music.cycleRepeat();
+  music.cycleRepeat();
+  audio.now = ITEM.duration * 0.95;
+  timers.tick();
+  await flush();
+  await audio.listener.onEnd();
+  await flush();
+  assert.equal(plex.calls.filter(c => c.path === '/:/scrobble').length, 0);
+});
+
+test('with repeat all, a failed window read in the middle of the queue stops playback; it does not restart the queue', async () => {
+  // 40 tracks: the POST answer holds tracks 1-11, and the window read that Track 1 starts fails.
+  const { music, plex, audio } = setup({ tracks: 40, failReads: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  music.cycleRepeat();
+  for (let n = 1; n < 12; n++) await audio.listener.onEnd();
+  assert.equal(plex.calls.filter(c => c.path === '/playQueues/77/reset').length, 0);
+  assert.equal(music.state(), 'stopped');
 });
