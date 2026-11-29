@@ -1273,3 +1273,13 @@ test('a pause while a transcode is prepared keeps the track paused when it opens
   assert.equal(music.state(), 'paused');
   assert.equal(audio.order.at(-1), 'pause'); // the transcode opened, then paused
 });
+
+test('the old queue ending on its own while a new play waits does not drop the new play', async () => {
+  const { music, audio } = setup({ tracks: 1 });
+  await music.play({ kind: 'album', item: ALBUM });
+  const playing = music.play({ kind: 'artist', item: { ratingKey: '32223' } });
+  await audio.listener.onEnd(); // the old queue's only track ends: the session stops itself
+  await playing;
+  assert.equal(music.current().title, 'Track 1');
+  assert.equal(music.source().kind, 'artist');
+});

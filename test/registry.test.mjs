@@ -168,3 +168,10 @@ test('a section that declares the same sort key or filter id twice throws', () =
     e => ['x', 'movie', 'genre'].every(w => e.message.includes(w)),
   );
 });
+
+test('a hub type in one feature\'s hubTypes and another\'s searchHubTypes is a clash', () => {
+  assert.throws(
+    () => createRegistry([{ id: 'a', hubTypes: ['album'] }, { id: 'b', searchHubTypes: ['album'] }]),
+    /album/,
+  );
+});

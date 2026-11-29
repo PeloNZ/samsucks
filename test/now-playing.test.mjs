@@ -530,3 +530,8 @@ test('for a station, Shuffle and Repeat are hidden and focus skips them', async 
   screen.onKey('left');
   assert.equal(focused(screen), 'Next');
 });
+
+test('a queue of one track from Search shows no "Playing from"', async () => {
+  const { screen } = await open({ kind: 'track', album: { ratingKey: '501', title: 'Track 1', type: 'track' } });
+  assert.equal(text(screen, 'np-from'), '');
+});
