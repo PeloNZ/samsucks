@@ -755,3 +755,54 @@ test('shuffle off asks the server to unshuffle; the current track plays on and U
     ['Track 3', 'Track 4', 'Track 5', 'Track 6', 'Track 7'],
   );
 });
+
+test('repeat cycles off, all, one, off and tells listeners', async () => {
+  const { music } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  let heard = 0;
+  music.onChange(() => heard++);
+  const seen = [music.repeat()];
+  for (let n = 0; n < 3; n++) {
+    music.cycleRepeat();
+    seen.push(music.repeat());
+  }
+  assert.deepEqual(seen, ['off', 'all', 'one', 'off']);
+  assert.equal(heard, 3);
+});
+
+test('with repeat all, the end of the last track resets the queue on the server and plays its first item', async () => {
+  const { music, plex, audio } = setup();
+  await music.play({ kind: 'album', item: ALBUM, track: { key: '/library/metadata/507' } });
+  music.cycleRepeat();
+  await audio.listener.onEnd();
+  const queueCalls = plex.calls.filter(c => c.path.startsWith('/playQueues/')).map(c => c.method + ' ' + c.path);
+  assert.deepEqual(queueCalls, ['PUT /playQueues/77/reset', 'GET /playQueues/77']);
+  assert.equal(music.current().title, 'Track 1');
+  assert.equal(audio.opened.at(-1), 'http://pms:32400/library/parts/1/file.mp3?X-Plex-Token=tok');
+  assert.deepEqual(
+    music.upNext().map(t => t.title),
+    ['Track 2', 'Track 3', 'Track 4', 'Track 5', 'Track 6', 'Track 7'],
+  );
+});
+
+test('with repeat all, Next on the last track also plays the first item', async () => {
+  const { music } = setup();
+  await music.play({ kind: 'album', item: ALBUM, track: { key: '/library/metadata/507' } });
+  music.cycleRepeat();
+  await music.next();
+  assert.equal(music.current().title, 'Track 1');
+});
+
+test('with repeat one, the end of a track opens it again and makes no queue call', async () => {
+  const { music, plex, audio } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  music.cycleRepeat();
+  music.cycleRepeat();
+  await audio.listener.onEnd();
+  assert.deepEqual(audio.opened, [
+    'http://pms:32400/library/parts/1/file.mp3?X-Plex-Token=tok',
+    'http://pms:32400/library/parts/1/file.mp3?X-Plex-Token=tok',
+  ]);
+  assert.equal(music.current().title, 'Track 1');
+  assert.equal(plex.calls.filter(c => c.path.startsWith('/playQueues/')).length, 0);
+});
