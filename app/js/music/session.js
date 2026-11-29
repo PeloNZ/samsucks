@@ -47,7 +47,7 @@ const RESTART_AFTER = 3000; // Previous restarts an item played longer than this
 const REPORT_MS = 10000; // timeline report period while a track plays
 const NEAR = 10; // read again when the current item is this close to the end of the held window
 
-/** Store key of the queue to resume: `{ queueId, itemId, userId, serverId }`. */
+/** Store key of the queue to resume: `{ queueId, itemId, userId, serverId, title, artist }`; title and artist name the item. */
 export const STORE_KEY = 'musicQueue';
 
 /** @param {MusicDeps} deps */
@@ -97,7 +97,14 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     paused = false;
     const item = items[i];
     closeItem(player ? player.time() : 0, false);
-    store.set(STORE_KEY, { queueId, itemId: item.playQueueItemID, userId: getUserId(), serverId: server.id });
+    store.set(STORE_KEY, {
+      queueId,
+      itemId: item.playQueueItemID,
+      userId: getUserId(),
+      serverId: server.id,
+      title: item.title,
+      artist: item.grandparentTitle,
+    });
     if (!player) {
       player = createAudio({
         onEnd: () => {
@@ -226,6 +233,19 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     changed();
   }
 
+  // The stored queue entry when it belongs to this user and server; one of another user or server is cleared.
+  // Before a server is known nothing is decided.
+  function storedEntry() {
+    const entry = store.get(STORE_KEY);
+    const server = getServer();
+    if (!entry || !server) return null;
+    if (entry.userId !== getUserId() || entry.serverId !== server.id || !entry.title) {
+      store.set(STORE_KEY, undefined);
+      return null;
+    }
+    return entry;
+  }
+
   // Music stops when the user leaves the app: the page is hidden.
   doc.addEventListener('visibilitychange', () => {
     if (doc.hidden) stop();
@@ -290,6 +310,49 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     },
 
     stop,
+
+    /**
+     * The track of the queue stored by an earlier app run, while nothing plays: `{ title, grandparentTitle }`, or null.
+     * A stored queue of another user or server is cleared.
+     */
+    resumable() {
+      if (index >= 0) return null;
+      const entry = storedEntry();
+      return entry ? { title: entry.title, grandparentTitle: entry.artist } : null;
+    },
+
+    /**
+     * Plays the stored queue from its selected item. Timeline reports move the server's selection, so the selected item
+     * is the one that played last. A queue the server no longer has (404) is cleared.
+     */
+    async resumeStored() {
+      const entry = index < 0 ? storedEntry() : null;
+      if (!entry) return;
+      const gen = ++generation;
+      reordering = null;
+      let mc;
+      try {
+        mc = await getServer().playQueue(entry.queueId, { window: WINDOW });
+      } catch (e) {
+        if (gen !== generation) return;
+        if (e && e.status === 404) {
+          store.set(STORE_KEY, undefined);
+          changed();
+        } else error('music resume failed', entry.queueId, e);
+        return;
+      }
+      if (gen !== generation) return;
+      queueId = entry.queueId;
+      source = null;
+      shuffled = !!mc.playQueueShuffled;
+      hold(mc.Metadata, mc.playQueueSelectedItemID, WINDOW, mc.playQueueSelectedItemID);
+      if (index < 0) {
+        error('stored queue has no selected item', entry.queueId);
+        return stop();
+      }
+      playIndex(index);
+      refillIfNear();
+    },
 
     /** Plays the next item; after the last item playback stops. */
     next,
@@ -521,6 +584,8 @@ export const music = {
   state: () => (active ? active.state() : 'stopped'),
   upNext: () => (active ? active.upNext() : []),
   source: () => (active ? active.source() : null),
+  resumable: () => (active ? active.resumable() : null),
+  resumeStored: () => (active ? active.resumeStored() : Promise.resolve()),
   shuffled: () => (active ? active.shuffled() : false),
   toggleShuffle: () => (active ? active.toggleShuffle() : Promise.resolve()),
   repeat: () => (active ? active.repeat() : 'off'),
