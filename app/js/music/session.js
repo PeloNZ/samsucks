@@ -96,6 +96,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let transcode = null;
   let transcodeSeq = 0;
   let starting = false; // a play waits for its queue
+  let playSeq = 0; // the newest play() call; an older one's answer is dropped
   let continuous = false; // a station: the server adds items as it plays, so the queue has no end and no repeat
   /** @type {Set<() => void>} */
   const listeners = new Set();
@@ -117,6 +118,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       serverId: server.id,
       title: item.title,
       artist: item.grandparentTitle,
+      kind: source && source.kind, // a resumed queue keeps what it was made from
+      from: source && source.item.title,
     });
     if (!player) {
       player = createAudio({
@@ -138,7 +141,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       transcode = id;
       server.startMusicTranscode(item, id).then(
         url => {
-          if (reported === play) player.open(url);
+          if (reported !== play) return;
+          player.open(url); // an open plays, so a pause that came while the server prepared the track is applied again
+          if (paused) player.pause();
         },
         e => {
           if (reported === play) failed(e && e.message);
@@ -348,11 +353,10 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
 
   return {
     /** @param {PlaySource} request */
+    // Until the new queue arrives, the queue that plays stays as it was: a failed play leaves it playing.
     async play({ kind, item, track, shuffle }) {
-      const gen = ++generation;
-      reordering = null;
-      failures = 0;
-      notice = '';
+      const seq = ++playSeq;
+      const gen = generation; // a stop while the queue is made drops it
       const server = getServer();
       const target =
         kind === 'playlist'
@@ -365,12 +369,18 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       try {
         mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
       } catch (e) {
-        if (gen === generation) setNotice(CANT_PLAY);
+        if (seq === playSeq && gen === generation) {
+          starting = false;
+          if (index < 0) setNotice(CANT_PLAY); // with music playing, the failed choice leaves it alone
+        }
         throw e;
-      } finally {
-        if (gen === generation) starting = false;
       }
-      if (gen !== generation) return;
+      if (seq !== playSeq || gen !== generation) return;
+      starting = false;
+      generation++; // reads and moves of the old queue no longer count
+      reordering = null;
+      failures = 0;
+      notice = '';
       queueId = mc.playQueueID;
       source = { kind, item };
       continuous = kind === 'station';
@@ -433,10 +443,10 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
         } else error('music resume failed', entry.queueId, e);
         return;
       }
-      if (gen !== generation) return;
+      if (gen !== generation || starting) return; // a play the user started during the read wins
       queueId = entry.queueId;
-      source = null;
-      continuous = false; // a resumed station reads on until a window read finds the end
+      source = entry.kind ? { kind: entry.kind, item: { title: entry.from } } : null;
+      continuous = entry.kind === 'station';
       shuffled = !!mc.playQueueShuffled;
       hold(mc.Metadata, mc.playQueueSelectedItemID, WINDOW, mc.playQueueSelectedItemID);
       if (index < 0) {
