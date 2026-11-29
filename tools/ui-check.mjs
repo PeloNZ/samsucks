@@ -132,7 +132,23 @@ function defaultFixtures(overrides = {}) {
         if (path === '/library/sections') return file('sections.json');
         if (path === '/hubs') return file('hubs.json');
         if (path === '/hubs/sections/5') return file('section-hubs.json');
-        if (path === '/library/sections/5/all') return file(url.searchParams.get('type') === '8' ? 'artists.json' : 'albums.json');
+        if (path === '/library/sections/5/all') {
+          // A genre filter on Albums keeps the first test album only.
+          if (url.searchParams.get('genre')) {
+            const body = JSON.parse(file('albums.json').body);
+            const kept = body.MediaContainer.Metadata.slice(0, 1);
+            return {
+              status: 200,
+              body: JSON.stringify({ MediaContainer: { ...body.MediaContainer, size: 1, totalSize: 1, Metadata: kept } }),
+            };
+          }
+          return file(url.searchParams.get('type') === '8' ? 'artists.json' : 'albums.json');
+        }
+        // The Albums and Artists libraries: a letter index and the filter value lists.
+        if (path === '/library/sections/5/firstCharacter')
+          return { status: 200, body: JSON.stringify({ MediaContainer: { Directory: [{ title: 'T', size: 3 }] } }) };
+        if (/^\/library\/sections\/5\/(genre|style|mood|decade|country)$/.test(path))
+          return file(url.searchParams.get('type') === '8' ? 'library-genre-artists.json' : 'library-genre-albums.json');
         // Now-playing reads the album's colours from its metadata.
         if (path === '/library/metadata/2001') {
           const colors = { topLeft: '0a1a4f', topRight: '10286e', bottomLeft: '050b26', bottomRight: '081a3d' };
@@ -675,6 +691,41 @@ const scenarios = {
     t.expect('the tiles are 240 px square', frame === '240px 240px');
     await t.shot('albums');
 
+    // Ticket 21: the Albums tab sorts and filters like a library.
+    await t.press('3'); // desktop yellow
+    t.expect(
+      'yellow sorts Albums by Artist: the header and the request say so',
+      (await t.until(() => document.querySelector('.music .lib-sort').textContent === 'Artist ▲')) &&
+        seen.some(u => /\/library\/sections\/5\/all\?/.test(u) && /type=9/.test(u) && /sort=artist\.titleSort/.test(u)),
+    );
+    await t.press('4'); // desktop blue
+    t.expect(
+      'blue opens the filter panel; the genre list request is for albums (type 9)',
+      (await t.until(() => document.querySelector('.music .lib-panel.open') !== null)) &&
+        (await t.until(() => (document.querySelector('.music .lib-panel.open .lib-row') || {}).textContent === 'Genre: Any')) &&
+        seen.some(u => /\/library\/sections\/5\/genre\?/.test(u) && /type=9/.test(u)),
+    );
+    await key('ArrowRight'); // the first genre
+    await key('Escape'); // close: one reload with the genre
+    t.expect(
+      'a genre filter on Albums: the count changes',
+      (await t.until(() => document.querySelector('.music .lib-count').textContent === '1 album')) &&
+        seen.some(u => /\/library\/sections\/5\/all\?/.test(u) && /genre=48999/.test(u)),
+    );
+    await t.shot('albums-filtered');
+    const genreLists = () => seen.filter(u => /\/library\/sections\/5\/genre\?/.test(u)).length;
+    const listsBefore = genreLists();
+    await t.press('4');
+    // The row reads "Genre: A Cappella" before and after its list lands; Left works only on a loaded list.
+    for (let i = 0; i < 60 && genreLists() <= listsBefore; i++) await t.page.waitForTimeout(50);
+    await t.page.waitForTimeout(150); // the answer lands after the request
+    await key('ArrowLeft'); // Any
+    await key('Escape');
+    t.expect(
+      'Any takes the genre off: the count is back',
+      await t.until(() => document.querySelector('.music .lib-count').textContent === '3 albums'),
+    );
+
     // The album page plays the album, and the next track follows.
     await key('ArrowDown'); // the grid, on the first album
     await key('Enter');
@@ -805,6 +856,7 @@ const scenarios = {
     const artistRequest = u => /\/library\/sections\/5\/all\?/.test(u) && /type=8/.test(u) && /sort=titleSort/.test(u);
     t.expect('the artist request is type 8 sorted by title', seen.some(artistRequest));
     t.expect('an artist tile shows the name', (await t.text('.music .tile-cap')) === 'Test Artist One');
+    t.expect('Artists keeps its own view: A–Z ascending', (await t.text('.music .lib-sort')) === 'A–Z ▲');
     await t.shot('artists');
 
     // The artist page lists the albums and plays every track.

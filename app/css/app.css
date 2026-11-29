@@ -117,9 +117,10 @@ html.playing .ambience {
   background: var(--cream);
   color: var(--bg);
 }
-/* The Home top bar and the search bar end left of the chip: 96 px margin, 480 px chip, 24 px gap. */
+/* The Home top bar, the search bar and the Music header end left of the chip: 96 px margin, 480 px chip, 24 px gap. */
 html.chip-shown .topbar,
-html.chip-shown .search-bar {
+html.chip-shown .search-bar,
+html.chip-shown .music .lib-head {
   right: 600px;
 }
 /* While the chip has focus, the page's own focus mark dims. */
