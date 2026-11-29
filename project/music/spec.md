@@ -215,4 +215,5 @@ The probe (`project/music/probe.md`) answered the rest. These stay open.
 - Where the play count starts between 48 % and 91 % of a track on `POST /:/timeline`.
 - Whether the screen saver or the TV's auto power-off stops music. The TV spike did not test it.
 - Whether AVPlay plays OGG, Opus or WMA. The probed server holds none.
-- Whether AVPlay on a TV plays the transcoded aac `mpegts` HLS or the mp3 stream. The probe checked the server's answers, not playback.
+- Whether AVPlay on a TV plays the transcoded mp3 stream (`start.mp3`, the path the app uses), and whether Previous (which reopens the same transcode session) and seek work on it. The probe checked the server's answers, not playback.
+- Shuffle and unshuffle from the app with an account token. The probe got 200 with `curl` and the account token; the app's dev LAN shortcut (no token) got 404 on 2026-11-29, while `reset` and every GET worked.

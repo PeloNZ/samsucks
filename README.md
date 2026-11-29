@@ -109,8 +109,9 @@ choose **Add to Home**.
 | Back | Go back (while watching, the first press hides the controls) |
 | ▼ while watching | Audio and subtitle tracks |
 | ◀ ▶ while watching | Seek; hold to go faster |
-| Yellow | Change the sort order in a library |
+| Yellow / Green / Blue | Sort, flip the order, and filter a library (Movies, TV, Albums, Artists) |
 | CH ▲ / CH ▼ | Jump by letter in a library |
+| ⏭ / ⏮ | Next or previous track while music plays |
 
 What's in it: home rows (Continue Watching, On Deck, Recently Added…), full library
 grids, search with the TV keyboard, movie and show pages with seasons and episodes,
@@ -120,6 +121,15 @@ up-next autoplay, and watch progress synced back to Plex.
 Library sort and filters (unwatched, genre, content rating, collection) use the server's own
 data, so a wrong genre is fixed in Plex. A Plex server setting can let LAN clients skip rating
 limits.
+
+Music: a Music library opens on Discover (your server's radio stations first, then its music
+rows), with Albums, Artists and Playlists tabs. Albums and Artists sort and filter like any
+library. Every play goes through a Plex play queue, so Shuffle, Repeat, Up next and radio
+stations come from the server, and no Plex Pass is needed. Now-playing shows the cover, the
+queue and a star rating; a small chip at the top of the music pages, Home and Search shows what
+plays and takes you back to it. After a restart the chip offers to pick up where you left off.
+Music search results appear in the main Search. A track the TV can't decode streams as MP3 from
+the server. Music stops when you leave the app (Samsung pauses it anyway).
 
 ## Why it's fast
 
