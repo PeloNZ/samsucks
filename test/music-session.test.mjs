@@ -1152,3 +1152,39 @@ test('a resume while a new play waits for its queue does nothing; the new play w
   assert.equal(music.current().title, 'Track 1');
   assert.equal(plex.calls.filter(c => c.method === 'GET' && c.path === '/playQueues/77').length, 0);
 });
+
+const STATION = { key: '/library/sections/5/stations/1', type: 'playlist', title: 'Library Radio', radio: '1' };
+
+test('playing a station makes an audio queue from its key, and the queue is continuous', async () => {
+  const { music, plex } = setup();
+  await music.play({ kind: 'station', item: STATION });
+  const post = plex.calls.find(c => c.method === 'POST');
+  assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/sections/5/stations/1');
+  assert.equal(post.params.playlistID, undefined);
+  assert.equal(music.continuous(), true);
+  assert.equal(music.source().item.title, 'Library Radio');
+});
+
+test('a station queue reads more items near the end of what it holds, even when the answer looks like the end', async () => {
+  // 7 items: an album queue of this size makes no read; a station's server adds items on each read (probe.md row 17).
+  const { music, plex, audio } = setup();
+  await music.play({ kind: 'station', item: STATION });
+  await audio.listener.onEnd();
+  assert.ok(plex.calls.some(c => c.path === '/playQueues/77' && c.params.window === '50'));
+});
+
+test('repeat-one does not apply to a station: the next item plays', async () => {
+  const { music, audio } = setup();
+  await music.play({ kind: 'station', item: STATION });
+  music.cycleRepeat();
+  music.cycleRepeat(); // repeat-one
+  await audio.listener.onEnd();
+  assert.equal(music.current().title, 'Track 2');
+});
+
+test('a station the server will not make a queue for shows "Can\'t play on this device"', async () => {
+  const { music } = setup();
+  globalThis.fetch = async () => ({ ok: false, status: 403, text: async () => '' });
+  await assert.rejects(music.play({ kind: 'station', item: STATION }));
+  assert.equal(music.notice(), "Can't play on this device");
+});

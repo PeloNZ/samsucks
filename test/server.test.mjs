@@ -285,3 +285,11 @@ test('playlistItems reads the playlist tracks', async () => {
   assert.match(calls[0], /^http:\/\/pms:32400\/playlists\/83597\/items(\?|$)/);
   assert.equal(tracks[0].ratingKey, '32271');
 });
+
+test('sectionHubs asks for the station hub only when told to (includeStations=1)', async () => {
+  const calls = fakeFetch(() => json({ Hub: [] }));
+  await freshServer().sectionHubs('5');
+  await freshServer().sectionHubs('5', { stations: true });
+  assert.doesNotMatch(calls[0], /includeStations/);
+  assert.match(calls[1], /[?&]includeStations=1(&|$)/);
+});
