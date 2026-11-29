@@ -147,3 +147,8 @@ test('Enter on a station plays it as a station queue; Enter on a playlist still 
   assert.deepEqual(type.open(station), { screen: 'now-playing', item: station, opts: { kind: 'station' } });
   assert.deepEqual(type.open(playlist), { screen: 'playlist', item: playlist });
 });
+
+test('the music feature shows artist, album and track hubs: the registry accepts the three hub types', () => {
+  for (const type of ['artist', 'album', 'track']) assert.equal(registry.acceptsHub({ type }), true, type);
+  assert.equal(registry.acceptsHub({ type: 'mood' }), false);
+});

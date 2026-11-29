@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
@@ -292,4 +293,23 @@ test('sectionHubs asks for the station hub only when told to (includeStations=1)
   await freshServer().sectionHubs('5', { stations: true });
   assert.doesNotMatch(calls[0], /includeStations/);
   assert.match(calls[1], /[?&]includeStations=1(&|$)/);
+});
+
+test('search keeps the artist, album and track hubs of a result, beside video hubs, and drops other types', async () => {
+  const body = readFileSync(new URL('./fixtures/music/search-hubs.json', import.meta.url), 'utf8');
+  fakeFetch(() => json(JSON.parse(body).MediaContainer));
+  const found = await freshServer().search('love');
+  assert.deepEqual(
+    found.map(hub => hub.type),
+    ['artist', 'album', 'track', 'movie'],
+  );
+});
+
+test('a search with no music hit keeps no music hub', async () => {
+  fakeFetch(() => json({ Hub: [{ type: 'movie', title: 'Movies', size: 1, Metadata: [{ type: 'movie', title: 'M' }] }, { type: 'artist', title: 'Artists', size: 0 }] }));
+  const found = await freshServer().search('m');
+  assert.deepEqual(
+    found.map(hub => hub.type),
+    ['movie'],
+  );
 });

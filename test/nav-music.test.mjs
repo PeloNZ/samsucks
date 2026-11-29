@@ -121,3 +121,12 @@ test('Enter on a station tile makes a station queue from its key and opens now-p
   assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/sections/5/stations/1');
   assert.equal(router.top().name, 'nowplaying');
 });
+
+test('Enter on a track result plays it: a queue from the track uri, then now-playing', async () => {
+  const calls = setup();
+  openItem({ ratingKey: '32271', key: '/library/metadata/32271', type: 'track', title: 'Love Me Do' });
+  await flush();
+  const post = calls.find(c => c.method === 'POST');
+  assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32271');
+  assert.equal(router.top().name, 'nowplaying');
+});

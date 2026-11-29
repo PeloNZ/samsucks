@@ -1,0 +1,13 @@
+{
+  "_note": "Built from the Plex spec shape of GET /hubs/search (hubs split up by type), not captured from a server. Movie and mood hubs show what the app drops or keeps.",
+  "MediaContainer": {
+    "size": 5,
+    "Hub": [
+      { "hubIdentifier": "artist", "title": "Artists", "type": "artist", "size": 1, "Metadata": [{ "ratingKey": "32223", "key": "/library/metadata/32223/children", "type": "artist", "title": "The Beatles", "thumb": "/library/metadata/32223/thumb/1" }] },
+      { "hubIdentifier": "album", "title": "Albums", "type": "album", "size": 1, "Metadata": [{ "ratingKey": "32270", "key": "/library/metadata/32270/children", "type": "album", "title": "1", "parentTitle": "The Beatles", "year": 2000, "thumb": "/library/metadata/32270/thumb/1" }] },
+      { "hubIdentifier": "track", "title": "Tracks", "type": "track", "size": 1, "Metadata": [{ "ratingKey": "32271", "key": "/library/metadata/32271", "type": "track", "title": "Love Me Do", "grandparentTitle": "The Beatles", "parentTitle": "1", "parentRatingKey": "32270" }] },
+      { "hubIdentifier": "movie", "title": "Movies", "type": "movie", "size": 1, "Metadata": [{ "ratingKey": "9", "type": "movie", "title": "Yesterday" }] },
+      { "hubIdentifier": "mood", "title": "Moods", "type": "mood", "size": 1, "Metadata": [{ "type": "mood", "title": "Rowdy" }] }
+    ]
+  }
+}
