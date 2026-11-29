@@ -12,6 +12,7 @@ import { registry } from '../features/index.js';
 import * as store from '../util/store.js';
 import { createLibrary } from '../library.js';
 import { viewKey } from '../library-view.js';
+import { createEmptyState, createFilterPanel, hintHtml } from '../ui/library-parts.js';
 
 export function LibraryScreen(section) {
   const el = h('div', 'screen library');
@@ -27,30 +28,12 @@ export function LibraryScreen(section) {
   const entry = registry.section(section);
   const hasSorts = !!(entry.sorts && entry.sorts.length);
   const filterRows = entry.filters || [];
-  hint.innerHTML =
-    (hasSorts ? '<i class="key-yellow"></i> Sort &nbsp;&nbsp; <i class="key-green"></i> Direction &nbsp;&nbsp; ' : '') +
-    (filterRows.length ? '<i class="key-blue"></i> Filters &nbsp;&nbsp; ' : '') +
-    'CH ▲▼ Jump';
+  hint.innerHTML = hintHtml(hasSorts, filterRows.length > 0);
   const tile = registry.kinds[entry.kind];
 
-  // Empty state: shown when the first page has no item and a filter is on.
-  const emptyEl = h('div', 'lib-empty hidden', el);
-  h('div', 'lib-empty-title', emptyEl).textContent = 'Nothing matches';
-  const emptyFilters = h('div', 'lib-empty-filters', emptyEl);
-  const emptyClear = h('div', 'lib-empty-clear focus', emptyEl);
-  emptyClear.textContent = 'Clear filters';
-
-  // Filter panel: rows are made once; moving only changes classes.
-  const panel = h('div', 'lib-panel', el);
-  const rows = filterRows.map(f => {
-    const row = h('div', 'lib-row', panel);
-    row.textContent = f.label;
-    return row;
-  });
-  const clearRow = h('div', 'lib-row', panel);
-  clearRow.textContent = 'Clear filters';
-  rows.push(clearRow);
-  let panelIndex = 0;
+  const empty = createEmptyState(el);
+  const emptyEl = empty.el;
+  const panel = createFilterPanel(el, filterRows);
 
   const lib = createLibrary({
     server: session.server,
@@ -63,46 +46,9 @@ export function LibraryScreen(section) {
     onChange: (what, page) => {
       if (what === 'view') drawView();
       else if (what === 'page') drawPage(page);
-      else if (what === 'lists' && lib.open) renderPanel();
+      else if (what === 'lists') panel.render();
     },
   });
-
-  function rowText(f) {
-    if (f.kind !== 'value') return f.label;
-    const list = lib.lists[f.id];
-    if (list === 'error') return f.label + ': Could not load. Press Enter to retry';
-    const chosen = lib.view.filters[f.id];
-    if (Array.isArray(list)) return f.label + ': ' + (chosen ? chosen.title : 'Any');
-    return f.label + (chosen ? ': ' + chosen.title : '');
-  }
-  function renderPanel() {
-    rows.forEach((row, i) => {
-      row.classList.toggle('focus', i === panelIndex);
-      if (i >= filterRows.length) return;
-      const f = filterRows[i];
-      setText(row, rowText(f));
-      if (f.kind === 'flag') row.classList.toggle('on', !!lib.view.filters[f.id]);
-    });
-  }
-  function panelKey(action) {
-    const f = filterRows[panelIndex];
-    if (action === 'back' || action === 'blue') {
-      panel.classList.remove('open');
-      lib.closePanel();
-      return true;
-    }
-    if (action === 'up') panelIndex = Math.max(0, panelIndex - 1);
-    else if (action === 'down') panelIndex = Math.min(rows.length - 1, panelIndex + 1);
-    else if (action === 'left' || action === 'right') {
-      if (f && f.kind === 'value') lib.stepValue(f.id, action === 'left' ? -1 : 1);
-    } else if (action === 'enter') {
-      if (!f) lib.clearFilters();
-      else if (f.kind === 'flag') lib.toggleFlag(f.id);
-      else if (lib.lists[f.id] === 'error') lib.retryList(f.id);
-    }
-    renderPanel();
-    return true;
-  }
 
   const grid = new Grid({
     top: 200,
@@ -133,7 +79,7 @@ export function LibraryScreen(section) {
     const labels = lib.labels;
     setText(sortEl, labels.sort);
     setText(activeEl, labels.filters.join(' · '));
-    setText(emptyFilters, labels.filters.join(' · '));
+    empty.setFilters(labels.filters);
     emptyEl.classList.add('hidden');
     grid.el.classList.remove('hidden');
     grid.reset();
@@ -168,7 +114,7 @@ export function LibraryScreen(section) {
     name: 'library',
     ambience,
     onKey(action) {
-      if (lib.open) return panelKey(action);
+      if (panel.open) return panel.onKey(action);
       switch (action) {
         case 'left':
           grid.move(-1, 0);
@@ -206,10 +152,7 @@ export function LibraryScreen(section) {
           return true;
         case 'blue':
           if (!filterRows.length) return false;
-          panelIndex = 0;
-          lib.openPanel();
-          renderPanel();
-          panel.classList.add('open');
+          panel.show(lib);
           return true;
         case 'back':
           if (grid.row > 2) {
