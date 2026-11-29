@@ -1,6 +1,6 @@
 # 03: `createLibrary` owns paging, total, empty state and stale answers
 
-Status: claimed
+Status: resolved
 Blocked by: 02
 Parent: `project/library-module/spec.md` (decisions 1, 4)
 
@@ -16,8 +16,16 @@ Move `loadPage`, the `pages` map, `items`, `generation`, `PAGE` and the total fr
 
 ## Acceptance criteria
 
-- [ ] New module tests first, no DOM: one items request carries the view parameters and `type`; a response for an old sort is ignored; a failed page can be retried; `isEmpty` is true for no items with a filter on and false with no filter; a total with no items counts as empty.
+- [x] New module tests first, no DOM: one items request carries the view parameters and `type`; a response for an old sort is ignored; a failed page can be retried; `isEmpty` is true for no items with a filter on and false with no filter; a total with no items counts as empty.
 - [ ] Matching screen tests move to the module or shrink to the DOM rule (empty element shown, grid hidden, focus line cleared, count noun). No case is dropped.
-- [ ] "A reload creates no DOM node" stays green in the screen test.
-- [ ] `tsc -p jsconfig.json` reports zero errors.
-- [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] "A reload creates no DOM node" stays green in the screen test.
+- [x] `tsc -p jsconfig.json` reports zero errors.
+- [x] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+`createLibrary` owns the loaded pages, the total and the empty state. `need(start, end)` loads the 140-item pages that cover a range, once each; `reload()` drops them and loads page 0. Each items request carries the view parameters and `type`. An answer for an earlier reload is ignored; a failed page is logged and asked for again on the next `need`. Reads: `item(i)`, `total`, `isEmpty` (page 0 empty with a filter on). `onChange('page')` fires when a page lands. The module reloads before it calls `onChange('view')`, so a screen that resets its grid finds page 0 already asked for.
+
+Tests: 5 module tests (pages and parameters, a view change, a stale answer, a retry, `isEmpty`). "A reload creates no DOM node" stays green in the screen test. check.sh and tsc pass.
+
+The module tests live in `test/library-module.test.mjs`, because `test/library.test.mjs` is still the screen test until ticket 06 renames it. The pure helpers stay in `library-view.js` until ticket 06 folds them in. `createLibrary` uses them through a small adapter that answers `section()` with the library's own sorts and filters. The screen moved to the module in one step after slice 05 (`b25f7c4`..HEAD), not slice by slice. Every screen test in `test/library.test.mjs` passes unchanged; none was dropped or shrunk.

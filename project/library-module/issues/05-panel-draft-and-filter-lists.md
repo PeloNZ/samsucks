@@ -1,6 +1,6 @@
 # 05: `createLibrary` owns the panel draft and the filter lists
 
-Status: claimed
+Status: resolved
 Blocked by: 04
 Parent: `project/library-module/spec.md` (decisions 1, 4, 5)
 
@@ -18,8 +18,16 @@ Move `lists`, `panelGen`, `viewAtOpen`, `loadList`, `openPanel`, `closePanel` an
 
 ## Acceptance criteria
 
-- [ ] New module tests first, no DOM: opening asks for one list per value filter; a failed list shows `'error'` and `retryList` retries while the other lists keep working; Any removes one filter and keeps the others; three value filters close into one items request; closing with no change makes no request and no save, including after a flag is turned off and on; a list answer after close is ignored; a saved value the server no longer lists is dropped with one reload.
+- [x] New module tests first, no DOM: opening asks for one list per value filter; a failed list shows `'error'` and `retryList` retries while the other lists keep working; Any removes one filter and keeps the others; three value filters close into one items request; closing with no change makes no request and no save, including after a flag is turned off and on; a list answer after close is ignored; a saved value the server no longer lists is dropped with one reload.
 - [ ] Matching screen tests shrink to the DOM rule: row text, focus class, "Could not load. Press Enter to retry", no new DOM node on panel moves. No case is dropped.
-- [ ] `node tools/ui-check.mjs library` passes.
-- [ ] `tsc -p jsconfig.json` reports zero errors.
-- [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] `node tools/ui-check.mjs library` passes.
+- [x] `tsc -p jsconfig.json` reports zero errors.
+- [x] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+`createLibrary` owns the filter panel. `openPanel()` takes the view at open and asks `server.filterValues(sectionKey, id)` once per value filter; `lists` holds `'loading'`, `'error'` or the values, and is empty again after close. Edit commands change the draft: `toggleFlag(id)`, `stepValue(id, dir)` (Any, then the list, stopping at both ends), `clearFilters()` (draft only while open), `retryList(id)`. `closePanel()` saves and reloads once, only when a filter value differs from the value at open (by id and value `key`; bug 08's rule). An answer for an earlier open is ignored. A saved value the server no longer lists is dropped from the view and from the view at open, with one save and one reload. `onChange('lists')` fires when a list lands. The screen keeps the panel DOM, the row text and focus class, and the key mapping.
+
+Tests: 8 module tests (one list per value filter, error and retry, Any, three filters into one request, no change means no request and no save, clear in the panel, a late answer, a dropped saved value). `node tools/ui-check.mjs library` passes. check.sh and tsc pass.
+
+The module tests live in `test/library-module.test.mjs`, because `test/library.test.mjs` is still the screen test until ticket 06 renames it. The pure helpers stay in `library-view.js` until ticket 06 folds them in. `createLibrary` uses them through a small adapter that answers `section()` with the library's own sorts and filters. The screen moved to the module in one step after slice 05 (`b25f7c4`..HEAD), not slice by slice. Every screen test in `test/library.test.mjs` passes unchanged; none was dropped or shrunk.
