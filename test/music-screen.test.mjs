@@ -492,3 +492,9 @@ test('when the hubs request fails, the tab bar has focus', async t => {
   const { screen } = await open(server, false);
   assert.equal(tabState(screen)[0][2], true);
 });
+
+test('Up on the tab bar is left to the app, so the chip can take focus', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
+  assert.equal(screen.onKey('up'), false);
+});

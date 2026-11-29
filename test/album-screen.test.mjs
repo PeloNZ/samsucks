@@ -256,3 +256,8 @@ test('Back while the queue is made leaves the screen below alone when the play a
   await flush();
   assert.notEqual(router.top().name, 'nowplaying');
 });
+
+test('Up on the buttons is left to the app, so the chip can take focus', async () => {
+  const { screen } = await open();
+  assert.equal(screen.onKey('up'), false);
+});

@@ -69,11 +69,11 @@ test('the chip hides when nothing plays and on screens that are not music pages'
   music.set(TRACK, 'paused');
   assert.equal(el.textContent, '❚❚ Gotta Get Away · The Offspring');
   assert.ok(!el.classList.contains('hidden'));
-  for (const name of ['nowplaying', 'player', 'library', 'detail', 'settings']) {
+  for (const name of ['nowplaying', 'player', 'library', 'detail', 'settings', 'search']) {
     go(name);
     assert.ok(el.classList.contains('hidden'), name);
   }
-  for (const name of ['home', 'music', 'album', 'artist', 'playlist', 'search']) {
+  for (const name of ['home', 'music', 'album', 'artist', 'playlist']) {
     go(name);
     assert.ok(!el.classList.contains('hidden'), name);
   }

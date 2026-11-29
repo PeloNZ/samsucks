@@ -271,3 +271,13 @@ test('libraries that arrive while the top bar has focus do not move the focus of
   assert.equal(focused.length, 1);
   assert.equal(items.indexOf(focused[0]), 2, 'Search keeps the focus');
 });
+
+test('Up on the top bar is left to the app, so the chip can take focus', async () => {
+  memory.clear();
+  session.userId = 1;
+  session.server = fakeServer('srvA', Promise.resolve([hub]), [{ title: 'Movies' }]);
+  const screen = HomeScreen();
+  await flush();
+  screen.onKey('up');
+  assert.equal(screen.onKey('up'), false);
+});

@@ -143,3 +143,8 @@ test('Enter on Play all opens now-playing once the queue plays', async () => {
   await flush();
   assert.equal(router.top().name, 'nowplaying');
 });
+
+test('Up on Play all is left to the app, so the chip can take focus', async () => {
+  const { screen } = await open();
+  assert.equal(screen.onKey('up'), false);
+});
