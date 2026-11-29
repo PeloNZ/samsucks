@@ -247,6 +247,14 @@ test('Enter on Shuffle shuffles the queue: the button is pressed and Up next sho
   assert.deepEqual(rows(screen).slice(0, 5), ['Track 2', 'Track 3', 'Track 4', 'Track 5', 'Track 6']);
 });
 
+test('only Shuffle and Repeat are toggles', async () => {
+  const { screen } = await open();
+  assert.deepEqual(
+    screen.el.all('np-button').map(b => b.classList.contains('np-toggle')),
+    [false, false, false, true, true, false],
+  );
+});
+
 test('Shuffle shows its icon with no text, on when shuffled and off when not', async () => {
   const { screen } = await open();
   assert.equal(button(screen, 3).innerHTML, icons.shuffle);
