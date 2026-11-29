@@ -412,8 +412,8 @@ test('the count line empties when the tab changes, until the new tab answers', a
 test('the tab bar passes on keys it does not use', async () => {
   const { screen } = await open();
   screen.onKey('up');
-  // Up passes on to the chip (ticket 11).
-  for (const action of ['play', 'pageup', 'pagedown', 'yellow', 'enter', 'back', 'up']) assert.equal(screen.onKey(action), false, action);
+  // Up passes on to the chip (ticket 11). The colour keys act on Albums (ticket 21); see the tests below.
+  for (const action of ['play', 'pageup', 'pagedown', 'enter', 'back', 'up']) assert.equal(screen.onKey(action), false, action);
   for (const action of ['left', 'right', 'down']) assert.equal(screen.onKey(action), true, action);
 });
 
@@ -577,9 +577,17 @@ test('a sort change on Albums leaves Artists on A–Z ascending', async () => {
 });
 
 test('each tab restores its own saved view on its first items request', async () => {
-  const saved = { 'ss.lib.7.srv.5.9': JSON.stringify({ v: 1, sort: 'addedAt', desc: true, filters: { genre: { key: '11', title: 'Rock' } } }) };
+  const saved = {
+    'ss.lib.7.srv.5.9': JSON.stringify({ v: 1, sort: 'addedAt', desc: true, filters: { genre: { key: '11', title: 'Rock' } } }),
+  };
   const plain = globalThis.localStorage;
-  globalThis.localStorage = { ...plain, getItem: k => (k in saved ? saved[k] : null), setItem: (k, v) => (saved[k] = v) };
+  globalThis.localStorage = {
+    ...plain,
+    getItem: k => (k in saved ? saved[k] : null),
+    setItem(k, v) {
+      saved[k] = v;
+    },
+  };
   try {
     const { screen, server } = await open();
     assert.deepEqual(server.itemCalls[0].options, { sort: 'addedAt:desc', genre: '11', type: 9 });

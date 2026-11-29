@@ -1,7 +1,9 @@
 // The Music tab: a tab bar over Discover rows or one pooled grid. The tabs are Discover, Albums, Artists and Playlists.
 // Discover is a Stations row (radio stations only), then the section's other hubs (`GET /hubs/sections/{id}`) as
 // rows, minus station and mix hubs.
-// Albums and Artists are each one `GET /library/sections/{id}/all?type=N&sort=titleSort`, loaded page by page.
+// Albums and Artists are each a library (`createLibrary`, app/js/library.js) of item type 9 or 8, with the sorts and
+// filters the music section's registry entry declares for that type and its own saved view: yellow, green, blue and CH
+// act as in a Movies or TV library.
 // Playlists is `GET /playlists?playlistType=audio`: every audio playlist on the server, not only this section's.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { Grid } from '../ui/grid.js';
@@ -14,18 +16,22 @@ import { registry } from '../features/index.js';
 import { isStation, isStationHub } from '../features/music.js';
 import { openItem } from '../nav.js';
 import { error } from '../util/log.js';
+import * as store from '../util/store.js';
+import { createLibrary } from '../library.js';
+import { viewKey } from '../library-view.js';
+import { createEmptyState, createFilterPanel, hintHtml } from '../ui/library-parts.js';
 
 const PAGE = 140;
 const GAP_X = 64; // six 240 px tiles fill the grid width
 
-const sectionItems = itemType => (section, start, size) =>
-  session.server.items(section.key, start, size, { sort: 'titleSort', type: itemType });
-
-/** Tabs in display order. A grid tab has `load(section, start, size)`, which answers `{ total, items }`. Discover has none. */
+/**
+ * Tabs in display order. A library tab has the item `type` it lists; Playlists has `load(section, start, size)`, which
+ * answers `{ total, items }`. Discover has neither.
+ */
 const TABS = [
   { id: 'discover', label: 'Discover' },
-  { id: 'albums', label: 'Albums', load: sectionItems(9), noun: 'albums', nounOne: 'album' },
-  { id: 'artists', label: 'Artists', load: sectionItems(8), noun: 'artists', nounOne: 'artist' },
+  { id: 'albums', label: 'Albums', type: 9, noun: 'albums', nounOne: 'album' },
+  { id: 'artists', label: 'Artists', type: 8, noun: 'artists', nounOne: 'artist' },
   {
     id: 'playlists',
     label: 'Playlists',
@@ -46,8 +52,53 @@ export function MusicScreen(section) {
     return tabEl;
   });
   const count = h('div', 'lib-count', head);
+  const sortEl = h('div', 'lib-sort', head);
+  const activeEl = h('div', 'lib-active', head);
+  const focusInfo = h('div', 'lib-focus', el);
+  const hint = h('div', 'lib-hint', el);
+  const empty = createEmptyState(el);
 
-  const tile = registry.kinds[(registry.section(section) || {}).kind || 'square'];
+  // The Music screen opens only for a section the music feature declares.
+  const entry = /** @type {import('../features/registry.js').SectionEntry} */ (registry.section(section));
+  const tile = registry.kinds[entry.kind || 'square'];
+  const isGrid = tab => !!(tab.type || tab.load);
+
+  // One library per library tab, kept for the screen's life, so each tab keeps its own view. All are made when the
+  // screen opens (below), so a tab switch creates no DOM node; a library asks the server for nothing until shown.
+  /** @type {Record<string, { lib: any, panel: any, tab: any }>} */
+  const libs = {};
+  function libFor(tab) {
+    if (libs[tab.id]) return libs[tab.id];
+    const lists = entry.views[tab.type];
+    const own = { tab, panel: createFilterPanel(el, lists.filters), lib: null };
+    own.lib = createLibrary({
+      server: session.server,
+      store,
+      key: viewKey({
+        userId: session.userId == null ? 'none' : session.userId,
+        serverId: session.server.id,
+        sectionKey: section.key + '.' + tab.type,
+      }),
+      sectionKey: section.key,
+      itemType: tab.type,
+      sorts: lists.sorts,
+      filters: lists.filters,
+      onChange: what => {
+        if (current() !== own) return; // another tab is shown
+        if (what === 'view') drawView(own);
+        else if (what === 'page') drawPage(own);
+        else if (what === 'lists') own.panel.render();
+      },
+    });
+    libs[tab.id] = own;
+    return own;
+  }
+  /** The library of the shown tab, or null on Discover and Playlists. */
+  const current = () => (TABS[tabIndex].type ? libFor(TABS[tabIndex]) : null);
+  const itemAt = i => {
+    const own = current();
+    return own ? own.lib.item(i) : items[i];
+  };
   let tabIndex = 0;
   let zone = 'rows'; // 'rows' (Discover), 'grid' (Albums, Artists) or 'tabs'
   let rows = [];
@@ -62,19 +113,24 @@ export function MusicScreen(section) {
     kind: 'square',
     cols: tile.cols,
     gapX: GAP_X,
-    getItem: i => items[i],
+    getItem: itemAt,
     onWarm: (start, end) => {
       if (isFast()) return;
       for (let i = start; i < end; i++) {
-        if (items[i]) prefetch(session.server.image(items[i].thumb, tile.w, tile.h));
+        const it = itemAt(i);
+        if (it) prefetch(session.server.image(it.thumb, tile.w, tile.h));
       }
     },
+    onFocus: () => setText(focusInfo, ''), // a CH letter shows until the next move
     onSelect: item => openItem(item),
     onNeed: (start, end) => {
+      const own = current();
+      if (own) return own.lib.need(start, end);
       for (let p = Math.floor(start / PAGE); p <= Math.floor(end / PAGE); p++) loadPage(p);
     },
   });
   el.appendChild(grid.el);
+  TABS.filter(tab => tab.type).forEach(libFor);
 
   const rowsClip = h('div', 'music-rows', el);
   const rowsTrack = h('div', 'rows-track', rowsClip);
@@ -109,7 +165,7 @@ export function MusicScreen(section) {
   }
 
   async function loadPage(p) {
-    if (pages.has(p) || !TABS[tabIndex].load) return;
+    if (pages.has(p) || !TABS[tabIndex].load) return; // Playlists only: the library tabs load through their library
     if (grid.total && p * PAGE >= grid.total) return;
     pages.set(p, 'loading');
     const gen = generation;
@@ -130,6 +186,27 @@ export function MusicScreen(section) {
     }
   }
 
+  // A library tab's new view: its labels, and an empty grid that the next pages fill.
+  function drawView(own) {
+    const labels = own.lib.labels;
+    setText(sortEl, labels.sort);
+    setText(activeEl, labels.filters.join(' · '));
+    empty.setFilters(labels.filters);
+    empty.el.classList.add('hidden');
+    grid.el.classList.remove('hidden');
+    grid.reset();
+  }
+
+  function drawPage(own) {
+    const showEmpty = own.lib.isEmpty;
+    toggleClass(empty.el, 'hidden', !showEmpty);
+    toggleClass(grid.el, 'hidden', showEmpty);
+    const total = own.lib.total;
+    setText(count, total + ' ' + (total === 1 ? own.tab.nounOne : own.tab.noun));
+    if (grid.total !== total) grid.setTotal(total);
+    else grid.refresh();
+  }
+
   function reload() {
     generation++;
     pages = new Map();
@@ -137,10 +214,49 @@ export function MusicScreen(section) {
     rows = [];
     rowsTrack.innerHTML = '';
     setText(count, '');
-    grid.reset();
-    if (TABS[tabIndex].load) loadPage(0);
-    else loadHubs();
+    setText(sortEl, '');
+    setText(activeEl, '');
+    setText(focusInfo, '');
+    empty.el.classList.add('hidden');
+    const own = current();
+    const lists = own && entry.views[own.tab.type];
+    hint.innerHTML = lists ? hintHtml(lists.sorts.length > 0, lists.filters.length > 0) : '';
+    if (own) {
+      own.lib.reload();
+      drawView(own);
+    } else {
+      grid.reset();
+      if (TABS[tabIndex].load) loadPage(0);
+      else loadHubs();
+    }
     renderTabs();
+  }
+
+  // CH: by letter on the first sort ascending with no filter, else by page.
+  function jump(own, dir) {
+    const to = own.lib.jump(grid.index, dir);
+    if (to) {
+      grid.focusIndex(to.index);
+      setText(focusInfo, to.letter);
+    } else grid.moveRows(dir * 3);
+  }
+
+  // The colour keys of a library tab, from the tab bar or the grid. Discover and Playlists have none.
+  function libraryKey(action) {
+    const own = current();
+    if (!own) return false;
+    switch (action) {
+      case 'yellow':
+        own.lib.cycleSort();
+        return true;
+      case 'green':
+        own.lib.flipDirection();
+        return true;
+      case 'blue':
+        own.panel.show(own.lib);
+        return true;
+    }
+    return false;
   }
 
   function renderTabs() {
@@ -148,8 +264,9 @@ export function MusicScreen(section) {
       toggleClass(tabEl, 'on', i === tabIndex);
       toggleClass(tabEl, 'focus', zone === 'tabs' && i === tabIndex);
     });
-    const discover = !TABS[tabIndex].load;
-    toggleClass(grid.el, 'hidden', discover);
+    const discover = !isGrid(TABS[tabIndex]);
+    const own = current();
+    toggleClass(grid.el, 'hidden', discover || (own !== null && own.lib.isEmpty));
     toggleClass(rowsClip, 'hidden', !discover);
     toggleClass(grid.ring, 'on', zone === 'grid');
     rows.forEach((r, i) => {
@@ -206,6 +323,9 @@ export function MusicScreen(section) {
     name: 'music',
     ambience,
     onKey(action) {
+      const own = current();
+      if (own && own.panel.open) return own.panel.onKey(action);
+      if (libraryKey(action)) return true;
       if (zone === 'tabs') {
         switch (action) {
           case 'left':
@@ -215,7 +335,7 @@ export function MusicScreen(section) {
             pickTab(tabIndex + 1);
             return true;
           case 'down':
-            if (TABS[tabIndex].load) zone = 'grid';
+            if (isGrid(TABS[tabIndex])) zone = 'grid';
             else if (rows.length) zone = 'rows';
             renderTabs();
             return true;
@@ -240,7 +360,14 @@ export function MusicScreen(section) {
           } else grid.move(0, -1);
           return true;
         case 'enter':
-          grid.select();
+          if (own && own.lib.isEmpty)
+            own.lib.clearFilters(); // Enter on "Clear filters"
+          else grid.select();
+          return true;
+        case 'pageup':
+        case 'pagedown':
+          if (!own) return false;
+          jump(own, action === 'pageup' ? -1 : 1);
           return true;
         case 'back':
           if (grid.row > 2) {
