@@ -2,6 +2,7 @@
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
 import { clock } from '../util/format.js';
+import { next, pauseBars, playArrow, previous } from '../ui/icons.js';
 import { currentColors, useAmbience } from '../ui/backdrop.js';
 import * as router from '../router.js';
 import { session } from '../session.js';
@@ -16,6 +17,14 @@ const ROW_H = 60;
 const VISIBLE = 5; // Up next rows in view
 const LIST_H = VISIBLE * ROW_H;
 const POOL = VISIBLE + 2;
+
+// Like setText: markup is written only when it changes.
+function setIcon(el, svg) {
+  if (el._icon !== svg) {
+    el._icon = svg;
+    el.innerHTML = svg;
+  }
+}
 
 export function NowPlayingScreen() {
   const el = h('div', 'screen nowplaying');
@@ -35,9 +44,11 @@ export function NowPlayingScreen() {
     const b = h('div', 'btn np-button', buttons);
     b.setAttribute('role', 'button');
     b.setAttribute('aria-label', label);
-    b.textContent = label;
+    if (label === 'Star') b.textContent = label;
     return b;
   });
+  setIcon(buttonEls[0], previous);
+  setIcon(buttonEls[2], next);
   const note = h('div', 'np-note', info); // a message about the last action, such as a refused rating
 
   h('div', 'np-up', info).textContent = 'Up next';
@@ -155,7 +166,7 @@ export function NowPlayingScreen() {
     setText(meta, [item.grandparentTitle, albumTitle].filter(Boolean).join(' · '));
     const label = music.state() === 'paused' ? 'Play' : 'Pause';
     buttonEls[1].setAttribute('aria-label', label);
-    setText(buttonEls[1], label);
+    setIcon(buttonEls[1], label === 'Play' ? playArrow : pauseBars);
     // A station has no order to shuffle and no end to repeat.
     const station = music.continuous();
     toggleClass(buttonEls[3], 'hidden', station);
