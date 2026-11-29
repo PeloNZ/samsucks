@@ -1014,7 +1014,10 @@ test('a queue stored for this user and server can be resumed: it names its track
 });
 
 test('a queue stored for another user or another server is ignored and cleared', () => {
-  for (const entry of [{ ...ENTRY, userId: 10 }, { ...ENTRY, serverId: 'm2' }]) {
+  for (const entry of [
+    { ...ENTRY, userId: 10 },
+    { ...ENTRY, serverId: 'm2' },
+  ]) {
     const { music, store } = setup({ entry, stored: true });
     assert.equal(music.resumable(), null);
     assert.equal(store.get('musicQueue'), undefined);
@@ -1028,7 +1031,10 @@ test('resuming reads the stored queue around its selected item and plays that it
   assert.deepEqual(reads, ['GET {"window":"50"}']);
   assert.equal(music.current().title, 'Track 3');
   assert.deepEqual(audio.opened, ['http://pms:32400/library/parts/3/file.mp3?X-Plex-Token=tok']);
-  assert.deepEqual(music.upNext().map(t => t.title), ['Track 4', 'Track 5', 'Track 6', 'Track 7']);
+  assert.deepEqual(
+    music.upNext().map(t => t.title),
+    ['Track 4', 'Track 5', 'Track 6', 'Track 7'],
+  );
 });
 
 test('a stored queue the server no longer has (404) is cleared, and listeners hear it', async () => {

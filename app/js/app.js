@@ -86,7 +86,7 @@ export function boot() {
   });
   registerKeys(registry.keys);
   // The chip takes Up that no screen took, and every key while it has focus (after the music keys).
-  const chip = createChip({ music, topName: () => (router.top() && router.top().name) || '', open: nav.openNowPlaying, doc: document });
+  const chip = createChip({ music, topName: () => (router.top() && router.top().name) || '', open: nav.openMusic, doc: document });
   router.onTopChange(chip.refresh);
   router.init(
     document.getElementById('app'),

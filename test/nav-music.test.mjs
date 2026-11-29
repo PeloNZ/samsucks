@@ -82,7 +82,13 @@ function storedSetup(status) {
   initMusic({
     getServer: () => server,
     getUserId: () => 7,
-    store: { get: (k, fallback) => (k in data ? data[k] : fallback), set: (k, v) => (v === undefined ? delete data[k] : (data[k] = v)) },
+    store: {
+      get: (k, fallback) => (k in data ? data[k] : fallback),
+      set(k, v) {
+        if (v === undefined) delete data[k];
+        else data[k] = v;
+      },
+    },
     createAudio: () => ({ open() {}, stop() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });

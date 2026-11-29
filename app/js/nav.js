@@ -115,6 +115,19 @@ export function playMusic(source) {
     .catch(e => error('music play failed', source.kind, source.item.title, e));
 }
 
+/**
+ * Opens now-playing. With nothing playing, resumes the queue stored by an earlier app run first, unless the user left
+ * the screen that asked while the queue was read.
+ */
+export function openMusic() {
+  if (music.current()) return openNowPlaying();
+  const asker = router.top();
+  return music
+    .resumeStored()
+    .then(() => music.current() && router.top() === asker && openNowPlaying())
+    .catch(e => error('music resume failed', e));
+}
+
 export function openSettings() {
   router.push(SettingsScreen());
 }
