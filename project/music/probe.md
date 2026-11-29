@@ -67,3 +67,17 @@ The probe replaced guesses from tickets 04 and 05 with real captures. The captur
 `isStationHub` (`app/js/features/music.js`) matches the real station hub: its `context` is `hub.music.stations`. No other real hub context or identifier holds "station" or "mix". The Discover tab asks for `GET /hubs/sections/{id}` without `includeStations`, so the server sends no station hub to it.
 
 Mistakes made while probing, so that later calls avoid them: `X-Plex-Container-Size` as a query parameter was ignored on `all?type=8` (a 1.2 MB reply); as a header it worked only together with `X-Plex-Container-Start`. A bare `X-Plex-Container-Size` header on `/status/sessions/history/all` returned all 11108 rows (6.7 MB).
+
+## Sorts and filters (ticket 21)
+
+Captured 2026-11-29 on the same server through the app's dev build (unauthenticated LAN access), GET only. Fixtures: `test/fixtures/music/library-sorts-{albums,artists}.json`, `library-filters-{albums,artists}.json`, `library-genre-{albums,artists}.json`, `library-decade-albums.json`.
+
+| Call | Result |
+|---|---|
+| `GET /library/sections/5/sorts?type=9` | Title (`titleSort`, asc), Album Artist (`artist.titleSort,album.titleSort,album.index,album.id,album.originallyAvailableAt`, asc; its `descKey` puts `:desc` after `artist.titleSort`, not at the end), Release Date (`originallyAvailableAt`, desc), Critic Rating (`rating`), Rating (`userRating`), Date Added (`addedAt`), Date Played (`lastViewedAt`), Plays (`viewCount`), Randomly (`random`); all but the first two desc. No `year` sort. |
+| `GET /library/sections/5/sorts?type=8` | Title (`titleSort`, asc), Rating (`userRating`), Date Added (`addedAt`), Date Played (`lastViewedAt`), Plays (`viewCount`), Randomly (`random`). |
+| `GET /library/sections/5/filters?type=9` | `genre`, `mood`, `style`, `year`, `decade`, `studio` (Record Label), `format`, `subformat`, `collection`, `label`, `source` (all string or integer value lists) and `unmatched` (boolean). |
+| `GET /library/sections/5/filters?type=8` | `genre`, `mood`, `style`, `country`, `collection` and `unmatched` (boolean). |
+| `GET /library/sections/5/genre?type=9` and `?type=8` | 54 album genres and 12 artist genres: the lists differ by type. |
+| `GET /library/sections/5/decade?type=9` | 7 decades, keys `2020`, `2010` and so on. |
+

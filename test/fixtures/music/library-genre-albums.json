@@ -1,0 +1,32 @@
+{
+  "_note": "Captured 2026-11-29 from the user's server (section 5, PMS 1.43.5) through the app's dev build, read-only. Only the fields the app reads are kept; no token, URL, user name or history. The value lists hold the first 6 of `size` values.",
+  "MediaContainer": {
+    "size": 54,
+    "Directory": [
+      {
+        "key": "48999",
+        "title": "A Cappella"
+      },
+      {
+        "key": "50567",
+        "title": "Alt. Rock"
+      },
+      {
+        "key": "49091",
+        "title": "Alternative"
+      },
+      {
+        "key": "50852",
+        "title": "Alternative Metal"
+      },
+      {
+        "key": "49898",
+        "title": "Alternative Rock"
+      },
+      {
+        "key": "48846",
+        "title": "Alternative-Rock"
+      }
+    ]
+  }
+}

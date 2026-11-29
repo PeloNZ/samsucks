@@ -1,0 +1,32 @@
+{
+  "_note": "Captured 2026-11-29 from the user's server (section 5, PMS 1.43.5) through the app's dev build, read-only. Only the fields the app reads are kept; no token, URL, user name or history. The value lists hold the first 6 of `size` values.",
+  "MediaContainer": {
+    "size": 7,
+    "Directory": [
+      {
+        "key": "2020",
+        "title": "2020s"
+      },
+      {
+        "key": "2010",
+        "title": "2010s"
+      },
+      {
+        "key": "2000",
+        "title": "2000s"
+      },
+      {
+        "key": "1990",
+        "title": "1990s"
+      },
+      {
+        "key": "1980",
+        "title": "1980s"
+      },
+      {
+        "key": "1970",
+        "title": "1970s"
+      }
+    ]
+  }
+}

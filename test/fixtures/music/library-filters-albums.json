@@ -1,0 +1,68 @@
+{
+  "_note": "Captured 2026-11-29 from the user's server (section 5, PMS 1.43.5) through the app's dev build, read-only. Only the fields the app reads are kept; no token, URL, user name or history.",
+  "MediaContainer": {
+    "size": 12,
+    "Directory": [
+      {
+        "filter": "genre",
+        "title": "Genre",
+        "filterType": "string"
+      },
+      {
+        "filter": "mood",
+        "title": "Mood",
+        "filterType": "string"
+      },
+      {
+        "filter": "style",
+        "title": "Style",
+        "filterType": "string"
+      },
+      {
+        "filter": "year",
+        "title": "Year",
+        "filterType": "integer"
+      },
+      {
+        "filter": "decade",
+        "title": "Decade",
+        "filterType": "integer"
+      },
+      {
+        "filter": "studio",
+        "title": "Record Label",
+        "filterType": "string"
+      },
+      {
+        "filter": "format",
+        "title": "Format",
+        "filterType": "string"
+      },
+      {
+        "filter": "subformat",
+        "title": "Type",
+        "filterType": "string"
+      },
+      {
+        "filter": "collection",
+        "title": "Collection",
+        "filterType": "string"
+      },
+      {
+        "filter": "label",
+        "title": "Labels",
+        "filterType": "string"
+      },
+      {
+        "filter": "source",
+        "title": "Source",
+        "filterType": "string"
+      },
+      {
+        "filter": "unmatched",
+        "title": "Unmatched",
+        "filterType": "boolean"
+      }
+    ]
+  }
+}

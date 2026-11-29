@@ -1,0 +1,44 @@
+{
+  "_note": "Captured 2026-11-29 from the user's server (section 5, PMS 1.43.5) through the app's dev build, read-only. Only the fields the app reads are kept; no token, URL, user name or history.",
+  "MediaContainer": {
+    "size": 6,
+    "Directory": [
+      {
+        "key": "titleSort",
+        "title": "Title",
+        "defaultDirection": "asc",
+        "descKey": "titleSort:desc"
+      },
+      {
+        "key": "userRating",
+        "title": "Rating",
+        "defaultDirection": "desc",
+        "descKey": "userRating:desc"
+      },
+      {
+        "key": "addedAt",
+        "title": "Date Added",
+        "defaultDirection": "desc",
+        "descKey": "addedAt:desc"
+      },
+      {
+        "key": "lastViewedAt",
+        "title": "Date Played",
+        "defaultDirection": "desc",
+        "descKey": "lastViewedAt:desc"
+      },
+      {
+        "key": "viewCount",
+        "title": "Plays",
+        "defaultDirection": "desc",
+        "descKey": "viewCount:desc"
+      },
+      {
+        "key": "random",
+        "title": "Randomly",
+        "defaultDirection": "desc",
+        "descKey": "random:desc"
+      }
+    ]
+  }
+}

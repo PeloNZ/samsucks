@@ -1,0 +1,32 @@
+{
+  "_note": "Captured 2026-11-29 from the user's server (section 5, PMS 1.43.5) through the app's dev build, read-only. Only the fields the app reads are kept; no token, URL, user name or history. The value lists hold the first 6 of `size` values.",
+  "MediaContainer": {
+    "size": 12,
+    "Directory": [
+      {
+        "key": "57194",
+        "title": "Avant-Garde"
+      },
+      {
+        "key": "57196",
+        "title": "Children's"
+      },
+      {
+        "key": "58247",
+        "title": "Classical"
+      },
+      {
+        "key": "57684",
+        "title": "Comedy/Spoken"
+      },
+      {
+        "key": "50533",
+        "title": "Country"
+      },
+      {
+        "key": "48885",
+        "title": "Electronic"
+      }
+    ]
+  }
+}
