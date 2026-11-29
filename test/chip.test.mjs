@@ -25,12 +25,14 @@ test('a track with no artist shows the title alone', () => {
 
 // A music session that plays `track` in `state`; `set` changes both and tells listeners.
 // `stored` is the track of a queue stored by an earlier app run, which `resumable` names while nothing plays.
-function fakeMusic(track = null, state = 'stopped', stored = null) {
+// `notice` is the message after playback errors.
+function fakeMusic(track = null, state = 'stopped', stored = null, notice = '') {
   const listeners = new Set();
   return {
     current: () => track,
     state: () => state,
     resumable: () => (track ? null : stored),
+    notice: () => notice,
     onChange(fn) {
       listeners.add(fn);
       return () => listeners.delete(fn);
@@ -43,8 +45,8 @@ function fakeMusic(track = null, state = 'stopped', stored = null) {
   };
 }
 
-function setup({ track = TRACK, state = 'playing', screen = 'home', stored = null } = {}) {
-  const music = fakeMusic(track, state, stored);
+function setup({ track = TRACK, state = 'playing', screen = 'home', stored = null, notice = '' } = {}) {
+  const music = fakeMusic(track, state, stored, notice);
   const opened = [];
   let top = screen;
   const blurred = [];
@@ -141,4 +143,10 @@ test('after a relaunch with a stored queue, the chip shows its track, paused, an
   chip.takeUp('up');
   chip.onKey('enter');
   assert.deepEqual(opened, ['now-playing']);
+});
+
+test('when errors stopped playback, the chip shows the message', () => {
+  const { el } = setup({ track: null, state: 'stopped', stored: TRACK, notice: "Can't play on this device" });
+  assert.equal(el.textContent, "Can't play on this device");
+  assert.ok(!el.classList.contains('hidden'));
 });

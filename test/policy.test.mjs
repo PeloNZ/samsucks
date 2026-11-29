@@ -99,8 +99,10 @@ test('a file with no audio stream plays direct', () => {
 });
 
 test('on the TV a music file plays directly when its codec is on the TV list, ALAC and APE included', () => {
-  for (const codec of ['mp3', 'aac', 'flac', 'alac', 'mp2', 'pcm', 'ape']) assert.equal(musicDirectPlay({ audioCodec: codec }, true), true, codec);
-  for (const codec of ['wma', 'opus', 'vorbis', undefined]) assert.equal(musicDirectPlay({ audioCodec: codec }, true), false, String(codec));
+  for (const codec of ['mp3', 'aac', 'flac', 'alac', 'mp2', 'pcm', 'ape'])
+    assert.equal(musicDirectPlay({ audioCodec: codec }, true), true, codec);
+  for (const codec of ['wma', 'opus', 'vorbis', undefined])
+    assert.equal(musicDirectPlay({ audioCodec: codec }, true), false, String(codec));
 });
 
 test('in a browser, ALAC, APE, MP2 and AIFF go through a transcode; MP3, AAC, FLAC, Opus, Vorbis and WAV play directly', () => {

@@ -511,3 +511,11 @@ test('a refusal that arrives after the track changed shows no note under the new
   await flush();
   assert.equal(text(screen, 'np-note'), '');
 });
+
+test('after a playback error now-playing shows "Can\'t play on this device" over the next track', async () => {
+  const { screen, audio } = await open();
+  audio.listener.onError('decode failed');
+  await flush();
+  assert.equal(text(screen, 'np-title'), 'Track 2');
+  assert.equal(text(screen, 'np-note'), "Can't play on this device");
+});
