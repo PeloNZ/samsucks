@@ -125,7 +125,8 @@ html.chip-shown .search-bar {
 /* While the chip has focus, the page's own focus mark dims. */
 html.chip-focus #app .focus,
 html.chip-focus #app .row.active .ring,
-html.chip-focus #app .ring.on {
+html.chip-focus #app .ring.on,
+html.chip-focus #app .search.in-input .search-bar {
   opacity: 0.35;
 }
 

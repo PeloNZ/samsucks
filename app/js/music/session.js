@@ -97,6 +97,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let transcodeSeq = 0;
   let starting = false; // a play waits for its queue
   let playSeq = 0; // the newest play() call; an older one's answer is dropped
+  let userStops = 0; // stops the user asked for; one drops a play that waits for its queue
   let continuous = false; // a station: the server adds items as it plays, so the queue has no end and no repeat
   /** @type {Set<() => void>} */
   const listeners = new Set();
@@ -285,7 +286,6 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   // Stops playback. The queue stays stored for resume. `keepNotice` keeps the message of the errors that stopped it.
   function stop(keepNotice) {
     generation++;
-    starting = false;
     if (!keepNotice) userMove();
     reordering = null; // a shuffle answer for this queue no longer counts
     closeItem(player ? player.time() : 0, false);
@@ -309,8 +309,16 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   }
 
   // Music stops when the user leaves the app: the page is hidden.
+  // A stop the user asked for (Stop, leaving the app, another user): it also drops a play that waits for its queue.
+  // The queue's own stop at its end or after errors does not.
+  function userStop() {
+    userStops++;
+    starting = false;
+    stop();
+  }
+
   doc.addEventListener('visibilitychange', () => {
-    if (doc.hidden) stop();
+    if (doc.hidden) userStop();
   });
 
   // `afterError`: the session moves on from a track that failed, so a stop at the queue end keeps the message.
@@ -356,7 +364,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     // Until the new queue arrives, the queue that plays stays as it was: a failed play leaves it playing.
     async play({ kind, item, track, shuffle }) {
       const seq = ++playSeq;
-      const gen = generation; // a stop while the queue is made drops it
+      const stops = userStops; // a user's stop while the queue is made drops it
       const server = getServer();
       const target =
         kind === 'playlist'
@@ -369,13 +377,13 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       try {
         mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
       } catch (e) {
-        if (seq === playSeq && gen === generation) {
+        if (seq === playSeq && stops === userStops) {
           starting = false;
           if (index < 0) setNotice(CANT_PLAY); // with music playing, the failed choice leaves it alone
         }
         throw e;
       }
-      if (seq !== playSeq || gen !== generation) return;
+      if (seq !== playSeq || stops !== userStops) return;
       starting = false;
       generation++; // reads and moves of the old queue no longer count
       reordering = null;
@@ -395,14 +403,14 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     },
 
     /** Stops playback. The queue stays stored for resume. */
-    stop: () => stop(),
+    stop: userStop,
 
     /**
      * Stops music and forgets the state of the user who leaves: ratings, repeat, shuffle, source and message. The stored
      * queue stays; it resumes only for the user who played it.
      */
     leave() {
-      stop();
+      userStop();
       ratings.clear();
       repeat = 'off';
       shuffled = false;

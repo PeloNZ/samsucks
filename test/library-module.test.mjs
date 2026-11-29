@@ -62,7 +62,16 @@ function fakeServer({ total = 300, held = false } = {}) {
 
 function make({ store = memoryStore(), sorts = SORTS, filters = FILTERS, server = fakeServer() } = {}) {
   const changes = [];
-  const lib = createLibrary({ server, store, key: KEY, sectionKey: '1', itemType: 1, sorts, filters, onChange: what => changes.push(what) });
+  const lib = createLibrary({
+    server,
+    store,
+    key: KEY,
+    sectionKey: '1',
+    itemType: 1,
+    sorts,
+    filters,
+    onChange: what => changes.push(what),
+  });
   return { lib, store, changes, server };
 }
 
@@ -108,7 +117,12 @@ test('a saved view comes back, and its filters count as on', () => {
 });
 
 test('a stale or malformed saved view falls back to the default view', () => {
-  for (const saved of [{ v: 2 }, { v: 1, sort: 'gone', desc: false, filters: {} }, { v: 1, sort: 'rating', desc: 'yes', filters: {} }, 'junk']) {
+  for (const saved of [
+    { v: 2 },
+    { v: 1, sort: 'gone', desc: false, filters: {} },
+    { v: 1, sort: 'rating', desc: 'yes', filters: {} },
+    'junk',
+  ]) {
     const { lib } = make({ store: memoryStore({ [KEY]: saved }) });
     assert.equal(lib.view.sort, 'titleSort', JSON.stringify(saved));
   }

@@ -148,7 +148,8 @@ export function NowPlayingScreen() {
       coverPath = path;
       cover.src = session.server.image(path, COVER, COVER);
     }
-    setText(fromEl, from && from.item.title ? 'Playing from ' + from.item.title : '');
+    // A queue of one track from Search plays from nothing but itself.
+    setText(fromEl, from && from.kind !== 'track' && from.item.title ? 'Playing from ' + from.item.title : '');
     setText(title, item.title);
     const albumTitle = item.parentTitle && item.parentTitle + (item.parentYear ? ' (' + item.parentYear + ')' : '');
     setText(meta, [item.grandparentTitle, albumTitle].filter(Boolean).join(' · '));

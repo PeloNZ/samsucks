@@ -136,8 +136,15 @@ export function createRegistry(features) {
       );
       sections.set(name, entry);
     }
-    for (const name of feature.hubTypes || []) claim(hubTypes, 'Hub type', name, feature.id);
-    for (const name of feature.searchHubTypes || []) claim(searchHubTypes, 'Search hub type', name, feature.id);
+    for (const name of feature.hubTypes || []) {
+      claim(hubTypes, 'Hub type', name, feature.id);
+      if (searchHubTypes.has(name))
+        throw new Error(`Hub type "${name}" is declared by both "${searchHubTypes.get(name)}" and "${feature.id}"`);
+    }
+    for (const name of feature.searchHubTypes || []) {
+      claim(searchHubTypes, 'Search hub type', name, feature.id);
+      if (hubTypes.has(name)) throw new Error(`Hub type "${name}" is declared by both "${hubTypes.get(name)}" and "${feature.id}"`);
+    }
   }
   /** @type {Record<string, TileKind>} */
   const kinds = { ...CORE_KINDS };

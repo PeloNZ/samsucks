@@ -1,16 +1,7 @@
 // One open library: the Library view and its saving, and the loaded pages and total. The screen draws this state
 // and maps keys to commands.
 // It takes its server, store and lists as arguments and imports no singleton, so a test drives it with fakes.
-import {
-  canJumpByLetter,
-  clearFilters,
-  cycleSort,
-  flipDirection,
-  restoreView,
-  saveView,
-  viewLabels,
-  viewParams,
-} from './library-view.js';
+import { canJumpByLetter, clearFilters, cycleSort, flipDirection, restoreView, saveView, viewLabels, viewParams } from './library-view.js';
 import { error } from './util/log.js';
 
 const PAGE = 140; // items per request
@@ -30,7 +21,8 @@ const PAGE = 140; // items per request
 /** @param {LibraryDeps} deps */
 export function createLibrary({ server, store, key, sectionKey, itemType, sorts, filters, onChange }) {
   // The view helpers read a section's sorts and filters from a registry; this one answers with the library's own.
-  const lists = { section: () => ({ sorts, filters }) };
+  // The helpers read only `section()`, so the object is cast to the registry type they name.
+  const lists = /** @type {any} */ ({ section: () => ({ sorts, filters }) });
   const TYPE = 'library';
   let view = restoreView(read(), TYPE, lists);
   /** @type {Map<number, 'loading' | true>} */
