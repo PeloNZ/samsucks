@@ -99,7 +99,19 @@ function fakeAudio() {
 }
 
 // Plays an album of `n` tracks and opens now-playing on top of a base screen, as the router does.
-async function open({ n = 8, album = ALBUM, kind = 'album', bare = false, noThumb = false, albumOf, discOf, colors, userRating, rate = 200, children } = {}) {
+async function open({
+  n = 8,
+  album = ALBUM,
+  kind = 'album',
+  bare = false,
+  noThumb = false,
+  albumOf,
+  discOf,
+  colors,
+  userRating,
+  rate = 200,
+  children,
+} = {}) {
   let list = tracks(n, albumOf, discOf);
   if (userRating !== undefined) list = list.map(t => ({ ...t, userRating }));
   if (bare) list = list.map(t => ({ ...t, parentTitle: undefined, parentYear: undefined }));
@@ -627,7 +639,12 @@ test('an album queue asks for the album tracks once, not per track change', asyn
 });
 
 test('a playlist queue numbers rows by list position and asks nothing', async () => {
-  const { screen, childrenAsked } = await open({ n: 4, kind: 'playlist', album: { ratingKey: '9', type: 'playlist', title: 'Mix' }, children: () => twoDiscs });
+  const { screen, childrenAsked } = await open({
+    n: 4,
+    kind: 'playlist',
+    album: { ratingKey: '9', type: 'playlist', title: 'Mix' },
+    children: () => twoDiscs,
+  });
   await flush();
   assert.deepEqual(numbers(screen), ['1', '2', '3']);
   assert.deepEqual(childrenAsked, []);
