@@ -18,6 +18,28 @@ A human measures the finished feature on the NU7090 and the docs match the code.
 - [ ] `__bench` results for the Music tab and now-playing are recorded in `README.md` with the device and date.
 - [ ] No frame time regression on existing screens.
 - [ ] The track gap is recorded in ms.
-- [ ] `spec.md` "Not verified" holds only questions that are still open.
-- [ ] `GLOSSARY.md`, `CLAUDE.md` and `README.md` describe the code as it is.
-- [ ] `./scripts/dev.sh ./scripts/check.sh` passes, including the release-bundle check.
+- [x] `spec.md` "Not verified" holds only questions that are still open.
+- [x] `GLOSSARY.md`, `CLAUDE.md` and `README.md` describe the code as it is.
+- [x] `./scripts/dev.sh ./scripts/check.sh` passes, including the release-bundle check.
+
+## Answer
+
+The docs part is done; the TV measurements are open for a human.
+
+Done (2026-11-29, branch `dev-music-integration`):
+- `spec.md` "Not verified" holds only open questions: Mix Builders, another client removing the stored queue, the play-count threshold, the screen saver and auto power-off, OGG, Opus and WMA on AVPlay, the transcoded mp3 stream on the TV, and shuffle from the app with an account token.
+- `GLOSSARY.md` has Library, Station, Chip and Stored queue, and the Music tab, Library view and Music session entries match the code.
+- `CLAUDE.md` (architecture) names the music session, the chip, `createLibrary`, `ui/library-parts.js`, `musicDirectPlay` and the registry's `views` and `searchHubTypes`.
+- `README.md` describes music and the keys.
+- `./scripts/check.sh` passes, including the release-bundle check (no dev code in the release bundle; the dev bundle has `startDevRemote`).
+
+### TV check (human)
+
+On the NU7090, with `./scripts/deploy.sh --dev`:
+
+1. Bench the Music tab, Discover: open Music, then `tools/tveval.sh '__bench(["down","down","right","right"], 250)'`. Record fps, p50, p95 and max.
+2. The Albums grid: open the Albums tab, then the same bench.
+3. Now-playing: play an album, then `tools/tveval.sh '__bench(["down","down","up","up"], 250)'` (Up next and the buttons).
+4. Existing screens: the same bench on Home and a Movies library grid. Compare with the README numbers and with the library-module baseline build `cee50fd` (library-module ticket 02); there must be no regression.
+5. Track gap: play an album of short tracks and time the silence between two tracks (by ear or from the `music` log lines in `build/tv.log`). Record it in ms; `tv-spike.md` measured about 250–300 ms.
+6. Record the results in `README.md` with the device and date, and tick the boxes above.
