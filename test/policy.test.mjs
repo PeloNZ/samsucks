@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { capabilitiesFor, deviceCapabilities } from '../app/js/platform/capabilities.js';
+import { capabilitiesFor, deviceCapabilities, musicDirectPlay } from '../app/js/platform/capabilities.js';
 import { decideMode } from '../app/js/playback/policy.js';
 
 test('capabilitiesFor picks the row for an exact version', () => {
@@ -96,4 +96,16 @@ test('a sidecar text subtitle plays direct', () => {
 
 test('a file with no audio stream plays direct', () => {
   assert.equal(mode({}, { streams: { audioStream: null } }), 'direct');
+});
+
+test('on the TV a music file plays directly when its codec is on the TV list, ALAC and APE included', () => {
+  for (const codec of ['mp3', 'aac', 'flac', 'alac', 'mp2', 'pcm', 'ape']) assert.equal(musicDirectPlay({ audioCodec: codec }, true), true, codec);
+  for (const codec of ['wma', 'opus', 'vorbis', undefined]) assert.equal(musicDirectPlay({ audioCodec: codec }, true), false, String(codec));
+});
+
+test('in a browser, ALAC, APE, MP2 and AIFF go through a transcode; MP3, AAC, FLAC, Opus, Vorbis and WAV play directly', () => {
+  for (const codec of ['mp3', 'aac', 'flac', 'opus', 'vorbis']) assert.equal(musicDirectPlay({ audioCodec: codec }, false), true, codec);
+  assert.equal(musicDirectPlay({ audioCodec: 'pcm', container: 'wav' }, false), true);
+  assert.equal(musicDirectPlay({ audioCodec: 'pcm', container: 'aiff' }, false), false);
+  for (const codec of ['alac', 'ape', 'mp2', 'wma']) assert.equal(musicDirectPlay({ audioCodec: codec }, false), false, codec);
 });
