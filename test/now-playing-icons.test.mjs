@@ -5,7 +5,7 @@ import * as icons from '../app/js/ui/icons.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-test('the Material icons keep Material\'s viewBox and fill with currentColor; the older icons keep theirs', () => {
+test("the Material icons keep Material's viewBox and fill with currentColor; the older icons keep theirs", () => {
   for (const name of ['previous', 'next', 'playArrow', 'pauseBars', 'shuffle', 'repeat', 'repeatOne']) {
     assert.match(icons[name], /^<svg viewBox="0 -960 960 960"><path fill="currentColor" d="[^"]+"\/><\/svg>$/, name);
   }
