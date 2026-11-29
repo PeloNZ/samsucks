@@ -28,8 +28,9 @@ function track(n) {
 // With `holdReads`, each window read waits until the test calls `release()`.
 // `timelineAnswer` is the playbackState the fake server answers to a timeline, or a function from a report's parameters to it; `failReports` makes timeline and scrobble calls fail.
 // `failRate` makes `/:/rate` answer HTTP 500.
-// `failReads` makes every window read (`GET /playQueues/77`) fail.
-function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false, failRate = false, failReads = false } = {}) {
+// `failReads` makes every window read (`GET /playQueues/77`) fail. With `holdShuffle`, a shuffle or unshuffle waits
+// until the test calls `release()`.
+function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports = false, failRate = false, failReads = false, holdShuffle = false } = {}) {
   const calls = [];
   const held = [];
   let queue = null;
@@ -55,21 +56,19 @@ function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports =
       });
     }
     if (u.pathname === '/playQueues/77') {
-      if (holdReads) await new Promise(resolve => held.push(resolve));
-      if (failReads) return { ok: false, status: 500, text: async () => '' };
+      // The answer is the queue as it was when the request arrived, even when it lands later.
       const center = Number(u.searchParams.get('center')) || queue.selected;
       const size = Number(u.searchParams.get('window')) || 10;
-      return reply({
-        playQueueID: 77,
-        playQueueSelectedItemID: queue.selected,
-        playQueueTotalCount: tracks,
-        Metadata: windowAt(center, size),
-      });
+      const mc = { playQueueID: 77, playQueueSelectedItemID: queue.selected, playQueueTotalCount: tracks, Metadata: windowAt(center, size) };
+      if (holdReads) await new Promise(resolve => held.push(resolve));
+      if (failReads) return { ok: false, status: 500, text: async () => '' };
+      return reply(mc);
     }
     // Shuffle puts the selected item first and the rest in a new order (here: reversed); unshuffle restores the
     // natural order. Each answers a window around the selected item. Reset selects the first item and answers
     // an empty container (probe.md rows 8 and 9).
     if (init.method === 'PUT' && /^\/playQueues\/77\/(shuffle|unshuffle)$/.test(u.pathname)) {
+      if (holdShuffle) await new Promise(resolve => held.push(resolve));
       const natural = queue.items.slice().sort((a, b) => a.playQueueItemID - b.playQueueItemID);
       if (u.pathname.endsWith('/unshuffle')) queue.items = natural;
       else {
@@ -95,9 +94,9 @@ function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports =
     }
     if (u.pathname === '/:/timeline' || u.pathname === '/:/scrobble') {
       // The server's selection follows the item a timeline names (probe.md row 20).
+      if (failReports) throw new Error('network down');
       const named = queue && Number(u.searchParams.get('playQueueItemID'));
       if (named && queue.items.some(t => t.playQueueItemID === named)) queue.selected = named;
-      if (failReports) throw new Error('network down');
       const answer = typeof timelineAnswer === 'function' ? timelineAnswer(Object.fromEntries(u.searchParams)) : timelineAnswer;
       const body = u.pathname === '/:/timeline' && answer ? { playbackState: answer } : null;
       return { ok: true, text: async () => (body ? JSON.stringify({ MediaContainer: body }) : '') };
@@ -862,4 +861,55 @@ test('with repeat all, a failed window read in the middle of the queue stops pla
   for (let n = 1; n < 12; n++) await audio.listener.onEnd();
   assert.equal(plex.calls.filter(c => c.path === '/playQueues/77/reset').length, 0);
   assert.equal(music.state(), 'stopped');
+});
+
+test('a shuffle answer that lands after Next keeps the track that plays now; Up next follows it in the new order', async () => {
+  const { music, plex, audio } = setup({ holdShuffle: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  const shuffling = music.toggleShuffle();
+  await music.next(); // Track 2 plays while the shuffle is pending
+  await plex.release();
+  await shuffling;
+  assert.equal(music.current().title, 'Track 2');
+  assert.equal(audio.opened.at(-1), 'http://pms:32400/library/parts/2/file.mp3?X-Plex-Token=tok');
+  assert.deepEqual(
+    music.upNext().map(t => t.title),
+    ['Track 7', 'Track 6', 'Track 5', 'Track 4', 'Track 3', 'Track 1'],
+  );
+});
+
+test('a shuffle while the server selection lags the current track keeps playing the current track', async () => {
+  // Timeline reports fail, so the server still selects Track 1 while Track 20 plays.
+  const { music } = setup({ tracks: 40, failReports: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  await new Promise(resolve => setImmediate(resolve)); // the first window read lands: tracks 1-51
+  music.jump(1020);
+  await music.toggleShuffle();
+  assert.equal(music.state(), 'playing');
+  assert.equal(music.current().title, 'Track 20');
+});
+
+test('a window read sent before a shuffle does not put back the old order', async () => {
+  const { music, plex } = setup({ tracks: 40, holdReads: true });
+  await music.play({ kind: 'album', item: ALBUM }); // a window read is pending
+  const shuffling = music.toggleShuffle();
+  await new Promise(resolve => setImmediate(resolve));
+  await plex.release();
+  await plex.release();
+  await shuffling;
+  assert.equal(music.upNext()[0].title, 'Track 40');
+});
+
+test('a second Shuffle press while the first is pending sends nothing more', async () => {
+  const { music, plex } = setup({ holdShuffle: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  const first = music.toggleShuffle();
+  const second = music.toggleShuffle();
+  await plex.release();
+  await Promise.all([first, second]);
+  assert.deepEqual(
+    plex.calls.filter(c => c.method === 'PUT' && c.path.startsWith('/playQueues')).map(c => c.path),
+    ['/playQueues/77/shuffle'],
+  );
+  assert.equal(music.shuffled(), true);
 });
