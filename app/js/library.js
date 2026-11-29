@@ -1,4 +1,5 @@
-// One open library: the Library view and its saving. The screen draws this state and maps keys to commands.
+// One open library: the Library view and its saving, and the loaded pages and total. The screen draws this state
+// and maps keys to commands.
 // It takes its server, store and lists as arguments and imports no singleton, so a test drives it with fakes.
 import {
   canJumpByLetter,
@@ -10,6 +11,9 @@ import {
   viewLabels,
   viewParams,
 } from './library-view.js';
+import { error } from './util/log.js';
+
+const PAGE = 140; // items per request
 
 /**
  * @typedef {object} LibraryDeps
@@ -24,11 +28,17 @@ import {
  */
 
 /** @param {LibraryDeps} deps */
-export function createLibrary({ store, key, sorts, filters, onChange }) {
+export function createLibrary({ server, store, key, sectionKey, itemType, sorts, filters, onChange }) {
   // The view helpers read a section's sorts and filters from a registry; this one answers with the library's own.
   const lists = { section: () => ({ sorts, filters }) };
   const TYPE = 'library';
   let view = restoreView(read(), TYPE, lists);
+  /** @type {Map<number, 'loading' | true>} */
+  let pages = new Map();
+  let items = [];
+  let total = 0;
+  let emptyPage = false; // page 0 came back with no item
+  let generation = 0; // each reload ends the answers of the one before
 
   function read() {
     try {
@@ -50,6 +60,37 @@ export function createLibrary({ store, key, sorts, filters, onChange }) {
     view = next;
     save();
     onChange('view');
+    reload();
+  }
+
+  function reload() {
+    generation++;
+    pages = new Map();
+    items = [];
+    total = 0;
+    emptyPage = false;
+    loadPage(0);
+  }
+
+  async function loadPage(p) {
+    if (pages.has(p) || (total && p * PAGE >= total)) return;
+    pages.set(p, 'loading');
+    const gen = generation;
+    try {
+      const res = await server.items(sectionKey, p * PAGE, PAGE, { ...viewParams(view, lists), type: itemType });
+      if (gen !== generation) return;
+      res.items.forEach((it, i) => {
+        items[p * PAGE + i] = it;
+      });
+      pages.set(p, true);
+      total = res.total;
+      if (p === 0) emptyPage = !res.items.length;
+      onChange('page');
+    } catch (e) {
+      if (gen !== generation) return;
+      pages.delete(p); // a later need() asks again
+      error('library page failed', sectionKey, p, e);
+    }
   }
 
   return {
@@ -72,6 +113,21 @@ export function createLibrary({ store, key, sorts, filters, onChange }) {
     get canJumpByLetter() {
       return canJumpByLetter(view, lists);
     },
+    /** The item at grid index `i`, or undefined while its page loads. */
+    item: i => items[i],
+    get total() {
+      return total;
+    },
+    /** True when a filter is on and page 0 holds no item: the screen shows "Clear filters". */
+    get isEmpty() {
+      return emptyPage && Object.keys(view.filters).length > 0;
+    },
+    /** Loads the pages that cover grid indexes `start` to `end`. */
+    need(start, end) {
+      for (let p = Math.floor(start / PAGE); p <= Math.floor(end / PAGE); p++) loadPage(p);
+    },
+    /** Drops every loaded page and loads page 0 again. */
+    reload,
     cycleSort() {
       change(cycleSort(view, lists));
     },
