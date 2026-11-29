@@ -24,11 +24,13 @@ test('a track with no artist shows the title alone', () => {
 });
 
 // A music session that plays `track` in `state`; `set` changes both and tells listeners.
-function fakeMusic(track = null, state = 'stopped') {
+// `stored` is the track of a queue stored by an earlier app run, which `resumable` names while nothing plays.
+function fakeMusic(track = null, state = 'stopped', stored = null) {
   const listeners = new Set();
   return {
     current: () => track,
     state: () => state,
+    resumable: () => (track ? null : stored),
     onChange(fn) {
       listeners.add(fn);
       return () => listeners.delete(fn);
@@ -41,8 +43,8 @@ function fakeMusic(track = null, state = 'stopped') {
   };
 }
 
-function setup({ track = TRACK, state = 'playing', screen = 'home' } = {}) {
-  const music = fakeMusic(track, state);
+function setup({ track = TRACK, state = 'playing', screen = 'home', stored = null } = {}) {
+  const music = fakeMusic(track, state, stored);
   const opened = [];
   let top = screen;
   const blurred = [];
@@ -130,4 +132,13 @@ test('while the chip shows, <html> carries chip-shown, so a top bar can make roo
   go('home');
   music.set(null, 'stopped');
   assert.ok(!html.classList.contains('chip-shown'));
+});
+
+test('after a relaunch with a stored queue, the chip shows its track, paused, and Enter asks to open it', () => {
+  const { chip, el, opened } = setup({ track: null, state: 'stopped', stored: TRACK });
+  assert.equal(el.textContent, '❚❚ Gotta Get Away · The Offspring');
+  assert.ok(!el.classList.contains('hidden'));
+  chip.takeUp('up');
+  chip.onKey('enter');
+  assert.deepEqual(opened, ['now-playing']);
 });
