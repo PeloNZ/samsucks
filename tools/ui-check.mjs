@@ -74,7 +74,7 @@ const ALBUM_TRACKS = [1, 2].map(n => ({
   index: n,
   parentIndex: 1,
   duration: 2000,
-  Media: [{ Part: [{ key: '/library/parts/' + n + '/track.wav' }] }],
+  Media: [{ audioCodec: 'pcm', container: 'wav', Part: [{ key: '/library/parts/' + n + '/track.wav' }] }],
 }));
 
 // One audio playlist; its tracks are the album's two.
