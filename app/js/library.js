@@ -1,5 +1,5 @@
-// One open library: the Library view and its saving, and the loaded pages and total. The screen draws this state
-// and maps keys to commands.
+// One open library: the Library view and its saving, the loaded pages and total, and the letter index. The screen
+// draws this state and maps keys to commands.
 // It takes its server, store and lists as arguments and imports no singleton, so a test drives it with fakes.
 import { canJumpByLetter, clearFilters, cycleSort, flipDirection, restoreView, saveView, viewLabels, viewParams } from './library-view.js';
 import { error } from './util/log.js';
@@ -31,6 +31,7 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
   let total = 0;
   let emptyPage = false; // page 0 came back with no item
   let generation = 0; // each reload ends the answers of the one before
+  let letters = []; // [{ title: 'A', start: 0 }], only while CH jumps by letter
 
   function read() {
     try {
@@ -61,7 +62,27 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
     items = [];
     total = 0;
     emptyPage = false;
+    letters = [];
     loadPage(0);
+    loadLetters();
+  }
+
+  async function loadLetters() {
+    if (!canJumpByLetter(view, lists)) return;
+    const gen = generation;
+    try {
+      const found = await server.firstCharacters(sectionKey, itemType);
+      if (gen !== generation) return;
+      let start = 0;
+      letters = found.map(d => {
+        const l = { title: d.title, start };
+        start += d.size;
+        return l;
+      });
+      onChange('letters');
+    } catch (e) {
+      // Without letters CH jumps by page.
+    }
   }
 
   async function loadPage(p) {
@@ -120,6 +141,19 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
     },
     /** Drops every loaded page and loads page 0 again. */
     reload,
+    /**
+     * A CH jump from grid index `from`: the start of the next (`dir` 1) or previous (-1) letter, clamped at the first
+     * and last letter; null when the jump is by page.
+     * @param {number} from
+     * @param {number} dir
+     * @returns {{ index: number, letter: string } | null}
+     */
+    jump(from, dir) {
+      if (!letters.length) return null;
+      let li = letters.findIndex((l, k) => from >= l.start && (k === letters.length - 1 || from < letters[k + 1].start));
+      li = Math.max(0, Math.min(letters.length - 1, li + dir));
+      return { index: letters[li].start, letter: letters[li].title };
+    },
     cycleSort() {
       change(cycleSort(view, lists));
     },
