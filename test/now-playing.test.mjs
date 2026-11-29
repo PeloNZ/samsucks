@@ -247,19 +247,35 @@ test('Enter on Shuffle shuffles the queue: the button is pressed and Up next sho
   assert.deepEqual(rows(screen).slice(0, 5), ['Track 2', 'Track 3', 'Track 4', 'Track 5', 'Track 6']);
 });
 
-test('Enter on Repeat cycles it: Repeat all, Repeat one, then Repeat (off); the button shows the state', async () => {
+test('Shuffle shows its icon with no text, on when shuffled and off when not', async () => {
+  const { screen } = await open();
+  assert.equal(button(screen, 3).innerHTML, icons.shuffle);
+  assert.equal(button(screen, 3).textContent, '');
+  assert.equal(button(screen, 3).getAttribute('aria-label'), 'Shuffle');
+  assert.ok(!button(screen, 3).classList.contains('on'));
+  screen.onKey('right');
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(button(screen, 3).innerHTML, icons.shuffle);
+  assert.ok(button(screen, 3).classList.contains('on'));
+});
+
+test('Enter on Repeat cycles it: Repeat all, Repeat one, then Repeat (off); the icon and class show the state', async () => {
   const { screen } = await open();
   for (let i = 0; i < 3; i++) screen.onKey('right');
   const seen = [];
+  const b = button(screen, 4);
+  seen.push([b.innerHTML, b.textContent, b.getAttribute('aria-label'), b.classList.contains('on')]);
   for (let i = 0; i < 3; i++) {
     screen.onKey('enter');
-    const b = button(screen, 4);
-    seen.push([b.textContent, b.getAttribute('aria-label'), b.classList.contains('on')]);
+    seen.push([b.innerHTML, b.textContent, b.getAttribute('aria-label'), b.classList.contains('on')]);
   }
   assert.deepEqual(seen, [
-    ['Repeat all', 'Repeat all', true],
-    ['Repeat one', 'Repeat one', true],
-    ['Repeat', 'Repeat', false],
+    [icons.repeat, '', 'Repeat', false],
+    [icons.repeat, '', 'Repeat all', true],
+    [icons.repeatOne, '', 'Repeat one', true],
+    [icons.repeat, '', 'Repeat', false],
   ]);
 });
 
