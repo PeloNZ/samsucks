@@ -43,10 +43,11 @@ function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports =
       const items = Array.from({ length: tracks }, (_, i) => track(i + 1));
       const key = u.searchParams.get('key');
       const selected = (key && items.find(t => t.key === key)) || items[0];
-      queue = { id: 77, items, selected: selected.playQueueItemID };
+      queue = { id: 77, items, selected: selected.playQueueItemID, shuffled: u.searchParams.get('shuffle') === '1' };
       return reply({
         playQueueID: 77,
         playQueueSelectedItemID: queue.selected,
+        playQueueShuffled: queue.shuffled,
         playQueueTotalCount: tracks,
         Metadata: windowAt(queue.selected, 10),
       });
@@ -62,7 +63,33 @@ function fakePlex({ tracks = 7, holdReads = false, timelineAnswer, failReports =
         Metadata: windowAt(center, size),
       });
     }
+    // Shuffle puts the selected item first and the rest in a new order (here: reversed); unshuffle restores the
+    // natural order. Each answers a window around the selected item. Reset selects the first item and answers
+    // an empty container (probe.md rows 8 and 9).
+    if (init.method === 'PUT' && /^\/playQueues\/77\/(shuffle|unshuffle)$/.test(u.pathname)) {
+      const natural = queue.items.slice().sort((a, b) => a.playQueueItemID - b.playQueueItemID);
+      if (u.pathname.endsWith('/unshuffle')) queue.items = natural;
+      else {
+        const rest = natural.filter(t => t.playQueueItemID !== queue.selected).reverse();
+        queue.items = [natural.find(t => t.playQueueItemID === queue.selected), ...rest];
+      }
+      queue.shuffled = !u.pathname.endsWith('/unshuffle');
+      return reply({
+        playQueueID: 77,
+        playQueueSelectedItemID: queue.selected,
+        playQueueShuffled: queue.shuffled,
+        playQueueTotalCount: tracks,
+        Metadata: windowAt(queue.selected, 10),
+      });
+    }
+    if (init.method === 'PUT' && u.pathname === '/playQueues/77/reset') {
+      queue.selected = queue.items[0].playQueueItemID;
+      return reply({ playQueueID: 77, size: 0, playQueueTotalCount: tracks });
+    }
     if (u.pathname === '/:/timeline' || u.pathname === '/:/scrobble') {
+      // The server's selection follows the item a timeline names (probe.md row 20).
+      const named = queue && Number(u.searchParams.get('playQueueItemID'));
+      if (named && queue.items.some(t => t.playQueueItemID === named)) queue.selected = named;
       if (failReports) throw new Error('network down');
       const answer = typeof timelineAnswer === 'function' ? timelineAnswer(Object.fromEntries(u.searchParams)) : timelineAnswer;
       const body = u.pathname === '/:/timeline' && answer ? { playbackState: answer } : null;
@@ -694,4 +721,19 @@ test('reports that fail do not stop playback', async () => {
   assert.equal(music.current().title, 'Track 2');
   music.stop();
   assert.equal(music.state(), 'stopped');
+});
+
+test('shuffle on asks the server to shuffle the queue, keeps the current track, and Up next shows the new order', async () => {
+  const { music, plex } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  assert.equal(music.shuffled(), false);
+  await music.toggleShuffle();
+  const put = plex.calls.filter(c => c.method === 'PUT').map(c => c.path);
+  assert.deepEqual(put, ['/playQueues/77/shuffle']);
+  assert.equal(music.shuffled(), true);
+  assert.equal(music.current().title, 'Track 1');
+  assert.deepEqual(
+    music.upNext().map(t => t.title),
+    ['Track 7', 'Track 6', 'Track 5', 'Track 4', 'Track 3', 'Track 2'],
+  );
 });
