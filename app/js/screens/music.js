@@ -215,10 +215,8 @@ export function MusicScreen(section) {
             else if (rows.length) zone = 'rows';
             renderTabs();
             return true;
-          case 'up':
-            return true;
         }
-        return false;
+        return false; // Up goes to the chip (app.js)
       }
       if (zone === 'rows') return onRowsKey(action);
       switch (action) {

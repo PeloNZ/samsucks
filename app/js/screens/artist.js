@@ -47,6 +47,7 @@ export function ArtistScreen(artist) {
           if (zone === 'button' && albums.items.length) zone = 'row';
           break;
         case 'up':
+          if (zone === 'button') return false; // Up goes to the chip (app.js)
           zone = 'button';
           break;
         case 'left':

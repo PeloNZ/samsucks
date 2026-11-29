@@ -296,7 +296,8 @@ export function HomeScreen() {
           activateNav(navItems[navIndex]);
           return true;
         }
-        if (action === 'back') return false;
+        // Back leaves the app; Up goes to the chip (app.js).
+        if (action === 'back' || action === 'up') return false;
         return true;
       }
       const row = rows[rowIndex];

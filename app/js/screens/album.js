@@ -176,8 +176,6 @@ function TrackPage(src) {
           case 'down':
             if (tracks.length) zone = 'list';
             break;
-          case 'up':
-            break;
           case 'enter':
             start(button === 1 ? { shuffle: true } : {});
             return true;

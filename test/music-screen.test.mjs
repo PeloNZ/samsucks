@@ -396,8 +396,9 @@ test('the count line empties when the tab changes, until the new tab answers', a
 test('the tab bar passes on keys it does not use', async () => {
   const { screen } = await open();
   screen.onKey('up');
-  for (const action of ['play', 'pageup', 'pagedown', 'yellow', 'enter', 'back']) assert.equal(screen.onKey(action), false, action);
-  for (const action of ['left', 'right', 'up', 'down']) assert.equal(screen.onKey(action), true, action);
+  // Up passes on to the chip (ticket 11).
+  for (const action of ['play', 'pageup', 'pagedown', 'yellow', 'enter', 'back', 'up']) assert.equal(screen.onKey(action), false, action);
+  for (const action of ['left', 'right', 'down']) assert.equal(screen.onKey(action), true, action);
 });
 
 // Discover: the hubs the server sends for the section, minus station and mix hubs.
