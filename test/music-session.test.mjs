@@ -926,3 +926,68 @@ test('a second Shuffle press while the first is pending sends nothing more', asy
   );
   assert.equal(music.shuffled(), true);
 });
+
+test('Pause in the gap after a track ends, while the next window loads, pauses without throwing', async () => {
+  // 40 tracks: Track 11 is the last held item when the read that Track 1 started is held back.
+  const { music, audio, plex } = setup({ tracks: 40, holdReads: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  for (let n = 1; n < 11; n++) await audio.listener.onEnd();
+  const ending = audio.listener.onEnd(); // Track 11 ends; the session waits for the window
+  assert.doesNotThrow(() => music.pause());
+  assert.doesNotThrow(() => music.resume());
+  await plex.release();
+  await plex.release();
+  await ending;
+  assert.equal(music.current().title, 'Track 12');
+});
+
+test('a window read that lands after a rating keeps the new rating', async () => {
+  const { music, plex } = setup({ tracks: 40, holdReads: true });
+  await music.play({ kind: 'album', item: ALBUM }); // a window read is pending
+  await music.rate(4);
+  await plex.release();
+  assert.equal(music.stars(), 4);
+});
+
+test('when an earlier rating fails after a later one saved, the later rating stays', async () => {
+  const { music } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  const server = { fail: null };
+  const realFetch = globalThis.fetch;
+  // The first rating waits and then fails; the second succeeds at once.
+  globalThis.fetch = async (url, init = {}) => {
+    const u = new URL(String(url));
+    if (u.pathname === '/:/rate' && u.searchParams.get('rating') === '2') {
+      await new Promise(resolve => {
+        server.fail = resolve;
+      });
+      return { ok: false, status: 500, text: async () => '' };
+    }
+    return realFetch(url, init);
+  };
+  const first = music.rate(1);
+  await music.rate(5);
+  server.fail();
+  await assert.rejects(first);
+  assert.equal(music.stars(), 5);
+});
+
+test('when the read after a shuffle fails, Up next shows the order the shuffle answer holds', async () => {
+  const { music } = setup({ failReads: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  await music.toggleShuffle();
+  assert.deepEqual(
+    music.upNext().map(t => t.title),
+    ['Track 7', 'Track 6', 'Track 5', 'Track 4', 'Track 3', 'Track 2'],
+  );
+});
+
+test('a shuffle still pending from an earlier queue does not block Shuffle on a new queue', async () => {
+  const { music, plex } = setup({ holdShuffle: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  music.toggleShuffle(); // never answered before the new play
+  await music.play({ kind: 'album', item: ALBUM });
+  music.toggleShuffle();
+  assert.equal(plex.calls.filter(c => c.method === 'PUT' && c.path === '/playQueues/77/shuffle').length, 2);
+  await plex.release();
+});
