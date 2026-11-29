@@ -1,6 +1,6 @@
 # Music: spec
 
-Status: needs-triage
+Status: resolved
 Size: L
 Date: 2026-11-24
 Scope: `project/music/scope.md`
@@ -217,3 +217,7 @@ The probe (`project/music/probe.md`) answered the rest. These stay open.
 - Whether AVPlay plays OGG, Opus or WMA. The probed server holds none.
 - Whether AVPlay on a TV plays the transcoded mp3 stream (`start.mp3`, the path the app uses), and whether Previous (which reopens the same transcode session) and seek work on it. The probe checked the server's answers, not playback.
 - Whether shuffle and unshuffle work on a playlist queue. The server answers 404 on an album queue and 200 on an artist queue (2026-11-29); the app rebuilds a refused queue shuffled.
+
+## UAT
+
+2026-11-30: the user completed UAT of music v1 on the TV (release build of `7f4d85a`, tickets 01–24 resolved).
