@@ -3,6 +3,10 @@ import { test } from 'node:test';
 
 // Fakes for the browser globals the library screen and its imports touch.
 class FakeEl {
+  setAttribute(k, v) {
+    this.attrs = this.attrs || {};
+    this.attrs[k] = String(v);
+  }
   constructor(tag) {
     this.tag = tag;
     this.className = '';
@@ -54,6 +58,10 @@ class FakeEl {
 let created = 0;
 globalThis.document = {
   createElement: tag => {
+    created++;
+    return new FakeEl(tag);
+  },
+  createElementNS: (ns, tag) => {
     created++;
     return new FakeEl(tag);
   },

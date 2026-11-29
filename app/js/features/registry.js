@@ -8,6 +8,8 @@
  * @property {Record<string, any>} [opts]
  */
 
+/** @typedef {{ bg: string, symbol: string, color: string }} Look  A flat colour, and the name of a `materialPaths` entry in `ui/icons.js` drawn in `color`. */
+
 /**
  * What a feature says about one item type.
  * @typedef {object} TypeEntry
@@ -15,7 +17,7 @@
  * @property {(item: any, kind: string) => string} [title]
  * @property {(item: any, kind: string) => string} [subtitle]
  * @property {(item: any) => string} [badge]
- * @property {(item: any) => { bg: string, symbol: string, color: string } | null} [look]  Art the app draws when the item has no image: a flat colour and an `ui/icons.js` export name.
+ * @property {(item: any) => Look | null} [look]  Art the app draws when the item has no image.
  * @property {(item: any) => Array<string|number>} [metaLead]  Leading parts of the meta line; default is the year.
  * @property {(item: any) => string} [metaExtent]  Size part of the meta line, such as "6 seasons"; default is the duration.
  * @property {string} [rowKind]                         Tile kind of a search row whose hub has this type; default `poster`.

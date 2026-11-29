@@ -216,6 +216,11 @@ test('Previous, Play/Pause, Next, Shuffle and Repeat show an icon and no text; S
     buttons.slice(0, 3).map(b => b.innerHTML),
     [icons.previous, icons.pauseBars, icons.next],
   );
+  // The icon size and padding apply to the five icon buttons; Star keeps the plain button size.
+  assert.deepEqual(
+    buttons.map(b => b.classList.contains('np-icon')),
+    [true, true, true, true, true, false],
+  );
 });
 
 test('Enter on Pause pauses and the button reads Play; Enter again resumes', async () => {

@@ -35,7 +35,7 @@ test('an item that is not a station has no look', () => {
 });
 
 const { installFakeDom } = await import('./fake-dom.mjs');
-installFakeDom();
+const dom = installFakeDom();
 const { initInput } = await import('../app/js/input.js');
 initInput({ document: globalThis.document, raf: () => 0 });
 const { session } = await import('../app/js/session.js');
@@ -53,7 +53,13 @@ test('a station tile shows its symbol on its colour with the title below and req
   const tile = createTile('square', { caption: true });
   fillTile(tile, station('library'));
   const art = tile.el.find('tile-art');
-  assert.equal(art.innerHTML, icons.libraryMusic);
+  const svg = art.children[0];
+  assert.equal(svg.tag, 'svg');
+  assert.equal(svg.getAttribute('viewBox'), '0 -960 960 960');
+  assert.equal(
+    icons.libraryMusic,
+    '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="' + svg.children[0].getAttribute('d') + '"/></svg>',
+  );
   assert.equal(art.style.background, '#1f2a3c');
   assert.equal(art.style.color, 'var(--cream)');
   assert.equal(art.style.display, '');
@@ -67,4 +73,15 @@ test('a tile with a cover hides the art, also after it showed a station', () => 
   fillTile(tile, { type: 'album', ratingKey: '1', title: 'Album', thumb: '/library/metadata/1/thumb/1' });
   assert.equal(tile.el.find('tile-art').style.display, 'none');
   assert.ok(tile.img._want.includes('/library/metadata/1/thumb/1'));
+});
+
+test('a tile refilled with another station changes its symbol and creates no node', () => {
+  const tile = createTile('square', { caption: true });
+  fillTile(tile, station('library'));
+  const before = dom.created();
+  fillTile(tile, station('deep-cuts'));
+  fillTile(tile, station('history'));
+  assert.equal(dom.created(), before);
+  const path = tile.el.find('tile-art').children[0].children[0];
+  assert.equal(icons.history, '<svg viewBox="0 -960 960 960"><path fill="currentColor" d="' + path.getAttribute('d') + '"/></svg>');
 });

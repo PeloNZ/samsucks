@@ -22,6 +22,14 @@ export function setHtml(el, html) {
   }
 }
 
+export function setAttr(el, name, value) {
+  const key = '_a_' + name;
+  if (el[key] !== value) {
+    el[key] = value;
+    el.setAttribute(name, value);
+  }
+}
+
 export function setStyle(el, prop, value) {
   const key = '_s_' + prop;
   if (el[key] !== value) {

@@ -20,7 +20,7 @@ const play = (item, opts) => ({ screen: 'now-playing', item, opts: opts || {} })
  */
 export const isStation = item => item.radio === '1';
 
-/** @typedef {{ bg: string, symbol: string, color: string }} StationLook  A flat colour and an `ui/icons.js` export name. */
+/** @typedef {import('./registry.js').Look} StationLook */
 const cream = 'var(--cream)';
 /** @type {Record<string, StationLook>} By the name in the station guid `tv.plex://station/{name}`. */
 const stationLooks = {

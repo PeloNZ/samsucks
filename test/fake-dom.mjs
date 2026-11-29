@@ -76,6 +76,10 @@ export function installFakeDom() {
       created++;
       return new FakeEl(tag);
     },
+    createElementNS: (ns, tag) => {
+      created++;
+      return new FakeEl(tag);
+    },
     body: new FakeEl('body'),
     documentElement: new FakeEl('html'),
     hidden: false,

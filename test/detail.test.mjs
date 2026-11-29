@@ -20,7 +20,10 @@ function fakeElement(tag) {
       add: (...c) => c.forEach(x => classes.add(x)),
       remove: (...c) => c.forEach(x => classes.delete(x)),
     },
-    appendChild: child => el.children.push(child),
+    appendChild: child => {
+      el.children.push(child);
+      return child;
+    },
     addEventListener() {},
     setAttribute() {},
     removeAttribute() {},
@@ -35,6 +38,7 @@ globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} }
 globalThis.requestAnimationFrame = () => 0;
 globalThis.document = {
   createElement: fakeElement,
+  createElementNS: (ns, tag) => fakeElement(tag),
   body: { firstChild: null, insertBefore: node => node },
   documentElement: {
     classList: {

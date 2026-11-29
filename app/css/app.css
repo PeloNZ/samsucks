@@ -1780,12 +1780,12 @@ html.fast .track-track {
   font: 500 24px / 30px var(--body);
   color: var(--coral);
 }
-.np-button {
+.np-icon {
   min-width: 96px;
   justify-content: center;
   padding: 0 28px;
 }
-.np-button svg {
+.np-icon svg {
   width: 40px;
   height: 40px;
   margin-right: 0;

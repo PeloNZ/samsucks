@@ -4,7 +4,7 @@
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
 import { useAmbience } from '../ui/backdrop.js';
-import { clock, pad, trackCount } from '../util/format.js';
+import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
 import { playMusic } from '../nav.js';
@@ -40,12 +40,12 @@ export function AlbumScreen(album) {
     meta: [album.parentTitle, album.year].filter(Boolean).join(' · '),
     async load() {
       const tracks = await session.server.children(album.ratingKey);
-      multiDisc = tracks.some(t => t.parentIndex > 1);
+      multiDisc = isMultiDisc(tracks);
       return tracks;
     },
     // The playing track is on this album and has this track's ratingKey.
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
-    number: t => (multiDisc ? t.parentIndex + '-' + pad(t.index) : t.index),
+    number: t => trackLabel(t, multiDisc),
     artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
   });

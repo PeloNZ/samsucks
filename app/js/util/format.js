@@ -25,20 +25,21 @@ export function episodeLabel(item) {
 }
 
 /**
- * The number slot of an Up next row. An album queue shows the track's own number, `2-03` (disc, track) when the album has
- * more than one disc, and nothing when the track has no number. Any other queue shows `position`.
+ * A track's number on its album: `3`, or `2-03` (disc, two-digit track) on a multi-disc album. '' when it has none.
  * @param {{ index?: number, parentIndex?: number }} item
- * @param {string | null | undefined} kind what the queue was made from
  * @param {boolean} multiDisc
- * @param {number} [position] the row's place in the list
  * @returns {string}
  */
-export function trackLabel(item, kind, multiDisc, position) {
-  if (kind !== 'album') return String(position);
+export function trackLabel(item, multiDisc) {
   if (!item.index) return '';
-  if (!multiDisc) return String(item.index);
-  return (item.parentIndex || 1) + '-' + String(item.index).padStart(2, '0');
+  return multiDisc ? (item.parentIndex || 1) + '-' + pad(item.index) : String(item.index);
 }
+
+/**
+ * An album has more than one disc when any of its tracks is on a disc other than 1.
+ * @param {Array<{ parentIndex?: number }>} tracks
+ */
+export const isMultiDisc = tracks => tracks.some(t => !!t.parentIndex && t.parentIndex !== 1);
 
 export function uuid() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {

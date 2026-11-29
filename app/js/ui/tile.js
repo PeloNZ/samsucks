@@ -1,11 +1,13 @@
 // Poster / landscape tiles. A tile node is created once and re-filled as it is
 // recycled; fill() only touches the DOM for fields that changed.
-import { h, setHtml, setStyle, setText, show, setTransform, toggleClass } from '../util/dom.js';
+import { h, setAttr, setStyle, setText, show, setTransform, toggleClass } from '../util/dom.js';
 import { load } from './images.js';
 import { session } from '../session.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
-import * as icons from './icons.js';
+import { materialPaths } from './icons.js';
+
+const SVG = 'http://www.w3.org/2000/svg';
 
 export function createTile(kind, { caption = false } = {}) {
   const size = registry.kinds[kind];
@@ -15,7 +17,12 @@ export function createTile(kind, { caption = false } = {}) {
   frame.style.height = size.h + 'px';
   const img = h('img', 'tile-img', frame);
   const ph = h('div', 'tile-ph', frame);
+  // The drawn art: one svg and path per tile, made here, so a refill changes only the path data.
   const art = h('div', 'tile-art', frame);
+  const svg = art.appendChild(document.createElementNS(SVG, 'svg'));
+  svg.setAttribute('viewBox', '0 -960 960 960');
+  const artPath = svg.appendChild(document.createElementNS(SVG, 'path'));
+  artPath.setAttribute('fill', 'currentColor');
   img.alt = '';
   const badge = h('div', 'tile-badge', frame);
   const bar = h('div', 'tile-bar', frame);
@@ -28,7 +35,7 @@ export function createTile(kind, { caption = false } = {}) {
     sub = h('div', 'tile-sub', el);
     sub.style.width = size.w + 'px';
   }
-  return { el, img, ph, art, badge, bar, fill, cap, sub, kind, size, item: null };
+  return { el, img, ph, art, artPath, badge, bar, fill, cap, sub, kind, size, item: null };
 }
 
 export function fillTile(tile, item) {
@@ -56,7 +63,7 @@ export function fillTile(tile, item) {
   setText(tile.ph, p.title);
   show(tile.art, !!drawn);
   if (drawn) {
-    setHtml(tile.art, icons[drawn.symbol]);
+    setAttr(tile.artPath, 'd', materialPaths[drawn.symbol]);
     setStyle(tile.art, 'background', drawn.bg);
     setStyle(tile.art, 'color', drawn.color);
   }

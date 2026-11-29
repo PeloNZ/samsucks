@@ -10,7 +10,7 @@ import { defaultArt, isBackdrop, watchedBadge } from './util/present-fields.js';
 /**
  * @typedef {object} Presentation
  * @property {string} art       Plex image path, not a URL. '' when none.
- * @property {{ bg: string, symbol: string, color: string } | null} look  Art the app draws for an item with no image. null when none.
+ * @property {import('./features/registry.js').Look | null} look  Art the app draws for an item with no image. null when none.
  * @property {string} logo      Plex clearLogo path. '' when none.
  * @property {string} title
  * @property {string} subtitle
@@ -51,9 +51,10 @@ export function present(item, kind) {
   const field = name => (type[name] || DEFAULT[name])(item, kind);
   const backdrop = isBackdrop(kind);
   const onTile = !backdrop;
+  const art = field('art');
   return {
-    art: field('art'),
-    look: type.look ? type.look(item) : null,
+    art,
+    look: !art && type.look ? type.look(item) : null,
     logo: backdrop ? clearLogo(item) : '',
     title: field('title'),
     subtitle: field('subtitle'),

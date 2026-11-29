@@ -1,7 +1,7 @@
 // Now-playing (layout A): the cover, what plays, the buttons and the Up next list. Reads and drives the music session.
-import { h, setText, setTransform, toggleClass } from '../util/dom.js';
+import { h, setHtml, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from '../ui/pool.js';
-import { clock, trackLabel } from '../util/format.js';
+import { clock, isMultiDisc, trackLabel } from '../util/format.js';
 import { next, pauseBars, playArrow, previous, repeat as repeatIcon, repeatOne, shuffle } from '../ui/icons.js';
 import { currentColors, useAmbience } from '../ui/backdrop.js';
 import * as router from '../router.js';
@@ -10,21 +10,21 @@ import { music } from '../music/session.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
-const LABELS = ['Previous', 'Pause', 'Next', 'Shuffle', 'Repeat', 'Star'];
+// The buttons in order. Star shows its glyphs; Shuffle and Repeat are toggles, dim when off.
+const BUTTONS = [
+  { label: 'Previous', icon: previous },
+  { label: 'Pause', icon: pauseBars },
+  { label: 'Next', icon: next },
+  { label: 'Shuffle', icon: shuffle, toggle: true },
+  { label: 'Repeat', icon: repeatIcon, toggle: true },
+  { label: 'Star', icon: '' },
+];
 const STAR = 5; // index of the Star button
 const REPEAT_LABELS = { off: 'Repeat', all: 'Repeat all', one: 'Repeat one' };
 const ROW_H = 60;
 const VISIBLE = 5; // Up next rows in view
 const LIST_H = VISIBLE * ROW_H;
 const POOL = VISIBLE + 2;
-
-// Like setText: markup is written only when it changes.
-function setIcon(el, svg) {
-  if (el._icon !== svg) {
-    el._icon = svg;
-    el.innerHTML = svg;
-  }
-}
 
 export function NowPlayingScreen() {
   const el = h('div', 'screen nowplaying');
@@ -40,18 +40,14 @@ export function NowPlayingScreen() {
   const elapsed = h('span', 'np-elapsed', times);
   const total = h('span', 'np-total', times);
   const buttons = h('div', 'np-buttons', info);
-  const buttonEls = LABELS.map(label => {
-    const b = h('div', 'btn np-button', buttons);
+  const buttonEls = BUTTONS.map(({ label, icon, toggle }) => {
+    const b = h('div', 'btn np-button' + (icon ? ' np-icon' : '') + (toggle ? ' np-toggle' : ''), buttons);
     b.setAttribute('role', 'button');
     b.setAttribute('aria-label', label);
-    if (label === 'Star') b.textContent = label;
+    if (icon) setHtml(b, icon);
+    else b.textContent = label;
     return b;
   });
-  setIcon(buttonEls[0], previous);
-  setIcon(buttonEls[2], next);
-  setIcon(buttonEls[3], shuffle);
-  buttonEls[3].classList.add('np-toggle');
-  buttonEls[4].classList.add('np-toggle');
   const note = h('div', 'np-note', info); // a message about the last action, such as a refused rating
 
   h('div', 'np-up', info).textContent = 'Up next';
@@ -86,7 +82,7 @@ export function NowPlayingScreen() {
       const it = queue[i];
       row.el.style.visibility = '';
       setTransform(row.el, 'translateY(' + i * ROW_H + 'px)');
-      setText(row.num, trackLabel(it, queueKind, multiDisc, i + 1));
+      setText(row.num, queueKind === 'album' ? trackLabel(it, multiDisc) : i + 1);
       setText(row.title, it.title);
       setText(row.artist, it.grandparentTitle);
       setText(row.time, clock(it.duration));
@@ -144,8 +140,8 @@ export function NowPlayingScreen() {
     session.server.children(key).then(
       tracks => {
         if (discsFor !== key) return;
-        multiDisc = tracks.some(t => t.parentIndex && t.parentIndex !== 1);
-        if (multiDisc && music.current()) render(true);
+        multiDisc = isMultiDisc(tracks);
+        if (multiDisc) renderList(true);
       },
       e => error('album tracks failed', key, e),
     );
@@ -155,7 +151,7 @@ export function NowPlayingScreen() {
 
   // The next shown button in direction `dir`; at either end focus stays.
   function step(from, dir) {
-    for (let b = from + dir; b >= 0 && b < LABELS.length; b += dir) {
+    for (let b = from + dir; b >= 0 && b < BUTTONS.length; b += dir) {
       if (!buttonEls[b].classList.contains('hidden')) return b;
     }
     return from;
@@ -192,7 +188,7 @@ export function NowPlayingScreen() {
     setText(meta, [item.grandparentTitle, albumTitle].filter(Boolean).join(' · '));
     const label = music.state() === 'paused' ? 'Play' : 'Pause';
     buttonEls[1].setAttribute('aria-label', label);
-    setIcon(buttonEls[1], label === 'Play' ? playArrow : pauseBars);
+    setHtml(buttonEls[1], label === 'Play' ? playArrow : pauseBars);
     // A station has no order to shuffle and no end to repeat.
     const station = music.continuous();
     toggleClass(buttonEls[3], 'hidden', station);
@@ -203,7 +199,7 @@ export function NowPlayingScreen() {
     toggleClass(buttonEls[3], 'on', shuffled);
     const repeat = music.repeat();
     buttonEls[4].setAttribute('aria-label', REPEAT_LABELS[repeat]);
-    setIcon(buttonEls[4], repeat === 'one' ? repeatOne : repeatIcon);
+    setHtml(buttonEls[4], repeat === 'one' ? repeatOne : repeatIcon);
     toggleClass(buttonEls[4], 'on', repeat !== 'off');
     if (draft && draftFor !== item.playQueueItemID) draft = 0; // a draft rates only the track it began on
     const stars = draft || music.stars();
