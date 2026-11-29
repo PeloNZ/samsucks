@@ -79,6 +79,8 @@ export function LibraryScreen(section) {
 
   // A new view: the header labels, and an empty grid that the next pages fill.
   function drawView() {
+    letterShown = false; // a new view starts with no CH letter; page 0 fills the line
+    setText(focusInfo, '');
     const labels = lib.labels;
     setText(sortEl, labels.sort);
     setText(activeEl, labels.filters.join(' · '));

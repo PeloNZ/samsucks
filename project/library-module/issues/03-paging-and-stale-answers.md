@@ -32,4 +32,4 @@ The module tests live in `test/library-module.test.mjs`, because `test/library.t
 
 Open: the screen tests were kept whole, not shrunk; ticket 06 renames that file to `test/library-screen.test.mjs` and can trim the cases the module tests now cover.
 
-Review fixes: `onChange('page', p)` names the page; the screen fills the focus line from page 0 only, so a CH letter stays when a later page lands. `createLibrary` refuses a store key without the `lib.` prefix, which sign-out removes.
+Review fixes: `onChange('page', p)` names the page; the screen fills the focus line when the focused item's page lands, unless a CH letter shows; a new view clears the letter. `createLibrary` refuses a store key without the `lib.` prefix, which sign-out removes.
