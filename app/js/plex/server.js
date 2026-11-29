@@ -282,6 +282,44 @@ export class Server {
   }
 
   /**
+   * An mp3 stream of a music track the device cannot play, ready to open. PMS answers `start.mp3` only after a
+   * `/decision` for the same session (probe.md rows 24 to 26), so this runs the decision first and throws when the
+   * server refuses.
+   * @param {{ ratingKey: string }} item
+   * @param {string} session  A new id for this transcode.
+   * @returns {Promise<string>}
+   */
+  async startMusicTranscode(item, session) {
+    const url = withQuery(
+      this.uri + '/audio/:/transcode/universal/start.mp3',
+      Object.assign({}, identity(), {
+        path: '/library/metadata/' + item.ratingKey,
+        protocol: 'http',
+        directPlay: 0,
+        directStream: 1,
+        session,
+        'X-Plex-Session-Identifier': session,
+        'X-Plex-Client-Profile-Extra':
+          'add-transcode-target(type=musicProfile&context=streaming&protocol=http&container=mp3&audioCodec=mp3)',
+        'X-Plex-Token': this.token,
+      }),
+    );
+    const decision = await request(url.replace('/start.mp3', '/decision'));
+    const mc = decision.MediaContainer || {};
+    if (mc.generalDecisionCode && mc.generalDecisionCode >= 2000)
+      throw new Error(mc.generalDecisionText || 'Server refused to convert this track');
+    return url;
+  }
+
+  /**
+   * Ends a music transcode on the server. A failure is logged by the caller's catch and changes nothing.
+   * @param {string} session
+   */
+  stopMusicTranscode(session) {
+    return request(this.uri + '/audio/:/transcode/universal/stop', { token: this.token, params: { session } });
+  }
+
+  /**
    * Text of an external subtitle file.
    * @param {string} key  Stream key from Plex.
    * @returns {Promise<string>}

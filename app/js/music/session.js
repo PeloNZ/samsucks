@@ -39,6 +39,8 @@ import { error } from '../util/log.js';
  * @property {(listener: AudioListener) => AudioPlayer} createAudio
  * @property {{ hidden: boolean, addEventListener: (type: string, fn: () => void) => void }} doc
  * @property {import('../util/timers.js').IntervalTimers} [timers]  Drives the 10 s timeline report; without it the session reports on state changes only.
+ * @property {(item: any) => boolean} [canPlay]  True when the device plays the track's file directly; others play through
+ *   a server mp3 transcode. Without it every track plays directly.
  */
 
 const WINDOW = 50; // items each side of the center in a window read
@@ -46,12 +48,15 @@ const POST_WINDOW = 10; // items each side of the selected item in the server's 
 const RESTART_AFTER = 3000; // Previous restarts an item played longer than this (ms)
 const REPORT_MS = 10000; // timeline report period while a track plays
 const NEAR = 10; // read again when the current item is this close to the end of the held window
+const MAX_FAILURES = 3; // this many playback errors in a row stop playback
+/** The message after a playback error. */
+export const CANT_PLAY = "Can't play on this device";
 
 /** Store key of the queue to resume: `{ queueId, itemId, userId, serverId, title, artist }`; title and artist name the item. */
 export const STORE_KEY = 'musicQueue';
 
 /** @param {MusicDeps} deps */
-export function createMusicSession({ getServer, getUserId, store, createAudio, doc, timers }) {
+export function createMusicSession({ getServer, getUserId, store, createAudio, doc, timers, canPlay = () => true }) {
   /** @type {AudioPlayer | null} */
   let player = null;
   let queueId = 0;
@@ -84,6 +89,11 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let heldOrder = 0; // the queue order of the window held now
   /** Ratings this session set, by ratingKey, so a window read that holds an older copy of an item keeps them. */
   const ratings = new Map();
+  let failures = 0; // playback errors in a row
+  let notice = ''; // the message after a playback error
+  /** @type {string | null} The id of the server transcode that serves the open track. */
+  let transcode = null;
+  let transcodeSeq = 0;
   /** @type {Set<() => void>} */
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
@@ -109,17 +119,28 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       player = createAudio({
         onEnd: () => {
           closeItem(0, true);
+          failures = 0;
+          if (notice) setNotice('');
           if (repeat === 'one') return playIndex(index);
           return next();
         },
-        onError: message => {
-          error('music track failed', items[index] && items[index].ratingKey, message);
-          stop();
-        },
+        onError: message => failed(message),
       });
     }
-    player.open(server.url(item.Media[0].Part[0].key));
     const play = { item, counted: false };
+    if (canPlay(item)) player.open(server.url(item.Media[0].Part[0].key));
+    else {
+      const id = 'samsucks-music-' + Date.now() + '-' + ++transcodeSeq;
+      transcode = id;
+      server.startMusicTranscode(item, id).then(
+        url => {
+          if (reported === play) player.open(url);
+        },
+        e => {
+          if (reported === play) failed(e && e.message);
+        },
+      );
+    }
     reported = play;
     report('playing', play, 0);
     if (timers) reportTimer = timers.setInterval(() => report(paused ? 'paused' : 'playing', play, player.time()), REPORT_MS);
@@ -149,6 +170,13 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   // Ends the timeline report of the reported play with a `stopped` report. After a natural end the report is at the
   // item's full length, and the server counts the play. The play is scrobbled only when no answer for it said so.
   function closeItem(time, ended) {
+    if (transcode) {
+      const id = transcode;
+      transcode = null;
+      getServer()
+        .stopMusicTranscode(id)
+        .catch(e => error('music transcode stop failed', id, e));
+    }
     if (!reported) return;
     const play = reported;
     const item = play.item;
@@ -222,6 +250,23 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     if (!atEnd && items.length - 1 - index <= NEAR) refill();
   }
 
+  function setNotice(text) {
+    notice = text;
+    changed();
+  }
+
+  // A track that cannot play: show the message and play the next item. A run of errors, or an error on the last item,
+  // stops playback and keeps the message.
+  function failed(message) {
+    if (index < 0) return;
+    error('music track failed', items[index].ratingKey, message);
+    failures++;
+    notice = CANT_PLAY;
+    if (failures >= MAX_FAILURES) return stop();
+    closeItem(player.time(), false);
+    next();
+  }
+
   // Stops playback. The queue stays stored for resume.
   function stop() {
     generation++;
@@ -293,6 +338,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     async play({ kind, item, track, shuffle }) {
       const gen = ++generation;
       reordering = null;
+      failures = 0;
+      notice = '';
       const server = getServer();
       const target = kind === 'playlist' ? { playlistID: item.ratingKey } : { uri: itemUri(server, item) };
       const mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
@@ -330,6 +377,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       if (!entry) return;
       const gen = ++generation;
       reordering = null;
+      failures = 0;
+      notice = '';
       let mc;
       try {
         mc = await getServer().playQueue(entry.queueId, { window: WINDOW });
@@ -425,6 +474,11 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     /** The held items after the current one, in play order. */
     upNext() {
       return index >= 0 ? items.slice(index + 1) : [];
+    },
+
+    /** The message after a playback error ("Can't play on this device"), or ''. A track that plays to its end or a new play clears it. */
+    notice() {
+      return notice;
     },
 
     /** The current track's rating in whole stars, 0 to 5; 0 when unrated or when nothing plays. */
@@ -585,6 +639,7 @@ export const music = {
   upNext: () => (active ? active.upNext() : []),
   source: () => (active ? active.source() : null),
   resumable: () => (active ? active.resumable() : null),
+  notice: () => (active ? active.notice() : ''),
   resumeStored: () => (active ? active.resumeStored() : Promise.resolve()),
   shuffled: () => (active ? active.shuffled() : false),
   toggleShuffle: () => (active ? active.toggleShuffle() : Promise.resolve()),
