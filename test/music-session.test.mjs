@@ -737,3 +737,21 @@ test('shuffle on asks the server to shuffle the queue, keeps the current track, 
     ['Track 7', 'Track 6', 'Track 5', 'Track 4', 'Track 3', 'Track 2'],
   );
 });
+
+test('shuffle off asks the server to unshuffle; the current track plays on and Up next is in album order again', async () => {
+  const { music, plex, audio } = setup();
+  await music.play({ kind: 'album', item: ALBUM, shuffle: true });
+  assert.equal(music.shuffled(), true);
+  await audio.listener.onEnd(); // Track 2 plays; its timeline report moves the server selection to it
+  await music.toggleShuffle();
+  assert.deepEqual(
+    plex.calls.filter(c => c.method === 'PUT' && c.path.startsWith('/playQueues')).map(c => c.path),
+    ['/playQueues/77/unshuffle'],
+  );
+  assert.equal(music.shuffled(), false);
+  assert.equal(music.current().title, 'Track 2');
+  assert.deepEqual(
+    music.upNext().map(t => t.title),
+    ['Track 3', 'Track 4', 'Track 5', 'Track 6', 'Track 7'],
+  );
+});
