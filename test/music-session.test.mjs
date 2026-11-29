@@ -28,7 +28,8 @@ function track(n) {
 // With `holdReads`, each window read waits until the test calls `release()`.
 // `timelineAnswer` is the playbackState the fake server answers to a timeline, or a function from a report's parameters to it; `failReports` makes timeline and scrobble calls fail.
 // `failRate` makes `/:/rate` answer HTTP 500.
-// `refuseTranscode` makes the transcode decision answer 2000 (probe.md row 24).
+// `refuseTranscode` makes the transcode decision answer 2000 (probe.md row 24). `refuseShuffle` makes shuffle and
+// unshuffle answer 404, as the user's server does for an album queue (2026-11-29).
 // `stored` makes queue 77 exist before any POST, with item 3 selected, as a queue from an earlier app run.
 // `failReads` makes every window read (`GET /playQueues/77`) fail. With `holdShuffle`, a shuffle or unshuffle waits
 // until the test calls `release()`.
@@ -42,6 +43,7 @@ function fakePlex({
   holdShuffle = false,
   stored = false,
   refuseTranscode = false,
+  refuseShuffle = false,
 } = {}) {
   const calls = [];
   const held = [];
@@ -87,6 +89,7 @@ function fakePlex({
     // natural order. Each answers a window around the selected item. Reset selects the first item and answers
     // an empty container (probe.md rows 8 and 9).
     if (init.method === 'PUT' && /^\/playQueues\/77\/(shuffle|unshuffle)$/.test(u.pathname)) {
+      if (refuseShuffle) return { ok: false, status: 404, text: async () => '<html>404 Not Found</html>' };
       if (holdShuffle) await new Promise(resolve => held.push(resolve));
       const natural = queue.items.slice().sort((a, b) => a.playQueueItemID - b.playQueueItemID);
       if (u.pathname.endsWith('/unshuffle')) queue.items = natural;
@@ -1282,4 +1285,18 @@ test('the old queue ending on its own while a new play waits does not drop the n
   await playing;
   assert.equal(music.current().title, 'Track 1');
   assert.equal(music.source().kind, 'artist');
+});
+
+test('when the server refuses to shuffle a queue, a new shuffled queue starts from the playing track', async () => {
+  const { music, plex } = setup({ refuseShuffle: true });
+  await music.play({ kind: 'album', item: ALBUM });
+  await music.next(); // Track 2
+  await music.toggleShuffle();
+  const posts = plex.calls.filter(c => c.method === 'POST' && c.path === '/playQueues');
+  assert.equal(posts.length, 2);
+  assert.equal(posts[1].params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32270');
+  assert.equal(posts[1].params.key, '/library/metadata/502');
+  assert.equal(posts[1].params.shuffle, '1');
+  assert.equal(music.shuffled(), true);
+  assert.equal(music.current().title, 'Track 2');
 });
