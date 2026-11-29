@@ -20,6 +20,29 @@ const play = (item, opts) => ({ screen: 'now-playing', item, opts: opts || {} })
  */
 export const isStation = item => item.radio === '1';
 
+/** @typedef {{ bg: string, symbol: string, color: string }} StationLook  A flat colour and an `ui/icons.js` export name. */
+const cream = 'var(--cream)';
+/** @type {Record<string, StationLook>} By the name in the station guid `tv.plex://station/{name}`. */
+const stationLooks = {
+  library: { bg: '#1f2a3c', symbol: 'libraryMusic', color: cream },
+  'deep-cuts': { bg: '#26331f', symbol: 'diamond', color: cream },
+  history: { bg: '#3a3220', symbol: 'history', color: cream },
+  album: { bg: '#3a2523', symbol: 'album', color: cream },
+};
+/** @type {StationLook} */
+const defaultStationLook = { bg: 'var(--raised)', symbol: 'radio', color: 'var(--coral)' };
+
+/**
+ * The art the app draws for a station, which has no image. Null for an item that is not a station.
+ * @param {{ radio?: string, guid?: string }} item
+ * @returns {StationLook | null}
+ */
+export const stationLook = item => {
+  if (!isStation(item)) return null;
+  const name = /^tv\.plex:\/\/station\/(.+)$/.exec(item.guid || '');
+  return (name && stationLooks[name[1]]) || defaultStationLook;
+};
+
 export const isStationHub = hub => /station|mix/i.test((hub.context || '') + ' ' + (hub.hubIdentifier || ''));
 
 // Sorts and filters of the Albums (9) and Artists (8) tabs, from the lists the server offers (probe.md, ticket 21).
