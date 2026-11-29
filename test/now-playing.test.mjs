@@ -218,7 +218,7 @@ test('Previous, Play/Pause, Next, Shuffle and Repeat show an icon and no text; S
   );
   // The icon size and padding apply to the five icon buttons; Star keeps the plain button size.
   assert.deepEqual(
-    buttons.map(b => b.classList.contains('np-icon')),
+    buttons.map(b => b.classList.contains('btn-icon')),
     [true, true, true, true, true, false],
   );
 });

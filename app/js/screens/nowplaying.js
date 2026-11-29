@@ -41,7 +41,7 @@ export function NowPlayingScreen() {
   const total = h('span', 'np-total', times);
   const buttons = h('div', 'np-buttons', info);
   const buttonEls = BUTTONS.map(({ label, icon, toggle }) => {
-    const b = h('div', 'btn np-button' + (icon ? ' np-icon' : '') + (toggle ? ' np-toggle' : ''), buttons);
+    const b = h('div', 'btn np-button' + (icon ? ' btn-icon' : '') + (toggle ? ' np-toggle' : ''), buttons);
     b.setAttribute('role', 'button');
     b.setAttribute('aria-label', label);
     if (icon) setHtml(b, icon);

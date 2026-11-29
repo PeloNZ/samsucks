@@ -9,6 +9,7 @@ const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic } = await import('../app/js/music/session.js');
 const { ArtistScreen } = await import('../app/js/screens/artist.js');
+const icons = await import('../app/js/ui/icons.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
 const { initInput, inject } = await import('../app/js/input.js');
@@ -106,7 +107,8 @@ test('the artist photo is requested at 360 by 360', async () => {
 
 test('Enter on Play all creates a queue for the artist and plays its first track', async () => {
   const { screen, calls, opened } = await open();
-  assert.equal(screen.el.find('artist-play').textContent, 'Play all');
+  const play = screen.el.find('artist-play');
+  assert.deepEqual([play.getAttribute('aria-label'), play.textContent, play.innerHTML], ['Play all', '', icons.playArrow]);
   assert.equal(screen.el.find('artist-play').classList.contains('focus'), true);
   assert.equal(screen.onKey('enter'), true);
   await flush();

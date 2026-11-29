@@ -1,6 +1,7 @@
 // The artist page: the artist's albums in a row and a Play all button.
 // Down moves from the button to the row, Up back. Enter on an album opens its page; Enter on Play all plays every track and opens now-playing.
-import { h, toggleClass } from '../util/dom.js';
+import { h, setHtml, toggleClass } from '../util/dom.js';
+import { playArrow } from '../ui/icons.js';
 import { Row } from '../ui/row.js';
 import { session } from '../session.js';
 import { openItem, playMusic } from '../nav.js';
@@ -14,8 +15,10 @@ export function ArtistScreen(artist) {
   photo.src = session.server.image(artist.thumb, PHOTO, PHOTO);
   h('h1', 'artist-name', el).textContent = artist.title;
 
-  const play = h('div', 'btn artist-play', el);
-  play.textContent = 'Play all';
+  const play = h('div', 'btn btn-icon artist-play', el);
+  play.setAttribute('role', 'button');
+  play.setAttribute('aria-label', 'Play all');
+  setHtml(play, playArrow);
 
   const rowBox = h('div', 'artist-albums', el);
   const albums = new Row({ title: 'Albums', kind: 'square', caption: true, onSelect: item => openItem(item) });

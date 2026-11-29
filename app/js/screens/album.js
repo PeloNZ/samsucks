@@ -1,7 +1,8 @@
 // The album page: cover, title, "Artist · year", Play and Shuffle, and a pooled track list.
 // The playlist page is the same page with a playlist's cover, title, tracks and numbering.
 // Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
-import { h, setText, setTransform, toggleClass } from '../util/dom.js';
+import { h, setHtml, setText, setTransform, toggleClass } from '../util/dom.js';
+import { playArrow, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPool } from '../ui/pool.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
@@ -76,10 +77,15 @@ function TrackPage(src) {
   h('h1', 'album-title', info).textContent = src.title;
   h('div', 'album-meta', info).textContent = src.meta;
   const buttons = h('div', 'album-buttons', info);
-  const play = h('div', 'btn album-button', buttons);
-  play.textContent = 'Play';
-  const shuffle = h('div', 'btn album-button', buttons);
-  shuffle.textContent = 'Shuffle';
+  const iconButton = (label, icon) => {
+    const b = h('div', 'btn btn-icon album-button', buttons);
+    b.setAttribute('role', 'button');
+    b.setAttribute('aria-label', label);
+    setHtml(b, icon);
+    return b;
+  };
+  const play = iconButton('Play', playArrow);
+  const shuffle = iconButton('Shuffle', shuffleIcon);
 
   const list = h('div', 'track-list', info);
   list.style.height = LIST_H + 'px';

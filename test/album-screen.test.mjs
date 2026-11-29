@@ -9,6 +9,7 @@ const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic, music } = await import('../app/js/music/session.js');
 const { AlbumScreen } = await import('../app/js/screens/album.js');
+const icons = await import('../app/js/ui/icons.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
 
@@ -121,6 +122,18 @@ const playing = screen =>
     .filter(r => r.classList.contains('playing'))
     .map(r => r.find('track-title').textContent);
 
+test('Play and Shuffle show the Material icons and no text, each with an aria-label', async () => {
+  const { screen } = await open();
+  const buttons = screen.el.all('album-button');
+  assert.deepEqual(
+    buttons.map(b => [b.getAttribute('aria-label'), b.textContent, b.innerHTML]),
+    [
+      ['Play', '', icons.playArrow],
+      ['Shuffle', '', icons.shuffle],
+    ],
+  );
+});
+
 test('Enter on Play plays the album from its first track and marks that row', async () => {
   const { screen, calls, audio } = await open();
   screen.onKey('enter');
@@ -160,7 +173,7 @@ test('Up from the first track returns to the buttons, on Play', async () => {
   assert.equal(
     screen.el
       .all('focus')
-      .map(e => e.textContent)
+      .map(e => e.getAttribute('aria-label'))
       .join(),
     'Play',
   );

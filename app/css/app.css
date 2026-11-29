@@ -1780,12 +1780,13 @@ html.fast .track-track {
   font: 500 24px / 30px var(--body);
   color: var(--coral);
 }
-.np-icon {
+/* A button that shows only an icon: Previous, Play/Pause, Next, Shuffle and Repeat, the album page's Play and Shuffle, and the artist page's Play all. */
+.btn-icon {
   min-width: 96px;
   justify-content: center;
   padding: 0 28px;
 }
-.np-icon svg {
+.btn-icon svg {
   width: 40px;
   height: 40px;
   margin-right: 0;
