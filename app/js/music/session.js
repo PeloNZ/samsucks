@@ -58,10 +58,14 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let items = [];
   let index = -1;
   let paused = false;
-  /** The item that has an open timeline report, or null. */
-  let reportedItem = null;
-  /** Items whose timeline answers said the server counted the play. */
-  const counted = new WeakSet();
+  /**
+   * The play that has an open timeline report, or null. Each play of an item is its own record, so a replay of the same
+   * item (repeat-one, Previous) never mixes its count with the play before it.
+   * @type {{ item: any, counted: boolean } | null}
+   */
+  let reported = null;
+  /** The last `stopped` report sent; it resolves when the server answered it or the report failed. */
+  let lastStopped = Promise.resolve();
   let reportTimer = null;
   /** @type {QueueSource | null} What the queue was made from. */
   let source = null;
@@ -86,7 +90,6 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     paused = false;
     const item = items[i];
     closeItem(player ? player.time() : 0, false);
-    counted.delete(item);
     store.set(STORE_KEY, { queueId, itemId: item.playQueueItemID, userId: getUserId(), serverId: server.id });
     if (!player) {
       player = createAudio({
@@ -102,15 +105,17 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       });
     }
     player.open(server.url(item.Media[0].Part[0].key));
-    reportedItem = item;
-    report('playing', item, 0);
-    if (timers) reportTimer = timers.setInterval(() => report(paused ? 'paused' : 'playing', item, player.time()), REPORT_MS);
+    const play = { item, counted: false };
+    reported = play;
+    report('playing', play, 0);
+    if (timers) reportTimer = timers.setInterval(() => report(paused ? 'paused' : 'playing', play, player.time()), REPORT_MS);
     changed();
   }
 
-  // Sends a timeline report for `item` and resolves with the server's answer. The server counts a play once a report
-  // passes 90 % of the item, so an answer that says so marks the item as counted.
-  function report(state, item, time) {
+  // Sends a timeline report for a play and resolves with the server's answer. The server counts a play once a report
+  // passes 90 % of the item, so an answer that says so marks the play as counted.
+  function report(state, play, time) {
+    const item = play.item;
     return getServer()
       .timeline({
         ratingKey: item.ratingKey,
@@ -122,25 +127,27 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
         duration: Math.floor(item.duration || 0),
       })
       .then(answer => {
-        if (answer && answer.MediaContainer && answer.MediaContainer.playbackState === 'complete') counted.add(item);
+        if (answer && answer.MediaContainer && answer.MediaContainer.playbackState === 'complete') play.counted = true;
         return answer;
       });
   }
 
-  // Ends the timeline report of the reported item with a `stopped` report. After a natural end the report is at the
-  // item's full length, and the server counts the play. The item is scrobbled only when no answer for it said so.
+  // Ends the timeline report of the reported play with a `stopped` report. After a natural end the report is at the
+  // item's full length, and the server counts the play. The play is scrobbled only when no answer for it said so.
   function closeItem(time, ended) {
-    if (!reportedItem) return;
-    const item = reportedItem;
-    reportedItem = null;
+    if (!reported) return;
+    const play = reported;
+    const item = play.item;
+    reported = null;
     if (reportTimer !== null) timers.clearInterval(reportTimer);
     reportTimer = null;
     const server = getServer();
-    const sent = report('stopped', item, ended ? item.duration || 0 : time);
+    const sent = report('stopped', play, ended ? item.duration || 0 : time);
+    lastStopped = sent.then(() => {});
     if (!ended) return;
     sent.then(() => {
       // A failed scrobble does not stop playback.
-      if (!counted.has(item)) server.scrobble(item.ratingKey).catch(e => error('music scrobble failed', item.ratingKey, e));
+      if (!play.counted) server.scrobble(item.ratingKey).catch(e => error('music scrobble failed', item.ratingKey, e));
     });
   }
 
@@ -206,7 +213,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     const gen = generation;
     if (index + 1 >= items.length) await refill();
     if (gen !== generation) return; // a stop or a new play came while the window read ran
-    if (index + 1 >= items.length) return repeat === 'all' ? playFromStart() : stop();
+    // Repeat-all restarts only at the real end of the queue, not after a window read that failed.
+    if (index + 1 >= items.length) return repeat === 'all' && atEnd ? playFromStart() : stop();
     playIndex(index + 1);
     refillIfNear();
   }
@@ -217,6 +225,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     const server = getServer();
     let mc;
     try {
+      // A `stopped` report names the last item and moves the server's selection to it, so it must land before the reset.
+      await lastStopped;
       await server.changePlayQueue(queueId, 'reset');
       mc = await server.playQueue(queueId, { window: WINDOW });
     } catch (e) {
@@ -268,7 +278,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
         player.restart();
         if (paused) {
           paused = false;
-          report('playing', items[index], 0);
+          report('playing', reported, 0);
           changed();
         }
         return;
@@ -290,7 +300,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     pause() {
       if (index < 0 || paused) return;
       paused = true;
-      report('paused', items[index], player.time());
+      report('paused', reported, player.time());
       player.pause();
       changed();
     },
@@ -298,7 +308,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     resume() {
       if (index < 0 || !paused) return;
       paused = false;
-      report('playing', items[index], player.time());
+      report('playing', reported, player.time());
       player.resume();
       changed();
     },
