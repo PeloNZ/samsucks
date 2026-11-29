@@ -25,6 +25,7 @@ test('each seen station name has its own look', () => {
 test('an unknown name and an artist radio item get the default look', () => {
   const fallback = { bg: 'var(--raised)', symbol: 'radio', color: 'var(--coral)' };
   assert.deepEqual(stationLook(station('something-new')), fallback);
+  assert.deepEqual(stationLook(station('constructor')), fallback);
   const artist = { type: 'playlist', radio: '1', key: '/library/metadata/5/station/abc', title: 'Boards of Canada Radio' };
   assert.deepEqual(stationLook(artist), fallback);
 });
