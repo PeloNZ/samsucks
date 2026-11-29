@@ -123,7 +123,8 @@ html.chip-shown .topbar {
 }
 /* While the chip has focus, the page's own focus mark dims. */
 html.chip-focus #app .focus,
-html.chip-focus #app .ring {
+html.chip-focus #app .row.active .ring,
+html.chip-focus #app .ring.on {
   opacity: 0.35;
 }
 

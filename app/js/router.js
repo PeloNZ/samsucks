@@ -21,7 +21,7 @@ const topListeners = new Set();
 const topChanged = () => topListeners.forEach(fn => fn());
 
 /**
- * Calls `fn` each time another screen comes to the top, after it shows.
+ * Calls `fn` each time another screen comes to the top, before its onShow.
  * @param {() => void} fn
  * @returns {() => void} Unsubscribes.
  */
@@ -71,8 +71,8 @@ export function push(screen) {
   if (top) hide(top);
   stack.push(screen);
   root.appendChild(screen.el);
+  topChanged(); // before onShow, so a screen measures its layout with the page state the listeners set
   reveal(screen);
-  topChanged();
 }
 
 /** @param {Screen} screen */
@@ -102,8 +102,8 @@ export function back() {
     return;
   }
   destroy(stack.pop());
-  reveal(stack[stack.length - 1]);
   topChanged();
+  reveal(stack[stack.length - 1]);
 }
 
 /** @returns {Screen | undefined} */

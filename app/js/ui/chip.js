@@ -42,22 +42,23 @@ export function createChip({ music, topName, open, doc }) {
   // What plays now; with nothing playing, the stored queue's track, shown paused.
   const textNow = () => (music.current() ? chipText(music.current(), music.state()) : chipText(music.resumable(), 'paused'));
 
+  function write(text) {
+    if (el.textContent === text) return;
+    el.textContent = text;
+    el.setAttribute('aria-label', text ? 'Now playing: ' + text.slice(text.indexOf(' ') + 1) : '');
+  }
+
   function refresh() {
     const text = textNow();
     shown = text !== '' && PAGES.indexOf(topName()) >= 0;
-    if (el.textContent !== text) el.textContent = text;
-    el.setAttribute('aria-label', text ? 'Now playing: ' + text.slice(text.indexOf(' ') + 1) : '');
+    write(text);
     el.classList.toggle('hidden', !shown);
     doc.documentElement.classList.toggle('chip-shown', shown); // the Home top bar makes room (app.css)
     if (focused) setFocus(false); // a new screen or a stop takes focus back to the page
   }
 
   music.onChange(() => {
-    if (focused && music.current()) {
-      const text = textNow();
-      if (el.textContent !== text) el.textContent = text;
-      return;
-    }
+    if (focused && music.current()) return write(textNow());
     refresh();
   });
   refresh();
