@@ -127,7 +127,18 @@ test('a key the priority handler takes never reaches the top screen or the globa
   router.init(root, null);
 });
 
-test('top-change listeners hear every push, replace, reset and back, after the new top screen shows', () => {
+test('top-change listeners run before the new top screen shows, so its onShow sees their changes', () => {
+  const seen = [];
+  const off = router.onTopChange(() => seen.push('top ' + router.top().name));
+  const named = name => Object.assign(screen(name, { ambience: false, onShow: false }), { name, onShow: () => seen.push('show ' + name) });
+  router.reset(named('a'));
+  router.push(named('b'));
+  router.back();
+  off();
+  assert.deepEqual(seen, ['top a', 'show a', 'top b', 'show b', 'top a', 'show a']);
+});
+
+test('top-change listeners hear every push, replace, reset and back', () => {
   const tops = [];
   const off = router.onTopChange(() => tops.push(router.top().name));
   const named = name => Object.assign(screen(name), { name });
