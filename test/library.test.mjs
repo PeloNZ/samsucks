@@ -741,3 +741,18 @@ test('moving into a page that lands later fills the focus line when it lands', a
   await flush();
   assert.match(screen.el.find('lib-focus').textContent, /^Movie \d+ /);
 });
+
+test('a CH letter leaves the focus line when the sort changes; page 0 then fills it', async () => {
+  const server = fakeServer({
+    letters: [
+      { size: 10, key: 'A', title: 'A' },
+      { size: 20, key: 'B', title: 'B' },
+    ],
+  });
+  const screen = await open(server);
+  screen.onKey('pagedown');
+  assert.equal(screen.el.find('lib-focus').textContent, 'B');
+  screen.onKey('yellow');
+  await flush();
+  assert.match(screen.el.find('lib-focus').textContent, /^Movie 1 /);
+});
