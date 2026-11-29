@@ -81,6 +81,9 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let readingOrder = 0;
   /** @type {Promise<void> | null} The shuffle or unshuffle request that is pending. */
   let reordering = null;
+  let heldOrder = 0; // the queue order of the window held now
+  /** Ratings this session set, by ratingKey, so a window read that holds an older copy of an item keeps them. */
+  const ratings = new Map();
   /** @type {Set<() => void>} */
   const listeners = new Set();
   const changed = () => listeners.forEach(fn => fn());
@@ -159,6 +162,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   // `centerId` the answer could hold; fewer after the center means the queue ends inside the window.
   function hold(metadata, centerId, size, currentId) {
     items = metadata || [];
+    for (const it of items) if (ratings.has(it.ratingKey)) it.userRating = ratings.get(it.ratingKey);
     const center = items.findIndex(it => it.playQueueItemID === centerId);
     atEnd = items.length - 1 - center < size;
     index = items.findIndex(it => it.playQueueItemID === currentId);
@@ -183,6 +187,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
           // The current item moved out of the read's window while it ran: keep the window held now.
           if (!(mc.Metadata || []).some(it => it.playQueueItemID === currentId)) return;
           hold(mc.Metadata, centerId, WINDOW, currentId);
+          heldOrder = ord;
           changed(); // Up next is longer now
         },
         e => {
@@ -199,6 +204,13 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     return read;
   }
 
+  // Sets the rating of every held copy of the item and remembers it for later window reads.
+  function setRating(key, value) {
+    ratings.set(key, value);
+    for (const it of items) if (it.ratingKey === key) it.userRating = value;
+    changed();
+  }
+
   function refillIfNear() {
     if (!atEnd && items.length - 1 - index <= NEAR) refill();
   }
@@ -206,6 +218,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   // Stops playback. The queue stays stored for resume.
   function stop() {
     generation++;
+    reordering = null; // a shuffle answer for this queue no longer counts
     closeItem(player ? player.time() : 0, false);
     index = -1;
     paused = false;
@@ -259,6 +272,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     /** @param {PlaySource} request */
     async play({ kind, item, track, shuffle }) {
       const gen = ++generation;
+      reordering = null;
       const server = getServer();
       const target = kind === 'playlist' ? { playlistID: item.ratingKey } : { uri: itemUri(server, item) };
       const mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
@@ -290,7 +304,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
         player.restart();
         if (paused) {
           paused = false;
-          report('playing', reported, 0);
+          if (reported) report('playing', reported, 0);
           changed();
         }
         return;
@@ -312,7 +326,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     pause() {
       if (index < 0 || paused) return;
       paused = true;
-      report('paused', reported, player.time());
+      if (reported) report('paused', reported, player.time()); // between tracks no play is open
       player.pause();
       changed();
     },
@@ -320,7 +334,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     resume() {
       if (index < 0 || !paused) return;
       paused = false;
-      report('playing', reported, player.time());
+      if (reported) report('playing', reported, player.time());
       player.resume();
       changed();
     },
@@ -362,15 +376,15 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
      */
     async rate(stars) {
       if (index < 0) return;
-      const item = items[index];
-      const before = item.userRating;
-      item.userRating = stars * 2;
-      changed();
+      const key = items[index].ratingKey;
+      const before = ratings.has(key) ? ratings.get(key) : items[index].userRating;
+      const value = stars * 2;
+      setRating(key, value);
       try {
-        await getServer().rate(item.ratingKey, stars * 2);
+        await getServer().rate(key, value);
       } catch (e) {
-        item.userRating = before;
-        changed();
+        // Put the old rating back, unless a later rating replaced this one.
+        if (ratings.get(key) === value) setRating(key, before);
         throw e;
       }
     },
@@ -409,7 +423,15 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
           order++;
           atEnd = false;
           changed();
-          return refill();
+          return refill().then(() => {
+            // The read failed or missed the current item: hold the answer's window when it has the current item.
+            if (gen !== generation || heldOrder === order || index < 0) return;
+            const currentId = items[index].playQueueItemID;
+            if (!(mc.Metadata || []).some(it => it.playQueueItemID === currentId)) return;
+            hold(mc.Metadata, mc.playQueueSelectedItemID, POST_WINDOW, currentId);
+            heldOrder = order;
+            changed();
+          });
         });
       const done = () => {
         if (reordering === run) reordering = null;
@@ -427,6 +449,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
     /** Stops playback and removes the stored queue: it belongs to the user who leaves. */
     clear() {
       stop();
+      ratings.clear();
       store.set(STORE_KEY, undefined);
     },
 
