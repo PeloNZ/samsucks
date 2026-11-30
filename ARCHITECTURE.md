@@ -120,7 +120,7 @@ A screen is `{ el, onKey(action) -> bool?, onShow?, onHide?, destroy?, ambience?
 
 A route is `{ screen, item, opts? }`. `screen` is an id. `nav.js` holds the one table from id to constructor: `album`, `artist`, `detail`, `player`, `now-playing`, `library`, `music`, `playlist`. An unknown id logs a warning and opens nothing ([ADR 0006](docs/adr/0006-routes-name-screens-by-id.md)).
 
-`nav.itemRoute(item, 'open' | 'play')` asks the registry for the item type's route. A `now-playing` route with an item means: start the music queue and stay on the screen. Only the chip opens Now Playing.
+`nav.itemRoute(item, 'open' | 'play')` asks the registry for the item type's route. A `now-playing` route with an item means: start the music queue and stay on the screen. Only the chip opens Now Playing. The route calls `nav.pressPlay(source)`: for the source that plays, is paused or loads it calls `music.toggle()` (cancel the wait, resume or pause); for another source it starts that source through `playMusic`.
 
 ## Session and connection
 
@@ -291,8 +291,11 @@ sequenceDiagram
 - The session holds a window of the server queue and reads more near its end.
 - Stations are continuous queues. Shuffle, repeat and rate go through the server.
 - A stop the user asks for cancels a play that waits for its queue. A stop at the queue end does not.
+- `state()` is `loading`, `playing`, `paused` or `stopped`. `loading` means a play waits for its queue; an old queue, if any, keeps playing until the new one arrives.
+- `sourceKey(item)` names a queue source's item: its `ratingKey`, or its `key` for a station. `isSource(kind, key)` is true for the source that plays, is paused or loads (false for a missing key). `isPlayingSource(kind, key)` is the same and not paused: a Play button shows Pause then. `toggle()` is the one Play/Pause rule: loading cancels the wait, paused resumes, else pauses. The Play buttons (`nav.pressPlay`), the now-playing button and the Play/Pause key use it.
+- A station tile shows the pause bars on its note mark while `isPlayingSource('station', key)` holds (`markTile`).
 - `visibilitychange` with `document.hidden` stops music.
-- `music/keys.js` maps media keys to the session. `onKey` runs before the top screen and takes the keys while music plays or is paused, except when the top screen sets `ownsMediaKeys` (the video player). `onUnhandled` runs after the screens: with music stopped, Play or Play/Pause resumes the stored queue in place.
+- `music/keys.js` `createMusicKeys(session, top)` maps media keys to the session; `top` is `router.top`. `onKey` runs before the top screen and takes the keys while music plays, is paused or loads (Pause and Play/Pause cancel a load), except when the top screen sets `ownsMediaKeys` (the video player). `onUnhandled` runs after the screens: with music stopped, Play or Play/Pause resumes the stored queue in place.
 - `platform/capabilities.js` `musicDirectPlay(media, onTv)` decides which files play directly. The rest stream as a server MP3 transcode.
 
 ### Plex quirks
@@ -524,6 +527,7 @@ The TV CPU is slow. The README records measurements.
 
 - `ui/row.js` and `ui/grid.js` are virtualized. They reuse a fixed pool of tiles (`ui/pool.js`, `ui/tile.js`) and move the track by `transform`. The focus ring stays still and content slides under it.
 - `ui/backdrop.js` draws the background as a 2×2 WebGL texture.
+- `util/dom.js` `place(parent, el, on)` puts an element in a parent or takes it out, and a call that changes nothing touches nothing.
 - `ui/images.js` requests images at the exact on-screen size, which comes from the tile kind.
 - Every tile holds a note mark (`.tile-note`) for the album that holds the current track (`music.currentAlbumKey()`). A tile sets it when it binds an item (`markTile`). A screen that shows album tiles calls `markPlaying()` on its rows, grids, strip and card from `music.onChange`, and stops listening in `destroy`.
 - Animate only `transform` and `opacity`. Do not repaint large areas. Do not create DOM nodes while scrolling.
