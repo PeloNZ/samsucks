@@ -1,7 +1,7 @@
 // The artist page: a hero (photo, name, Play, Shuffle and, when the artist has a station, Radio).
 // The shell draws at once from the item passed in; the detail call fills the rest.
 // Up from the hero is left to the app, so the chip can take focus.
-import { h, setHtml, toggleClass } from '../util/dom.js';
+import { h, setHtml, setText, toggleClass } from '../util/dom.js';
 import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
 import { session } from '../session.js';
 import { playMusic } from '../nav.js';
@@ -14,6 +14,7 @@ export function ArtistScreen(artist) {
   const photo = h('img', 'artist-photo', el);
   photo.src = session.server.image(artist.thumb, PHOTO, PHOTO);
   h('h1', 'artist-name', el).textContent = artist.title;
+  const facts = h('div', 'artist-facts', el);
 
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
@@ -42,6 +43,8 @@ export function ArtistScreen(artist) {
       const detail = await session.server.artist(artist.ratingKey);
       station = (detail && detail.Stations && detail.Stations.Metadata && detail.Stations.Metadata[0]) || null;
       toggleClass(radio, 'hidden', !station);
+      const tags = list => (list || []).map(t => t.tag).join(', ');
+      setText(facts, [tags(detail.Genre), tags(detail.Country)].filter(Boolean).join(' · '));
     } catch (e) {
       error('artist detail failed', artist.title, e);
     }
