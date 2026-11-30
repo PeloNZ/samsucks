@@ -572,7 +572,7 @@ html.fast .tile-img {
   font-size: 0;
 }
 .tile-note.pause::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 16px;
   left: 18px;

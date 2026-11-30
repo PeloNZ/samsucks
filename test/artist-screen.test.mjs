@@ -52,7 +52,8 @@ function fakePlex(gates = {}, fail = []) {
     let body = null;
     const detail = u.pathname.match(/^\/library\/metadata\/(\d+)$/);
     if (detail && SLUG[detail[1]]) body = fixture(FX + SLUG[detail[1]] + '-detail.json');
-    if (detail && stationRatingKey && body.MediaContainer.Metadata[0].Stations) body.MediaContainer.Metadata[0].Stations.Metadata[0].ratingKey = stationRatingKey;
+    if (detail && stationRatingKey && body.MediaContainer.Metadata[0].Stations)
+      body.MediaContainer.Metadata[0].Stations.Metadata[0].ratingKey = stationRatingKey;
     const tagList = u.pathname.match(/^\/library\/sections\/5\/(format|subformat)$/);
     if (tagList && params.type === '9') {
       body = fixture(FX + 'tags-' + tagList[1] + '.json');
