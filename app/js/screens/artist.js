@@ -13,7 +13,7 @@ import { Grid } from '../ui/grid.js';
 import { createPopularList } from '../ui/popular-list.js';
 import { latestRelease, mostPlayedRows } from '../music/artist-popular.js';
 import { registry } from '../features/index.js';
-import { openItem, openTagLibrary, playMusic } from '../nav.js';
+import { openDetailTag, openItem, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
 import { loadSimilar } from '../music/similar.js';
 import { createAbout, hasAbout } from '../ui/artist-about.js';
@@ -39,7 +39,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   const factsPart = createPart(facts, el, 'facts-loader', timers);
 
   const tabs = h('div', 'artist-tabs', el);
-  /** The tabs: { id, label, items, el }. The album type tabs, then Similar. */
+  /** The tabs: { id, label, items, el }, in tab order: Popular, the album type tabs, Similar, About. */
   let tabList = [];
   let current = 0;
 
@@ -155,7 +155,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
     return detail;
   }
 
-  /** Shows one album tab: the grid takes that tab's albums and starts at the first. */
+  /** Shows one tab: the album grid or the similar artists grid takes that tab's items and starts at the first. */
   function showTab(i) {
     current = i;
     const isSimilar = !!tabList[i] && tabList[i].id === 'similar';
@@ -215,11 +215,17 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
     setGroup('popular', popular.count ? [popularTab] : []);
   }
 
+  /** The artist's library section: the one on the item, else the detail's. Throws when neither has it. */
+  async function sectionOf(detailLoaded) {
+    const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
+    if (!section) throw new Error('no library section for the artist');
+    return section;
+  }
+
   /** Loads the popular and most played tracks; a call that fails leaves its list out. */
   async function loadPopular(detailLoaded) {
     try {
-      const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
-      if (!section) throw new Error('no library section for the artist');
+      const section = await sectionOf(detailLoaded);
       const part = (call, what) =>
         call.catch(e => {
           error('artist ' + what + ' failed', artist.title, e);
@@ -237,8 +243,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
 
   async function loadAlbums(detailLoaded) {
     try {
-      const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
-      if (!section) throw new Error('no library section for the artist');
+      const section = await sectionOf(detailLoaded);
       const typed = await loadAlbumTabs(session.server, section, artist.ratingKey);
       settled = true;
       allAlbums = typed.albums;
@@ -262,13 +267,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   async function addAboutTab(detailLoaded) {
     const detail = await detailLoaded;
     if (!hasAbout(detail)) return;
-    about = createAbout(el, detail, panel, (key, tag) =>
-      openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 8, {
-        id: key.toLowerCase(),
-        key: tag.id,
-        title: tag.tag,
-      }),
-    );
+    about = createAbout(el, detail, panel, (key, tag) => openDetailTag(detail, 8, key, tag));
     setGroup('about', [makeTab('About', { about: true })]);
   }
 

@@ -1,4 +1,4 @@
-// The artist's About content: the bio in one box, cut to fit, and the style and mood chips.
+// The About content of an artist or an album: the bio or review in one box, cut to fit, and the style and mood chips.
 import { h, toggleClass } from '../util/dom.js';
 
 const ROWS = ['Style', 'Mood']; // chips: styles, then moods
@@ -24,7 +24,7 @@ export function cutText(text, chars = BIO_CHARS) {
  * `facts` are plain label and value lines between the text box and the chips; `chars` sets where the text is cut; `className` is added to the view.
  * With `leftExits`, Left from the first item of a row returns false so the screen can take focus back.
  * @param {HTMLElement} parent
- * @param {any} detail  The artist detail.
+ * @param {any} detail  The artist or album detail.
  * @param {{ open(text: string): void }} panel
  * @param {(key: string, tag: { id: number, tag: string }) => void} [onTag]
  * @param {{ facts?: { label: string, value: string }[], chars?: number, className?: string, leftExits?: boolean }} [options]

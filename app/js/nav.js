@@ -102,18 +102,36 @@ export function openLibrary(section) {
  * @param {{ key: string|number, title: string }} section  The music section.
  * @param {8 | 9} itemType  8 opens Artists, 9 opens Albums.
  * @param {{ id: string, key: string|number, title: string }} filter  The filter id ('style' or 'mood'), the tag id and the tag name.
- * @returns {import('./features/registry.js').Route}
+ * @param {import('./features/registry.js').Registry} [reg]
+ * @returns {import('./features/registry.js').Route | null}
  */
-export function tagLibraryRoute(section, itemType, filter) {
+export function tagLibraryRoute(section, itemType, filter, reg = registry) {
+  const owner = reg.sectionWithView(itemType);
+  if (!owner) return null;
   return {
-    screen: 'music',
-    item: { type: 'artist', key: String(section.key), title: section.title },
+    screen: owner.entry.screen,
+    item: { type: owner.type, key: String(section.key), title: section.title },
     opts: { itemType, filter: { id: filter.id, key: String(filter.key), title: filter.title } },
   };
 }
 
 export function openTagLibrary(section, itemType, filter) {
   openRoute(tagLibraryRoute(section, itemType, filter));
+}
+
+/**
+ * Opens the library of one item type in the music section of an artist or album detail, filtered by one of its chips.
+ * @param {{ librarySectionID: string|number, librarySectionTitle: string }} detail
+ * @param {8 | 9} itemType
+ * @param {string} key  The chip row key: 'Style' or 'Mood'.
+ * @param {{ id: number, tag: string }} tag
+ */
+export function openDetailTag(detail, itemType, key, tag) {
+  openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, itemType, {
+    id: key.toLowerCase(),
+    key: tag.id,
+    title: tag.tag,
+  });
 }
 
 export function openSearch() {

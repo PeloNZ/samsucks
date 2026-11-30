@@ -114,11 +114,11 @@ The row of the artist's album covers at the top of the album page, oldest first,
 _Avoid_: album carousel, discography row
 
 **Album page**:
-The screen that opens from an album tile, in layout L3. It shows the cover, title, "Artist · year", Play, Shuffle and a pooled track list on the left, and an empty right column that the album-detail tickets fill. Focus opens on track 1; Up from track 1 reaches Play and Shuffle, and Up from those reaches the album strip. Track numbers are the server's `index` values, gaps included. The playing track's row has a marker. The playlist page shares the track list but keeps its own layout, with focus on Play.
+The screen that opens from an album tile, in layout L3. It shows the cover, title, "Artist · year", Play, Shuffle and a pooled track list on the left, and a right column with About this album (review, facts, style and mood chips) and Similar albums. Each part loads on its own, shows a loader after 100 ms and fades in. Focus opens on track 1; Up from track 1 reaches Play and Shuffle, and Up from those reaches the album strip. Track numbers are the server's `index` values, gaps included. The playing track's row has a marker. The playlist page shares the track list but keeps its own layout, with focus on Play.
 _Avoid_: album detail
 
 **Artist page**:
-The screen that opens from an artist tile. A hero shows the photo, name, genre and country, Play, Shuffle and, when the server has a station for the artist, Radio. A tab row sits under it, with one Albums tab that lists every album in a pooled grid. Focus opens on Play; its zones are the hero buttons, the tabs and the content. Each part loads on its own, shows a loader after 100 ms and fades in. Back leaves the page from any zone.
+The screen that opens from an artist tile. A hero shows the photo, name, genre and country, Play, Shuffle and, when the server has a station for the artist, Radio. A tab row sits under it, with the tabs Popular, one per album type that holds albums (a pooled grid), Similar and About; each tab shows only when its data has content. Focus opens on Play; its zones are the hero buttons, the tabs and the content. Each part loads on its own, shows a loader after 100 ms and fades in. Back leaves the page from any zone.
 _Avoid_: artist detail
 
 **Music session**:
