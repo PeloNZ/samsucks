@@ -1,4 +1,4 @@
-// The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, a pooled track list and an empty right column. Focus opens on track 1.
+// The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, a pooled track list and a right column with About this album. Focus opens on track 1.
 // The playlist page shares the track list: a playlist's cover, title, tracks and numbering, with focus on Play and no right column.
 // Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
 import { h, setHtml, setText, setTransform, toggleClass } from '../util/dom.js';
@@ -273,7 +273,7 @@ function TrackPage(src) {
     }
   }
 
-  // A strip move replaces the album in place: same screen, new header and tracks.
+  // A strip move replaces the album in place: same screen, new header, tracks and About.
   function showAlbum(next) {
     Object.assign(src, src.strip.parts(next));
     cover.src = session.server.image(src.cover, COVER, COVER);
@@ -286,7 +286,11 @@ function TrackPage(src) {
   }
   // A chip opens the Albums library of the album's section with that style or mood.
   const openChip = (detail, key, tag) =>
-    openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 9, { id: key.toLowerCase(), key: tag.id, title: tag.tag });
+    openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 9, {
+      id: key.toLowerCase(),
+      key: tag.id,
+      title: tag.tag,
+    });
 
   // About this album for the album shown: built when its detail lands, absent for an unmatched album.
   let about = null;
@@ -303,7 +307,12 @@ function TrackPage(src) {
       const detail = await src.about();
       if (mine !== aboutGeneration) return;
       if (detail.guid.startsWith('local://')) return;
-      about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), { facts: albumFacts(detail), chars: REVIEW_CHARS, className: 'album-about', leftExits: true });
+      about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), {
+        facts: albumFacts(detail),
+        chars: REVIEW_CHARS,
+        className: 'album-about',
+        leftExits: true,
+      });
       about.show(true);
     } catch (e) {
       error('album about failed', src.title, e);
