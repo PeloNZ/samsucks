@@ -1087,6 +1087,14 @@ test('a resumed queue keeps its source: isSource is true for the album it was ma
   assert.equal(music.isSource('album', 'other'), false);
 });
 
+test('resuming an old stored entry with a kind and a title but no key does not throw and names no source item', async () => {
+  const { music } = setup({ entry: { ...ENTRY, kind: 'album', from: 'Old Album' }, stored: true });
+  await music.resumeStored();
+  assert.equal(music.state(), 'playing');
+  assert.equal(music.isSource('album', ALBUM.ratingKey), false);
+  assert.equal(music.isSource('album', undefined), false);
+});
+
 // Track 2 has a codec this device cannot play; the others play directly.
 const NOT_TRACK_2 = item => item.title !== 'Track 2';
 const transcodeCalls = plex => plex.calls.filter(c => c.path.startsWith('/audio/:/transcode/universal/'));
