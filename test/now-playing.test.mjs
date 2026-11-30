@@ -661,3 +661,14 @@ test('a shuffled album queue shows each track its own number', async () => {
   await flush();
   assert.deepEqual(numbers(screen), ['4', '3', '2']);
 });
+
+test('Enter on Pause while another source loads cancels that play, as a page Play button does', async () => {
+  const { screen } = await open();
+  const other = music.play({ kind: 'album', item: { ratingKey: '999', title: 'Other' } });
+  assert.equal(music.state(), 'loading');
+  assert.equal(button(screen, 1).getAttribute('aria-label'), 'Pause');
+  screen.onKey('enter');
+  assert.equal(music.state(), 'stopped');
+  await other;
+  assert.equal(music.state(), 'stopped');
+});
