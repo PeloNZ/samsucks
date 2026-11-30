@@ -44,7 +44,7 @@ afterEach(reset);
 after(reset);
 
 // The screen on top of a base screen, so Back has somewhere to go.
-async function open(artist) {
+async function open(artist, deps) {
   fakePlex();
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   session.server = server;
@@ -56,7 +56,7 @@ async function open(artist) {
     createAudio: () => ({ open() {}, stop() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
-  const screen = ArtistScreen(artist);
+  const screen = ArtistScreen(artist, deps);
   await flush();
   reset();
   const base = { el: new FakeEl('div') };
@@ -77,4 +77,28 @@ test('Smashing Pumpkins and Chelsea Wolfe show an About tab; AGONICA has no bio 
     const { screen } = await open(artist);
     assert.equal(tabLabels(screen).includes('About'), expected, artist.title);
   }
+});
+
+// Moves focus to the About tab, then into its content.
+function intoAbout(screen) {
+  inject('down');
+  for (let i = 0; i < 10 && focused(screen) !== 'About'; i++) inject('right');
+  assert.equal(focused(screen), 'About');
+  inject('down');
+}
+const panelOf = screen => screen.el.find('text-panel');
+
+test('the bio shows in one box that ends with an ellipsis; OK opens the whole bio in the panel', async () => {
+  const bio = detailOf(SP).summary;
+  assert.equal(bio.length > 12000, true);
+  const { screen } = await open(SP);
+  intoAbout(screen);
+  const box = screen.el.find('about-bio').textContent;
+  assert.equal(box.endsWith('…'), true);
+  assert.equal(box.length < 1000, true);
+  assert.equal(bio.startsWith(box.slice(0, 100)), true);
+  assert.equal(panelOf(screen).classList.contains('open'), false);
+  inject('enter');
+  assert.equal(panelOf(screen).classList.contains('open'), true);
+  assert.equal(screen.el.find('text-panel-body').textContent, bio);
 });
