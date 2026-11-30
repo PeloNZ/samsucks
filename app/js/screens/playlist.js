@@ -33,7 +33,7 @@ export function PlaylistScreen(playlist) {
     list.setActive(zone === 'list');
   }
   // The Play button shows Pause while this playlist is the music source and not paused.
-  const showPlayState = () => head.setPlaying(music.isSource('playlist', playlist.ratingKey) && music.state() !== 'paused');
+  const showPlayState = () => head.setPlaying(music.isPlayingSource('playlist', playlist.ratingKey));
   render();
   showPlayState();
 

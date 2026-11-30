@@ -1,4 +1,4 @@
-// Remote media keys for music. They act on the music session from every screen while music plays or is paused.
+// Remote media keys for music. They act on the music session from every screen while music plays, is paused or loads.
 // The handler never calls preventDefault().
 
 const SEEK_MS = 10000;
@@ -11,6 +11,7 @@ const SEEK_MS = 10000;
  * @property {() => void} pause
  * @property {() => void} resume
  * @property {() => void} stop
+ * @property {() => void} toggle
  * @property {() => unknown} resumable
  * @property {() => Promise<void>} resumeStored
  * @property {(ms: number) => void} seek
@@ -30,13 +31,12 @@ export function createMusicKeys(session, top) {
     session.seek(Math.max(0, end > 0 ? Math.min(to, end) : to));
   };
   const state = () => session.state();
-  // While the queue loads, nothing plays: Pause and Play/Pause cancel the waiting play.
-  const cancelOrPause = () => (state() === 'loading' ? session.stop() : session.pause());
+  // While a play waits for its queue, Pause and Play/Pause cancel it.
   /** @type {Record<string, () => void>} */
   const actions = {
-    playpause: () => (state() === 'paused' ? session.resume() : cancelOrPause()),
+    playpause: () => session.toggle(),
     play: () => state() === 'paused' && session.resume(),
-    pause: () => (state() === 'loading' ? session.stop() : state() === 'playing' && session.pause()),
+    pause: () => state() !== 'paused' && session.toggle(),
     stop: () => session.stop(),
     ff: () => seekBy(SEEK_MS),
     rw: () => seekBy(-SEEK_MS),
@@ -46,14 +46,14 @@ export function createMusicKeys(session, top) {
   return {
     /** Runs when no screen took the key: Play or Play/Pause with music stopped resumes the stored queue, on the same screen. */
     onUnhandled(action) {
-      if ((action !== 'play' && action !== 'playpause') || session.state() !== 'stopped' || !session.resumable()) return false;
+      if ((action !== 'play' && action !== 'playpause') || state() !== 'stopped' || !session.resumable()) return false;
       session.resumeStored();
       return true;
     },
     onKey(action) {
       const owner = top();
       if (owner && owner.ownsMediaKeys) return false;
-      if (session.state() === 'stopped' || !Object.prototype.hasOwnProperty.call(actions, action)) return false;
+      if (state() === 'stopped' || !Object.prototype.hasOwnProperty.call(actions, action)) return false;
       actions[action]();
       return true;
     },

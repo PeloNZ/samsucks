@@ -4,9 +4,10 @@
 // The shell draws at once from the item passed in; the detail and the albums load as parts, each with its own loader.
 // The album tabs appear when the albums and their types have loaded.
 // Up from the hero is left to the app, so the chip can take focus. Back is never handled: it leaves the page from any zone.
-import { h, setHtml, setText, show, toggleClass } from '../util/dom.js';
-import { iconButton, pauseBars, playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
+import { h, setText, show, toggleClass } from '../util/dom.js';
+import { iconButton, playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPart } from '../ui/part.js';
+import { showPlayButton } from '../ui/track-head.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { Grid } from '../ui/grid.js';
@@ -293,13 +294,8 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   // Play shows Pause while the artist is the music source and the state is not paused; an album of the artist does not count.
   // Radio shows Pause the same way for the artist's station.
   function showPlayState() {
-    const notPaused = music.state() !== 'paused';
-    const set = (button, label, icon, on) => {
-      button.setAttribute('aria-label', on ? 'Pause' : label);
-      setHtml(button, on ? pauseBars : icon);
-    };
-    set(play, 'Play', playArrow, notPaused && music.isSource('artist', artist.ratingKey));
-    set(radio, 'Radio', radioIcon, notPaused && !!station && music.isSource('station', sourceKey(station)));
+    showPlayButton(play, music.isPlayingSource('artist', artist.ratingKey));
+    showPlayButton(radio, !!station && music.isPlayingSource('station', sourceKey(station)), 'Radio', radioIcon);
   }
   showPlayState();
   // The page listens until it is destroyed, also while hidden under another screen, so the buttons and album marks are right on return.

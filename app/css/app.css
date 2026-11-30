@@ -805,8 +805,8 @@ html.fast .nav-track {
 .album-side .about-bio {
   padding: 16px 20px;
   font-size: 28px;
-  -webkit-line-clamp: 12;
-  max-height: 520px;
+  -webkit-line-clamp: 12; /* the clamp ends the text with an ellipsis; paragraph gaps add height, so no max-height */
+  max-height: none;
 }
 .about-fact {
   display: flex;

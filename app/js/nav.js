@@ -152,10 +152,7 @@ export function playMusic(source) {
  */
 export function pressPlay(source) {
   if (!music.isSource(source.kind, sourceKey(source.item))) return playMusic(source);
-  const state = music.state();
-  if (state === 'loading') music.stop();
-  else if (state === 'paused') music.resume();
-  else music.pause();
+  music.toggle();
   return Promise.resolve();
 }
 

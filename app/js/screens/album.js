@@ -250,7 +250,7 @@ export function AlbumScreen(album, { timers } = {}) {
 
   // The Play button shows Pause while this album is the music source and not paused.
   function showPlayState() {
-    head.setPlaying(music.isSource('album', parts.play.item.ratingKey) && music.state() !== 'paused');
+    head.setPlaying(music.isPlayingSource('album', parts.play.item.ratingKey));
   }
   showPlayState();
 
