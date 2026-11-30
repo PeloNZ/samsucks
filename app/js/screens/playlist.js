@@ -1,5 +1,5 @@
 // The playlist page: a playlist's cover, title, tracks and numbering, with focus on Play and no right column.
-// Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
+// Play, Shuffle and Enter on a track start the music session and keep the page on top; the playing track's row has a marker.
 import { createHead } from '../ui/track-head.js';
 import { createTrackList } from '../ui/track-list.js';
 import { useAmbience } from '../ui/backdrop.js';

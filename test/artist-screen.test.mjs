@@ -7,7 +7,7 @@ const dom = installFakeDom();
 
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
-const { initMusic } = await import('../app/js/music/session.js');
+const { initMusic, music } = await import('../app/js/music/session.js');
 const { ArtistScreen } = await import('../app/js/screens/artist.js');
 const icons = await import('../app/js/ui/icons.js');
 const { session } = await import('../app/js/session.js');
@@ -138,14 +138,15 @@ test('focus opens on Play; Enter creates a queue for the artist and plays its fi
   assert.equal(opened.length, 1);
 });
 
-test('Enter on Play opens now-playing once the queue plays', async () => {
+test('Enter on Play keeps the artist page on top once the queue plays', async () => {
   const { screen } = await open();
   startRouter();
   router.reset(screen);
   inject('enter');
   assert.equal(router.top(), screen); // the queue is not made yet
   await flush();
-  assert.equal(router.top().name, 'nowplaying');
+  assert.equal(router.top(), screen);
+  assert.equal(music.state(), 'playing');
 });
 
 test('Shuffle, right of Play, plays the artist shuffled', async () => {

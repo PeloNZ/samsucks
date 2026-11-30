@@ -128,3 +128,24 @@ test('nexttrack skips to the next track and prevtrack to the previous', async ()
   assert.equal(keys.onKey('prevtrack'), true);
   assert.equal(music.current().title, 'Track 1');
 });
+
+test('stop, pause and playpause cancel a play that waits for its queue, and take the key', async () => {
+  for (const action of ['stop', 'pause', 'playpause']) {
+    const { audio, music, keys } = setup();
+    const playing = music.play({ kind: 'album', item: { ratingKey: '1' } });
+    assert.equal(music.state(), 'loading', action);
+    assert.equal(keys.onKey(action), true, action);
+    assert.equal(music.state(), 'stopped', action);
+    await playing;
+    assert.equal(music.state(), 'stopped', action);
+    assert.deepEqual(audio.calls, [], action);
+  }
+});
+
+test('play does not cancel a play that waits for its queue', async () => {
+  const { music, keys } = setup();
+  const playing = music.play({ kind: 'album', item: { ratingKey: '1' } });
+  keys.onKey('play');
+  await playing;
+  assert.equal(music.state(), 'playing');
+});

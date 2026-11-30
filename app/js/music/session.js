@@ -96,6 +96,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
   let transcode = null;
   let transcodeSeq = 0;
   let starting = false; // a play waits for its queue
+  /** @type {QueueSource | null} The source of the play that waits for its queue. */
+  let pending = null;
   let playSeq = 0; // the newest play() call; an older one's answer is dropped
   let userStops = 0; // stops the user asked for; one drops a play that waits for its queue
   let continuous = false; // a station: the server adds items as it plays, so the queue has no end and no repeat
@@ -373,13 +375,17 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
             ? { uri: 'server://' + server.id + '/com.plexapp.plugins.library' + item.key }
             : { uri: itemUri(server, item) };
       starting = true;
+      pending = { kind, item };
+      changed();
       let mc;
       try {
         mc = await server.createPlayQueue({ ...target, key: track && track.key, shuffle });
       } catch (e) {
         if (seq === playSeq && stops === userStops) {
           starting = false;
-          if (index < 0) setNotice(CANT_PLAY); // with music playing, the failed choice leaves it alone
+          // With music playing, the failed choice leaves it alone.
+          if (index < 0) setNotice(CANT_PLAY);
+          else changed();
         }
         throw e;
       }
@@ -533,9 +539,20 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       return index >= 0 ? items[index].duration || 0 : 0;
     },
 
-    /** @returns {'playing' | 'paused' | 'stopped'} */
+    /** @returns {'loading' | 'playing' | 'paused' | 'stopped'} `loading`: a play waits for its queue and no track plays. */
     state() {
-      return index < 0 ? 'stopped' : paused ? 'paused' : 'playing';
+      return index < 0 ? (starting ? 'loading' : 'stopped') : paused ? 'paused' : 'playing';
+    },
+
+    /**
+     * True when the source of the queue that plays, is paused or is being made is this kind and item. A station has no
+     * ratingKey, so its `key` names it.
+     * @param {QueueSource['kind']} kind
+     * @param {string} ratingKey
+     */
+    isSource(kind, ratingKey) {
+      const from = index >= 0 ? source : starting ? pending : null;
+      return !!from && from.kind === kind && (from.item.ratingKey || from.item.key) === ratingKey;
     },
 
     /** The held items after the current one, in play order. */
@@ -718,6 +735,7 @@ export const music = {
   time: () => (active ? active.time() : 0),
   duration: () => (active ? active.duration() : 0),
   state: () => (active ? active.state() : 'stopped'),
+  isSource: (kind, ratingKey) => (active ? active.isSource(kind, ratingKey) : false),
   upNext: () => (active ? active.upNext() : []),
   source: () => (active ? active.source() : null),
   resumable: () => (active ? active.resumable() : null),

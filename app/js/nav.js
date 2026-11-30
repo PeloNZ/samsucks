@@ -47,7 +47,7 @@ const QUEUE_KINDS = ['album', 'artist', 'playlist', 'station', 'track'];
 
 /** @param {import('./features/registry.js').Route | null} route */
 function openRoute(route) {
-  // A now-playing route with an item means: play the item, then show now-playing.
+  // A now-playing route with an item means: play the item, and stay on the screen.
   // The route's `kind` option wins over the item type: a station has the playlist type.
   if (route && route.screen === 'now-playing' && route.item) {
     const kind = (route.opts && route.opts.kind) || route.item.type;
@@ -138,15 +138,11 @@ export function openNowPlaying() {
 }
 
 /**
- * Plays a music source, then opens now-playing, unless the user left the screen that asked for it while the queue was made.
+ * Plays a music source and keeps the user on the screen they are on. Now-playing opens from the chip (`openMusic`).
  * @param {import('./music/session.js').PlaySource} source
  */
 export function playMusic(source) {
-  const asker = router.top();
-  return music
-    .play(source)
-    .then(() => music.current() && router.top() === asker && openNowPlaying())
-    .catch(e => error('music play failed', source.kind, source.item.title, e));
+  return music.play(source).catch(e => error('music play failed', source.kind, source.item.title, e));
 }
 
 /**

@@ -1,6 +1,7 @@
 // The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, an album strip above them, a pooled track list and a right column
 // with About this album. Similar albums is a full-width grid below the screen, in the same page element. Focus opens on track 1. The strip replaces the album shown in place.
-// Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
+// Play, Shuffle and Enter on a track start the music session and keep the page on top; the playing track's row has a marker.
+// The Play button shows Pause while this album is the music source and the state is not paused.
 // Down from the last track or the bottom of the right column enters Similar albums and scrolls the page up; Up returns; Back goes to Play.
 // The Artists › button of a track with a credit opens the Go to artist list.
 import { createAlbumSide } from '../ui/album-side.js';
@@ -212,6 +213,7 @@ export function AlbumScreen(album, { timers } = {}) {
   function showAlbum(next) {
     parts = albumParts(next);
     head.set(parts);
+    showPlayState();
     list.setTracks([]);
     loadAlbum();
   }
@@ -240,9 +242,27 @@ export function AlbumScreen(album, { timers } = {}) {
   loadStrip();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
-  const off = music.onChange(list.markPlaying);
+  const off = music.onChange(() => {
+    list.markPlaying();
+    showPlayState();
+  });
 
   const start = source => playMusic(Object.assign({}, parts.play, source));
+
+  // The Play button shows Pause while this album is the music source and not paused.
+  function showPlayState() {
+    head.setPlaying(music.isSource('album', parts.play.item.ratingKey) && music.state() !== 'paused');
+  }
+  showPlayState();
+
+  // A press on Play: for the album that plays it cancels the wait, pauses or resumes; for another source it starts the album.
+  function pressPlay() {
+    if (!music.isSource('album', parts.play.item.ratingKey)) return start({});
+    const state = music.state();
+    if (state === 'loading') music.stop();
+    else if (state === 'paused') music.resume();
+    else music.pause();
+  }
 
   return {
     el,
@@ -318,7 +338,8 @@ export function AlbumScreen(album, { timers } = {}) {
             if (list.count) zone = 'list';
             break;
           case 'enter':
-            start(button === 1 ? { shuffle: true } : {});
+            if (button === 1) start({ shuffle: true });
+            else pressPlay();
             return true;
           default:
             return false;
