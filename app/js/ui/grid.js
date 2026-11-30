@@ -61,6 +61,9 @@ export class Grid {
     this.ring.style.height = this.size.h + 16 + 'px';
 
     this.visibleRows = Math.ceil(height / this.stepY) + 1;
+    // Rows that fit whole under the track's 12 px top; the last one needs no gap below it.
+    const fitRows = Math.floor((height - 12 - this.size.h - captionH) / this.stepY) + 1;
+    this.rowsAbove = Math.max(0, Math.min(1, fitRows - 1));
     this.poolRows = this.visibleRows + 2;
     this.rows = [];
     for (let r = 0; r < this.poolRows; r++) {
@@ -169,7 +172,8 @@ export class Grid {
 
   render() {
     // Keep the focused row second from the top (first row at the very top).
-    this.scrollRow = Math.max(0, this.row - 1);
+    // A grid too short for two rows puts the focused row at the top.
+    this.scrollRow = Math.max(0, this.row - this.rowsAbove);
     const firstRow = Math.max(0, this.scrollRow - 1);
     const lastRow = Math.min(this.rowCount, firstRow + this.poolRows);
     this.pool.show(firstRow, lastRow);
