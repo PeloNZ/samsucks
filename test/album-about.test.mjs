@@ -103,3 +103,76 @@ test('a matched album with one mood and the label "[no label]" shows them as giv
     ['Brooding'],
   );
 });
+
+const focused = screen =>
+  screen.el
+    .all('focus')
+    .map(e => (e.find('track-title') ? 'track ' + e.find('track-title').textContent : e.textContent))
+    .join('|');
+const panelOf = screen => screen.el.find('text-panel');
+
+test('Right from the track row focuses the review box; OK opens the full review and OK closes it', async () => {
+  const { screen } = await open('25667');
+  assert.match(focused(screen), /^track /);
+  assert.equal(screen.onKey('right'), true);
+  assert.ok(screen.el.find('about-bio').classList.contains('focus'));
+  assert.equal(screen.el.all('track-row').filter(r => r.classList.contains('focus')).length, 0);
+  screen.onKey('enter');
+  assert.ok(panelOf(screen).classList.contains('open'));
+  assert.equal(screen.el.find('text-panel-body').textContent, detailOf('25667').summary);
+  assert.equal(screen.onKey('enter'), true);
+  assert.ok(!panelOf(screen).classList.contains('open'));
+});
+
+test('Back closes the review panel and the screen stays', async () => {
+  const { screen } = await open('25667');
+  screen.onKey('right');
+  screen.onKey('enter');
+  assert.equal(screen.onKey('back'), true);
+  assert.ok(!panelOf(screen).classList.contains('open'));
+  assert.ok(screen.el.find('about-bio').classList.contains('focus'));
+  assert.equal(screen.onKey('back'), false);
+});
+
+test('Down and Up move between the review box and the chips; Left returns to the same track row', async () => {
+  const { screen } = await open('25667');
+  screen.onKey('down');
+  screen.onKey('down');
+  assert.equal(focused(screen), 'track Track 3');
+  screen.onKey('right');
+  screen.onKey('down');
+  assert.equal(focused(screen), 'Heavy Metal');
+  screen.onKey('down');
+  assert.equal(focused(screen), 'Bleak');
+  screen.onKey('up');
+  screen.onKey('up');
+  assert.ok(screen.el.find('about-bio').classList.contains('focus'));
+  assert.equal(screen.onKey('up'), true);
+  screen.onKey('down');
+  assert.equal(screen.onKey('left'), true);
+  assert.equal(focused(screen), 'track Track 3');
+});
+
+test('Left from the first chip returns to the track row; Left from a later chip moves along the row', async () => {
+  const { screen } = await open('25667');
+  screen.onKey('right');
+  screen.onKey('down');
+  screen.onKey('right');
+  assert.equal(focused(screen), 'Album Rock');
+  screen.onKey('left');
+  assert.equal(focused(screen), 'Heavy Metal');
+  screen.onKey('left');
+  assert.equal(focused(screen), 'track Track 1');
+});
+
+test('with no review, Right from a track goes to the first chip', async () => {
+  const { screen } = await open('30263');
+  screen.onKey('right');
+  assert.equal(focused(screen), 'Brooding');
+});
+
+test('with no About box, Right does nothing', async () => {
+  const { screen } = await open('30246');
+  assert.equal(screen.onKey('right'), true);
+  assert.match(focused(screen), /^track /);
+});
