@@ -23,6 +23,8 @@ after(reset);
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const DIR = new URL('./fixtures/music/artist-album/', import.meta.url);
+// A real track from the probe supplies the Media the list fixtures leave out.
+const ITEM = JSON.parse(readFileSync(new URL('./fixtures/music/play-queue-album.json', import.meta.url), 'utf8')).MediaContainer.Metadata[0];
 const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8')).MediaContainer;
 
 // Plex behind fetch: the album's real tracks and detail from the ticket 01 probe. `mutate` edits each track.
@@ -31,7 +33,7 @@ async function open(id, mutate = t => t) {
   const detail = existsSync(new URL(detailFile, DIR))
     ? fixture(detailFile).Metadata[0]
     : { ratingKey: id, type: 'album', title: 'Album ' + id, parentTitle: 'Artist', thumb: '/library/metadata/' + id + '/thumb/1', guid: 'local://' + id };
-  const tracks = fixture('album-' + id + '-tracks.json').Metadata.map(mutate);
+  const tracks = fixture('album-' + id + '-tracks.json').Metadata.map(t => mutate({ Media: ITEM.Media, ...t }));
   const opened = [];
   globalThis.fetch = async (url, init = {}) => {
     const u = new URL(String(url));

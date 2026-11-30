@@ -714,6 +714,9 @@ html.fast .nav-track {
 .album-l3 .track-row {
   width: 600px;
 }
+.album-l3 .track-artist {
+  max-width: 160px;
+}
 /* Album strip: small covers along the top, moved by transform. */
 .album-strip {
   position: absolute;
@@ -1084,6 +1087,23 @@ html.fast .track-track {
 .track-time {
   margin-left: 24px;
   color: var(--dim);
+}
+.track-artists {
+  margin-left: 16px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.track-artists:empty {
+  display: none;
+}
+.track-row.focus .track-artists {
+  color: var(--bg);
+}
+.track-row.focus .track-artists.focus {
+  background: var(--coral);
+  color: var(--cream);
 }
 .track-row.playing .track-num,
 .track-row.playing .track-title {
