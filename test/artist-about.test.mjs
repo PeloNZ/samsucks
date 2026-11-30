@@ -97,14 +97,21 @@ test('the bio shows in one box that ends with an ellipsis; OK opens the whole bi
   assert.equal(bio.length > 12000, true);
   const { screen } = await open(SP);
   intoAbout(screen);
-  const box = screen.el.find('about-bio').textContent;
+  const box = screen.el
+    .find('about-bio')
+    .all('about-para')
+    .map(p => p.textContent)
+    .join('\n');
   assert.equal(box.endsWith('…'), true);
   assert.equal(box.length < 1000, true);
   assert.equal(bio.startsWith(box.slice(0, 100)), true);
   assert.equal(panelOf(screen).classList.contains('open'), false);
   inject('enter');
   assert.equal(panelOf(screen).classList.contains('open'), true);
-  assert.equal(screen.el.find('text-panel-body').textContent, bio);
+  assert.deepEqual(
+    paragraphs(bodyOf(screen)),
+    bio.split('\n').map(l => l.trim()),
+  );
 });
 
 const bodyOf = screen => screen.el.find('text-panel-body');
@@ -199,4 +206,17 @@ test('Down from the bio reaches the style chips, then the mood chips; Left and R
   inject('up');
   inject('up');
   assert.equal(screen.el.find('about-bio').classList.contains('focus'), true);
+});
+
+const paragraphs = el => el.all('about-para').map(p => p.textContent);
+
+test('the panel shows one paragraph per line of the bio, in order', async () => {
+  const lines = detailOf(SP)
+    .summary.split('\n')
+    .map(l => l.trim());
+  assert.equal(lines.length, 13);
+  const { screen } = await open(SP);
+  intoAbout(screen);
+  inject('enter');
+  assert.deepEqual(paragraphs(bodyOf(screen)), lines);
 });
