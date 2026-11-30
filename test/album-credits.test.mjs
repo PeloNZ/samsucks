@@ -24,7 +24,8 @@ after(reset);
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const DIR = new URL('./fixtures/music/artist-album/', import.meta.url);
 // A real track from the probe supplies the Media the list fixtures leave out.
-const ITEM = JSON.parse(readFileSync(new URL('./fixtures/music/play-queue-album.json', import.meta.url), 'utf8')).MediaContainer.Metadata[0];
+const ITEM = JSON.parse(readFileSync(new URL('./fixtures/music/play-queue-album.json', import.meta.url), 'utf8')).MediaContainer
+  .Metadata[0];
 const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8')).MediaContainer;
 
 // Plex behind fetch: the album's real tracks and detail from the ticket 01 probe. `mutate` edits each track.
@@ -32,7 +33,14 @@ async function open(id, mutate = t => t) {
   const detailFile = 'album-' + id + '-detail.json';
   const detail = existsSync(new URL(detailFile, DIR))
     ? fixture(detailFile).Metadata[0]
-    : { ratingKey: id, type: 'album', title: 'Album ' + id, parentTitle: 'Artist', thumb: '/library/metadata/' + id + '/thumb/1', guid: 'local://' + id };
+    : {
+        ratingKey: id,
+        type: 'album',
+        title: 'Album ' + id,
+        parentTitle: 'Artist',
+        thumb: '/library/metadata/' + id + '/thumb/1',
+        guid: 'local://' + id,
+      };
   const tracks = fixture('album-' + id + '-tracks.json').Metadata.map(t => mutate({ Media: ITEM.Media, ...t }));
   const opened = [];
   globalThis.fetch = async (url, init = {}) => {
@@ -64,7 +72,8 @@ async function open(id, mutate = t => t) {
   return { screen, opened };
 }
 
-const rowOf = (screen, title) => screen.el.all('track-row').find(r => r.style.visibility !== 'hidden' && r.find('track-title').textContent === title);
+const rowOf = (screen, title) =>
+  screen.el.all('track-row').find(r => r.style.visibility !== 'hidden' && r.find('track-title').textContent === title);
 // Moves focus down until the row of `title` is on screen.
 const goTo = (screen, title) => {
   for (let i = 0; i < 80 && !rowOf(screen, title); i++) screen.onKey('down');
@@ -72,7 +81,11 @@ const goTo = (screen, title) => {
   return rowOf(screen, title);
 };
 const credit = (screen, title) => rowOf(screen, title).find('track-artist').textContent;
-const focused = screen => screen.el.all('focus').map(e => (e.find('track-title') ? 'track ' + e.find('track-title').textContent : e.textContent)).join('|');
+const focused = screen =>
+  screen.el
+    .all('focus')
+    .map(e => (e.find('track-title') ? 'track ' + e.find('track-title').textContent : e.textContent))
+    .join('|');
 
 test('"The Smashing Pumpkins" on a Smashing Pumpkins album shows no credit, whatever its case or spacing', async () => {
   const { screen } = await open('30099');
