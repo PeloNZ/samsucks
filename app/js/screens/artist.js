@@ -1,6 +1,6 @@
 // The artist page: a hero (photo, name, genre and country, Play, Shuffle and, when the artist has a station, Radio),
-// a tab row (Popular, one tab per album type that holds albums, About, each shown when its data has content),
-// and one pooled grid that shows the current tab's albums. Focus zones: hero buttons, tabs, content.
+// a tab row (Popular, one tab per album type that holds albums, Similar, About; each shows when its own data has content),
+// and the content of the open tab: the Popular list, a pooled grid of albums or similar artists, or About. Focus zones: hero buttons, tabs, content.
 // The shell draws at once from the item passed in; the detail and the albums load as parts, each with its own loader.
 // The album tabs appear when the albums and their types have loaded.
 // Up from the hero is left to the app, so the chip can take focus. Back is never handled: it leaves the page from any zone.
@@ -15,6 +15,7 @@ import { latestRelease, mostPlayedRows } from '../music/artist-popular.js';
 import { registry } from '../features/index.js';
 import { openItem, openTagLibrary, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
+import { loadSimilar } from '../music/similar.js';
 import { createAbout, hasAbout } from '../ui/artist-about.js';
 import { createTextPanel } from '../ui/text-panel.js';
 import { error } from '../util/log.js';
@@ -22,6 +23,7 @@ import { error } from '../util/log.js';
 const PHOTO = 360;
 const GRID_TOP = 560;
 const GAP_X = 56; // six 240 px tiles end inside the right 5% margin
+const SIMILAR_H = 330; // one row of similar tiles; the names that are not in the library sit under it
 
 /**
  * @param {any} artist
@@ -37,13 +39,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   const factsPart = createPart(facts, el, 'facts-loader', timers);
 
   const tabs = h('div', 'artist-tabs', el);
-  const popularTab = { id: 'popular', label: 'Popular', el: h('div', 'artist-tab') };
-  popularTab.el.textContent = popularTab.label;
-  popularTab.el.setAttribute('role', 'tab');
-  popularTab.el.setAttribute('aria-label', popularTab.label);
-  /** The album type tabs that hold albums: { label, items, el }. */
-  let albumTabs = [];
-  /** The visible tabs, in order: Popular when it has content, then the album tabs. */
+  /** The tabs: { id, label, items, el }. The album type tabs, then Similar. */
   let tabList = [];
   let current = 0;
 
@@ -70,14 +66,30 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   });
   el.appendChild(popular.el);
   show(popular.el, false);
+  /** The Popular tab, made when it first has content. */
+  let popularTab = null;
+  const onPopular = () => !!popularTab && tabList[current] === popularTab;
   const panel = createTextPanel(el, { measure });
   /** The About view, once the detail has loaded with a bio or tags. */
   let about = null;
-  let aboutTab = null;
-  /** What the open tab holds: the popular list, the About view or the albums grid. */
-  const onPopular = () => tabList[current] === popularTab;
-  const onAbout = () => !!aboutTab && tabList[current] === aboutTab;
-  const contentCount = () => (onPopular() ? popular.count : onAbout() ? 1 : albums.length);
+  const onAbout = () => !!(about && tabList[current] && tabList[current].about);
+
+  /** The library similar artists of the Similar tab. */
+  let similar = [];
+  const similarGrid = new Grid({
+    top: GRID_TOP,
+    height: SIMILAR_H,
+    kind: 'square',
+    cols: tile.cols,
+    gapX: GAP_X,
+    getItem: i => similar[i],
+    onSelect: item => openItem(item),
+  });
+  toggleClass(similarGrid.el, 'hidden', true);
+  el.appendChild(similarGrid.el);
+  const similarNames = h('div', 'artist-similar-names hidden', el);
+  /** The grid that shows the current tab. */
+  let shownGrid = grid;
 
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
@@ -104,13 +116,14 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
       toggleClass(t.el, 'focus', zone === 'tabs' && i === current);
     });
     toggleClass(el, 'in-content', zone === 'content');
-    popular.setActive(zone === 'content' && onPopular());
-    show(popular.el, onPopular());
-    toggleClass(grid.el, 'hidden', onPopular() || onAbout());
     if (about) {
       about.show(onAbout());
       about.setFocus(zone === 'content' && onAbout());
     }
+    popular.setActive(zone === 'content' && onPopular());
+    show(popular.el, onPopular());
+    toggleClass(grid.el, 'hidden', onPopular() || onAbout() || shownGrid !== grid);
+    toggleClass(similarGrid.el, 'hidden', shownGrid !== similarGrid);
   }
   render();
 
@@ -134,17 +147,6 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
       setText(facts, [tags(detail.Genre), tags(detail.Country)].filter(Boolean).join(' · '));
       ownColors = detail.UltraBlurColors || null;
       if (ownColors) paint(ownColors);
-      if (hasAbout(detail)) {
-        about = createAbout(el, detail, panel, (key, tag) =>
-          openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 8, {
-            id: key.toLowerCase(),
-            key: tag.id,
-            title: tag.tag,
-          }),
-        );
-        aboutTab = { id: 'about', label: 'About', about: true, el: tabEl('About') };
-        refreshTabs();
-      }
     } catch (e) {
       detail = undefined;
       error('artist detail failed', artist.title, e);
@@ -153,48 +155,64 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
     return detail;
   }
 
-  /** Shows one tab: the popular list, or the grid with that tab's albums from the first. */
+  /** Shows one album tab: the grid takes that tab's albums and starts at the first. */
   function showTab(i) {
     current = i;
-    albums = (tabList[i] && tabList[i].items) || [];
+    const isSimilar = !!tabList[i] && tabList[i].id === 'similar';
+    albums = tabList[i] && !isSimilar ? tabList[i].items || [] : [];
+    similar = isSimilar ? tabList[i].items : [];
+    shownGrid = isSimilar ? similarGrid : grid;
     grid.reset();
     grid.setTotal(albums.length);
+    similarGrid.reset();
+    similarGrid.setTotal(similar.length);
+    const names = isSimilar ? tabList[i].names : [];
+    setText(similarNames, names.join(', '));
+    toggleClass(similarNames, 'hidden', !names.length);
+    toggleClass(similarNames, 'no-tiles', !similar.length);
     render();
   }
 
-  const tabEl = label => {
-    const el = h('div', 'artist-tab');
-    el.textContent = label;
-    el.setAttribute('role', 'tab');
-    el.setAttribute('aria-label', label);
-    return el;
-  };
+  function makeTab(label, tab) {
+    const tabEl = h('div', 'artist-tab');
+    tabEl.textContent = label;
+    tabEl.setAttribute('role', 'tab');
+    tabEl.setAttribute('aria-label', label);
+    return { ...tab, label, el: tabEl };
+  }
 
-  /** Rebuilds the tab order after a part lands. The open tab stays open, except while focus is still on the hero buttons. */
-  function refreshTabs() {
-    const keep = zone === 'hero' ? null : tabList[current];
-    // Each tab shows as soon as its own data says it has content: Popular first, the album tabs, then About.
-    tabList = (popular.count ? [popularTab] : []).concat(albumTabs, aboutTab ? [aboutTab] : []);
-    // A tab joins the row only while it is shown, so the row holds exactly the visible tabs, in order.
-    for (const t of [popularTab].concat(albumTabs, aboutTab ? [aboutTab] : [])) if (t.el.parentNode === tabs) tabs.removeChild(t.el);
-    for (const t of tabList) tabs.appendChild(t.el);
-    const at = tabList.indexOf(keep);
-    if (at === -1 || tabList[current] !== keep) showTab(at === -1 ? 0 : at);
-    else render();
+  /** The tabs of each source, in tab order. A source adds its tabs when its own data says it has some. */
+  const groups = { popular: [], albums: [], similar: [], about: [] };
+  /** True once the user has moved to another tab: a later arrival then never changes the tab shown. */
+  let touched = false;
+  /** True once the albums have loaded or failed: until then no tab shows its content, so no tab requests an image early. */
+  let settled = false;
+
+  /** Sets the tabs of one source and puts every tab in order: Popular, Albums..., Similar, About. */
+  function setGroup(name, list) {
+    const before = tabList[current];
+    tabList.forEach(t => tabs.removeChild(t.el));
+    groups[name] = list;
+    tabList = [].concat(groups.popular, groups.albums, groups.similar, groups.about);
+    tabList.forEach(t => tabs.appendChild(t.el));
+    const at = tabList.indexOf(before);
+    if (touched && at >= 0) current = at;
+    else if (settled || tabList[0] === popularTab) showTab(0); // the Popular tab opens at once; the grids wait for the albums
+    render();
   }
 
   let popularTracks = [];
   let mostPlayed = [];
   let allAlbums = [];
-  /** Draws the Popular tab from what has landed so far. */
+  /** Draws the Popular tab from what has landed so far; the tab shows while any of its three parts has content. */
   function renderPopular() {
-    const latest = latestRelease(allAlbums);
     popular.setSections([
       { label: 'Popular', rows: popularTracks.map(track => ({ track })) },
       { label: 'Most played', rows: mostPlayedRows(mostPlayed) },
-      { label: 'Latest release', album: latest },
+      { label: 'Latest release', album: latestRelease(allAlbums) },
     ]);
-    refreshTabs();
+    if (!popularTab) popularTab = makeTab('Popular', { id: 'popular' });
+    setGroup('popular', popular.count ? [popularTab] : []);
   }
 
   /** Loads the popular and most played tracks; a call that fails leaves its list out. */
@@ -222,19 +240,53 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
       const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
       if (!section) throw new Error('no library section for the artist');
       const typed = await loadAlbumTabs(session.server, section, artist.ratingKey);
-      albumTabs = typed.tabs.map(t => ({ ...t, el: tabEl(t.label) }));
+      settled = true;
       allAlbums = typed.albums;
-      renderPopular();
+      setGroup(
+        'albums',
+        typed.tabs.map(t => makeTab(t.label, t)),
+      );
+      renderPopular(); // the latest release card comes from the albums
       await detailLoaded; // the artist's own colours win over the first album's
       const first = typed.albums.find(a => a.UltraBlurColors);
       if (!ownColors && first) paint(first.UltraBlurColors);
     } catch (e) {
       error('artist albums failed', artist.title, e);
+      settled = true;
+      if (!touched) showTab(0);
     }
     gridPart.done();
   }
+
+  /** Adds the About tab once the detail has a bio or tags. */
+  async function addAboutTab(detailLoaded) {
+    const detail = await detailLoaded;
+    if (!hasAbout(detail)) return;
+    about = createAbout(el, detail, panel, (key, tag) =>
+      openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 8, {
+        id: key.toLowerCase(),
+        key: tag.id,
+        title: tag.tag,
+      }),
+    );
+    setGroup('about', [makeTab('About', { about: true })]);
+  }
+
+  /** Adds the Similar tab once the library similar artists and the detail's names are known. */
+  async function addSimilarTab(detailLoaded) {
+    try {
+      const { artists, names } = await loadSimilar(session.server, artist.ratingKey, detailLoaded);
+      if (!artists.length && !names.length) return;
+      setGroup('similar', [makeTab('Similar', { id: 'similar', items: artists, names })]);
+    } catch (e) {
+      error('artist similar failed', artist.title, e);
+    }
+  }
+
   const detailLoaded = loadDetail();
   loadAlbums(detailLoaded);
+  addSimilarTab(detailLoaded);
+  addAboutTab(detailLoaded);
   loadPopular(detailLoaded);
 
   function activate() {
@@ -268,27 +320,31 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
       switch (action) {
         case 'up':
           if (zone === 'hero') return false; // Up goes to the chip (app.js)
-          if (zone === 'content' && (onPopular() ? popular.move(-1) : grid.row > 0 && grid.move(0, -1))) break;
+          if (zone === 'content' && (onPopular() ? popular.move(-1) : shownGrid.row > 0 && shownGrid.move(0, -1))) break;
           zone = zone === 'content' ? 'tabs' : 'hero';
           break;
         case 'down':
           if (zone === 'hero') zone = tabList.length ? 'tabs' : 'hero';
-          else if (zone === 'tabs' && contentCount()) zone = 'content';
-          else if (zone === 'content') (onPopular() ? popular.move(1) : grid.move(0, 1));
+          else if (zone === 'tabs' && (onPopular() ? popular.count : shownGrid.total || onAbout())) zone = 'content';
+          else if (zone === 'content') (onPopular() ? popular.move(1) : shownGrid.move(0, 1));
           break;
         case 'left':
           if (zone === 'hero') hero = Math.max(0, hero - 1);
-          else if (zone === 'tabs') showTab(Math.max(0, current - 1));
-          else if (!onPopular()) grid.move(-1, 0);
+          else if (zone === 'tabs') {
+            touched = true;
+            showTab(Math.max(0, current - 1));
+          } else if (!onPopular()) shownGrid.move(-1, 0);
           break;
         case 'right':
           if (zone === 'hero') hero = Math.min(heroButtons().length - 1, hero + 1);
-          else if (zone === 'tabs') showTab(Math.min(tabList.length - 1, current + 1));
-          else if (!onPopular()) grid.move(1, 0);
+          else if (zone === 'tabs') {
+            touched = true;
+            showTab(Math.min(tabList.length - 1, current + 1));
+          } else if (!onPopular()) shownGrid.move(1, 0);
           break;
         case 'enter':
           if (zone === 'hero') activate();
-          else if (zone === 'content') (onPopular() ? popular : grid).select();
+          else if (zone === 'content') (onPopular() ? popular : shownGrid).select();
           break;
         default:
           return false;

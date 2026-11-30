@@ -883,6 +883,25 @@ html.fast .nav-track {
 .artist.in-content .pop-row.focus .pop-year {
   color: var(--bg);
 }
+/* The library artists of the Similar tab are tiles; the names the library lacks are plain text under them, never focused. */
+.artist-similar-names {
+  position: absolute;
+  left: 96px;
+  top: 890px;
+  width: 1728px;
+  max-height: 120px;
+  font: 500 28px / 40px var(--body);
+  color: var(--dim);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.artist-similar-names.no-tiles {
+  top: 560px;
+  max-height: 440px;
+  -webkit-line-clamp: 11;
+}
 /* The grid's ring shows only while the content has focus. */
 .artist:not(.in-content) .grid .ring {
   opacity: 0;

@@ -170,6 +170,12 @@ export class Server {
     return (mc.Metadata || [])[0];
   }
 
+  /** The artists in the library that Plex calls similar to one artist: `GET /library/metadata/{id}/similar`. */
+  async similarArtists(ratingKey) {
+    const mc = await this.get('/library/metadata/' + ratingKey + '/similar');
+    return mc.Metadata || [];
+  }
+
   /**
    * Every album of an artist in a music section, or only those with one tag.
    * @param {string|number} sectionId
