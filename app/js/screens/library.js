@@ -145,7 +145,8 @@ export function LibraryScreen(section) {
           return true;
         case 'play':
         case 'playpause':
-          if (grid.current()) playItem(grid.current());
+          if (!grid.current()) return false;
+          playItem(grid.current());
           return true;
         case 'yellow':
           if (!hasSorts) return false;

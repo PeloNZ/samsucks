@@ -133,7 +133,7 @@ export function SearchScreen() {
           input.blur();
           return false;
         }
-        return action !== 'up'; // Up goes to the chip (app.js), which takes the keys from the input
+        return action !== 'up' && action !== 'play' && action !== 'playpause'; // Up goes to the chip and Play resumes the stored queue (app.js)
       }
       const row = rows[rowIndex];
       switch (action) {
@@ -161,7 +161,8 @@ export function SearchScreen() {
           return true;
         case 'play':
         case 'playpause':
-          if (row.current()) playItem(row.current());
+          if (!row.current()) return false;
+          playItem(row.current());
           return true;
         case 'back':
           focusInput();
