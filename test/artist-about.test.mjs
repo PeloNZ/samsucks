@@ -200,3 +200,14 @@ test('Down from the bio reaches the style chips, then the mood chips; Left and R
   inject('up');
   assert.equal(screen.el.find('about-bio').classList.contains('focus'), true);
 });
+
+const paragraphs = el => el.all('about-para').map(p => p.textContent);
+
+test('the panel shows one paragraph per line of the bio, in order', async () => {
+  const lines = detailOf(SP).summary.split('\n').map(l => l.trim());
+  assert.equal(lines.length, 13);
+  const { screen } = await open(SP);
+  intoAbout(screen);
+  inject('enter');
+  assert.deepEqual(paragraphs(bodyOf(screen)), lines);
+});
