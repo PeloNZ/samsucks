@@ -194,3 +194,71 @@ test("a late style answer for the old album never shows on the new album's page"
   assert.deepEqual(labels(screen), STYLE_48475);
   assert.equal(screen.el.all('similar-albums').length, 1);
 });
+
+const focused = screen =>
+  screen.el
+    .all('focus')
+    .map(e => (e.find('track-title') ? 'track ' + e.find('track-title').textContent : e.getAttribute('aria-label') || e.textContent))
+    .join('|');
+const focusedTile = screen => tiles(screen).findIndex(t => t.classList.contains('focus'));
+
+test('Down from the last chip row reaches the first similar tile, and Up returns to that chip row', async () => {
+  const { screen } = await open('26869');
+  screen.onKey('right'); // review box
+  screen.onKey('down'); // style chips
+  screen.onKey('down'); // mood chips
+  assert.equal(focused(screen), 'Bleak');
+  assert.equal(focusedTile(screen), -1);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(focusedTile(screen), 0);
+  assert.equal(focused(screen), ABYSS[0]);
+  assert.equal(screen.onKey('up'), true);
+  assert.equal(focused(screen), 'Bleak');
+});
+
+test('Left and Right move along a row of tiles, Down and Up between the two rows', async () => {
+  const { screen } = await open('26869');
+  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
+  screen.onKey('right');
+  screen.onKey('right');
+  assert.equal(focusedTile(screen), 2);
+  assert.equal(screen.onKey('right'), true);
+  assert.equal(focusedTile(screen), 2);
+  screen.onKey('down');
+  assert.equal(focusedTile(screen), 5);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(focusedTile(screen), 5);
+  screen.onKey('up');
+  assert.equal(focusedTile(screen), 2);
+  screen.onKey('left');
+  assert.equal(focusedTile(screen), 1);
+});
+
+test('Left from the first tile of a row returns to the track row that was focused', async () => {
+  const { screen } = await open('26869');
+  screen.onKey('down');
+  screen.onKey('down');
+  const row = focused(screen);
+  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
+  screen.onKey('down');
+  assert.equal(focusedTile(screen), 3);
+  assert.equal(screen.onKey('left'), true);
+  assert.equal(focused(screen), row);
+});
+
+test('OK on a similar tile opens that album page', async () => {
+  const { screen } = await open('26869');
+  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(router.top().name, 'album');
+  assert.equal(router.top().el.find('album-title').textContent, 'The Optimist');
+});
+
+test('with no About box, Right from a track goes to the first similar tile', async () => {
+  const { screen } = await open('30246', { detail: { 30246: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
+  assert.equal(screen.el.find('about-bio'), null);
+  assert.equal(screen.onKey('right'), true);
+  assert.equal(focusedTile(screen), 0);
+});
