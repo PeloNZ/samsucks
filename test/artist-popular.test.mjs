@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { after, afterEach, test } from 'node:test';
 import { FakeEl, installFakeDom } from './fake-dom.mjs';
 
-installFakeDom();
+const dom = installFakeDom();
 
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
@@ -148,6 +148,7 @@ function readList(screen, steps = 300) {
   }
   return [...seen.entries()].sort((a, b) => a[0] - b[0]).map(e => e[1]);
 }
+const nodes = () => dom.created();
 const toContent = () => {
   inject('down');
   inject('down');
@@ -252,4 +253,28 @@ test('Popular shows as the first tab while the albums are still being typed', as
   await flush();
   assert.equal(tabLabels(screen)[0], 'Popular');
   assert.equal(tabLabels(screen).length > 1, true);
+});
+
+test('118 track rows use a small pool of row elements, and scrolling moves them by transform and makes no DOM node', async () => {
+  const { screen } = await open(SP);
+  assert.equal(rows(screen).length < 12, true);
+  toContent();
+  const track = screen.el.find('pop-track');
+  const before = track.style.transform;
+  const made = nodes();
+  down(60);
+  assert.notEqual(track.style.transform, before);
+  assert.match(track.style.transform, /^translateY\(-\d+px\)$/);
+  assert.equal(nodes(), made);
+  assert.equal(rows(screen).length < 12, true);
+});
+
+test('after scrolling, the focused row holds the focused track: 24 Downs from the first row reach the fifth Most played title', async () => {
+  const { screen } = await open(SP);
+  toContent();
+  down(24); // 20 popular rows, then Most played
+  const focus = rows(screen).filter(r => r.classList.contains('focus'));
+  assert.equal(focus.length, 1);
+  const titles = [...new Set(fixture(FX + 'smashing-pumpkins-most-played.json').MediaContainer.Metadata.map(t => t.title))];
+  assert.equal(text(focus[0], 'pop-title'), titles[4]);
 });
