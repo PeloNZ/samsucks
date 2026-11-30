@@ -6,6 +6,7 @@ import { session } from '../session.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
 import { materialPaths } from './icons.js';
+import { music } from '../music/session.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -24,6 +25,9 @@ export function createTile(kind, { caption = false } = {}) {
   const artPath = svg.appendChild(document.createElementNS(SVG, 'path'));
   artPath.setAttribute('fill', 'currentColor');
   img.alt = '';
+  // The mark of the playing album: the chip's quarter note over the cover. It exists in every tile and toggles a class.
+  const note = h('div', 'tile-note', frame);
+  note.textContent = '♪';
   const badge = h('div', 'tile-badge', frame);
   const bar = h('div', 'tile-bar', frame);
   const fill = h('i', '', bar);
@@ -35,12 +39,19 @@ export function createTile(kind, { caption = false } = {}) {
     sub = h('div', 'tile-sub', el);
     sub.style.width = size.w + 'px';
   }
-  return { el, img, ph, art, artPath, badge, bar, fill, cap, sub, kind, size, item: null };
+  return { el, img, ph, art, artPath, note, badge, bar, fill, cap, sub, kind, size, item: null };
+}
+
+/** Shows the note mark when the tile holds the album that holds the current track, else hides it. */
+export function markTile(tile) {
+  const item = tile.item;
+  toggleClass(tile.note, 'on', !!item && item.type === 'album' && item.ratingKey === music.currentAlbumKey());
 }
 
 export function fillTile(tile, item) {
   if (tile.item === item) return;
   tile.item = item;
+  markTile(tile);
   if (!item) {
     load(tile.img, '');
     setText(tile.ph, '');
