@@ -1,6 +1,6 @@
 # 11: Left on Discover opens Home
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: None (can start immediately)
 Spec: `project/music-polish/spec.md`
 User stories: 58–60

@@ -276,6 +276,31 @@ test('Down through 100 albums moves the grid by transform and creates no DOM nod
   assert.equal(dom.created(), made);
 });
 
+// The ring's top and bottom on the 1080 px screen, from the grid's own transforms (the grid sits 560 px down).
+const ringOnScreen = screen => {
+  const y = s => Number(/(-?\d+(?:\.\d+)?)px\)$/.exec(s)[1]);
+  const top = 560 + 12 + y(screen.el.find('ring').style.transform) + y(screen.el.find('grid-track').style.transform);
+  return { top, bottom: top + 256 };
+};
+
+test('The album grid keeps the focused row on the screen as focus moves down and back up', async () => {
+  const { screen } = await open(BS);
+  onRouter(screen);
+  inject('down');
+  inject('right');
+  inject('down');
+  for (let row = 0; row < 4; row++) {
+    const { top, bottom } = ringOnScreen(screen);
+    assert.ok(top >= 560 && bottom <= 1080, 'row ' + row + ' ring ' + top + '..' + bottom);
+    inject('down');
+  }
+  for (let row = 3; row >= 0; row--) {
+    inject('up');
+    const { top, bottom } = ringOnScreen(screen);
+    assert.ok(top >= 560 && bottom <= 1080, 'back up to row ' + row + ' ring ' + top + '..' + bottom);
+  }
+});
+
 // The tiles the user can see: in a shown row, shown themselves, and filled.
 const shownTiles = screen =>
   screen.el
