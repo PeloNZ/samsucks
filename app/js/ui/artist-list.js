@@ -60,7 +60,10 @@ export function createArtistList(parent, onPick) {
         setText(row.note, entry && !entry.artist ? 'not in your library' : '');
         toggleClass(row.el, 'dim', !!entry && !entry.artist);
       });
-      focus = Math.max(0, entries.findIndex(e => e.artist));
+      focus = Math.max(
+        0,
+        entries.findIndex(e => e.artist),
+      );
       render();
       open = true;
       toggleClass(el, 'open', true);

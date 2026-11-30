@@ -77,7 +77,7 @@ function oldestFirst(albums) {
 /**
  * What changes with the album shown: the page header, the tracks and the play source.
  * @param {any} album
- * @returns {Pick<TrackPageSource, 'cover' | 'title' | 'meta' | 'load' | 'about' | 'isPlaying' | 'number' | 'artist' | 'play'>}
+ * @returns {Pick<TrackPageSource, 'cover' | 'title' | 'meta' | 'load' | 'about' | 'isPlaying' | 'number' | 'artist' | 'play' | 'albumArtist'>}
  */
 function albumParts(album) {
   let multiDisc = false;

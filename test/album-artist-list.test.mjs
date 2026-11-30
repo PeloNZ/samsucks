@@ -79,7 +79,6 @@ async function open(id, mutate = t => t, lookups = {}) {
   return { screen, opened, calls };
 }
 
-
 const rowOf = (screen, title) =>
   screen.el.all('track-row').find(r => r.style.visibility !== 'hidden' && r.find('track-title').textContent === title);
 const goTo = (screen, title) => {
@@ -88,10 +87,13 @@ const goTo = (screen, title) => {
   return rowOf(screen, title);
 };
 const listOf = screen => screen.el.find('artist-list');
-const names = screen => listOf(screen).all('artist-list-row').filter(r => r.style.visibility !== 'hidden');
+const names = screen =>
+  listOf(screen)
+    .all('artist-list-row')
+    .filter(r => r.style.visibility !== 'hidden');
 const nameText = row => row.find('artist-list-name').textContent;
 // Opens the Go to artist list of "Country Girl" on the DIO album, credited "Ronnie James Dio feat Black Sabbath".
-async function openList(lookups = { 'Black Sabbath': 'black-sabbath' }, mutate) {
+async function openList(lookups = { 'Black Sabbath': 'black-sabbath' }, mutate = t => t) {
   const o = await open('27834', mutate, lookups);
   goTo(o.screen, 'Country Girl');
   o.screen.onKey('right');
@@ -115,7 +117,10 @@ test('OK on "Artists ›" lists the album artist, then the credit names; names n
 const credited = text => t => (t.title === 'Country Girl' ? { ...t, originalTitle: text } : t);
 const texts = screen => names(screen).map(nameText);
 const dimmed = screen => names(screen).map(r => r.classList.contains('dim'));
-const focusedName = screen => names(screen).filter(r => r.classList.contains('focus')).map(nameText);
+const focusedName = screen =>
+  names(screen)
+    .filter(r => r.classList.contains('focus'))
+    .map(nameText);
 const lookedUp = calls => calls.filter(c => c.includes('type=8')).map(c => new URL('http://x' + c).searchParams.get('title'));
 
 test('Down skips a name not in the library; OK on a library name opens its artist page', async () => {
