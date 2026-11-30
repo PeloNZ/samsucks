@@ -105,7 +105,10 @@ test('OK on a style chip opens the Artists library with that one style filter', 
   await flush();
   const top = router.top();
   assert.equal(top.name, 'music');
-  assert.deepEqual(allCalls.map(c => [c.type, c.style]), [['8', '48476']]); // Alternative/Indie Rock, from the detail fixture
+  assert.deepEqual(
+    allCalls.map(c => [c.type, c.style]),
+    [['8', '48476']],
+  ); // Alternative/Indie Rock, from the detail fixture
   assert.equal(top.el.find('lib-active').textContent, 'Alternative/Indie Rock');
   assert.equal(top.el.find('lib-count').textContent, '2 artists');
 });
@@ -117,7 +120,10 @@ test('OK on a mood chip filters the Artists library by that mood', async () => {
   allCalls = [];
   inject('enter');
   await flush();
-  assert.deepEqual(allCalls.map(c => [c.type, c.mood, c.style]), [['8', '48918', undefined]]);
+  assert.deepEqual(
+    allCalls.map(c => [c.type, c.mood, c.style]),
+    [['8', '48918', undefined]],
+  );
   assert.equal(router.top().el.find('lib-active').textContent, 'Melancholy');
 });
 

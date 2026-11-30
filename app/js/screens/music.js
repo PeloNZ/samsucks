@@ -87,7 +87,10 @@ export function MusicScreen(section, opts = {}) {
       itemType: tab.type,
       sorts: lists.sorts,
       filters: lists.filters,
-      only: opts.filter && opts.itemType === tab.type ? { id: opts.filter.id, value: { key: opts.filter.key, title: opts.filter.title } } : undefined,
+      only:
+        opts.filter && opts.itemType === tab.type
+          ? { id: opts.filter.id, value: { key: opts.filter.key, title: opts.filter.title } }
+          : undefined,
       onChange: what => {
         if (current() !== own) return; // another tab is shown
         if (what === 'view') drawView(own);
