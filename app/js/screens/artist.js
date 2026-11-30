@@ -18,6 +18,12 @@ export function ArtistScreen(artist) {
   h('h1', 'artist-name', el).textContent = artist.title;
   const facts = h('div', 'artist-facts', el);
 
+  const tabs = h('div', 'artist-tabs', el);
+  const albumsTab = h('div', 'artist-tab on', tabs);
+  albumsTab.textContent = 'Albums';
+  albumsTab.setAttribute('role', 'tab');
+  albumsTab.setAttribute('aria-label', 'Albums');
+
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
     const b = h('div', 'btn btn-icon ' + className, buttons);
@@ -34,9 +40,12 @@ export function ArtistScreen(artist) {
   /** The visible hero buttons, left to right. */
   const heroButtons = () => [play, shuffle].concat(station ? [radio] : []);
   let hero = 0;
+  let zone = 'hero'; // 'hero', 'tabs' or 'content'
 
   function render() {
-    heroButtons().forEach((b, i) => toggleClass(b, 'focus', i === hero));
+    heroButtons().forEach((b, i) => toggleClass(b, 'focus', zone === 'hero' && i === hero));
+    toggleClass(albumsTab, 'focus', zone === 'tabs');
+    toggleClass(el, 'in-content', zone === 'content');
   }
   render();
 
@@ -81,15 +90,21 @@ export function ArtistScreen(artist) {
     onKey(action) {
       switch (action) {
         case 'up':
-          return false; // Up goes to the chip (app.js)
+          if (zone === 'hero') return false; // Up goes to the chip (app.js)
+          zone = zone === 'content' ? 'tabs' : 'hero';
+          break;
+        case 'down':
+          if (zone === 'hero') zone = 'tabs';
+          else if (zone === 'tabs' && albums.length) zone = 'content';
+          break;
         case 'left':
-          hero = Math.max(0, hero - 1);
+          if (zone === 'hero') hero = Math.max(0, hero - 1);
           break;
         case 'right':
-          hero = Math.min(heroButtons().length - 1, hero + 1);
+          if (zone === 'hero') hero = Math.min(heroButtons().length - 1, hero + 1);
           break;
         case 'enter':
-          activate();
+          if (zone === 'hero') activate();
           break;
         default:
           return false;
