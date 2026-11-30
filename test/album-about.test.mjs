@@ -29,11 +29,17 @@ const detailOf = id => fixture('album-' + id + '-detail.json').MediaContainer.Me
 // Plex behind fetch, answering with the ticket 01 probe responses. `hold` keeps the detail answers of the albums it names until `release` runs.
 function fakePlex({ hold = [] } = {}) {
   const calls = [];
+  const queries = [];
   const held = {};
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
   globalThis.fetch = async url => {
     const u = new URL(String(url));
     calls.push(u.pathname);
+    if (u.pathname === '/library/sections') return reply(JSON.parse(readFileSync(new URL('../sections.json', DIR), 'utf8')).MediaContainer);
+    if (u.pathname === '/library/sections/5/all') {
+      queries.push(Object.fromEntries(u.searchParams));
+      return reply({ size: 0, totalSize: 0, Metadata: [] });
+    }
     if (u.pathname === '/library/metadata/30087/children') return reply(fixture('smashing-pumpkins-albums.json').MediaContainer);
     const m = u.pathname.match(/^\/library\/metadata\/(\d+)(\/children)?$/);
     const file = m && 'album-' + m[1] + (m[2] ? '-tracks' : '-detail') + '.json';
@@ -46,7 +52,7 @@ function fakePlex({ hold = [] } = {}) {
     }
     return { ok: false, status: 404, text: async () => '' };
   };
-  return { calls, release: key => held[key]() };
+  return { calls, queries, release: key => held[key]() };
 }
 
 async function open(id, options) {
@@ -175,4 +181,27 @@ test('with no About box, Right does nothing', async () => {
   const { screen } = await open('30246');
   assert.equal(screen.onKey('right'), true);
   assert.match(focused(screen), /^track /);
+});
+
+test('OK on a style chip opens the Albums library filtered by that style', async () => {
+  const { screen, queries } = await open('25667');
+  screen.onKey('right');
+  screen.onKey('down');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(router.top().name, 'music');
+  const filtered = queries.filter(q => q.style === '48472');
+  assert.equal(filtered.length > 0, true);
+  assert.equal(filtered[0].type, '9');
+});
+
+test('OK on a mood chip opens the Albums library filtered by that mood', async () => {
+  const { screen, queries } = await open('30263');
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(router.top().name, 'music');
+  const filtered = queries.filter(q => q.mood === '48490');
+  assert.equal(filtered.length > 0, true);
+  assert.equal(filtered[0].type, '9');
 });
