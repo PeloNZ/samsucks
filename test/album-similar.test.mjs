@@ -112,3 +112,27 @@ test('an album with no styles shows no Similar albums and asks for no style', as
   assert.equal(screen.el.find('album-side').children.length, 0);
   assert.deepEqual(styleCalls, []);
 });
+
+// Three albums by one artist that every style answer lists: they share the most styles, yet only two may show.
+const zeds = ['z1', 'z2', 'z3'].map(k => ({
+  ratingKey: k,
+  type: 'album',
+  title: 'Zed ' + k,
+  parentTitle: 'Zed',
+  parentRatingKey: 'zed',
+  thumb: '/library/metadata/' + k + '/thumb/1',
+}));
+
+test('no artist has more than two albums, and the next album by another artist takes the place', async () => {
+  const extra = { 48476: zeds, 49094: zeds, 48684: zeds, 48475: zeds };
+  const { screen } = await open('26869', { extra });
+  assert.deepEqual(labels(screen), ['Zed z1 · Zed', 'Zed z2 · Zed', ...ABYSS.slice(0, 4)]);
+});
+
+test('a similar tile asks for its cover at the exact tile size', async () => {
+  const { screen } = await open('26869');
+  const src = new URL(tiles(screen)[0].find('similar-cover').src);
+  assert.equal(src.searchParams.get('width'), '112');
+  assert.equal(src.searchParams.get('height'), '112');
+  assert.equal(src.searchParams.get('url'), '/library/metadata/32808/thumb/1772680280');
+});
