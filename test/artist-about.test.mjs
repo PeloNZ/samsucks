@@ -73,7 +73,11 @@ const focused = screen =>
 const tabLabels = screen => screen.el.all('artist-tab').map(t => t.textContent);
 
 test('Smashing Pumpkins and Chelsea Wolfe show an About tab; AGONICA has no bio and no tags, so none', async () => {
-  for (const [artist, expected] of [[SP, true], [CW, true], [AG, false]]) {
+  for (const [artist, expected] of [
+    [SP, true],
+    [CW, true],
+    [AG, false],
+  ]) {
     const { screen } = await open(artist);
     assert.equal(tabLabels(screen).includes('About'), expected, artist.title);
   }
@@ -177,7 +181,10 @@ test('Down from the bio reaches the style chips, then the mood chips; Left and R
   const detail = detailOf(SP);
   const { screen } = await open(SP);
   intoAbout(screen);
-  const chipFocus = () => chipsOf(screen).filter(c => c.classList.contains('focus')).map(c => c.textContent);
+  const chipFocus = () =>
+    chipsOf(screen)
+      .filter(c => c.classList.contains('focus'))
+      .map(c => c.textContent);
   assert.deepEqual(chipFocus(), []);
   inject('down');
   assert.deepEqual(chipFocus(), [detail.Style[0].tag]);
