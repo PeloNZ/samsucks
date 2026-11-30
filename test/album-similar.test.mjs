@@ -277,3 +277,114 @@ test("a late style answer for the old album never shows on the new album's page"
   assert.deepEqual(labels(screen), STYLE_48475);
   assert.equal(screen.el.all('similar-albums').length, 1);
 });
+
+// Focus and scroll. The page scrolls by transform: the grid sits one screen below the top, so entering it moves the page up 1080 px.
+const focused = screen =>
+  screen.el
+    .all('focus')
+    .map(e => (e.find('track-title') ? 'track ' + e.find('track-title').textContent : e.getAttribute('aria-label') || e.textContent))
+    .join('|');
+const scrollOf = screen => screen.el.find('album-page').style.transform;
+const SCROLLED = 'translateY(-1080px)';
+const TOP = 'translateY(0px)';
+const inGrid = screen => screen.el.classList.contains('in-similar');
+// The column of the grid ring: tiles are 304 px apart and the ring sits 8 px left of its tile.
+const ringCol = screen => {
+  const m = /translate\((-?\d+)px/.exec(screen.el.find('similar-albums').find('ring').style.transform);
+  return (Number(m[1]) + 8) / 304;
+};
+const LAST_TRACK = fixture('album-26869-tracks.json').MediaContainer.Metadata.at(-1).title;
+const toLastTrack = screen => {
+  for (let i = 0; i < 60 && focused(screen) !== 'track ' + LAST_TRACK; i++) screen.onKey('down');
+  assert.equal(focused(screen), 'track ' + LAST_TRACK);
+};
+const toLastChips = screen => {
+  screen.onKey('right'); // review box
+  screen.onKey('down'); // style chips
+  screen.onKey('down'); // mood chips
+  assert.equal(focused(screen), 'Bleak');
+};
+
+test('Down from the last track enters the grid on its first tile and scrolls the page up', async () => {
+  const { screen } = await open('26869');
+  toLastTrack(screen);
+  assert.equal(inGrid(screen), false);
+  assert.equal(scrollOf(screen), TOP);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(inGrid(screen), true);
+  assert.equal(ringCol(screen), 0);
+  assert.equal(scrollOf(screen), SCROLLED);
+});
+
+test('Down from the bottom of the right column enters the grid and scrolls the page up', async () => {
+  const { screen } = await open('26869');
+  toLastChips(screen);
+  assert.equal(scrollOf(screen), TOP);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(inGrid(screen), true);
+  assert.equal(scrollOf(screen), SCROLLED);
+});
+
+test('Up from the grid returns to the last track it came from and scrolls back', async () => {
+  const { screen } = await open('26869');
+  toLastTrack(screen);
+  screen.onKey('down');
+  assert.equal(screen.onKey('up'), true);
+  assert.equal(inGrid(screen), false);
+  assert.equal(focused(screen), 'track ' + LAST_TRACK);
+  assert.equal(scrollOf(screen), TOP);
+});
+
+test('Up from the grid returns to the chip row of the right column it came from', async () => {
+  const { screen } = await open('26869');
+  toLastChips(screen);
+  screen.onKey('down');
+  assert.equal(screen.onKey('up'), true);
+  assert.equal(inGrid(screen), false);
+  assert.equal(focused(screen), 'Bleak');
+  assert.equal(scrollOf(screen), TOP);
+});
+
+test('Back from the grid puts focus on Play and scrolls back to the top', async () => {
+  const { screen } = await open('26869');
+  toLastTrack(screen);
+  screen.onKey('down');
+  assert.equal(screen.onKey('back'), true);
+  assert.equal(inGrid(screen), false);
+  assert.equal(focused(screen), 'Play');
+  assert.equal(scrollOf(screen), TOP);
+});
+
+test('Left and Right move along the grid row and stop at its ends; Down and Up stay in a one-row grid', async () => {
+  const { screen } = await open('26869');
+  toLastTrack(screen);
+  screen.onKey('down');
+  assert.equal(screen.onKey('left'), true);
+  assert.equal(ringCol(screen), 0);
+  for (let i = 0; i < 7; i++) assert.equal(screen.onKey('right'), true);
+  assert.equal(ringCol(screen), 5);
+  screen.onKey('left');
+  assert.equal(ringCol(screen), 4);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(inGrid(screen), true);
+});
+
+test('OK on a grid tile opens that album page', async () => {
+  const { screen } = await open('26869');
+  toLastTrack(screen);
+  screen.onKey('down');
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(router.top().name, 'album');
+  assert.equal(router.top().el.find('album-title').textContent, 'The Optimist');
+});
+
+test('with no Similar albums, Down from the last track stays on the track and the page stays put', async () => {
+  const { screen } = await open('30246');
+  const last = fixture('album-30246-tracks.json').MediaContainer.Metadata.at(-1).title;
+  for (let i = 0; i < 60; i++) screen.onKey('down');
+  assert.equal(focused(screen), 'track ' + last);
+  assert.equal(inGrid(screen), false);
+  assert.equal(scrollOf(screen), TOP);
+});
