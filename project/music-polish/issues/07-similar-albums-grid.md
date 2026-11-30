@@ -1,6 +1,6 @@
 # 07: Similar albums as a full-width grid
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: None (can start immediately)
 Spec: `project/music-polish/spec.md`
 User stories: 48–53

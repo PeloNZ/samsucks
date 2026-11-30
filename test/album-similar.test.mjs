@@ -99,8 +99,18 @@ async function open(id, options) {
   return { screen, ...plex };
 }
 
-const tiles = screen => screen.el.all('similar-tile').filter(t => t.style.visibility !== 'hidden');
-const labels = screen => tiles(screen).map(t => t.getAttribute('aria-label'));
+// The Similar albums grid: the filled tiles of the rows that show, as "title · artist".
+const gridTiles = screen => {
+  const block = screen.el.find('similar-albums');
+  if (!block) return [];
+  return block
+    .all('grid-row')
+    .filter(r => r.style.visibility !== 'hidden')
+    .flatMap(r => r.all('tile'))
+    .filter(t => t.style.visibility !== 'hidden');
+};
+const labels = screen =>
+  gridTiles(screen).map(t => t.find('tile-cap').textContent + ' · ' + t.find('tile-sub').textContent.split(' · ')[0]);
 
 // Abyss (26869, Chelsea Wolfe) has four styles. Counting the albums of other artists across the four style answers by hand: the first six
 // by styles shared (2 each), ties in the order the answers list them.
@@ -116,13 +126,27 @@ const ABYSS = [
 test('an album shows similar albums by other artists, most shared styles first', async () => {
   const { screen } = await open('26869');
   assert.deepEqual(labels(screen), ABYSS);
-  assert.equal(screen.el.find('album-side').find('similar-albums') !== null, true);
+  assert.equal(screen.el.find('album-side').find('similar-albums'), null);
+});
+
+test('Similar albums is a full-width grid below the album, on tiles the size of the Albums library grid', async () => {
+  const { screen } = await open('26869');
+  const page = screen.el.find('album-page');
+  assert.equal(page.find('similar-albums').parentNode, page);
+  const tile = gridTiles(screen)[0];
+  assert.equal(tile.find('tile-frame').style.width, '240px');
+  assert.equal(tile.find('tile-frame').style.height, '240px');
+  // One row of six tiles, 304 px apart (240 px and the 64 px gap of the Albums library grid), the whole width of the page.
+  assert.deepEqual(
+    gridTiles(screen).map(t => t.style.transform),
+    [0, 1, 2, 3, 4, 5].map(c => 'translateX(' + c * 304 + 'px)'),
+  );
 });
 
 test('an album detail with no guid still shows About and Similar albums', async () => {
   const { screen } = await open('26869', { detail: { 26869: { guid: null } } });
   assert.equal(screen.el.find('about-bio') !== null, true);
-  assert.equal(tiles(screen).length, 6);
+  assert.equal(gridTiles(screen).length, 6);
 });
 
 test('Similar albums is a part: a loader after 100 ms, a fade when the style answers land', async () => {
@@ -170,9 +194,9 @@ test('no artist has more than two albums, and the next album by another artist t
 
 test('a similar tile asks for its cover at the exact tile size', async () => {
   const { screen } = await open('26869');
-  const src = new URL(tiles(screen)[0].find('similar-cover').src);
-  assert.equal(src.searchParams.get('width'), '112');
-  assert.equal(src.searchParams.get('height'), '112');
+  const src = new URL(gridTiles(screen)[0].find('tile-img')._want);
+  assert.equal(src.searchParams.get('width'), '240');
+  assert.equal(src.searchParams.get('height'), '240');
   assert.equal(src.searchParams.get('url'), '/library/metadata/32808/thumb/1772680280');
 });
 
@@ -209,10 +233,10 @@ test('a strip move shows the similar albums of the new album', async () => {
 
 test('a strip move refills the similar tiles: the same tile elements show the new albums', async () => {
   const { screen } = await open('26869', { detail: { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
-  const before = screen.el.all('similar-tile');
+  const before = screen.el.find('similar-albums').all('tile');
   toStrip(screen);
   await stripTo(screen, BIRTH, 'right');
-  const after = screen.el.all('similar-tile');
+  const after = screen.el.find('similar-albums').all('tile');
   assert.equal(after.length, before.length);
   assert.equal(
     after.every((t, i) => t === before[i]),
@@ -255,72 +279,101 @@ test("a late style answer for the old album never shows on the new album's page"
   assert.equal(screen.el.all('similar-albums').length, 1);
 });
 
+// Focus and scroll. The page scrolls by transform: the grid sits one screen below the top, so entering it moves the page up 1080 px.
 const focused = screen =>
   screen.el
     .all('focus')
     .map(e => (e.find('track-title') ? 'track ' + e.find('track-title').textContent : e.getAttribute('aria-label') || e.textContent))
     .join('|');
-const focusedTile = screen => tiles(screen).findIndex(t => t.classList.contains('focus'));
-
-test('Down from the last chip row reaches the first similar tile, and Up returns to that chip row', async () => {
-  const { screen } = await open('26869');
+const scrollOf = screen => screen.el.find('album-page').style.transform;
+const SCROLLED = 'translateY(-1080px)';
+const TOP = 'translateY(0px)';
+const inGrid = screen => screen.el.classList.contains('in-similar');
+// The column of the grid ring: tiles are 304 px apart and the ring sits 8 px left of its tile.
+const ringCol = screen => {
+  const m = /translate\((-?\d+)px/.exec(screen.el.find('similar-albums').find('ring').style.transform);
+  return (Number(m[1]) + 8) / 304;
+};
+const LAST_TRACK = fixture('album-26869-tracks.json').MediaContainer.Metadata.at(-1).title;
+const toLastTrack = screen => {
+  for (let i = 0; i < 60 && focused(screen) !== 'track ' + LAST_TRACK; i++) screen.onKey('down');
+  assert.equal(focused(screen), 'track ' + LAST_TRACK);
+};
+const toLastChips = screen => {
   screen.onKey('right'); // review box
   screen.onKey('down'); // style chips
   screen.onKey('down'); // mood chips
   assert.equal(focused(screen), 'Bleak');
-  assert.equal(focusedTile(screen), -1);
+};
+
+test('Down from the last track enters the grid on its first tile and scrolls the page up', async () => {
+  const { screen } = await open('26869');
+  toLastTrack(screen);
+  assert.equal(inGrid(screen), false);
+  assert.equal(scrollOf(screen), TOP);
   assert.equal(screen.onKey('down'), true);
-  assert.equal(focusedTile(screen), 0);
-  assert.equal(focused(screen), ABYSS[0]);
+  assert.equal(inGrid(screen), true);
+  assert.equal(ringCol(screen), 0);
+  assert.equal(scrollOf(screen), SCROLLED);
+});
+
+test('Down from the bottom of the right column enters the grid and scrolls the page up', async () => {
+  const { screen } = await open('26869');
+  toLastChips(screen);
+  assert.equal(scrollOf(screen), TOP);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(inGrid(screen), true);
+  assert.equal(scrollOf(screen), SCROLLED);
+});
+
+test('Up from the grid returns to the last track it came from and scrolls back', async () => {
+  const { screen } = await open('26869');
+  toLastTrack(screen);
+  screen.onKey('down');
   assert.equal(screen.onKey('up'), true);
+  assert.equal(inGrid(screen), false);
+  assert.equal(focused(screen), 'track ' + LAST_TRACK);
+  assert.equal(scrollOf(screen), TOP);
+});
+
+test('Up from the grid returns to the chip row of the right column it came from', async () => {
+  const { screen } = await open('26869');
+  toLastChips(screen);
+  screen.onKey('down');
+  assert.equal(screen.onKey('up'), true);
+  assert.equal(inGrid(screen), false);
   assert.equal(focused(screen), 'Bleak');
+  assert.equal(scrollOf(screen), TOP);
 });
 
-test('with one row of tiles, Down keeps the focus on its tile', () => {
-  const block = createSimilar({ image: () => '' }, () => {});
-  block.set(['A', 'B', 'C'].map((title, i) => ({ ratingKey: String(i), title, parentTitle: 'X', thumb: '' })));
-  block.setFocus(true);
-  block.onKey('right');
-  assert.equal(block.onKey('down'), true);
-  assert.equal(
-    block.el.all('similar-tile').findIndex(t => t.classList.contains('focus')),
-    1,
-  );
-});
-
-test('Left and Right move along a row of tiles, Down and Up between the two rows', async () => {
+test('Back from the grid puts focus on Play and scrolls back to the top', async () => {
   const { screen } = await open('26869');
-  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
-  screen.onKey('right');
-  screen.onKey('right');
-  assert.equal(focusedTile(screen), 2);
-  assert.equal(screen.onKey('right'), true);
-  assert.equal(focusedTile(screen), 2);
+  toLastTrack(screen);
   screen.onKey('down');
-  assert.equal(focusedTile(screen), 5);
-  assert.equal(screen.onKey('down'), true);
-  assert.equal(focusedTile(screen), 5);
-  screen.onKey('up');
-  assert.equal(focusedTile(screen), 2);
-  screen.onKey('left');
-  assert.equal(focusedTile(screen), 1);
+  assert.equal(screen.onKey('back'), true);
+  assert.equal(inGrid(screen), false);
+  assert.equal(focused(screen), 'Play');
+  assert.equal(scrollOf(screen), TOP);
 });
 
-test('Left from the first tile of a row returns to the track row that was focused', async () => {
+test('Left and Right move along the grid row and stop at its ends; Down and Up stay in a one-row grid', async () => {
   const { screen } = await open('26869');
+  toLastTrack(screen);
   screen.onKey('down');
-  screen.onKey('down');
-  const row = focused(screen);
-  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
-  screen.onKey('down');
-  assert.equal(focusedTile(screen), 3);
   assert.equal(screen.onKey('left'), true);
-  assert.equal(focused(screen), row);
+  assert.equal(ringCol(screen), 0);
+  for (let i = 0; i < 7; i++) assert.equal(screen.onKey('right'), true);
+  assert.equal(ringCol(screen), 5);
+  screen.onKey('left');
+  assert.equal(ringCol(screen), 4);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(inGrid(screen), true);
 });
 
-test('OK on a similar tile opens that album page', async () => {
+test('OK on a grid tile opens that album page', async () => {
   const { screen } = await open('26869');
-  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
+  toLastTrack(screen);
+  screen.onKey('down');
   screen.onKey('right');
   screen.onKey('enter');
   await flush();
@@ -328,19 +381,11 @@ test('OK on a similar tile opens that album page', async () => {
   assert.equal(router.top().el.find('album-title').textContent, 'The Optimist');
 });
 
-test('with no About box, Right from a track goes to the first similar tile', async () => {
-  const { screen } = await open('30246', { detail: { 30246: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
-  assert.equal(screen.el.find('about-bio'), null);
-  assert.equal(screen.onKey('right'), true);
-  assert.equal(focusedTile(screen), 0);
-});
-
-test('the focused similar tile shows its title and artist as a caption; the caption is empty without focus', async () => {
-  const { screen } = await open('26869');
-  assert.equal(screen.el.find('similar-name').textContent, '');
-  ['right', 'down', 'down', 'down', 'right'].forEach(k => screen.onKey(k));
-  assert.equal(screen.el.find('similar-name').textContent, ABYSS[1]);
-  screen.onKey('left');
-  screen.onKey('left');
-  assert.equal(screen.el.find('similar-name').textContent, '');
+test('with no Similar albums, Down from the last track stays on the track and the page stays put', async () => {
+  const { screen } = await open('30246');
+  const last = fixture('album-30246-tracks.json').MediaContainer.Metadata.at(-1).title;
+  for (let i = 0; i < 60; i++) screen.onKey('down');
+  assert.equal(focused(screen), 'track ' + last);
+  assert.equal(inGrid(screen), false);
+  assert.equal(scrollOf(screen), TOP);
 });

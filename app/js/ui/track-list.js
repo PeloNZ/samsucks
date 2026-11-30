@@ -106,10 +106,12 @@ export function createTrackList(parent, { number, credit, isPlaying, withButtons
       render();
       return true;
     },
-    /** Moves focus to the next track; stays on the last. */
+    /** Moves focus to the next track. False, with the focus kept, on the last. */
     down() {
-      if (focus < tracks.length - 1) focus++;
+      if (focus >= tracks.length - 1) return false;
+      focus++;
       render();
+      return true;
     },
     /** Moves focus from the focused track to its Artists button. False without buttons, without a credit, or when the button has focus. */
     toButton() {

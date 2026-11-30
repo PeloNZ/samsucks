@@ -1,13 +1,13 @@
-// Similar albums: the albums of other artists that share the most styles with the album shown.
-import { h, setStyle, setText, toggleClass } from '../util/dom.js';
-import { gridMove } from './pool.js';
+// Similar albums: the albums of other artists that share the most styles with the album shown, in a grid below the album.
+import { h } from '../util/dom.js';
+import { Grid } from './grid.js';
+import { registry } from '../features/index.js';
 
-const SIMILAR_MAX = 6; // tiles in the column; two rows of three
+const SIMILAR_MAX = 6; // tiles in the grid: one row of six
 const PER_ARTIST = 2;
-const TILE = 112; // cover size
-const PER_ROW = 3;
-/** [dx, dy] of each arrow. */
-const MOVES = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
+const TITLE_H = 60; // the heading's height above the grid
+const GRID_H = 360; // one row of tiles and its caption
+const GAP_X = 64; // as the Albums library grid: six 240 px tiles fill the width
 
 /**
  * The albums of other artists in the style answers, most styles shared first. An album's styles shared is the number of answers that list it.
@@ -38,66 +38,33 @@ export function rankSimilar(lists, artistKey, max = SIMILAR_MAX) {
 }
 
 /**
- * The Similar albums block: a heading and one cover tile per album, three to a row.
- * It is built once, with `SIMILAR_MAX` tiles, and filled by `set(albums)`: a tile with no album is hidden. No element is made after that.
- * Left from the first tile of a row, Up from the first row and Back return false so the screen can use them.
- * OK calls `onOpen` with the album.
- * @param {{ image(path: string, w: number, h: number): string }} server
- * @param {(album: any) => void} onOpen
+ * The Similar albums block: a heading over a pooled grid of the Albums library grid's tile kind, one row of `SIMILAR_MAX` tiles.
+ * The grid is built once and filled by `set(albums)`, so no element is made after that.
+ * @param {(album: any) => void} onOpen  OK on an album.
  */
-export function createSimilar(server, onOpen) {
-  const el = h('div', 'similar-albums', null);
+export function createSimilarGrid(onOpen) {
+  const el = h('div', 'similar-albums');
   h('div', 'similar-title', el).textContent = 'Similar albums';
-  const row = h('div', 'similar-tiles', el);
-  const caption = h('div', 'similar-name', el);
-  const tiles = [];
-  for (let j = 0; j < SIMILAR_MAX; j++) {
-    const tile = h('div', 'similar-tile', row);
-    tile.setAttribute('role', 'img');
-    tiles.push({ el: tile, img: h('img', 'similar-cover', tile) });
-  }
   let albums = [];
-  let names = [];
-  let focus = false;
-  let i = 0;
-  const render = () => {
-    tiles.forEach((t, j) => toggleClass(t.el, 'focus', focus && j === i));
-    setText(caption, focus ? names[i] : '');
-  };
+  const tile = registry.kinds.square;
+  const grid = new Grid({
+    top: TITLE_H,
+    height: GRID_H,
+    kind: 'square',
+    cols: tile.cols,
+    gapX: GAP_X,
+    getItem: i => albums[i],
+    onSelect: onOpen,
+  });
+  el.appendChild(grid.el);
   return {
     el,
+    grid,
     /** Shows these albums (at most `SIMILAR_MAX`), from the first tile. */
     set(next) {
       albums = next;
-      names = albums.map(album => album.title + ' · ' + album.parentTitle);
-      tiles.forEach((t, j) => {
-        setStyle(t.el, 'visibility', j < albums.length ? '' : 'hidden');
-        if (j >= albums.length) return;
-        t.el.setAttribute('aria-label', names[j]);
-        t.img.src = server.image(albums[j].thumb, TILE, TILE);
-      });
-      i = 0;
-      render();
-    },
-    /** Gives the block focus on its first tile (true) or takes it back (false). */
-    setFocus(on) {
-      if (on && !focus) i = 0;
-      focus = on;
-      render();
-    },
-    onKey(action) {
-      if (action === 'enter') {
-        onOpen(albums[i]);
-        return true;
-      }
-      const [dx, dy] = MOVES[action] || [];
-      if (dx === undefined) return false;
-      const next = gridMove(i, dx, dy, albums.length, PER_ROW);
-      // Left from the first column and Up from the first row leave the block; other edges stay put.
-      if (next < 0) return !(dx < 0 || dy < 0);
-      i = next;
-      render();
-      return true;
+      grid.reset();
+      grid.setTotal(albums.length);
     },
   };
 }

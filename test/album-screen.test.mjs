@@ -309,7 +309,7 @@ test('the album page has an empty right column beside the tracks', async () => {
   const side = screen.el.find('album-side');
   assert.ok(side);
   assert.equal(side.children.length, 0);
-  assert.equal(side.parentNode, screen.el);
+  assert.equal(side.parentNode, screen.el.find('album-page'));
 });
 
 test('track numbers are the server index values, gaps included', async () => {
