@@ -1,6 +1,6 @@
 # 03: Play/Pause on every Play button
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 02
 Spec: `project/music-polish/spec.md`
 User stories: 24–30
