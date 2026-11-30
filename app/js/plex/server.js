@@ -187,6 +187,37 @@ export class Server {
     return items;
   }
 
+  /**
+   * The first page (about 20) of an artist's tracks that carry a popularity count, most popular first, one per title.
+   * @param {string|number} sectionId
+   * @param {string|number} artistKey
+   */
+  async popularTracks(sectionId, artistKey) {
+    const { items } = await this.items(sectionId, 0, 20, {
+      type: 10,
+      'artist.id': artistKey,
+      sort: 'ratingCount:desc',
+      group: 'title',
+      'ratingCount>': 1,
+    });
+    return items;
+  }
+
+  /**
+   * The first 100 tracks the user played, most played first. A song on several albums comes back once per album.
+   * @param {string|number} sectionId
+   * @param {string|number} artistKey
+   */
+  async mostPlayedTracks(sectionId, artistKey) {
+    const { items } = await this.items(sectionId, 0, 100, {
+      type: 10,
+      'artist.id': artistKey,
+      sort: 'viewCount:desc',
+      'viewCount>': 1,
+    });
+    return items;
+  }
+
   async metadata(ratingKey) {
     const mc = await this.get('/library/metadata/' + ratingKey, { includeOnDeck: 1, includeExtras: 0 });
     const item = (mc.Metadata || [])[0];
