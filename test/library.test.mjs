@@ -155,6 +155,12 @@ async function open(server, dir = { key: '1', title: 'Movies', type: 'movie' }, 
 const header = screen => screen.el.find('lib-sort').textContent;
 const last = server => server.itemCalls[server.itemCalls.length - 1];
 
+test('Play and Play/Pause on a library with no item are left to the app, so the stored queue can resume', async () => {
+  const screen = await open(fakeServer({ reply: () => ({ total: 0, items: [] }) }));
+  assert.equal(screen.onKey('play'), false);
+  assert.equal(screen.onKey('playpause'), false);
+});
+
 test('the header shows the field and direction; green flips it and the next items request carries it', async () => {
   const server = fakeServer();
   const screen = await open(server);
