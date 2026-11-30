@@ -175,7 +175,7 @@ test('Up from the first track returns to the buttons, on Play', async () => {
       .all('focus')
       .map(e => e.getAttribute('aria-label'))
       .join(),
-    'Play',
+    'Pause', // the album plays, so the focused Play button shows Pause
   );
 });
 

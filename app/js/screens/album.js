@@ -178,6 +178,7 @@ export function AlbumScreen(album, { timers } = {}) {
   function showAlbum(next) {
     parts = albumParts(next);
     head.set(parts);
+    showPlayState();
     list.setTracks([]);
     loadAlbum();
   }
@@ -206,9 +207,27 @@ export function AlbumScreen(album, { timers } = {}) {
   loadStrip();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
-  const off = music.onChange(list.markPlaying);
+  const off = music.onChange(() => {
+    list.markPlaying();
+    showPlayState();
+  });
 
   const start = source => playMusic(Object.assign({}, parts.play, source));
+
+  // The Play button shows Pause while this album is the music source and not paused.
+  function showPlayState() {
+    head.setPlaying(music.isSource('album', parts.play.item.ratingKey) && music.state() !== 'paused');
+  }
+  showPlayState();
+
+  // A press on Play: for the album that plays it cancels the wait, pauses or resumes; for another source it starts the album.
+  function pressPlay() {
+    if (!music.isSource('album', parts.play.item.ratingKey)) return start({});
+    const state = music.state();
+    if (state === 'loading') music.stop();
+    else if (state === 'paused') music.resume();
+    else music.pause();
+  }
 
   return {
     el,
@@ -251,7 +270,8 @@ export function AlbumScreen(album, { timers } = {}) {
             if (list.count) zone = 'list';
             break;
           case 'enter':
-            start(button === 1 ? { shuffle: true } : {});
+            if (button === 1) start({ shuffle: true });
+            else pressPlay();
             return true;
           default:
             return false;
