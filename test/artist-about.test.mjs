@@ -97,7 +97,7 @@ test('the bio shows in one box that ends with an ellipsis; OK opens the whole bi
   assert.equal(bio.length > 12000, true);
   const { screen } = await open(SP);
   intoAbout(screen);
-  const box = screen.el.find('about-bio').textContent;
+  const box = screen.el.find('about-bio').all('about-para').map(p => p.textContent).join('\n');
   assert.equal(box.endsWith('…'), true);
   assert.equal(box.length < 1000, true);
   assert.equal(bio.startsWith(box.slice(0, 100)), true);
