@@ -94,6 +94,12 @@ test('"The Smashing Pumpkins" on a Smashing Pumpkins album shows no credit, what
   assert.equal(credit(odd.screen, 'Tales of a Scorched Earth'), '');
 });
 
+test('a credit that only ends like the album artist name is still a credit', async () => {
+  const other = t => ({ ...t, grandparentTitle: 'ory of a Deadman', originalTitle: 'Theory of a Deadman' });
+  const { screen } = await open('30099', other);
+  assert.equal(credit(screen, 'Tales of a Scorched Earth'), 'Theory of a Deadman');
+});
+
 test('DIO "Country Girl" and a "Puscifier Feat." track show the credit the server gives', async () => {
   assert.equal(credit((await open('27834')).screen, 'Country Girl'), 'Ronnie James Dio feat Black Sabbath');
   assert.equal(credit((await open('23316')).screen, 'Rev 22-20'), 'Puscifier Feat. Maynard James, Keenan & Danny Lohner');
