@@ -3,6 +3,7 @@
 // Up from the hero is left to the app, so the chip can take focus.
 import { h, setHtml, setText, toggleClass } from '../util/dom.js';
 import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
+import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { playMusic } from '../nav.js';
 import { error } from '../util/log.js';
@@ -11,6 +12,7 @@ const PHOTO = 360;
 
 export function ArtistScreen(artist) {
   const el = h('div', 'screen artist');
+  const ambience = useAmbience();
   const photo = h('img', 'artist-photo', el);
   photo.src = session.server.image(artist.thumb, PHOTO, PHOTO);
   h('h1', 'artist-name', el).textContent = artist.title;
@@ -38,18 +40,32 @@ export function ArtistScreen(artist) {
   }
   render();
 
-  async function loadDetail() {
+  let ownColors = null;
+  let albums = [];
+
+  async function load() {
+    let detail;
     try {
-      const detail = await session.server.artist(artist.ratingKey);
+      detail = await session.server.artist(artist.ratingKey);
       station = (detail && detail.Stations && detail.Stations.Metadata && detail.Stations.Metadata[0]) || null;
       toggleClass(radio, 'hidden', !station);
       const tags = list => (list || []).map(t => t.tag).join(', ');
       setText(facts, [tags(detail.Genre), tags(detail.Country)].filter(Boolean).join(' · '));
+      ownColors = detail.UltraBlurColors || null;
+      if (ownColors) ambience.set(ownColors);
     } catch (e) {
       error('artist detail failed', artist.title, e);
     }
+    try {
+      const section = artist.librarySectionID || (detail && detail.librarySectionID);
+      albums = await session.server.artistAlbums(section, artist.ratingKey);
+      const first = albums.find(a => a.UltraBlurColors);
+      if (!ownColors && first) ambience.set(first.UltraBlurColors);
+    } catch (e) {
+      error('artist albums failed', artist.title, e);
+    }
   }
-  loadDetail();
+  load();
 
   function activate() {
     const b = heroButtons()[hero];
@@ -60,6 +76,7 @@ export function ArtistScreen(artist) {
 
   return {
     el,
+    ambience,
     name: 'artist',
     onKey(action) {
       switch (action) {

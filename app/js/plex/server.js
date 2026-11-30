@@ -170,6 +170,12 @@ export class Server {
     return (mc.Metadata || [])[0];
   }
 
+  /** Every album of an artist in a music section (the artist page's Albums tab). */
+  async artistAlbums(sectionId, artistKey) {
+    const { items } = await this.items(sectionId, 0, 500, { type: 9, 'artist.id': artistKey });
+    return items;
+  }
+
   async metadata(ratingKey) {
     const mc = await this.get('/library/metadata/' + ratingKey, { includeOnDeck: 1, includeExtras: 0 });
     const item = (mc.Metadata || [])[0];
