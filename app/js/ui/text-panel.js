@@ -1,7 +1,8 @@
 // A full-text overlay: long text (an artist bio, an album review) that scrolls with Up and Down.
 // While it is open it takes every key: Up and Down scroll, OK and Back close. The text moves by transform only.
-import { h, setText, setTransform } from '../util/dom.js';
+import { h, setTransform } from '../util/dom.js';
 import { createOverlay } from './overlay.js';
+import { setParagraphs } from './paragraphs.js';
 
 /**
  * @param {HTMLElement} parent  The screen the panel covers.
@@ -29,7 +30,7 @@ export function createTextPanel(parent, { measure } = {}) {
     },
     /** Shows the text from its start. */
     open(text) {
-      setText(body, text);
+      setParagraphs(body, text);
       offset = 0;
       setTransform(body, 'translateY(0px)');
       overlay.open();

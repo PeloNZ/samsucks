@@ -143,7 +143,12 @@ test('Right from the track row focuses the review box; OK opens the full review 
   assert.equal(screen.el.all('track-row').filter(r => r.classList.contains('focus')).length, 0);
   screen.onKey('enter');
   assert.ok(panelOf(screen).classList.contains('open'));
-  assert.equal(screen.el.find('text-panel-body').textContent, detailOf('25667').summary);
+  assert.deepEqual(
+    screen.el
+      .find('text-panel-body')
+      .all('about-para').map(p => p.textContent),
+    detailOf('25667').summary.split('\n').map(l => l.trim()),
+  );
   assert.equal(screen.onKey('enter'), true);
   assert.ok(!panelOf(screen).classList.contains('open'));
 });

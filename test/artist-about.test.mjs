@@ -104,7 +104,7 @@ test('the bio shows in one box that ends with an ellipsis; OK opens the whole bi
   assert.equal(panelOf(screen).classList.contains('open'), false);
   inject('enter');
   assert.equal(panelOf(screen).classList.contains('open'), true);
-  assert.equal(screen.el.find('text-panel-body').textContent, bio);
+  assert.deepEqual(paragraphs(bodyOf(screen)), bio.split('\n').map(l => l.trim()));
 });
 
 const bodyOf = screen => screen.el.find('text-panel-body');
