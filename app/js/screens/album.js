@@ -29,6 +29,7 @@ const POOL = LIST_H / ROW_H + 2;
  * @property {(track: any, i: number) => string | number} number  The number column of the track at position `i`.
  * @property {(track: any) => string} artist      The artist column.
  * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
+ * @property {boolean} [opensOnList]               Focus opens on the first track, not on Play.
  */
 
 /** The album page. */
@@ -49,6 +50,7 @@ export function AlbumScreen(album) {
     number: t => trackLabel(t, multiDisc),
     artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
+    opensOnList: true,
   });
 }
 
@@ -106,7 +108,7 @@ function TrackPage(src) {
 
   /** @type {any[]} */
   let tracks = [];
-  let zone = 'buttons'; // 'buttons' or 'list'
+  let zone = src.opensOnList ? 'list' : 'buttons'; // 'buttons' or 'list'
   let button = 0; // 0 Play, 1 Shuffle
   let focus = 0; // focused track
 
