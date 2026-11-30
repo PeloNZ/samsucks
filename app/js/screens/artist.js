@@ -5,10 +5,14 @@ import { h, setHtml, setText, toggleClass } from '../util/dom.js';
 import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
-import { playMusic } from '../nav.js';
+import { Grid } from '../ui/grid.js';
+import { registry } from '../features/index.js';
+import { openItem, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 const PHOTO = 360;
+const GRID_TOP = 560;
+const GAP_X = 64; // six 240 px tiles fill the grid width
 
 export function ArtistScreen(artist) {
   const el = h('div', 'screen artist');
@@ -23,6 +27,20 @@ export function ArtistScreen(artist) {
   albumsTab.textContent = 'Albums';
   albumsTab.setAttribute('role', 'tab');
   albumsTab.setAttribute('aria-label', 'Albums');
+
+  let ownColors = null;
+  let albums = [];
+  const tile = registry.kinds.square;
+  const grid = new Grid({
+    top: GRID_TOP,
+    height: 1080 - GRID_TOP - 54,
+    kind: 'square',
+    cols: tile.cols,
+    gapX: GAP_X,
+    getItem: i => albums[i],
+    onSelect: item => openItem(item),
+  });
+  el.appendChild(grid.el);
 
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
@@ -49,8 +67,6 @@ export function ArtistScreen(artist) {
   }
   render();
 
-  let ownColors = null;
-  let albums = [];
 
   async function load() {
     let detail;
@@ -68,6 +84,7 @@ export function ArtistScreen(artist) {
     try {
       const section = artist.librarySectionID || (detail && detail.librarySectionID);
       albums = await session.server.artistAlbums(section, artist.ratingKey);
+      grid.setTotal(albums.length);
       const first = albums.find(a => a.UltraBlurColors);
       if (!ownColors && first) ambience.set(first.UltraBlurColors);
     } catch (e) {
@@ -91,20 +108,25 @@ export function ArtistScreen(artist) {
       switch (action) {
         case 'up':
           if (zone === 'hero') return false; // Up goes to the chip (app.js)
-          zone = zone === 'content' ? 'tabs' : 'hero';
+          if (zone === 'content' && grid.row > 0) grid.move(0, -1);
+          else zone = zone === 'content' ? 'tabs' : 'hero';
           break;
         case 'down':
           if (zone === 'hero') zone = 'tabs';
           else if (zone === 'tabs' && albums.length) zone = 'content';
+          else if (zone === 'content') grid.move(0, 1);
           break;
         case 'left':
           if (zone === 'hero') hero = Math.max(0, hero - 1);
+          else if (zone === 'content') grid.move(-1, 0);
           break;
         case 'right':
           if (zone === 'hero') hero = Math.min(heroButtons().length - 1, hero + 1);
+          else if (zone === 'content') grid.move(1, 0);
           break;
         case 'enter':
           if (zone === 'hero') activate();
+          else if (zone === 'content') grid.select();
           break;
         default:
           return false;
