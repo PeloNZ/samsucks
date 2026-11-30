@@ -1,7 +1,5 @@
 // Remote media keys for music. They act on the music session from every screen while music plays or is paused.
 // The handler never calls preventDefault().
-import { top } from '../router.js';
-import { music } from './session.js';
 
 const SEEK_MS = 10000;
 
@@ -22,10 +20,10 @@ const SEEK_MS = 10000;
 
 /**
  * @param {KeySession} session
- * @param {() => { ownsMediaKeys?: boolean } | undefined} [top]  The top screen; one with `ownsMediaKeys` (the video player) keeps every media key.
+ * @param {() => { ownsMediaKeys?: boolean } | undefined} top  The top screen; one with `ownsMediaKeys` (the video player) keeps every media key.
  * @returns {{ onKey: (action: string) => boolean, onUnhandled: (action: string) => boolean }} Both return true when they took the action.
  */
-export function createMusicKeys(session, top = () => undefined) {
+export function createMusicKeys(session, top) {
   const seekBy = ms => {
     const to = session.time() + ms;
     const end = session.duration();
@@ -61,6 +59,3 @@ export function createMusicKeys(session, top = () => undefined) {
     },
   };
 }
-
-/** The app's music keys, on the app's music session. */
-export const musicKeys = createMusicKeys(music, top);

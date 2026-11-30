@@ -9,7 +9,7 @@ const { screenFor } = await import('../app/js/nav.js');
 const { session } = await import('../app/js/session.js');
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
-const { musicKeys } = await import('../app/js/music/keys.js');
+const { createMusicKeys } = await import('../app/js/music/keys.js');
 const router = await import('../app/js/router.js');
 const { initInput, inject } = await import('../app/js/input.js');
 
@@ -82,7 +82,7 @@ test('media keys while a video plays go to the video screen and never act on mus
       return true;
     },
   };
-  router.init(new FakeEl('div'), null, musicKeys.onKey);
+  router.init(new FakeEl('div'), null, createMusicKeys(music, router.top).onKey);
   initInput({ document: globalThis.document, raf: cb => cb() });
   router.reset(video);
   for (const action of ['playpause', 'ff', 'rw', 'nexttrack', 'prevtrack']) inject(action);
