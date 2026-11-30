@@ -159,3 +159,39 @@ test('while the panel is open no other key reaches the screen', async () => {
   inject('up'); // Up from the bio goes back to the tab row
   assert.equal(focused(screen), 'About');
 });
+
+const chipsOf = screen => screen.el.all('about-chip');
+const tags = list => list.map(t => t.tag);
+
+test('the styles and moods show as chips: styles first, then moods', async () => {
+  const detail = detailOf(SP);
+  const { screen } = await open(SP);
+  intoAbout(screen);
+  assert.deepEqual(
+    chipsOf(screen).map(c => c.textContent),
+    tags(detail.Style).concat(tags(detail.Mood)),
+  );
+});
+
+test('Down from the bio reaches the style chips, then the mood chips; Left and Right move along a row; OK does nothing yet', async () => {
+  const detail = detailOf(SP);
+  const { screen } = await open(SP);
+  intoAbout(screen);
+  const chipFocus = () => chipsOf(screen).filter(c => c.classList.contains('focus')).map(c => c.textContent);
+  assert.deepEqual(chipFocus(), []);
+  inject('down');
+  assert.deepEqual(chipFocus(), [detail.Style[0].tag]);
+  assert.equal(screen.el.find('about-bio').classList.contains('focus'), false);
+  inject('right');
+  assert.deepEqual(chipFocus(), [detail.Style[1].tag]);
+  inject('left');
+  inject('left'); // no wrap
+  assert.deepEqual(chipFocus(), [detail.Style[0].tag]);
+  inject('down');
+  assert.deepEqual(chipFocus(), [detail.Mood[0].tag]);
+  inject('enter');
+  assert.equal(router.top(), screen);
+  inject('up');
+  inject('up');
+  assert.equal(screen.el.find('about-bio').classList.contains('focus'), true);
+});
