@@ -11,6 +11,7 @@ const SEEK_MS = 10000;
  * @property {() => number} duration
  * @property {() => void} pause
  * @property {() => void} resume
+ * @property {() => void} stop
  * @property {(ms: number) => void} seek
  * @property {() => unknown} next
  * @property {() => void} previous
@@ -29,6 +30,9 @@ export function createMusicKeys(session) {
   /** @type {Record<string, () => void>} */
   const actions = {
     playpause: () => (session.state() === 'paused' ? session.resume() : session.pause()),
+    play: () => session.state() === 'paused' && session.resume(),
+    pause: () => session.state() === 'playing' && session.pause(),
+    stop: () => session.stop(),
     ff: () => seekBy(SEEK_MS),
     rw: () => seekBy(-SEEK_MS),
     nexttrack: () => session.next(),
