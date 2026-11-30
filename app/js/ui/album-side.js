@@ -4,7 +4,7 @@ import { h } from '../util/dom.js';
 import { createAbout } from './about.js';
 import { createPart } from './part.js';
 
-const REVIEW_CHARS = 120; // about six lines at 28 px in the 400 px column
+const REVIEW_CHARS = 280; // about twelve lines at 28 px in the 400 px column
 
 /**
  * @param {HTMLElement} screenEl  The page; the loader goes here, not in the column.

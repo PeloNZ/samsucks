@@ -762,8 +762,8 @@ html.fast .nav-track {
 .album-side .about-bio {
   padding: 16px 20px;
   font-size: 28px;
-  -webkit-line-clamp: 6;
-  max-height: 280px;
+  -webkit-line-clamp: 12;
+  max-height: 520px;
 }
 .about-fact {
   display: flex;
