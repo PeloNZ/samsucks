@@ -89,7 +89,7 @@ export function boot() {
   router.onTopChange(chip.refresh);
   router.init(
     document.getElementById('app'),
-    action => registry.onKey(action) || chip.takeUp(action),
+    action => registry.onKey(action) || musicKeys.onUnhandled(action) || chip.takeUp(action),
     action => musicKeys.onKey(action) || chip.onKey(action),
   );
   initInput({ document });

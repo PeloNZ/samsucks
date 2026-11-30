@@ -13,6 +13,8 @@ const SEEK_MS = 10000;
  * @property {() => void} pause
  * @property {() => void} resume
  * @property {() => void} stop
+ * @property {() => unknown} resumable
+ * @property {() => Promise<void>} resumeStored
  * @property {(ms: number) => void} seek
  * @property {() => unknown} next
  * @property {() => void} previous
@@ -21,7 +23,7 @@ const SEEK_MS = 10000;
 /**
  * @param {KeySession} session
  * @param {() => { ownsMediaKeys?: boolean } | undefined} [top]  The top screen; one with `ownsMediaKeys` (the video player) keeps every media key.
- * @returns {{ onKey: (action: string) => boolean }} `onKey` returns true when it took the action.
+ * @returns {{ onKey: (action: string) => boolean, onUnhandled: (action: string) => boolean }} Both return true when they took the action.
  */
 export function createMusicKeys(session, top = () => undefined) {
   const seekBy = ms => {
@@ -41,6 +43,12 @@ export function createMusicKeys(session, top = () => undefined) {
     prevtrack: () => session.previous(),
   };
   return {
+    /** Runs when no screen took the key: Play or Play/Pause with music stopped resumes the stored queue, on the same screen. */
+    onUnhandled(action) {
+      if ((action !== 'play' && action !== 'playpause') || session.state() !== 'stopped' || !session.resumable()) return false;
+      session.resumeStored();
+      return true;
+    },
     onKey(action) {
       const owner = top();
       if (owner && owner.ownsMediaKeys) return false;
