@@ -3,6 +3,8 @@
 // An item's `play` route names the now-playing screen: nav.js plays the item, then opens that screen.
 import { trackCount } from '../util/format.js';
 
+// Played means nothing for music: its tiles carry no badge.
+const noBadge = () => '';
 const joinParts = parts => parts.filter(Boolean).join(' · ');
 
 const open = screen => item => ({ screen, item });
@@ -106,6 +108,7 @@ export const music = {
       open: open('artist'),
       play,
       art: item => item.thumb || '',
+      badge: noBadge,
       subtitle: item => (item.childCount ? item.childCount + (item.childCount === 1 ? ' album' : ' albums') : ''),
     },
     album: {
@@ -113,6 +116,7 @@ export const music = {
       open: open('album'),
       play,
       art: item => item.thumb || '',
+      badge: noBadge,
       subtitle: item => joinParts([item.parentTitle, item.year]),
     },
     playlist: {
@@ -120,6 +124,7 @@ export const music = {
       // A radio station has the playlist type; Enter plays it as a station queue.
       open: item => (isStation(item) ? play(item, { kind: 'station' }) : { screen: 'playlist', item }),
       art: item => item.composite || item.thumb || '',
+      badge: noBadge,
       look: stationLook,
       subtitle: item => (item.leafCount ? trackCount(item.leafCount) : ''),
     },
@@ -128,6 +133,7 @@ export const music = {
       open: item => play(item),
       play,
       art: item => item.thumb || item.parentThumb || item.grandparentThumb || '',
+      badge: noBadge,
       subtitle: item => joinParts([item.grandparentTitle, item.parentTitle]),
     },
   },
