@@ -36,6 +36,10 @@ class FakeEl {
     return this._html || '';
   }
   removeAttribute() {}
+  addEventListener() {}
+  removeEventListener() {}
+  load() {}
+  pause() {}
   appendChild(c) {
     this.children.push(c);
     c.parentNode = this;
@@ -100,6 +104,7 @@ globalThis.localStorage = {
 
 const { HomeScreen } = await import('../app/js/screens/home.js');
 const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const hub = {
@@ -299,4 +304,15 @@ test('Up on the top bar is left to the app, so the chip can take focus', async (
   await flush();
   screen.onKey('up');
   assert.equal(screen.onKey('up'), false);
+});
+
+test('Play on a focused movie tile with music stopped plays the video', async () => {
+  memory.clear();
+  session.userId = 1;
+  session.server = fakeServer('srvA', Promise.resolve([hub]), [{ title: 'Movies' }]);
+  const screen = HomeScreen();
+  await flush();
+  router.init({ appendChild() {}, removeChild() {} });
+  assert.equal(screen.onKey('play'), true);
+  assert.equal(router.top().name, 'player');
 });

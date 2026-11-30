@@ -1087,6 +1087,14 @@ test('a resumed queue keeps its source: isSource is true for the album it was ma
   assert.equal(music.isSource('album', 'other'), false);
 });
 
+test('resuming an old stored entry with a kind and a title but no key does not throw and names no source item', async () => {
+  const { music } = setup({ entry: { ...ENTRY, kind: 'album', from: 'Old Album' }, stored: true });
+  await music.resumeStored();
+  assert.equal(music.state(), 'playing');
+  assert.equal(music.isSource('album', ALBUM.ratingKey), false);
+  assert.equal(music.isSource('album', undefined), false);
+});
+
 // Track 2 has a codec this device cannot play; the others play directly.
 const NOT_TRACK_2 = item => item.title !== 'Track 2';
 const transcodeCalls = plex => plex.calls.filter(c => c.path.startsWith('/audio/:/transcode/universal/'));
@@ -1382,6 +1390,35 @@ test('a play while music plays moves the source and the state to the new play on
   await playing;
   assert.equal(music.state(), 'playing');
   assert.equal(music.isSource('album', '777'), true);
+});
+
+test('isPlayingSource is true for the source that loads or plays, and false once it is paused or stopped', async () => {
+  const { music } = setup();
+  assert.equal(music.isPlayingSource('album', '32270'), false);
+  const playing = music.play({ kind: 'album', item: ALBUM });
+  assert.equal(music.isPlayingSource('album', '32270'), true);
+  await playing;
+  assert.equal(music.isPlayingSource('album', '32270'), true);
+  assert.equal(music.isPlayingSource('album', '999'), false);
+  music.pause();
+  assert.equal(music.isPlayingSource('album', '32270'), false);
+  music.resume();
+  assert.equal(music.isPlayingSource('album', '32270'), true);
+  music.stop();
+  assert.equal(music.isPlayingSource('album', '32270'), false);
+});
+
+test('toggle cancels a load, resumes a paused track and pauses a playing one', async () => {
+  const { music } = setup();
+  const loading = music.play({ kind: 'album', item: ALBUM });
+  music.toggle();
+  assert.equal(music.state(), 'stopped');
+  await loading.catch(() => {});
+  await music.play({ kind: 'album', item: ALBUM });
+  music.toggle();
+  assert.equal(music.state(), 'paused');
+  music.toggle();
+  assert.equal(music.state(), 'playing');
 });
 
 test('a play that fails while music plays leaves the old source and the state playing', async () => {

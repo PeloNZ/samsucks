@@ -29,6 +29,10 @@ class FakeEl {
     };
   }
   removeAttribute() {}
+  addEventListener() {}
+  removeEventListener() {}
+  load() {}
+  pause() {}
   appendChild(c) {
     this.children.push(c);
     c.parentNode = this;
@@ -89,6 +93,7 @@ globalThis.localStorage = {
 
 const { LibraryScreen } = await import('../app/js/screens/library.js');
 const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
 const { registry } = await import('../app/js/features/index.js');
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
@@ -769,4 +774,11 @@ test('a CH letter leaves the focus line when the sort changes; page 0 then fills
   screen.onKey('yellow');
   await flush();
   assert.match(screen.el.find('lib-focus').textContent, /^Movie 1 /);
+});
+
+test('Play on a focused movie tile with music stopped plays the video', async () => {
+  const screen = await open(fakeServer());
+  router.init({ appendChild() {}, removeChild() {} });
+  assert.equal(screen.onKey('play'), true);
+  assert.equal(router.top().name, 'player');
 });

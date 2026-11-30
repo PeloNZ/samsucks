@@ -8,6 +8,7 @@ const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic, music } = await import('../app/js/music/session.js');
 const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
 const { playAlbum } = await import('./play-album.mjs');
 
 test('Up on the search input is left to the app, so the chip can take focus', () => {
@@ -62,4 +63,22 @@ test('a search row of albums shows the note mark on the playing album, and a cha
   await playAlbum(music, 'a3');
   assert.deepEqual(marks(), ['Album a3']);
   screen.destroy();
+});
+
+test('Play on a focused movie result with music stopped plays the video', async () => {
+  initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  server.search = async () => [
+    { title: 'Movies', type: 'movie', Metadata: [{ ratingKey: '9', type: 'movie', title: 'Alien', thumb: '/t/9' }] },
+  ];
+  const screen = SearchScreen();
+  const input = screen.el.find('search-input');
+  input.value = 'alien';
+  input.listeners.keydown({ keyCode: 13 });
+  await new Promise(resolve => setImmediate(resolve));
+  screen.onKey('down'); // from the input to the first row
+  router.init({ appendChild() {}, removeChild() {} });
+  assert.equal(screen.onKey('play'), true);
+  assert.equal(router.top().name, 'player');
 });

@@ -4,6 +4,12 @@ import { iconButton, pauseBars, playArrow, shuffle as shuffleIcon } from './icon
 
 const COVER = 600;
 
+/** Shows Pause on a Play-style button while `playing` is true, else its own label and icon. */
+export function showPlayButton(button, playing, label = 'Play', icon = playArrow) {
+  button.setAttribute('aria-label', playing ? 'Pause' : label);
+  setHtml(button, playing ? pauseBars : icon);
+}
+
 /**
  * @param {HTMLElement} parent  The page.
  * @param {{ image(path: string, w: number, h: number): string }} server
@@ -27,8 +33,7 @@ export function createHead(parent, server) {
     },
     /** Shows Pause on the Play button while `playing` is true, Play otherwise. */
     setPlaying(playing) {
-      play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-      setHtml(play, playing ? pauseBars : playArrow);
+      showPlayButton(play, playing);
     },
     /** Marks one button as focused: 0 Play, 1 Shuffle, -1 none. */
     setFocus(button) {

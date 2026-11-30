@@ -50,7 +50,7 @@ export function createTile(kind, { caption = false } = {}) {
 export function markTile(tile) {
   const item = tile.item;
   const album = !!item && item.type === 'album' && item.ratingKey === music.currentAlbumKey();
-  const station = !!item && isStation(item) && music.isSource('station', sourceKey(item)) && music.state() !== 'paused';
+  const station = !!item && isStation(item) && music.isPlayingSource('station', sourceKey(item));
   toggleClass(tile.note, 'on', album || station);
   toggleClass(tile.note, 'pause', station);
 }

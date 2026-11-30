@@ -546,20 +546,33 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       return index >= 0 ? items[index].duration || 0 : 0;
     },
 
-    /** @returns {'loading' | 'playing' | 'paused' | 'stopped'} `loading`: a play waits for its queue and no track plays. */
+    /** @returns {'loading' | 'playing' | 'paused' | 'stopped'} `loading`: a play waits for its queue; the old queue, if any, keeps playing until it arrives. */
     state() {
       return starting ? 'loading' : index < 0 ? 'stopped' : paused ? 'paused' : 'playing';
     },
 
     /**
-     * True when the source of the queue that plays, is paused or is being made is this kind and item. A station has no
-     * ratingKey, so its `key` names it.
+     * True when the source of the queue that plays, is paused or is being made is this kind and item. `key` is the
+     * item's ratingKey, or its `key` for a station.
      * @param {QueueSource['kind']} kind
-     * @param {string} ratingKey
+     * @param {string} key
      */
-    isSource(kind, ratingKey) {
+    isSource(kind, key) {
       const from = starting ? pending : index >= 0 ? source : null;
-      return !!from && from.kind === kind && sourceKey(from.item) === ratingKey;
+      return !!key && !!from && from.kind === kind && sourceKey(from.item) === key;
+    },
+
+    /** True when this source is the one that plays or loads, not paused: what a Play button shows as Pause. */
+    isPlayingSource(kind, key) {
+      return this.isSource(kind, key) && this.state() !== 'paused';
+    },
+
+    /** The Play/Pause rule: a waiting play is cancelled, a paused track resumes, a playing one pauses. */
+    toggle() {
+      const state = this.state();
+      if (state === 'loading') this.stop();
+      else if (state === 'paused') this.resume();
+      else this.pause();
     },
 
     /** The held items after the current one, in play order. */
@@ -748,7 +761,11 @@ export const music = {
   time: () => (active ? active.time() : 0),
   duration: () => (active ? active.duration() : 0),
   state: () => (active ? active.state() : 'stopped'),
-  isSource: (kind, ratingKey) => (active ? active.isSource(kind, ratingKey) : false),
+  isSource: (kind, key) => (active ? active.isSource(kind, key) : false),
+  isPlayingSource: (kind, key) => (active ? active.isPlayingSource(kind, key) : false),
+  toggle: () => {
+    if (active) active.toggle();
+  },
   upNext: () => (active ? active.upNext() : []),
   source: () => (active ? active.source() : null),
   resumable: () => (active ? active.resumable() : null),
