@@ -306,7 +306,6 @@ test('Up on the top bar is left to the app, so the chip can take focus', async (
   assert.equal(screen.onKey('up'), false);
 });
 
-
 test('Play on a focused movie tile with music stopped plays the video', async () => {
   memory.clear();
   session.userId = 1;

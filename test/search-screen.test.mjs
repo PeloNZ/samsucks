@@ -69,7 +69,9 @@ test('Play on a focused movie result with music stopped plays the video', async 
   initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   session.server = server;
-  server.search = async () => [{ title: 'Movies', type: 'movie', Metadata: [{ ratingKey: '9', type: 'movie', title: 'Alien', thumb: '/t/9' }] }];
+  server.search = async () => [
+    { title: 'Movies', type: 'movie', Metadata: [{ ratingKey: '9', type: 'movie', title: 'Alien', thumb: '/t/9' }] },
+  ];
   const screen = SearchScreen();
   const input = screen.el.find('search-input');
   input.value = 'alien';
