@@ -193,3 +193,29 @@ test('Most played lists each title once: a song on several albums (Black Sabbath
   assert.equal(most.filter(r => r[0] === 'Sabbath Bloody Sabbath').length, 1);
   assert.equal(most.find(r => r[0] === 'Sabbath Bloody Sabbath')[3], '27');
 });
+
+// The Popular list's focus stops: the track rows, then the card.
+const down = n => { for (let i = 0; i < n; i++) inject('down'); };
+const card = screen => screen.el.find('pop-card');
+
+test('the latest release card follows the lists; it shows the newest album by date (Oceania, 2012) and OK opens its page', async () => {
+  const { screen } = await open(SP);
+  assert.deepEqual(labels(screen), ['Popular', 'Most played', 'Latest release']);
+  assert.equal(card(screen).find('tile-cap').textContent, 'Oceania');
+  toContent();
+  down(20 + 98); // past every track row, onto the card
+  assert.equal(card(screen).classList.contains('focus'), true);
+  inject('enter');
+  assert.equal(router.top().name, 'album');
+  assert.equal(router.top().el.find('album-title').textContent, 'Oceania');
+});
+
+test('with the same date the newer year wins; an album with no date is oldest', async () => {
+  const dated = (key, date, year) => ({ ratingKey: key, key: '/library/metadata/' + key, type: 'album', title: 'A' + key, originallyAvailableAt: date, year });
+  const edit = (name, mc) => {
+    if (name === 'chelsea-wolfe-albums.json') mc.Metadata = [dated('1', '2020-05-05', 2020), dated('2', '2020-05-05', 2021), dated('3', undefined, 2030)];
+    return mc;
+  };
+  const { screen } = await open(CW, { edit });
+  assert.equal(card(screen).find('tile-cap').textContent, 'A2');
+});
