@@ -100,6 +100,7 @@ function toFirstChip(screen) {
 test('OK on a style chip opens the Artists library with that one style filter', async () => {
   const { screen } = await open();
   toFirstChip(screen);
+  allCalls = [];
   inject('enter');
   await flush();
   const top = router.top();
@@ -107,4 +108,36 @@ test('OK on a style chip opens the Artists library with that one style filter', 
   assert.deepEqual(allCalls.map(c => [c.type, c.style]), [['8', '48476']]); // Alternative/Indie Rock, from the detail fixture
   assert.equal(top.el.find('lib-active').textContent, 'Alternative/Indie Rock');
   assert.equal(top.el.find('lib-count').textContent, '2 artists');
+});
+
+test('OK on a mood chip filters the Artists library by that mood', async () => {
+  const { screen } = await open();
+  toFirstChip(screen);
+  inject('down'); // the first mood chip: Melancholy
+  allCalls = [];
+  inject('enter');
+  await flush();
+  assert.deepEqual(allCalls.map(c => [c.type, c.mood, c.style]), [['8', '48918', undefined]]);
+  assert.equal(router.top().el.find('lib-active').textContent, 'Melancholy');
+});
+
+test('the saved view of the library is the same before and after, even after a sort change', async () => {
+  const { screen } = await open();
+  const before = JSON.stringify([...stored]);
+  toFirstChip(screen);
+  inject('enter');
+  await flush();
+  inject('yellow'); // a sort change on the filtered view
+  await flush();
+  assert.equal(JSON.stringify([...stored]), before);
+});
+
+test('Back from the filtered library returns to the artist page', async () => {
+  const { screen } = await open();
+  toFirstChip(screen);
+  inject('enter');
+  await flush();
+  assert.equal(router.top().name, 'music');
+  inject('back');
+  assert.equal(router.top(), screen);
 });

@@ -11,7 +11,7 @@ import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { Grid } from '../ui/grid.js';
 import { registry } from '../features/index.js';
-import { openItem, playMusic } from '../nav.js';
+import { openItem, openTagLibrary, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
 import { createAbout, hasAbout } from '../ui/artist-about.js';
 import { createTextPanel } from '../ui/text-panel.js';
@@ -153,7 +153,13 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
     }
     const detail = await detailLoaded;
     if (hasAbout(detail)) {
-      about = createAbout(el, detail, panel);
+      about = createAbout(el, detail, panel, (key, tag) =>
+        openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 8, {
+          id: key.toLowerCase(),
+          key: tag.id,
+          title: tag.tag,
+        }),
+      );
       addTab('About', { about: true });
     }
     gridPart.done();

@@ -28,17 +28,19 @@ const PAGE = 140; // items per request
  * @property {number} itemType  Plex type of the listed items.
  * @property {import('./features/registry.js').SortEntry[]} sorts  In cycle order; the first is the default.
  * @property {import('./features/registry.js').FilterEntry[]} filters
+ * @property {{ id: string, value: import('./library-view.js').FilterValue }} [only]  Opens the library on this one filter, on the saved sort. Such a library never saves its view, so the saved view stays as it was.
  * @property {(what: 'view' | 'page' | 'letters' | 'lists', page?: number) => void} onChange  `page` names the page that landed.
  */
 
 /** @param {LibraryDeps} deps */
-export function createLibrary({ server, store, key, sectionKey, itemType, sorts, filters, onChange }) {
+export function createLibrary({ server, store, key, sectionKey, itemType, sorts, filters, only, onChange }) {
   if (key.indexOf(VIEW_KEY_PREFIX) !== 0) throw new Error('Library store key "' + key + '" must start with "' + VIEW_KEY_PREFIX + '"');
   // The view helpers read a section's sorts and filters from a registry; this one answers with the library's own.
   // The helpers read only `section()`, so the object is cast to the registry type they name.
   const spec = /** @type {any} */ ({ section: () => ({ sorts, filters }) });
   const TYPE = 'library';
   let view = restoreView(read(), TYPE, spec);
+  if (only) view = { ...view, filters: { [only.id]: only.value } };
   /** @type {Map<number, 'loading' | true>} */
   let pages = new Map();
   let items = [];
@@ -63,6 +65,7 @@ export function createLibrary({ server, store, key, sectionKey, itemType, sorts,
   }
 
   function save() {
+    if (only) return;
     try {
       store.set(key, saveView(committed()));
     } catch (e) {
