@@ -146,6 +146,20 @@ export function playMusic(source) {
 }
 
 /**
+ * A press on a Play button: for the source that plays, is paused or is being made it cancels the wait, pauses or
+ * resumes; for another source it starts that source and keeps the user on the screen.
+ * @param {import('./music/session.js').PlaySource} source
+ */
+export function pressPlay(source) {
+  if (!music.isSource(source.kind, source.item.ratingKey || source.item.key)) return playMusic(source);
+  const state = music.state();
+  if (state === 'loading') music.stop();
+  else if (state === 'paused') music.resume();
+  else music.pause();
+  return Promise.resolve();
+}
+
+/**
  * Opens now-playing. With nothing playing, resumes the queue stored by an earlier app run first, unless the user left
  * the screen that asked while the queue was read.
  */

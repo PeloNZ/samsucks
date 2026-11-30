@@ -69,7 +69,7 @@ async function open(list = tracks(5)) {
     getServer: () => server,
     getUserId: () => 7,
     store: { get: (_k, fallback) => fallback, set() {} },
-    createAudio: () => ({ open: url => opened.push(url), stop() {} }),
+    createAudio: () => ({ open: url => opened.push(url), stop() {}, pause() {}, resume() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
   const screen = PlaylistScreen(PLAYLIST);
