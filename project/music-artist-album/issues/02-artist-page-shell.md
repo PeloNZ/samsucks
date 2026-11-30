@@ -29,3 +29,10 @@ Focus zones: hero buttons, tabs, content. Arrows move to the nearest item; no wr
 - [ ] Tests drive the screen through `onKey` or `inject`, with Plex faked at `fetch` and the fake DOM. Expected values come from the brief and the fixtures, not from the code.
 - [ ] Performance rules hold: animate only `transform` and `opacity`; pooled tiles; exact image sizes; flex with margins, no CSS grid, no `gap`; nothing in the outer 5%; body text at least 28 px.
 - [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Comments
+
+- Product choice: Back leaves the artist page from the hero, the tabs and the content. It does not scroll the content to the top first. The screen leaves `back` unhandled, so the router pops it.
+- The Albums tab lists albums in the server's title order (the default `sort=titleSort` of `Server.items`). Ticket 03 types the albums.
+- The albums call needs the section id. It comes from the item when the item has `librarySectionID`, else from the detail call, so the albums load after the detail.
+- `./scripts/dev.sh ./scripts/check.sh` could not run in the agent sandbox (Docker). Only the unit tests and `node --check` ran.
