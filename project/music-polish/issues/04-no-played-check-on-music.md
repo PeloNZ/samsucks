@@ -1,6 +1,6 @@
 # 04: Remove the ✓ from music tiles
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: None (can start immediately)
 Spec: `project/music-polish/spec.md`
 User stories: 40–41
