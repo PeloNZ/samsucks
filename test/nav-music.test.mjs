@@ -44,7 +44,7 @@ function setup() {
     getServer: () => server,
     getUserId: () => 7,
     store: { get: (_k, fallback) => fallback, set() {} },
-    createAudio: () => ({ open() {}, stop() {}, time: () => 0 }),
+    createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
   reset();
@@ -143,4 +143,21 @@ test('the tag library route opens the music screen on the item type, with the on
     opts: { itemType: 9, filter: { id: 'style', key: '48476', title: 'Grunge' } },
   });
   assert.equal(screenFor(route).name, 'music');
+});
+
+test('Enter on the station tile that plays pauses it, resumes it, and cancels it while the queue loads', async () => {
+  setup();
+  const station = { key: '/library/sections/5/stations/1', type: 'playlist', title: 'Library Radio', radio: '1' };
+  openItem(station);
+  assert.equal(music.state(), 'loading');
+  assert.equal(music.isSource('station', station.key), true);
+  openItem(station);
+  assert.equal(music.state(), 'stopped');
+  openItem(station);
+  await flush();
+  assert.equal(music.state(), 'playing');
+  openItem(station);
+  assert.equal(music.state(), 'paused');
+  openItem(station);
+  assert.equal(music.state(), 'playing');
 });
