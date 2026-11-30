@@ -13,6 +13,7 @@ import { Grid } from '../ui/grid.js';
 import { registry } from '../features/index.js';
 import { openItem, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
+import { hasAbout } from '../ui/artist-about.js';
 import { error } from '../util/log.js';
 
 const PHOTO = 360;
@@ -112,10 +113,18 @@ export function ArtistScreen(artist, { timers } = {}) {
   /** Shows one album tab: the grid takes that tab's albums and starts at the first. */
   function showTab(i) {
     current = i;
-    albums = tabList[i] ? tabList[i].items : [];
+    albums = (tabList[i] && tabList[i].items) || [];
     grid.reset();
     grid.setTotal(albums.length);
     render();
+  }
+
+  function addTab(label, tab) {
+    const el = h('div', 'artist-tab', tabs);
+    el.textContent = label;
+    el.setAttribute('role', 'tab');
+    el.setAttribute('aria-label', label);
+    tabList.push({ ...tab, label, el });
   }
 
   async function loadAlbums(detailLoaded) {
@@ -123,13 +132,8 @@ export function ArtistScreen(artist, { timers } = {}) {
       const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
       if (!section) throw new Error('no library section for the artist');
       const typed = await loadAlbumTabs(session.server, section, artist.ratingKey);
-      tabList = typed.tabs.map(t => {
-        const el = h('div', 'artist-tab', tabs);
-        el.textContent = t.label;
-        el.setAttribute('role', 'tab');
-        el.setAttribute('aria-label', t.label);
-        return { ...t, el };
-      });
+      tabList = [];
+      typed.tabs.forEach(t => addTab(t.label, t));
       showTab(0);
       await detailLoaded; // the artist's own colours win over the first album's
       const first = typed.albums.find(a => a.UltraBlurColors);
@@ -137,6 +141,8 @@ export function ArtistScreen(artist, { timers } = {}) {
     } catch (e) {
       error('artist albums failed', artist.title, e);
     }
+    const detail = await detailLoaded;
+    if (hasAbout(detail)) addTab('About', { about: true });
     gridPart.done();
   }
   loadAlbums(loadDetail());
