@@ -6,12 +6,13 @@ import { playArrow, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPool } from '../ui/pool.js';
 import { createAbout } from '../ui/artist-about.js';
 import { createTextPanel } from '../ui/text-panel.js';
+import { createSimilar, rankSimilar } from '../ui/similar-albums.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { sameName } from '../util/names.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
-import { openTagLibrary, playMusic } from '../nav.js';
+import { openItem, openTagLibrary, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
@@ -200,6 +201,7 @@ function TrackPage(src) {
   /** @type {any[]} */
   let tracks = [];
   let zone = src.album ? 'list' : 'buttons'; // 'strip', 'buttons', 'list' or 'side' (the right column)
+  let sidePart = 'about'; // the block of the right column with focus: 'about' or 'similar'
   let stripIndex = -1; // the strip tile of the album shown
   let button = 0; // 0 Play, 1 Shuffle
   let focus = 0; // focused track
@@ -255,7 +257,8 @@ function TrackPage(src) {
       toggleClass(row.el, 'focus', zone === 'list' && row.index === focus);
       if (row.artists) toggleClass(row.artists, 'focus', zone === 'list' && onArtists && row.index === focus);
     }
-    if (about) about.setFocus(zone === 'side');
+    if (about) about.setFocus(zone === 'side' && sidePart === 'about');
+    if (similar) similar.setFocus(zone === 'side' && sidePart === 'similar');
   }
 
   async function loadStrip() {
@@ -310,23 +313,46 @@ function TrackPage(src) {
     about = null;
     if (zone === 'side') zone = 'list';
   }
+  // Similar albums by other artists, ranked by the styles of the album shown: hidden when it has none.
+  let similar = null;
+  function clearSimilar() {
+    if (similar) side.removeChild(similar.el);
+    similar = null;
+  }
+  async function loadSimilar(detail, mine) {
+    const styles = detail.Style || [];
+    if (!styles.length) return;
+    try {
+      const lists = await Promise.all(styles.map(s => session.server.albumsWithStyle(detail.librarySectionID, s.id)));
+      if (mine !== aboutGeneration) return;
+      const albums = rankSimilar(lists, detail.parentRatingKey);
+      if (albums.length) similar = createSimilar(side, albums, session.server, openItem);
+    } catch (e) {
+      error('similar albums failed', src.title, e);
+    }
+  }
   async function loadAbout() {
     const mine = ++aboutGeneration;
     clearAbout();
+    clearSimilar();
+    let detail;
     try {
-      const detail = await src.about();
+      detail = await src.about();
       if (mine !== aboutGeneration) return;
-      if (detail.guid.startsWith('local://')) return;
-      about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), {
-        facts: albumFacts(detail),
-        chars: REVIEW_CHARS,
-        className: 'album-about',
-        leftExits: true,
-      });
-      about.show(true);
+      if (!detail.guid.startsWith('local://')) {
+        about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), {
+          facts: albumFacts(detail),
+          chars: REVIEW_CHARS,
+          className: 'album-about',
+          leftExits: true,
+        });
+        about.show(true);
+      }
     } catch (e) {
       error('album about failed', src.title, e);
+      return;
     }
+    await loadSimilar(detail, mine);
   }
   render();
   load();
@@ -346,7 +372,22 @@ function TrackPage(src) {
     onKey(action) {
       if (panel && panel.isOpen) return panel.onKey(action);
       if (zone === 'side') {
-        if (about.onKey(action)) return true;
+        if (sidePart === 'about') {
+          if (action === 'down' && similar && about.atEnd()) {
+            sidePart = 'similar';
+            render();
+            return true;
+          }
+          if (about.onKey(action)) return true;
+        } else {
+          if (similar.onKey(action)) return true;
+          if (action === 'up' && about) {
+            sidePart = 'about';
+            about.setFocus(true, true);
+            render();
+            return true;
+          }
+        }
         if (action === 'left') {
           zone = 'list';
           render();
@@ -404,9 +445,10 @@ function TrackPage(src) {
           break;
         case 'right':
           if (src.album && !onArtists && src.artist(tracks[focus])) onArtists = true;
-          else if (about) {
+          else if (about || similar) {
             onArtists = false;
             zone = 'side';
+            sidePart = about ? 'about' : 'similar';
           }
           break;
         case 'enter':

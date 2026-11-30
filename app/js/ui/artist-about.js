@@ -65,15 +65,17 @@ export function createAbout(parent, detail, panel, onTag, { facts = [], chars, c
     show(on) {
       toggleClass(el, 'hidden', !on);
     },
-    /** Gives the view focus (true) or takes it back (false). */
-    setFocus(on) {
+    /** Gives the view focus (true) or takes it back (false). It starts on the first row, or on the last with `atEnd`. */
+    setFocus(on, atEnd = false) {
       if (on && !focus) {
-        r = 0;
+        r = atEnd ? rows.length - 1 : 0;
         c = 0;
       }
       focus = on;
       render();
     },
+    /** True when the focus is on the last row. */
+    atEnd: () => r === rows.length - 1,
     /** Returns false for a key the view does not use: Up from its first item, Back, and the rest. */
     onKey(action) {
       if (action === 'enter') {
