@@ -496,7 +496,7 @@ test('with the section id on the item, the albums load without waiting for the d
 
 // Similar tab (ticket 05)
 const libraryTitles = slug => fixture(FX + slug + '-similar.json').MediaContainer.Metadata.map(a => a.title);
-const similarNames = el => el.find('artist-similar-names').textContent;
+const similarNames = screen => screen.el.find('artist-similar-names').textContent;
 
 test('Smashing Pumpkins has a Similar tab after the album tabs; its tiles are the ten library similar artists', async () => {
   const { screen } = await open(SP);
@@ -519,4 +519,83 @@ test('OK on a Similar tile opens that artist page', async () => {
   inject('enter');
   assert.equal(router.top().name, 'artist');
   assert.equal(router.top().el.find('artist-name').textContent, 'Pearl Jam');
+});
+
+test('names in Similar[] that the library has are not repeated: Smashing Pumpkins lists 20 names under its 10 tiles', async () => {
+  const { screen } = await open(SP);
+  const tags = fixture(FX + 'smashing-pumpkins-detail.json').MediaContainer.Metadata[0].Similar.map(s => s.tag);
+  const inLibrary = libraryTitles('smashing-pumpkins');
+  const names = similarNames(screen);
+  assert.equal(names, '');
+  key(screen, 'down');
+  for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
+  assert.equal(
+    similarNames(screen),
+    tags.filter(t => !inLibrary.includes(t)).join(', '),
+  );
+  assert.equal(similarNames(screen).split(', ').length, 20);
+  assert.equal(screen.el.find('artist-similar-names').classList.contains('hidden'), false);
+});
+
+test('a library name matches a Similar[] name by lower case: Black Sabbath lists Dio only as the tile DIO', async () => {
+  const { screen } = await open(BS);
+  key(screen, 'down');
+  for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
+  const names = similarNames(screen).split(', ');
+  assert.equal(names.includes('Dio'), false);
+  assert.equal(names.includes('Ozzy Osbourne'), true);
+  assert.equal(shownTiles(screen).length, 7);
+});
+
+test('Chelsea Wolfe has a Similar tab with 30 names, no tiles and no Radio; Down from the tab moves nothing', async () => {
+  const { screen } = await open(CW);
+  const radio = screen.el.all('artist-radio').filter(e => !e.classList.contains('hidden'));
+  assert.equal(radio.length, 0);
+  key(screen, 'down');
+  for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
+  assert.equal(currentTab(screen), 'Similar');
+  assert.equal(shownTiles(screen).length, 0);
+  const all = fixture(FX + 'chelsea-wolfe-detail.json').MediaContainer.Metadata[0].Similar.map(s => s.tag);
+  assert.equal(all.length, 30);
+  assert.equal(similarNames(screen), all.join(', '));
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(focused(screen), 'Similar');
+  assert.equal(screen.el.classList.contains('in-content'), false);
+  screen.onKey('right'); // no wrap
+  assert.equal(focused(screen), 'Similar');
+  screen.onKey('up');
+  assert.equal(focused(screen), 'Play');
+});
+
+test('AGONICA has no Similar tab and the names block stays hidden', async () => {
+  const { screen } = await open(AG);
+  assert.deepEqual(tabLabels(screen), ['Albums']);
+  assert.equal(screen.el.find('artist-similar-names').classList.contains('hidden'), true);
+});
+
+test('the names under the tiles take no focus: Down on the tiles stops at the last row and Up walks back to the tab', async () => {
+  const { screen } = await open(SP);
+  key(screen, 'down');
+  for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
+  key(screen, 'down', 'down', 'down', 'down'); // ten tiles: two rows
+  assert.equal(screen.el.all('focus').length, 0);
+  assert.equal(screen.el.classList.contains('in-content'), true);
+  key(screen, 'up', 'up');
+  assert.equal(focused(screen), 'Similar');
+});
+
+test('the Similar tiles request no image until the tab is shown, then at 240 by 240', async () => {
+  const { screen } = await open(SP);
+  assert.equal(
+    screen.el.all('tile-img').filter(i => /\/(23958|28726)\//.test(decodeURIComponent(i._want || ''))).length,
+    0,
+  );
+  key(screen, 'down');
+  for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
+  const urls = shownTiles(screen).map(t => decodeURIComponent(t.find('tile-img')._want));
+  assert.equal(urls.length, 10);
+  assert.equal(
+    urls.every(u => /width=240&height=240/.test(u)),
+    true,
+  );
 });
