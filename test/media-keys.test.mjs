@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { installFakeDom } from './fake-dom.mjs';
+
+installFakeDom();
+
+const { createMusicKeys } = await import('../app/js/music/keys.js');
+const { createMusicSession } = await import('../app/js/music/session.js');
+const router = await import('../app/js/router.js');
+const { initInput, inject } = await import('../app/js/input.js');
+
+const queueItem = n => ({
+  playQueueItemID: 100 + n,
+  ratingKey: String(500 + n),
+  title: 'Track ' + n,
+  duration: 200000,
+  Media: [{ Part: [{ key: '/library/parts/' + n + '/file.mp3' }] }],
+});
+
+// The real music session and key handler behind router.init, with a fake server, store and audio player at the boundary.
+function setup() {
+  const audio = { calls: [], now: 60000 };
+  const stored = new Map();
+  const items = [queueItem(1), queueItem(2)];
+  const server = {
+    id: 'm1',
+    url: path => 'http://pms' + path,
+    createPlayQueue: async () => ({ playQueueID: 7, playQueueSelectedItemID: items[0].playQueueItemID, Metadata: items }),
+    playQueue: async () => ({ playQueueID: 7, playQueueSelectedItemID: items[0].playQueueItemID, Metadata: items }),
+    timeline: async () => {},
+    scrobble: async () => {},
+  };
+  const music = createMusicSession({
+    getServer: () => server,
+    getUserId: () => 1,
+    store: { get: (key, fallback) => (stored.has(key) ? stored.get(key) : fallback), set: (key, value) => stored.set(key, value) },
+    createAudio: () => ({
+      open() {},
+      stop: () => audio.calls.push('stop'),
+      pause: () => audio.calls.push('pause'),
+      resume: () => audio.calls.push('resume'),
+      restart: () => audio.calls.push('restart'),
+      seek: ms => audio.calls.push('seek ' + ms),
+      time: () => audio.now,
+    }),
+    doc: { hidden: false, addEventListener() {} },
+  });
+  const keys = createMusicKeys(music, router.top);
+  const root = { appendChild() {}, removeChild() {} };
+  router.init(root, keys.onUnhandled, keys.onKey);
+  initInput({ document: globalThis.document, raf: cb => cb() });
+  return { audio, music, root };
+}
+
+const screen = (extra = {}) => ({
+  el: { classList: { add() {}, remove() {}, contains: () => false }, parentNode: null },
+  ...extra,
+});
+
+async function playing() {
+  const rig = setup();
+  await rig.music.play({ kind: 'album', item: { ratingKey: '1' } });
+  rig.audio.calls.length = 0;
+  router.reset(screen());
+  return rig;
+}
+
+test('with music playing, every media key acts on music from any screen', async () => {
+  const cases = [
+    ['pause', ['pause'], 'paused'],
+    ['playpause', ['pause'], 'paused'],
+    ['stop', ['stop'], 'stopped'],
+    ['ff', ['seek 70000'], 'playing'],
+    ['rw', ['seek 50000'], 'playing'],
+    ['play', [], 'playing'],
+  ];
+  for (const [action, calls, state] of cases) {
+    const { audio, music } = await playing();
+    assert.equal(inject(action), true, action);
+    assert.deepEqual(audio.calls, calls, action);
+    assert.equal(music.state(), state, action);
+  }
+});
