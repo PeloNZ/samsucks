@@ -1,6 +1,6 @@
 # 10: Artist album grid scrolls with focus
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: None (can start immediately)
 Spec: `project/music-polish/spec.md`
 User stories: 56–57
