@@ -99,8 +99,19 @@ async function open(id, options) {
   return { screen, ...plex };
 }
 
+// The Similar albums grid: the filled tiles of the rows that show, as "title · artist".
+const gridTiles = screen => {
+  const block = screen.el.find('similar-albums');
+  if (!block) return [];
+  return block
+    .all('grid-row')
+    .filter(r => r.style.visibility !== 'hidden')
+    .flatMap(r => r.all('tile'))
+    .filter(t => t.style.visibility !== 'hidden');
+};
+const labels = screen => gridTiles(screen).map(t => t.find('tile-cap').textContent + ' · ' + t.find('tile-sub').textContent.split(' · ')[0]);
+// The old column tiles; the focus tests below use them until the grid takes focus.
 const tiles = screen => screen.el.all('similar-tile').filter(t => t.style.visibility !== 'hidden');
-const labels = screen => tiles(screen).map(t => t.getAttribute('aria-label'));
 
 // Abyss (26869, Chelsea Wolfe) has four styles. Counting the albums of other artists across the four style answers by hand: the first six
 // by styles shared (2 each), ties in the order the answers list them.
@@ -116,13 +127,27 @@ const ABYSS = [
 test('an album shows similar albums by other artists, most shared styles first', async () => {
   const { screen } = await open('26869');
   assert.deepEqual(labels(screen), ABYSS);
-  assert.equal(screen.el.find('album-side').find('similar-albums') !== null, true);
+  assert.equal(screen.el.find('album-side').find('similar-albums'), null);
+});
+
+test('Similar albums is a full-width grid below the album, on tiles the size of the Albums library grid', async () => {
+  const { screen } = await open('26869');
+  const page = screen.el.find('album-page');
+  assert.equal(page.find('similar-albums').parentNode, page);
+  const tile = gridTiles(screen)[0];
+  assert.equal(tile.find('tile-frame').style.width, '240px');
+  assert.equal(tile.find('tile-frame').style.height, '240px');
+  // One row of six tiles, 304 px apart (240 px and the 64 px gap of the Albums library grid), the whole width of the page.
+  assert.deepEqual(
+    gridTiles(screen).map(t => t.style.transform),
+    [0, 1, 2, 3, 4, 5].map(c => 'translateX(' + c * 304 + 'px)'),
+  );
 });
 
 test('an album detail with no guid still shows About and Similar albums', async () => {
   const { screen } = await open('26869', { detail: { 26869: { guid: null } } });
   assert.equal(screen.el.find('about-bio') !== null, true);
-  assert.equal(tiles(screen).length, 6);
+  assert.equal(gridTiles(screen).length, 6);
 });
 
 test('Similar albums is a part: a loader after 100 ms, a fade when the style answers land', async () => {
@@ -170,9 +195,9 @@ test('no artist has more than two albums, and the next album by another artist t
 
 test('a similar tile asks for its cover at the exact tile size', async () => {
   const { screen } = await open('26869');
-  const src = new URL(tiles(screen)[0].find('similar-cover').src);
-  assert.equal(src.searchParams.get('width'), '112');
-  assert.equal(src.searchParams.get('height'), '112');
+  const src = new URL(gridTiles(screen)[0].find('tile-img').src);
+  assert.equal(src.searchParams.get('width'), '240');
+  assert.equal(src.searchParams.get('height'), '240');
   assert.equal(src.searchParams.get('url'), '/library/metadata/32808/thumb/1772680280');
 });
 
@@ -209,10 +234,10 @@ test('a strip move shows the similar albums of the new album', async () => {
 
 test('a strip move refills the similar tiles: the same tile elements show the new albums', async () => {
   const { screen } = await open('26869', { detail: { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
-  const before = screen.el.all('similar-tile');
+  const before = screen.el.find('similar-albums').all('tile');
   toStrip(screen);
   await stripTo(screen, BIRTH, 'right');
-  const after = screen.el.all('similar-tile');
+  const after = screen.el.find('similar-albums').all('tile');
   assert.equal(after.length, before.length);
   assert.equal(
     after.every((t, i) => t === before[i]),
