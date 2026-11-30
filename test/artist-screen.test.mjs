@@ -236,3 +236,42 @@ test('Down through 100 albums moves the grid by transform and creates no DOM nod
   assert.match(track.style.transform, /^translateY\(-\d+px\)$/);
   assert.equal(dom.created(), made);
 });
+
+// Timers that run only when the test says so.
+function fakeTimers() {
+  const pending = new Map();
+  let next = 1;
+  return {
+    now: () => 0,
+    setTimeout: (fn, ms) => (pending.set(next, { fn, ms }), next++),
+    clearTimeout: id => pending.delete(id),
+    ms: () => [...pending.values()].map(t => t.ms),
+    fire: () => [...pending.values()].forEach(t => t.fn()),
+  };
+}
+
+test('a part that takes 100 ms shows a loader, then fades in when its data lands', async () => {
+  let release;
+  const gate = new Promise(resolve => (release = resolve));
+  const timers = fakeTimers();
+  const { screen } = await open(SP, { gates: { '/library/sections/5/all': gate }, timers });
+  const loader = screen.el.find('albums-loader');
+  const grid = screen.el.find('grid');
+  assert.equal(timers.ms().includes(100), true);
+  assert.equal(loader.classList.contains('on'), false); // under 100 ms: nothing shows yet
+  timers.fire();
+  assert.equal(loader.classList.contains('on'), true);
+  assert.equal(grid.classList.contains('on'), false);
+  release();
+  await flush();
+  assert.equal(loader.classList.contains('on'), false);
+  assert.equal(grid.classList.contains('on'), true);
+});
+
+test('a part that arrives before 100 ms never shows its loader', async () => {
+  const timers = fakeTimers();
+  const { screen } = await open(SP, { timers });
+  timers.fire(); // whatever is still pending
+  assert.equal(screen.el.find('albums-loader').classList.contains('on'), false);
+  assert.equal(screen.el.find('artist-facts').classList.contains('on'), true);
+});
