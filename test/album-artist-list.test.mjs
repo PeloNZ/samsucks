@@ -127,10 +127,7 @@ test('Go to artist finds the artists when the album item has no section and its 
   o.screen.onKey('right');
   o.screen.onKey('enter');
   await flush();
-  assert.equal(
-    names(o.screen)[2].classList.contains('dim'),
-    false,
-  );
+  assert.equal(names(o.screen)[2].classList.contains('dim'), false);
 });
 
 const credited = text => t => (t.title === 'Country Girl' ? { ...t, originalTitle: text } : t);

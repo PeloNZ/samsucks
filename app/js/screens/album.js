@@ -85,12 +85,12 @@ export function AlbumScreen(album, { timers } = {}) {
     timers,
   });
   const list = createTrackList(head.info, {
-    number: (t, i) => parts.number(t, i),
+    number: t => parts.number(t),
     credit: t => parts.credit(t),
     isPlaying: t => {
       const now = music.current();
       const from = music.source();
-      return !!now && !!from && parts.isPlaying(t, now, from);
+      return !!now && !!from && parts.isPlaying(t, now);
     },
     withButtons: true,
   });
