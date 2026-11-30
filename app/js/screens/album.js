@@ -240,7 +240,11 @@ export function AlbumScreen(album, { timers } = {}) {
   loadStrip();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
-  const off = music.onChange(list.markPlaying);
+  const off = music.onChange(() => {
+    list.markPlaying();
+    strip.markPlaying();
+    similar.grid.markPlaying();
+  });
 
   const start = source => playMusic(Object.assign({}, parts.play, source));
 

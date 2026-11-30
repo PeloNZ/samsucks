@@ -446,8 +446,8 @@ test('the playing album shows the note mark on its cover in the album strip, and
   assert.deepEqual(stripMarks(screen), []);
   await playAlbum('26869');
   assert.deepEqual(stripMarks(screen), ['Abyss (Deluxe Edition)']);
-  await playAlbum('26886'); // Apokalypsis
-  assert.deepEqual(stripMarks(screen), ['Apokalypsis']);
+  await playAlbum('26843'); // Hiss Spun, next to the album shown
+  assert.deepEqual(stripMarks(screen), ['Hiss Spun']);
   music.stop();
   assert.deepEqual(stripMarks(screen), []);
 });

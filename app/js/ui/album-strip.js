@@ -1,6 +1,7 @@
 // The album strip: the artist's album covers in a row, a pooled set of tiles on a track that moves by transform.
 import { h, setStyle, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from './pool.js';
+import { music } from '../music/session.js';
 
 const TILE = 96; // cover size
 const STEP = TILE + 16;
@@ -14,13 +15,16 @@ const POOL = Math.floor(WIDTH / STEP) + 2;
 export function createAlbumStrip(parent, server) {
   const el = h('div', 'album-strip', parent);
   const track = h('div', 'strip-track', el);
-  /** @type {{ el: any, index: number, img: any }[]} */
+  /** @type {{ el: any, index: number, img: any, note: any }[]} */
   const tiles = [];
   for (let i = 0; i < POOL; i++) {
     const tile = h('div', 'strip-tile', track);
     tile.setAttribute('role', 'img');
     setStyle(tile, 'visibility', 'hidden');
-    tiles.push({ el: tile, index: -1, img: h('img', 'strip-cover', tile) });
+    const img = h('img', 'strip-cover', tile);
+    const note = h('div', 'strip-note', tile); // the mark of the playing album, as on a tile
+    note.textContent = '♪';
+    tiles.push({ el: tile, index: -1, img, note });
   }
   /** @type {any[]} */
   let albums = [];
@@ -32,6 +36,7 @@ export function createAlbumStrip(parent, server) {
       t.el.setAttribute('aria-label', albums[i].title);
       t.img.src = server.image(albums[i].thumb, TILE, TILE);
       t.index = i;
+      mark(t);
       setStyle(t.el, 'visibility', '');
       setTransform(t.el, 'translateX(' + i * STEP + 'px)');
     },
@@ -40,6 +45,7 @@ export function createAlbumStrip(parent, server) {
       setStyle(tiles[slot].el, 'visibility', 'hidden');
     },
   });
+  const mark = t => toggleClass(t.note, 'on', t.index >= 0 && albums[t.index].ratingKey === music.currentAlbumKey());
   function render() {
     const first = Math.max(0, Math.min(index - 3, albums.length - Math.floor(WIDTH / STEP)));
     pool.show(first, Math.min(albums.length, first + POOL));
@@ -64,6 +70,10 @@ export function createAlbumStrip(parent, server) {
       index = next;
       render();
       return albums[next];
+    },
+    /** Shows or hides the playing album's mark; the owner calls it when the music session changes. */
+    markPlaying() {
+      tiles.forEach(mark);
     },
     /** Gives the strip the focus mark (true) or takes it back (false). */
     setFocus(on) {
