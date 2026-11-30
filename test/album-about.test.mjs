@@ -100,7 +100,11 @@ const fact = (screen, label) => {
 // 13 by Black Sabbath (25667): matched, with review, rating 9, label Vertigo and a date.
 test('a matched album shows the review cut with an ellipsis, rating, label and date beside the tracks', async () => {
   const { screen } = await open('25667');
-  const review = screen.el.find('about-bio').all('about-para').map(p => p.textContent).join('\n');
+  const review = screen.el
+    .find('about-bio')
+    .all('about-para')
+    .map(p => p.textContent)
+    .join('\n');
   const full = detailOf('25667').summary;
   assert.ok(review.endsWith('…'));
   assert.ok(review.length < full.length);
@@ -146,8 +150,11 @@ test('Right from the track row focuses the review box; OK opens the full review 
   assert.deepEqual(
     screen.el
       .find('text-panel-body')
-      .all('about-para').map(p => p.textContent),
-    detailOf('25667').summary.split('\n').map(l => l.trim()),
+      .all('about-para')
+      .map(p => p.textContent),
+    detailOf('25667')
+      .summary.split('\n')
+      .map(l => l.trim()),
   );
   assert.equal(screen.onKey('enter'), true);
   assert.ok(!panelOf(screen).classList.contains('open'));
@@ -299,14 +306,23 @@ test('a strip move refills the About box: the same review and chip elements show
   const { screen } = await open('30177');
   const bio = screen.el.find('about-bio');
   const chips = screen.el.all('about-chip');
-  const review = bio.all('about-para').map(p => p.textContent).join('\n');
+  const review = bio
+    .all('about-para')
+    .map(p => p.textContent)
+    .join('\n');
   toStrip(screen);
   screen.onKey('right');
   await flush();
   assert.equal(screen.el.find('album-title').textContent, 'MACHINA/the machines of God');
   assert.equal(screen.el.find('about-bio'), bio);
   assert.equal(screen.el.all('about-chip')[0], chips[0]);
-  assert.notEqual(bio.all('about-para').map(p => p.textContent).join('\n'), review);
+  assert.notEqual(
+    bio
+      .all('about-para')
+      .map(p => p.textContent)
+      .join('\n'),
+    review,
+  );
 });
 
 test('a strip move to an unmatched album removes the box', async () => {
