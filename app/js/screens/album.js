@@ -8,6 +8,7 @@ import { createAbout } from '../ui/artist-about.js';
 import { createTextPanel } from '../ui/text-panel.js';
 import { createSimilar, rankSimilar } from '../ui/similar-albums.js';
 import { useAmbience } from '../ui/backdrop.js';
+import { sameName } from '../util/names.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
@@ -22,6 +23,7 @@ const STRIP_TILE = 96; // album strip cover size
 const STRIP_STEP = STRIP_TILE + 16;
 const STRIP_W = 1728; // 96 px margin each side
 const STRIP_POOL = Math.floor(STRIP_W / STRIP_STEP) + 2;
+const ARTISTS = 'Artists ›'; // the button on a row with a credit
 const REVIEW_CHARS = 120; // about six lines at 28 px in the 400 px column
 
 /**
@@ -89,7 +91,7 @@ function albumParts(album) {
     // The playing track is on this album and has this track's ratingKey.
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
     number: t => trackLabel(t, multiDisc),
-    artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
+    artist: t => (t.originalTitle && !sameName(t.originalTitle, t.grandparentTitle || '') ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
   };
 }
@@ -191,6 +193,7 @@ function TrackPage(src) {
       title: h('span', 'track-title', row),
       artist: h('span', 'track-artist', row),
       time: h('span', 'track-time', row),
+      artists: src.album ? h('span', 'track-artists', row) : null,
     });
     row.style.visibility = 'hidden';
   }
@@ -202,6 +205,7 @@ function TrackPage(src) {
   let stripIndex = -1; // the strip tile of the album shown
   let button = 0; // 0 Play, 1 Shuffle
   let focus = 0; // focused track
+  let onArtists = false; // focus is on the Artists › button of the focused track
 
   function isPlaying(t) {
     const now = music.current();
@@ -222,8 +226,10 @@ function TrackPage(src) {
     setTransform(row.el, 'translateY(' + i * ROW_H + 'px)');
     setText(row.num, src.number(t, i));
     setText(row.title, t.title);
-    setText(row.artist, src.artist(t));
+    const credit = src.artist(t);
+    setText(row.artist, credit);
     setText(row.time, clock(t.duration || 0));
+    if (row.artists) setText(row.artists, credit ? ARTISTS : '');
   }
 
   const pool = createPool(POOL, {
@@ -247,7 +253,10 @@ function TrackPage(src) {
     for (const t of stripTiles) toggleClass(t.el, 'focus', zone === 'strip' && t.index === stripIndex);
     toggleClass(play, 'focus', zone === 'buttons' && button === 0);
     toggleClass(shuffle, 'focus', zone === 'buttons' && button === 1);
-    for (const row of rows) toggleClass(row.el, 'focus', zone === 'list' && row.index === focus);
+    for (const row of rows) {
+      toggleClass(row.el, 'focus', zone === 'list' && row.index === focus);
+      if (row.artists) toggleClass(row.artists, 'focus', zone === 'list' && onArtists && row.index === focus);
+    }
     if (about) about.setFocus(zone === 'side' && sidePart === 'about');
     if (similar) similar.setFocus(zone === 'side' && sidePart === 'similar');
   }
@@ -284,6 +293,7 @@ function TrackPage(src) {
     setText(meta, src.meta);
     tracks = [];
     focus = 0;
+    onArtists = false;
     load();
     loadAbout();
   }
@@ -420,6 +430,7 @@ function TrackPage(src) {
         render();
         return true;
       }
+      if (action !== 'right' && action !== 'enter') onArtists = false;
       switch (action) {
         case 'up':
           if (focus === 0) {
@@ -433,13 +444,16 @@ function TrackPage(src) {
         case 'left':
           break;
         case 'right':
-          if (about || similar) {
+          if (src.album && !onArtists && src.artist(tracks[focus])) onArtists = true;
+          else if (about || similar) {
+            onArtists = false;
             zone = 'side';
             sidePart = about ? 'about' : 'similar';
           }
           break;
         case 'enter':
-          start({ track: tracks[focus] });
+          // The button opens nothing yet; OK on it does nothing.
+          if (!onArtists) start({ track: tracks[focus] });
           return true;
         default:
           return false;
