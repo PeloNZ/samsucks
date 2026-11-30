@@ -15,6 +15,7 @@ import { sameName } from '../util/names.js';
 import { splitCredit } from '../util/credit.js';
 import { isMultiDisc, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
+import { oldestFirst } from '../music/release-order.js';
 import { music } from '../music/session.js';
 import { openDetailTag, openItem, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
@@ -34,18 +35,6 @@ function albumFacts(detail) {
   ]
     .filter(([, value]) => value !== undefined && value !== null && value !== '')
     .map(([label, value]) => ({ label, value: String(value) }));
-}
-
-/**
- * The artist's albums, oldest first. Albums with no date go last; equal dates keep the server's order (Chromium 56 sorts unstably).
- * @param {any[]} albums
- */
-function oldestFirst(albums) {
-  const when = a => a.originallyAvailableAt || (a.year ? String(a.year) : '9999');
-  return albums
-    .map((a, i) => ({ a, i }))
-    .sort((x, y) => (when(x.a) < when(y.a) ? -1 : when(x.a) > when(y.a) ? 1 : x.i - y.i))
-    .map(x => x.a);
 }
 
 /**

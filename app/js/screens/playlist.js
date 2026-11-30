@@ -34,13 +34,15 @@ export function PlaylistScreen(playlist) {
   }
   render();
 
-  session.server
-    .playlistItems(playlist.ratingKey)
-    .then(tracks => {
-      list.setTracks(tracks);
+  async function load() {
+    try {
+      list.setTracks(await session.server.playlistItems(playlist.ratingKey));
       render();
-    })
-    .catch(e => error('playlist load failed', playlist.title, e));
+    } catch (e) {
+      error('playlist load failed', playlist.title, e);
+    }
+  }
+  load();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
   const off = music.onChange(list.markPlaying);

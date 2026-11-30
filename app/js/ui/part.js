@@ -16,7 +16,7 @@ export function createPart(el, loaderParent, loaderClass, timers = realTimers) {
   const loader = h('div', 'part-loader ' + loaderClass, loaderParent);
   let timer;
   const part = {
-    /** The data is on its way: hide the part and show the loader if the data takes `LOADER_MS`. A part starts when it is made; call this again to load it again. */
+    /** The data is on its way: hide the part, and show the loader if the data takes `LOADER_MS`. Runs when the part is made; call it again to load again. */
     start() {
       timers.clearTimeout(timer);
       toggleClass(loader, 'on', false);

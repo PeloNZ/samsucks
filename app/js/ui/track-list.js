@@ -111,7 +111,7 @@ export function createTrackList(parent, { number, credit, isPlaying, withButtons
       if (focus < tracks.length - 1) focus++;
       render();
     },
-    /** Moves focus from the focused track to its Artists button. False when the list has no buttons, the track has no credit, or the button has focus. */
+    /** Moves focus from the focused track to its Artists button. False without buttons, without a credit, or when the button has focus. */
     toButton() {
       if (!withButtons || onButton || !tracks[focus] || !credit(tracks[focus])) return false;
       onButton = true;

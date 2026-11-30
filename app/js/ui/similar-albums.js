@@ -37,7 +37,8 @@ export function rankSimilar(lists, artistKey, max = SIMILAR_MAX) {
 /**
  * The Similar albums block: a heading and one cover tile per album, three to a row.
  * It is built once, with `SIMILAR_MAX` tiles, and filled by `set(albums)`: a tile with no album is hidden. No element is made after that.
- * Left from the first tile of a row, Up from the first row and Back return false so the screen can use them. OK calls `onOpen` with the album.
+ * Left from the first tile of a row, Up from the first row and Back return false so the screen can use them.
+ * OK calls `onOpen` with the album.
  * @param {{ image(path: string, w: number, h: number): string }} server
  * @param {(album: any) => void} onOpen
  */

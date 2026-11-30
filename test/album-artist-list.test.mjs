@@ -55,8 +55,12 @@ async function open(id, mutate = t => t, lookups = {}, tweak = {}) {
       return reply(file ? fixture('artist-by-title-' + file + '.json') : { size: 0, totalSize: 0 });
     }
     if (u.pathname === '/library/metadata/' + id + '/children') return reply({ size: tracks.length, Metadata: tracks });
-    if (u.pathname === '/library/metadata/' + id) return tweak.noDetail ? { ok: false, status: 500, text: async () => '' } : reply({ Metadata: [detail] });
-    if (u.pathname === '/library/metadata/' + detail.parentRatingKey) return reply({ Metadata: [{ ratingKey: detail.parentRatingKey, librarySectionID: 5 }] });
+    if (u.pathname === '/library/metadata/' + id) {
+      return tweak.noDetail ? { ok: false, status: 500, text: async () => '' } : reply({ Metadata: [detail] });
+    }
+    if (u.pathname === '/library/metadata/' + detail.parentRatingKey) {
+      return reply({ Metadata: [{ ratingKey: detail.parentRatingKey, librarySectionID: 5 }] });
+    }
     if (u.pathname.endsWith('/children')) return reply({ size: 0, Metadata: [] }); // the album strip
     if (init.method === 'POST' && u.pathname === '/playQueues') {
       const items = tracks.map((t, i) => ({ ...t, playQueueItemID: 2000 + i }));

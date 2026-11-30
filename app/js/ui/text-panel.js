@@ -1,6 +1,7 @@
 // A full-text overlay: long text (an artist bio, an album review) that scrolls with Up and Down.
 // While it is open it takes every key: Up and Down scroll, OK and Back close. The text moves by transform only.
-import { h, setText, setTransform, toggleClass } from '../util/dom.js';
+import { h, setText, setTransform } from '../util/dom.js';
+import { createOverlay } from './overlay.js';
 
 /**
  * @param {HTMLElement} parent  The screen the panel covers.
@@ -12,7 +13,7 @@ export function createTextPanel(parent, { measure } = {}) {
   const view = h('div', 'text-panel-view', el);
   const body = h('div', 'text-panel-body', view);
   const size = measure || (() => ({ content: body.offsetHeight || 0, view: view.offsetHeight || 0 }));
-  let open = false;
+  const overlay = createOverlay(el);
   let offset = 0;
 
   const move = by => {
@@ -20,29 +21,24 @@ export function createTextPanel(parent, { measure } = {}) {
     offset = Math.max(0, Math.min(Math.max(0, content - shown), offset + by));
     setTransform(body, 'translateY(' + -offset + 'px)');
   };
-  const close = () => {
-    open = false;
-    toggleClass(el, 'open', false);
-  };
 
   return {
     el,
     get isOpen() {
-      return open;
+      return overlay.isOpen;
     },
     /** Shows the text from its start. */
     open(text) {
       setText(body, text);
       offset = 0;
       setTransform(body, 'translateY(0px)');
-      open = true;
-      toggleClass(el, 'open', true);
+      overlay.open();
     },
     /** Handles every key while open. Returns true. */
     onKey(action) {
       if (action === 'down') move(STEP);
       else if (action === 'up') move(-STEP);
-      else if (action === 'enter' || action === 'back') close();
+      else if (action === 'enter' || action === 'back') overlay.close();
       return true;
     },
   };
