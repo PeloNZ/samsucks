@@ -20,21 +20,25 @@ export function cutText(text, chars = BIO_CHARS) {
 
 /**
  * The About view: a focusable bio box that opens the full text in the panel, then a row of style chips and a row of mood chips.
- * OK on a chip does nothing yet.
+ * OK on a chip calls `onTag` with its row key ('Style' or 'Mood') and the tag.
  * @param {HTMLElement} parent
  * @param {any} detail  The artist detail.
  * @param {{ open(text: string): void }} panel
+ * @param {(key: string, tag: { id: number, tag: string }) => void} [onTag]
  */
-export function createAbout(parent, detail, panel) {
+export function createAbout(parent, detail, panel, onTag) {
   const el = h('div', 'artist-about hidden', parent);
   const bio = detail.summary ? h('div', 'about-bio', el) : null;
   if (bio) bio.textContent = cutText(detail.summary);
   /** The focusable rows, top to bottom: the bio box (one item) and each chip row. */
   const rows = bio ? [[bio]] : [];
+  /** The tag source of each row in `rows`: null for the bio, else the row key and its tags. */
+  const sources = bio ? [null] : [];
   ROWS.forEach(key => {
     const tags = detail[key] || [];
     if (!tags.length) return;
     const row = h('div', 'about-chips', el);
+    sources.push({ key, tags });
     rows.push(
       tags.map(t => {
         const chip = h('div', 'about-chip', row);
@@ -65,7 +69,9 @@ export function createAbout(parent, detail, panel) {
     /** Returns false for a key the view does not use: Up from its first item, Back, and the rest. */
     onKey(action) {
       if (action === 'enter') {
-        if (r === 0 && bio) panel.open(detail.summary);
+        if (sources[r]) {
+          if (onTag) onTag(sources[r].key, sources[r].tags[c]);
+        } else panel.open(detail.summary);
       } else if (action === 'up') {
         if (r === 0) return false;
         r--;

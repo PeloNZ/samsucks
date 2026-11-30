@@ -177,7 +177,7 @@ test('the styles and moods show as chips: styles first, then moods', async () =>
   );
 });
 
-test('Down from the bio reaches the style chips, then the mood chips; Left and Right move along a row; OK does nothing yet', async () => {
+test('Down from the bio reaches the style chips, then the mood chips; Left and Right move along a row', async () => {
   const detail = detailOf(SP);
   const { screen } = await open(SP);
   intoAbout(screen);
@@ -196,8 +196,6 @@ test('Down from the bio reaches the style chips, then the mood chips; Left and R
   assert.deepEqual(chipFocus(), [detail.Style[0].tag]);
   inject('down');
   assert.deepEqual(chipFocus(), [detail.Mood[0].tag]);
-  inject('enter');
-  assert.equal(router.top(), screen);
   inject('up');
   inject('up');
   assert.equal(screen.el.find('about-bio').classList.contains('focus'), true);
