@@ -677,7 +677,7 @@ html.fast .nav-track {
   height: 880px;
   overflow: hidden;
 }
-/* Album page: cover on the left, info and a pooled track list on the right. Rows move by transform. */
+/* Album page: cover on the left, info and a pooled track list beside it, a right column after them. Rows move by transform. */
 .album-cover {
   position: absolute;
   left: 96px;
@@ -706,6 +706,50 @@ html.fast .nav-track {
 }
 .album-buttons {
   margin: 32px 0 24px;
+}
+/* Album layout L3: the track list narrows to leave the right column free. */
+.album-l3 .album-info {
+  width: 600px;
+}
+.album-l3 .track-row {
+  width: 600px;
+}
+/* Album strip: small covers along the top, moved by transform. */
+.album-strip {
+  position: absolute;
+  left: 96px;
+  top: 54px;
+  width: 1728px;
+  height: 96px;
+  overflow: hidden;
+}
+.strip-track {
+  position: relative;
+  height: 96px;
+  transition: transform 180ms ease-out;
+}
+.strip-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 247, 230, 0.08);
+}
+.strip-cover {
+  width: 96px;
+  height: 96px;
+}
+.strip-tile.focus {
+  box-shadow: 0 0 0 4px var(--cream);
+}
+.album-side {
+  position: absolute;
+  left: 1424px;
+  top: 172px;
+  width: 400px;
 }
 /* Artist page: hero (photo, name, facts, buttons), the tab row, then the tab's content. Nothing in the outer 5%. */
 .artist-photo {

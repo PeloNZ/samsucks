@@ -136,6 +136,7 @@ test('Play and Shuffle show the Material icons and no text, each with an aria-la
 
 test('Enter on Play plays the album from its first track and marks that row', async () => {
   const { screen, calls, audio } = await open();
+  screen.onKey('up');
   screen.onKey('enter');
   await flush();
   const post = calls.find(c => c.method === 'POST');
@@ -145,8 +146,9 @@ test('Enter on Play plays the album from its first track and marks that row', as
   assert.deepEqual(playing(screen), ['Track 1']);
 });
 
-test('Right then Enter starts a shuffled queue', async () => {
+test('Enter on Shuffle starts a shuffled queue', async () => {
   const { screen, calls } = await open();
+  screen.onKey('up');
   screen.onKey('right');
   screen.onKey('enter');
   await flush();
@@ -156,7 +158,6 @@ test('Right then Enter starts a shuffled queue', async () => {
 test('Enter on a track plays the album from that track and marks its row', async () => {
   const { screen, calls } = await open();
   screen.onKey('down');
-  screen.onKey('down');
   screen.onKey('enter');
   await flush();
   assert.equal(calls.find(c => c.method === 'POST').params.key, '/library/metadata/502');
@@ -165,7 +166,6 @@ test('Enter on a track plays the album from that track and marks its row', async
 
 test('Up from the first track returns to the buttons, on Play', async () => {
   const { screen, calls } = await open();
-  screen.onKey('down');
   screen.onKey('up');
   screen.onKey('enter');
   await flush();
@@ -181,7 +181,6 @@ test('Up from the first track returns to the buttons, on Play', async () => {
 
 test('moving through a 60-track album creates no DOM nodes and keeps the focused track on screen', async () => {
   const { screen } = await open(tracks(60));
-  screen.onKey('down');
   const before = dom.created();
   for (let i = 0; i < 40; i++) screen.onKey('down');
   assert.equal(dom.created(), before);
@@ -240,6 +239,7 @@ test('Play opens now-playing once the queue plays', async () => {
 
 test('Shuffle and Enter on a track open now-playing too', async () => {
   const shuffled = await open();
+  shuffled.screen.onKey('up');
   shuffled.screen.onKey('right');
   shuffled.screen.onKey('enter');
   await flush();
@@ -270,7 +270,206 @@ test('Back while the queue is made leaves the screen below alone when the play a
   assert.notEqual(router.top().name, 'nowplaying');
 });
 
-test('Up on the buttons is left to the app, so the chip can take focus', async () => {
+const focusedTitles = screen => screen.el.all('focus').map(e => (e.find('track-title') ? e.find('track-title').textContent : e.getAttribute('aria-label')));
+
+test('the album page opens with focus on track 1, and Enter plays the album from it', async () => {
+  const { screen, calls } = await open();
+  assert.deepEqual(focusedTitles(screen), ['Track 1']);
+  screen.onKey('enter');
+  await flush();
+  assert.equal(calls.find(c => c.method === 'POST').params.key, '/library/metadata/501');
+});
+
+test('Up from track 1 reaches Play, Right reaches Shuffle, and Down returns to track 1', async () => {
   const { screen } = await open();
+  assert.equal(screen.onKey('up'), true);
+  assert.deepEqual(focusedTitles(screen), ['Play']);
+  screen.onKey('right');
+  assert.deepEqual(focusedTitles(screen), ['Shuffle']);
+  assert.equal(screen.onKey('down'), true);
+  assert.deepEqual(focusedTitles(screen), ['Track 1']);
+});
+
+test('Up from Play is left to the app, so the chip can take focus', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
   assert.equal(screen.onKey('up'), false);
+});
+
+test('the album page has an empty right column beside the tracks', async () => {
+  const { screen } = await open();
+  assert.ok(screen.el.classList.contains('album-l3'));
+  const side = screen.el.find('album-side');
+  assert.ok(side);
+  assert.equal(side.children.length, 0);
+  assert.equal(side.parentNode, screen.el);
+});
+
+test('track numbers are the server index values, gaps included', async () => {
+  const list = tracks(4);
+  list[2].index = 4;
+  list[3].index = 5;
+  const { screen } = await open(list);
+  assert.deepEqual(
+    rowTexts(screen).map(t => t.split(' ')[0]),
+    ['1', '2', '4', '5'],
+  );
+});
+
+// The album strip: the artist's albums come from the artist's children, one call, and the strip sorts them oldest first.
+const ARTIST = '90';
+const STRIP_ALBUM = { ...ALBUM, parentRatingKey: ARTIST };
+const album = (ratingKey, title, year, date) => ({
+  ratingKey,
+  type: 'album',
+  title,
+  parentTitle: 'The Beatles',
+  parentRatingKey: ARTIST,
+  year,
+  originallyAvailableAt: date,
+  thumb: '/library/metadata/' + ratingKey + '/thumb/1',
+});
+// Out of date order on purpose; 402 and 403 are two copies of one album.
+const DISCOGRAPHY = [
+  STRIP_ALBUM,
+  album('401', 'Help!', 1965, '1965-08-06'),
+  album('402', 'Abbey Road', 1969, '1969-09-26'),
+  album('403', 'Abbey Road', 1969, '1969-09-26'),
+];
+
+// Plex behind fetch for the strip: the artist's albums and the tracks of each album. `hold` keeps the track answers of the albums it names until `release` runs.
+function fakeStripPlex({ albums = DISCOGRAPHY, hold = [] } = {}) {
+  const calls = [];
+  const held = {};
+  const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
+  const tracksOf = key => tracks(3).map(t => ({ ...t, ratingKey: key + t.ratingKey, key: '/library/metadata/' + key + t.ratingKey, title: key + ' ' + t.title, parentRatingKey: key }));
+  globalThis.fetch = async url => {
+    const u = new URL(String(url));
+    calls.push(u.pathname);
+    if (u.pathname === '/library/metadata/' + ARTIST + '/children') return reply({ size: albums.length, Metadata: albums });
+    const m = u.pathname.match(/^\/library\/metadata\/(\d+)\/children$/);
+    if (m) {
+      const answer = reply({ size: 3, Metadata: tracksOf(m[1]) });
+      if (!hold.includes(m[1])) return answer;
+      return new Promise(resolve => {
+        held[m[1]] = () => resolve(answer);
+      });
+    }
+    return { ok: false, status: 404, text: async () => '' };
+  };
+  return { calls, release: key => held[key]() };
+}
+
+async function openStrip(options) {
+  const plex = fakeStripPlex(options);
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  session.userId = 7;
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (_k, fallback) => fallback, set() {} },
+    createAudio: fakeAudio().create,
+    doc: { hidden: false, addEventListener() {} },
+  });
+  const screen = AlbumScreen(STRIP_ALBUM);
+  router.push(screen);
+  await flush();
+  return { screen, ...plex };
+}
+
+const stripTitles = screen =>
+  screen.el
+    .all('strip-tile')
+    .filter(t => t.style.visibility !== 'hidden')
+    .map(t => t.getAttribute('aria-label'));
+
+test('the strip shows the artist\'s albums oldest first, with both copies of a duplicate', async () => {
+  const { screen, calls } = await openStrip();
+  assert.deepEqual(stripTitles(screen), ['Help!', 'Abbey Road', 'Abbey Road', '1']);
+  assert.ok(calls.includes('/library/metadata/90/children'));
+});
+
+const focusedTile = screen => screen.el.all('strip-tile').filter(t => t.classList.contains('focus')).map(t => t.getAttribute('aria-label'));
+const focusedButton = screen => screen.el.all('album-button').filter(b => b.classList.contains('focus')).map(b => b.getAttribute('aria-label'));
+
+test('Up from Play reaches the strip on the current album, Up from the strip is left to the chip, Down returns to Play', async () => {
+  const { screen } = await openStrip();
+  assert.deepEqual(focusedTile(screen), []);
+  screen.onKey('up'); // track 1 to Play
+  assert.equal(screen.onKey('up'), true);
+  assert.deepEqual(focusedTile(screen), ['1']);
+  assert.deepEqual(focusedButton(screen), []);
+  assert.equal(screen.onKey('up'), false);
+  assert.equal(screen.onKey('down'), true);
+  assert.deepEqual(focusedTile(screen), []);
+  assert.deepEqual(focusedButton(screen), ['Play']);
+});
+
+const shownTracks = screen =>
+  screen.el
+    .all('track-row')
+    .filter(r => r.style.visibility !== 'hidden')
+    .map(r => r.find('track-title').textContent);
+
+test('Left and Right on the strip change the album, its title, cover and tracks, and add no screen', async () => {
+  const { screen, calls } = await openStrip();
+  const stack = screen.el.parentNode.children.length;
+  screen.onKey('up');
+  screen.onKey('up');
+  assert.equal(screen.onKey('left'), true);
+  await flush();
+  assert.equal(screen.el.find('album-title').textContent, 'Abbey Road');
+  assert.match(screen.el.find('album-cover').src, /%2Flibrary%2Fmetadata%2F403%2Fthumb%2F1/);
+  assert.deepEqual(shownTracks(screen), ['403 Track 1', '403 Track 2', '403 Track 3']);
+  assert.deepEqual(focusedTile(screen), ['Abbey Road']);
+  screen.onKey('left'); // the other copy
+  await flush();
+  assert.deepEqual(shownTracks(screen), ['402 Track 1', '402 Track 2', '402 Track 3']);
+  screen.onKey('right');
+  screen.onKey('right');
+  await flush();
+  assert.equal(screen.el.find('album-title').textContent, '1');
+  assert.equal(screen.onKey('right'), true); // the last album: no move
+  assert.equal(screen.el.parentNode.children.length, stack);
+  assert.equal(router.top(), screen);
+  assert.ok(calls.includes('/library/metadata/402/children'));
+});
+
+test('three fast Right presses show only the last album\'s tracks, however the answers arrive', async () => {
+  // Walk to Help! (the first album), then press Right three times to reach the last one.
+  const { screen, release } = await openStrip({ hold: ['402', '403', '32270'] });
+  screen.onKey('up');
+  screen.onKey('up');
+  screen.onKey('left');
+  screen.onKey('left');
+  screen.onKey('left'); // Help!
+  await flush();
+  screen.onKey('right'); // 402
+  screen.onKey('right'); // 403
+  screen.onKey('right'); // 1
+  release('32270');
+  await flush();
+  assert.deepEqual(shownTracks(screen), ['32270 Track 1', '32270 Track 2', '32270 Track 3']);
+  release('403'); // late answers for albums no longer shown
+  release('402');
+  await flush();
+  assert.deepEqual(shownTracks(screen), ['32270 Track 1', '32270 Track 2', '32270 Track 3']);
+  assert.equal(screen.el.find('album-title').textContent, '1');
+});
+
+test('the strip scrolls by transform, reuses its tiles and creates no DOM node while moving', async () => {
+  const many = [STRIP_ALBUM, ...Array.from({ length: 40 }, (_, i) => album(String(600 + i), 'Album ' + i, 1970 + (i % 10), '19' + (70 + (i % 10)) + '-01-' + String(10 + i).padStart(2, '0')))];
+  const { screen } = await openStrip({ albums: many });
+  screen.onKey('up');
+  screen.onKey('up');
+  const tiles = screen.el.all('strip-tile').length;
+  const before = dom.created();
+  for (let i = 0; i < 30; i++) screen.onKey('left');
+  await flush();
+  assert.equal(dom.created(), before);
+  assert.equal(screen.el.all('strip-tile').length, tiles);
+  assert.match(screen.el.find('strip-track').style.transform, /^translateX\(-?\d+px\)$/);
+  assert.ok(stripTitles(screen).length <= tiles);
+  assert.equal(focusedTile(screen).length, 1);
 });
