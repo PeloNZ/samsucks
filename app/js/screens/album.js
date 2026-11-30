@@ -34,7 +34,8 @@ const STRIP_POOL = Math.floor(STRIP_W / STRIP_STEP) + 2;
  * @property {(track: any) => string} artist      The artist column.
  * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
  * @property {boolean} [album]                      Album layout: focus opens on the first track and a right column sits beside the tracks.
- * @property {{ current: any, load: () => Promise<any[]> }} [strip]  Album strip: the album now shown and the artist's albums.
+ * @property {{ current: any, load: () => Promise<any[]>, parts: (album: any) => Partial<TrackPageSource> }} [strip]
+ *   Album strip: the album first shown, the artist's albums, and the source parts of another album.
  */
 
 /**
@@ -49,11 +50,14 @@ function oldestFirst(albums) {
     .map(x => x.a);
 }
 
-/** The album page. */
-export function AlbumScreen(album) {
+/**
+ * What changes with the album shown: the page header, the tracks and the play source.
+ * @param {any} album
+ * @returns {Pick<TrackPageSource, 'cover' | 'title' | 'meta' | 'load' | 'isPlaying' | 'number' | 'artist' | 'play'>}
+ */
+function albumParts(album) {
   let multiDisc = false;
-  return TrackPage({
-    name: 'album',
+  return {
     cover: album.thumb,
     title: album.title,
     meta: [album.parentTitle, album.year].filter(Boolean).join(' · '),
@@ -67,9 +71,18 @@ export function AlbumScreen(album) {
     number: t => trackLabel(t, multiDisc),
     artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
+  };
+}
+
+/** The album page. */
+export function AlbumScreen(album) {
+  return TrackPage({
+    name: 'album',
+    ...albumParts(album),
     album: true,
     strip: {
       current: album,
+      parts: albumParts,
       load: async () => (album.parentRatingKey ? oldestFirst(await session.server.children(album.parentRatingKey)) : []),
     },
   });
@@ -97,8 +110,10 @@ function TrackPage(src) {
   const cover = h('img', 'album-cover', el);
   cover.src = session.server.image(src.cover, COVER, COVER);
   const info = h('div', 'album-info', el);
-  h('h1', 'album-title', info).textContent = src.title;
-  h('div', 'album-meta', info).textContent = src.meta;
+  const title = h('h1', 'album-title', info);
+  const meta = h('div', 'album-meta', info);
+  title.textContent = src.title;
+  meta.textContent = src.meta;
   const buttons = h('div', 'album-buttons', info);
   const iconButton = (label, icon) => {
     const b = h('div', 'btn btn-icon album-button', buttons);
@@ -199,6 +214,11 @@ function TrackPage(src) {
 
   // The focused row sits fourth from the top once the list scrolls.
   function render() {
+    const stripFirst = Math.max(0, Math.min(stripIndex - 3, albums.length - Math.floor(STRIP_W / STRIP_STEP)));
+    if (stripTrack) {
+      stripPool.show(stripFirst, Math.min(albums.length, stripFirst + STRIP_POOL));
+      setTransform(stripTrack, 'translateX(' + -stripFirst * STRIP_STEP + 'px)');
+    }
     const first = Math.max(0, Math.min(focus - 3, tracks.length - (POOL - 2)));
     pool.show(first, Math.min(tracks.length, first + POOL));
     setTransform(track, 'translateY(' + -first * ROW_H + 'px)');
@@ -212,20 +232,35 @@ function TrackPage(src) {
     try {
       albums = await src.strip.load();
       stripIndex = albums.findIndex(a => a.ratingKey === src.strip.current.ratingKey);
-      stripPool.show(0, Math.min(albums.length, STRIP_POOL));
       render();
     } catch (e) {
       error('album strip load failed', src.title, e);
     }
   }
 
+  // Each load takes a number; an answer for an album no longer shown is dropped.
+  let generation = 0;
   async function load() {
+    const mine = ++generation;
     try {
-      tracks = await src.load();
+      const answer = await src.load();
+      if (mine !== generation) return;
+      tracks = answer;
       render();
     } catch (e) {
-      error('track page load failed', src.name, src.title, e);
+      if (mine === generation) error('track page load failed', src.name, src.title, e);
     }
+  }
+
+  // A strip move replaces the album in place: same screen, new header and tracks.
+  function showAlbum(next) {
+    Object.assign(src, src.strip.parts(next));
+    cover.src = session.server.image(src.cover, COVER, COVER);
+    setText(title, src.title);
+    setText(meta, src.meta);
+    tracks = [];
+    focus = 0;
+    load();
   }
   render();
   load();
@@ -243,9 +278,16 @@ function TrackPage(src) {
     destroy: off,
     onKey(action) {
       if (zone === 'strip') {
-        if (action !== 'down') return false;
-        zone = 'buttons';
-        button = 0;
+        if (action === 'left' || action === 'right') {
+          const next = stripIndex + (action === 'left' ? -1 : 1);
+          if (next >= 0 && next < albums.length) {
+            stripIndex = next;
+            showAlbum(albums[next]);
+          }
+        } else if (action === 'down') {
+          zone = 'buttons';
+          button = 0;
+        } else return false;
         render();
         return true;
       }
