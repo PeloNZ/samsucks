@@ -13,7 +13,8 @@ import { Grid } from '../ui/grid.js';
 import { registry } from '../features/index.js';
 import { openItem, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
-import { hasAbout } from '../ui/artist-about.js';
+import { createAbout, hasAbout } from '../ui/artist-about.js';
+import { createTextPanel } from '../ui/text-panel.js';
 import { error } from '../util/log.js';
 
 const PHOTO = 360;
@@ -22,9 +23,9 @@ const GAP_X = 56; // six 240 px tiles end inside the right 5% margin
 
 /**
  * @param {any} artist
- * @param {{ timers?: import('../util/timers.js').Timers }} [deps]
+ * @param {{ timers?: import('../util/timers.js').Timers, measure?: () => { content: number, view: number } }} [deps]  `measure` gives the text panel's sizes (a test has no layout).
  */
-export function ArtistScreen(artist, { timers } = {}) {
+export function ArtistScreen(artist, { timers, measure } = {}) {
   const el = h('div', 'screen artist');
   const ambience = useAmbience();
   const photo = h('img', 'artist-photo', el);
@@ -53,6 +54,10 @@ export function ArtistScreen(artist, { timers } = {}) {
   });
   el.appendChild(grid.el);
   const gridPart = createPart(grid.el, el, 'albums-loader', timers);
+  const panel = createTextPanel(el, { measure });
+  /** The About view, once the detail has loaded with a bio or tags. */
+  let about = null;
+  const onAbout = () => !!(about && tabList[current] && tabList[current].about);
 
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
@@ -79,6 +84,11 @@ export function ArtistScreen(artist, { timers } = {}) {
       toggleClass(t.el, 'focus', zone === 'tabs' && i === current);
     });
     toggleClass(el, 'in-content', zone === 'content');
+    if (about) {
+      about.show(onAbout());
+      about.setFocus(zone === 'content' && onAbout());
+    }
+    toggleClass(grid.el, 'hidden', onAbout());
   }
   render();
 
@@ -142,7 +152,10 @@ export function ArtistScreen(artist, { timers } = {}) {
       error('artist albums failed', artist.title, e);
     }
     const detail = await detailLoaded;
-    if (hasAbout(detail)) addTab('About', { about: true });
+    if (hasAbout(detail)) {
+      about = createAbout(el, detail, panel);
+      addTab('About', { about: true });
+    }
     gridPart.done();
   }
   loadAlbums(loadDetail());
@@ -166,6 +179,15 @@ export function ArtistScreen(artist, { timers } = {}) {
       shown = false;
     },
     onKey(action) {
+      if (panel.isOpen) return panel.onKey(action);
+      if (zone === 'content' && onAbout()) {
+        if (about.onKey(action)) render();
+        else if (action === 'up') {
+          zone = 'tabs';
+          render();
+        } else return false;
+        return true;
+      }
       switch (action) {
         case 'up':
           if (zone === 'hero') return false; // Up goes to the chip (app.js)
@@ -174,7 +196,7 @@ export function ArtistScreen(artist, { timers } = {}) {
           break;
         case 'down':
           if (zone === 'hero') zone = tabList.length ? 'tabs' : 'hero';
-          else if (zone === 'tabs' && albums.length) zone = 'content';
+          else if (zone === 'tabs' && (albums.length || onAbout())) zone = 'content';
           else if (zone === 'content') grid.move(0, 1);
           break;
         case 'left':
