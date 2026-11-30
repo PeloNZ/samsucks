@@ -6,7 +6,8 @@ import { session } from '../session.js';
 import { present } from '../present.js';
 import { registry } from '../features/index.js';
 import { materialPaths } from './icons.js';
-import { music } from '../music/session.js';
+import { music, sourceKey } from '../music/session.js';
+import { isStation } from '../features/music.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -42,10 +43,16 @@ export function createTile(kind, { caption = false } = {}) {
   return { el, img, ph, art, artPath, note, badge, bar, fill, cap, sub, kind, size, item: null };
 }
 
-/** Shows the note mark when the tile holds the album that holds the current track, else hides it. */
+/**
+ * Shows the note mark when the tile holds the album that holds the current track. A station tile shows the pause bars
+ * while its station is the session's source and the state is not `paused`, as a Play button shows Pause. Else hides it.
+ */
 export function markTile(tile) {
   const item = tile.item;
-  toggleClass(tile.note, 'on', !!item && item.type === 'album' && item.ratingKey === music.currentAlbumKey());
+  const album = !!item && item.type === 'album' && item.ratingKey === music.currentAlbumKey();
+  const station = !!item && isStation(item) && music.isSource('station', sourceKey(item)) && music.state() !== 'paused';
+  toggleClass(tile.note, 'on', album || station);
+  toggleClass(tile.note, 'pause', station);
 }
 
 export function fillTile(tile, item) {

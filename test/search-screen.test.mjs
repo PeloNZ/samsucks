@@ -15,6 +15,12 @@ test('Up on the search input is left to the app, so the chip can take focus', ()
   assert.equal(screen.onKey('up'), false);
 });
 
+test('Play and Play/Pause on the search input are left to the app, so the stored queue can resume', () => {
+  const screen = SearchScreen();
+  assert.equal(screen.onKey('play'), false);
+  assert.equal(screen.onKey('playpause'), false);
+});
+
 test('the search input invites music as well as movies and shows', () => {
   const screen = SearchScreen();
   assert.equal(screen.el.find('search-input').placeholder, 'Search movies, shows and music');

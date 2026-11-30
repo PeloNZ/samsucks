@@ -13,7 +13,7 @@ import { createHead } from '../ui/track-head.js';
 import { createTrackList } from '../ui/track-list.js';
 import { createTextPanel } from '../ui/text-panel.js';
 import { useAmbience } from '../ui/backdrop.js';
-import { h, setTransform, toggleClass } from '../util/dom.js';
+import { h, place, setTransform, toggleClass } from '../util/dom.js';
 import { sameName } from '../util/names.js';
 import { splitCredit } from '../util/credit.js';
 import { isMultiDisc, trackLabel } from '../util/format.js';
@@ -91,10 +91,7 @@ export function AlbumScreen(album, { timers } = {}) {
   const similar = createSimilarGrid(openItem);
   const similarPart = createPart(similar.el, page, 'similar-loader', timers);
   /** Puts Similar albums in the page, or takes it out. */
-  const placeSimilar = on => {
-    if (on && similar.el.parentNode !== page) page.appendChild(similar.el);
-    if (!on && similar.el.parentNode === page) page.removeChild(similar.el);
-  };
+  const placeSimilar = on => place(page, similar.el, on);
   const showSimilar = albums => {
     hasSimilar = albums.length > 0;
     if (albums.length) similar.set(albums);

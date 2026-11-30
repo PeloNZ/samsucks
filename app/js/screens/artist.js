@@ -14,7 +14,7 @@ import { createPopularList } from '../ui/popular-list.js';
 import { latestRelease, mostPlayedRows } from '../music/artist-popular.js';
 import { registry } from '../features/index.js';
 import { openDetailTag, openItem, playMusic, pressPlay } from '../nav.js';
-import { music } from '../music/session.js';
+import { music, sourceKey } from '../music/session.js';
 import { loadAlbumTabs } from '../music/album-types.js';
 import { loadSimilarArtists } from '../music/similar.js';
 import { createAbout, hasAbout } from '../ui/about.js';
@@ -299,7 +299,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
       setHtml(button, on ? pauseBars : icon);
     };
     set(play, 'Play', playArrow, notPaused && music.isSource('artist', artist.ratingKey));
-    set(radio, 'Radio', radioIcon, notPaused && !!station && music.isSource('station', station.key));
+    set(radio, 'Radio', radioIcon, notPaused && !!station && music.isSource('station', sourceKey(station)));
   }
   showPlayState();
   // The page listens until it is destroyed, also while hidden under another screen, so the buttons and album marks are right on return.

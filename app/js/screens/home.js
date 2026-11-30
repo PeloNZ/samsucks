@@ -296,8 +296,8 @@ export function HomeScreen() {
           activateNav(navItems[navIndex]);
           return true;
         }
-        // Back leaves the app; Up goes to the chip (app.js).
-        if (action === 'back' || action === 'up') return false;
+        // Back leaves the app; Up goes to the chip (app.js); Play with no tile focused resumes the stored queue (app.js).
+        if (action === 'back' || action === 'up' || action === 'play' || action === 'playpause') return false;
         return true;
       }
       const row = rows[rowIndex];
@@ -343,7 +343,8 @@ export function HomeScreen() {
           return true;
         case 'play':
         case 'playpause':
-          if (row.current()) playItem(row.current());
+          if (!row.current()) return false;
+          playItem(row.current());
           return true;
         case 'back':
           // Back from deep in the rows returns to the top first.

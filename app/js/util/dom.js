@@ -56,3 +56,9 @@ export function show(el, visible) {
 export function toggleClass(el, name, on) {
   if (el.classList.contains(name) !== !!on) el.classList.toggle(name, !!on);
 }
+
+/** Puts `el` in `parent` when `on`, or takes it out when not; a call that changes nothing touches nothing. */
+export function place(parent, el, on) {
+  if (on && el.parentNode !== parent) parent.appendChild(el);
+  if (!on && el.parentNode === parent) parent.removeChild(el);
+}

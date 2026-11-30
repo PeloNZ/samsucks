@@ -15,20 +15,20 @@ import * as store from './util/store.js';
 import { initMusic, music } from './music/session.js';
 import { createChip } from './ui/chip.js';
 import { realTimers } from './util/timers.js';
-import { musicKeys } from './music/keys.js';
+import { createMusicKeys } from './music/keys.js';
 import { createAudioPlayer } from './platform/player.js';
 import { musicDirectPlay } from './platform/capabilities.js';
 
-const goHome = nav.openHome;
+const musicKeys = createMusicKeys(music, router.top);
 
 function goLogin() {
   router.reset(LoginScreen({ onDone: () => launch.afterSignIn() }));
 }
 
-// From Settings the user screen opens over it; goHome then resets the whole stack.
+// From Settings the user screen opens over it; nav.openHome then resets the whole stack.
 function goUsers(options) {
   nav.showUsers(
-    goHome,
+    nav.openHome,
     () => {
       signOut();
       goLogin();
@@ -37,7 +37,7 @@ function goUsers(options) {
   );
 }
 
-const launch = createLaunch({ session, connection, signOut, go: { home: goHome, users: () => goUsers(), login: goLogin } });
+const launch = createLaunch({ session, connection, signOut, go: { home: nav.openHome, users: () => goUsers(), login: goLogin } });
 
 // The UI is laid out for the TV's fixed 1920×1080 viewport. In a desktop
 // browser, zoom it to fit the window and center it. zoom (not a transform)

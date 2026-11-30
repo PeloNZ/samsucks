@@ -41,7 +41,7 @@ function setup({ duration = 200000 } = {}) {
     }),
     doc: { hidden: false, addEventListener() {} },
   });
-  return { audio, music, keys: createMusicKeys(music) };
+  return { audio, music, keys: createMusicKeys(music, () => undefined) };
 }
 
 async function playing(options) {

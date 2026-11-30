@@ -1,6 +1,6 @@
 // The album page's right column: About this album.
 // The block is made once. A load starts the part again, and the block is put in the column, filled, when its data lands.
-import { h } from '../util/dom.js';
+import { h, place } from '../util/dom.js';
 import { createAbout } from './about.js';
 import { createPart } from './part.js';
 
@@ -23,10 +23,7 @@ export function createAlbumSide(screenEl, { panel, onTag, timers }) {
 
   const render = () => about.setFocus(focus && aboutPlaced && about.hasItems, atEnd);
   /** Puts About in the column, or takes it out. */
-  const place = on => {
-    if (on && about.el.parentNode !== el) el.appendChild(about.el);
-    if (!on && about.el.parentNode === el) el.removeChild(about.el);
-  };
+  const placeAbout = on => place(el, about.el, on);
 
   return {
     el,
@@ -38,7 +35,7 @@ export function createAlbumSide(screenEl, { panel, onTag, timers }) {
     start() {
       aboutPlaced = false;
       focus = false;
-      place(false);
+      placeAbout(false);
       render();
       aboutPart.start();
     },
@@ -52,7 +49,7 @@ export function createAlbumSide(screenEl, { panel, onTag, timers }) {
         about.set(detail, facts);
         about.show(true);
       }
-      place(aboutPlaced);
+      placeAbout(aboutPlaced);
       aboutPart.done();
     },
     /** Gives the column focus (true) or takes it back (false). It starts on the first row, or on the last with `last`. */

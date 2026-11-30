@@ -32,6 +32,9 @@ const SLUG = { 30087: 'smashing-pumpkins', 26788: 'chelsea-wolfe', 21776: 'agoni
 const ID_SHIFT = 1000;
 const SP_STATION = 'server://m1/com.plexapp.plugins.library/library/metadata/30087/station/c7b035bc-683e-4f0b-af01-976266cd0386?type=10';
 
+// When set, the artist detail's station carries this `ratingKey`, as well as its `key`.
+let stationRatingKey = null;
+
 // Plex behind fetch, answering with the ticket 01 probe responses (test/fixtures/music/README.md).
 // `gates` maps a path to a promise that the answer waits for.
 // `fail` lists paths that answer 500.
@@ -49,6 +52,8 @@ function fakePlex(gates = {}, fail = []) {
     let body = null;
     const detail = u.pathname.match(/^\/library\/metadata\/(\d+)$/);
     if (detail && SLUG[detail[1]]) body = fixture(FX + SLUG[detail[1]] + '-detail.json');
+    if (detail && stationRatingKey && body.MediaContainer.Metadata[0].Stations)
+      body.MediaContainer.Metadata[0].Stations.Metadata[0].ratingKey = stationRatingKey;
     const tagList = u.pathname.match(/^\/library\/sections\/5\/(format|subformat)$/);
     if (tagList && params.type === '9') {
       body = fixture(FX + 'tags-' + tagList[1] + '.json');
@@ -87,7 +92,7 @@ function startRouter() {
   initInput({ document: globalThis.document, raf: cb => cb() });
 }
 
-// Playing opens now-playing, whose clock stops when its screen leaves the stack.
+// A fresh stack for each test.
 const reset = () => {
   startRouter();
   router.reset({ el: new FakeEl('div') });
@@ -170,6 +175,20 @@ test('Radio shows when the detail has a station and plays that station key', asy
   screen.onKey('enter');
   await flush();
   assert.equal(post(calls).params.uri, SP_STATION);
+});
+
+test('Radio shows Pause for a station that has a ratingKey too: one key rule for the button and the session', async () => {
+  stationRatingKey = 'st-1';
+  try {
+    const { screen } = await open(SP);
+    screen.onKey('right');
+    screen.onKey('right');
+    screen.onKey('enter');
+    await flush();
+    assert.deepEqual(heroButton(screen, 'artist-radio'), PAUSE);
+  } finally {
+    stationRatingKey = null;
+  }
 });
 
 test('with no station there is no Radio button and Right stops at Shuffle', async () => {

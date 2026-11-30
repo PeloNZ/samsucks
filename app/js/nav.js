@@ -3,7 +3,7 @@ import * as router from './router.js';
 import { connection } from './connection.js';
 import { registry } from './features/index.js';
 import { error, warn } from './util/log.js';
-import { music } from './music/session.js';
+import { music, sourceKey } from './music/session.js';
 import { AlbumScreen } from './screens/album.js';
 import { PlaylistScreen } from './screens/playlist.js';
 import { ArtistScreen } from './screens/artist.js';
@@ -151,7 +151,7 @@ export function playMusic(source) {
  * @param {import('./music/session.js').PlaySource} source
  */
 export function pressPlay(source) {
-  if (!music.isSource(source.kind, source.item.ratingKey || source.item.key)) return playMusic(source);
+  if (!music.isSource(source.kind, sourceKey(source.item))) return playMusic(source);
   const state = music.state();
   if (state === 'loading') music.stop();
   else if (state === 'paused') music.resume();

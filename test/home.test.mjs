@@ -259,6 +259,17 @@ test('going up from the first row focuses the first library', async () => {
   assert.equal(focused[0].children[0].textContent, 'Movies');
 });
 
+test('Play and Play/Pause with no tile focused are left to the app, so the stored queue can resume', async () => {
+  memory.clear();
+  session.userId = 1;
+  session.server = fakeServer('srvA', Promise.resolve([hub]), [{ title: 'Movies' }]);
+  const screen = HomeScreen();
+  await flush();
+  screen.onKey('up'); // the top bar has the focus
+  assert.equal(screen.onKey('play'), false);
+  assert.equal(screen.onKey('playpause'), false);
+});
+
 test('libraries that arrive while the top bar has focus do not move the focus off its item', async () => {
   memory.clear();
   session.userId = 1;

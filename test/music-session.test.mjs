@@ -296,6 +296,7 @@ test('the queue, the current item, the user and the server are stored, and the i
     artist: ITEM.grandparentTitle,
     kind: 'album',
     from: '1',
+    key: ALBUM.ratingKey,
   });
   await audio.listener.onEnd();
   assert.equal(store.get('musicQueue').itemId, 1002);
@@ -1076,6 +1077,16 @@ test('a stored queue the server no longer has (404) is cleared, and listeners he
   assert.deepEqual(audio.opened, []);
 });
 
+test('a resumed queue keeps its source: isSource is true for the album it was made from', async () => {
+  const { music } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  music.stop();
+  assert.equal(music.isSource('album', ALBUM.ratingKey), false);
+  await music.resumeStored();
+  assert.equal(music.isSource('album', ALBUM.ratingKey), true);
+  assert.equal(music.isSource('album', 'other'), false);
+});
+
 // Track 2 has a codec this device cannot play; the others play directly.
 const NOT_TRACK_2 = item => item.title !== 'Track 2';
 const transcodeCalls = plex => plex.calls.filter(c => c.path.startsWith('/audio/:/transcode/universal/'));
@@ -1247,12 +1258,12 @@ test('a skip to a track that needs a transcode stops the old track before the tr
 });
 
 test('a stored station resumes as a station: continuous, with its name in "Playing from"', async () => {
-  const { music } = setup({ entry: { ...ENTRY, kind: 'station', from: 'Library Radio' }, stored: true });
+  const { music } = setup({ entry: { ...ENTRY, kind: 'station', from: 'Library Radio', key: '/stations/1' }, stored: true });
   music.cycleRepeat();
   music.cycleRepeat(); // repeat-one, hidden for a station
   await music.resumeStored();
   assert.equal(music.continuous(), true);
-  assert.deepEqual(music.source(), { kind: 'station', item: { title: 'Library Radio' } });
+  assert.deepEqual(music.source(), { kind: 'station', item: { title: 'Library Radio', ratingKey: '/stations/1' } });
 });
 
 test('a new play that fails leaves the queue that plays as it was, with no message', async () => {

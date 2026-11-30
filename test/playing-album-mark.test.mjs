@@ -91,3 +91,37 @@ test('only an album tile shows the mark: an artist with the same ratingKey does 
   grid.setTotal(1);
   assert.deepEqual(marked(grid.el), []);
 });
+
+// The captions of the tiles whose mark is the pause bars, in a grid or row element.
+const paused = el =>
+  el
+    .all('tile-note')
+    .filter(n => n.classList.contains('on') && n.classList.contains('pause'))
+    .map(n => n.parentNode.parentNode.find('tile-cap').textContent);
+
+const STATIONS = [
+  { type: 'playlist', radio: '1', key: '/stations/1', title: 'Library Radio', guid: 'tv.plex://station/library' },
+  { type: 'playlist', radio: '1', key: '/stations/2', title: 'Deep Cuts Radio', guid: 'tv.plex://station/deep-cuts' },
+];
+
+test('a station tile of the station that plays shows the pause mark; paused, another station and stop clear it', async () => {
+  await playAlbum('a1');
+  const grid = new Grid({ kind: 'square', cols: 6, getItem: i => STATIONS[i] });
+  grid.setTotal(STATIONS.length);
+  assert.deepEqual(paused(grid.el), []);
+  await music.play({ kind: 'station', item: STATIONS[1] });
+  grid.markPlaying();
+  assert.deepEqual(paused(grid.el), ['Deep Cuts Radio']);
+  music.pause();
+  grid.markPlaying();
+  assert.deepEqual(paused(grid.el), []);
+  music.resume();
+  grid.markPlaying();
+  assert.deepEqual(paused(grid.el), ['Deep Cuts Radio']);
+  await music.play({ kind: 'station', item: STATIONS[0] });
+  grid.markPlaying();
+  assert.deepEqual(paused(grid.el), ['Library Radio']);
+  music.stop();
+  grid.markPlaying();
+  assert.deepEqual(paused(grid.el), []);
+});

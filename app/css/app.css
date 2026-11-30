@@ -567,6 +567,20 @@ html.fast .tile-img {
 .strip-note.on {
   display: block;
 }
+/* A station tile that plays: two bars, the Pause mark, in place of the note. */
+.tile-note.pause {
+  font-size: 0;
+}
+.tile-note.pause::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 7px;
+  height: 24px;
+  background: var(--cream);
+  box-shadow: 13px 0 0 var(--cream);
+}
 .strip-note {
   top: 4px;
   left: 4px;
@@ -820,7 +834,7 @@ html.fast .nav-track {
   will-change: transform;
   transition: transform 260ms var(--ease);
 }
-/* Similar albums: a full-width grid one screen below the top of the page, 54 px inside its bottom edge when scrolled. */
+/* Similar albums: a full-width grid one screen below the top of the page; the page scrolls up 1080 px, which puts the grid 54 px below the top edge. */
 .similar-albums {
   position: absolute;
   top: 1134px;

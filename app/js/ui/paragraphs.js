@@ -2,7 +2,7 @@
 import { h } from '../util/dom.js';
 
 /**
- * Replaces the content of `el` with one paragraph element (class `para`) for each non-empty line of `text`.
+ * Replaces the content of `el` with one paragraph element (class `about-para`) for each non-empty line of `text`.
  * @param {HTMLElement} el
  * @param {string} text
  */
