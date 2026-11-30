@@ -27,4 +27,4 @@ Album layout L3: Play and Shuffle, tracks on the left, an empty right column (ti
 
 ## Answer
 
-Merged from branch `worktree-agent-a4424d6bc36de6eac` (5a31b7a). `TrackPage` in `app/js/screens/album.js` takes an `album: true` option for the L3 layout (opening zone, `album-l3` class, right column `album-side`); the playlist page is unchanged. Layout: 600 px cover, 600 px tracks, a 400 px right column at x=1424. Host unit tests pass; `check.sh` is pending (needs Docker).
+Merged from branch `worktree-agent-a4424d6bc36de6eac` (5a31b7a). The album page is its own screen (`AlbumScreen`, `app/js/screens/album.js`); the playlist page is `app/js/screens/playlist.js`. Both use the shared `ui/track-head.js` and `ui/track-list.js` (split during the code review fixes). Layout: 600 px cover, 600 px tracks, a 400 px right column at x=1424. `check.sh` passes.

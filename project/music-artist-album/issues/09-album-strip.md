@@ -25,4 +25,4 @@ Tickets 10 and 11 extend the reload to About and Similar albums. Add **Album str
 
 ## Answer
 
-Merged from branch `worktree-agent-a9d438b3fb60fe4c7` (b4bfd7a). The strip loads the artist's albums with `/library/metadata/{artist}/children` (`server.children(album.parentRatingKey)`), because library album items carry no section id for `all?type=9&artist.id=`. A `generation` counter drops answers for an album that is no longer shown. Covers are 96×96, pooled, moved with `translateX`. Host unit tests pass; `check.sh` is pending.
+Merged from branch `worktree-agent-a9d438b3fb60fe4c7` (b4bfd7a). The strip loads the artist's albums with `/library/metadata/{artist}/children` (`server.children(album.parentRatingKey)`), because library album items carry no section id for `all?type=9&artist.id=`. A `generation` counter drops answers for an album that is no longer shown. Covers are 96×96, pooled, moved with `translateX`. The strip lives in `ui/album-strip.js` (code review fixes). `check.sh` passes.
