@@ -405,3 +405,33 @@ test('Up from Play reaches the strip on the current album, Up from the strip is 
   assert.deepEqual(focusedTile(screen), []);
   assert.deepEqual(focusedButton(screen), ['Play']);
 });
+
+const shownTracks = screen =>
+  screen.el
+    .all('track-row')
+    .filter(r => r.style.visibility !== 'hidden')
+    .map(r => r.find('track-title').textContent);
+
+test('Left and Right on the strip change the album, its title, cover and tracks, and add no screen', async () => {
+  const { screen, calls } = await openStrip();
+  const stack = screen.el.parentNode.children.length;
+  screen.onKey('up');
+  screen.onKey('up');
+  assert.equal(screen.onKey('left'), true);
+  await flush();
+  assert.equal(screen.el.find('album-title').textContent, 'Abbey Road');
+  assert.match(screen.el.find('album-cover').src, /%2Flibrary%2Fmetadata%2F403%2Fthumb%2F1/);
+  assert.deepEqual(shownTracks(screen), ['403 Track 1', '403 Track 2', '403 Track 3']);
+  assert.deepEqual(focusedTile(screen), ['Abbey Road']);
+  screen.onKey('left'); // the other copy
+  await flush();
+  assert.deepEqual(shownTracks(screen), ['402 Track 1', '402 Track 2', '402 Track 3']);
+  screen.onKey('right');
+  screen.onKey('right');
+  await flush();
+  assert.equal(screen.el.find('album-title').textContent, '1');
+  assert.equal(screen.onKey('right'), true); // the last album: no move
+  assert.equal(screen.el.parentNode.children.length, stack);
+  assert.equal(router.top(), screen);
+  assert.ok(calls.includes('/library/metadata/402/children'));
+});
