@@ -91,3 +91,11 @@ test('media keys while a video plays go to the video screen and never act on mus
   if (player.destroy) player.destroy();
   await flush();
 });
+
+test('the player screen owns the media keys', async t => {
+  await startMusic(t);
+  const player = screenFor({ screen: 'player', item: { type: 'movie', ratingKey: '9' }, opts: {} });
+  assert.equal(player.ownsMediaKeys, true);
+  if (player.destroy) player.destroy();
+  await flush();
+});

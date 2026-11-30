@@ -298,6 +298,7 @@ export function PlayerScreen(initial, { offset = null } = {}) {
   return {
     el,
     name: 'player',
+    ownsMediaKeys: true,
     onShow() {
       document.documentElement.classList.add('playing');
       setScreenSaver(false);

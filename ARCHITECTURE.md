@@ -292,7 +292,7 @@ sequenceDiagram
 - Stations are continuous queues. Shuffle, repeat and rate go through the server.
 - A stop the user asks for cancels a play that waits for its queue. A stop at the queue end does not.
 - `visibilitychange` with `document.hidden` stops music.
-- `music/keys.js` maps media keys to the session.
+- `music/keys.js` maps media keys to the session. `onKey` runs before the top screen and takes the keys while music plays or is paused, except when the top screen sets `ownsMediaKeys` (the video player). `onUnhandled` runs after the screens: with music stopped, Play or Play/Pause resumes the stored queue in place.
 - `platform/capabilities.js` `musicDirectPlay(media, onTv)` decides which files play directly. The rest stream as a server MP3 transcode.
 
 ### Plex quirks
