@@ -467,6 +467,42 @@ test('a part that takes 100 ms shows a loader, then fades in when its data lands
   assert.equal(grid.classList.contains('on'), true);
 });
 
+test('the Popular list is a part: a loader after 100 ms, a fade when its tracks land', async () => {
+  let release;
+  const gate = new Promise(resolve => {
+    release = resolve;
+  });
+  const timers = fakeTimers();
+  const { screen } = await open(SP, { gates: { '/library/sections/5/all': gate }, timers });
+  const loader = screen.el.find('popular-loader');
+  const list = screen.el.find('pop');
+  timers.fire();
+  assert.equal(loader.classList.contains('on'), true);
+  assert.equal(list.classList.contains('on'), false);
+  release();
+  await flush();
+  assert.equal(loader.classList.contains('on'), false);
+  assert.equal(list.classList.contains('on'), true);
+});
+
+test('the Similar names are a part: a loader after 100 ms, a fade when the similar artists land', async () => {
+  let release;
+  const gate = new Promise(resolve => {
+    release = resolve;
+  });
+  const timers = fakeTimers();
+  const { screen } = await open(SP, { gates: { '/library/metadata/30087/similar': gate }, timers });
+  const loader = screen.el.find('similar-loader');
+  const names = screen.el.find('artist-similar-names');
+  timers.fire();
+  assert.equal(loader.classList.contains('on'), true);
+  assert.equal(names.classList.contains('on'), false);
+  release();
+  await flush();
+  assert.equal(loader.classList.contains('on'), false);
+  assert.equal(names.classList.contains('on'), true);
+});
+
 test('a part that arrives before 100 ms never shows its loader', async () => {
   const timers = fakeTimers();
   const { screen } = await open(SP, { timers });
