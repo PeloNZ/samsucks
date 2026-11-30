@@ -379,7 +379,7 @@ test('listeners hear each change of the current item until they unsubscribe', as
   await audio.listener.onEnd();
   off();
   await audio.listener.onEnd();
-  assert.deepEqual(heard, ['Track 1', 'Track 2']);
+  assert.deepEqual(heard, [null, 'Track 1', 'Track 2']); // the press, then each track
 });
 
 test('a stop while the session waits for a window read at the end of its window plays nothing after the stop', async () => {
