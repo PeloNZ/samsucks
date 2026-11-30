@@ -158,6 +158,8 @@ fill the screen: it looks the same and costs nothing. Want to see the difference
 
 ## For developers
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the code is laid out, with diagrams.
+
 <details>
 <summary><b>Dev loop: logs, remote control and benchmarks on the real TV</b></summary>
 
