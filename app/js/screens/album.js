@@ -20,7 +20,7 @@ import { isMultiDisc, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { oldestFirst } from '../music/release-order.js';
 import { music } from '../music/session.js';
-import { openDetailTag, openItem, playMusic } from '../nav.js';
+import { openDetailTag, openItem, playMusic, pressPlay } from '../nav.js';
 import { error } from '../util/log.js';
 
 const PAGE_H = 1080; // the page scrolls this far up to show Similar albums, which starts one screen below the top
@@ -255,14 +255,6 @@ export function AlbumScreen(album, { timers } = {}) {
   }
   showPlayState();
 
-  // A press on Play: for the album that plays it cancels the wait, pauses or resumes; for another source it starts the album.
-  function pressPlay() {
-    if (!music.isSource('album', parts.play.item.ratingKey)) return start({});
-    const state = music.state();
-    if (state === 'loading') music.stop();
-    else if (state === 'paused') music.resume();
-    else music.pause();
-  }
 
   return {
     el,
@@ -339,7 +331,7 @@ export function AlbumScreen(album, { timers } = {}) {
             break;
           case 'enter':
             if (button === 1) start({ shuffle: true });
-            else pressPlay();
+            else pressPlay(parts.play);
             return true;
           default:
             return false;
