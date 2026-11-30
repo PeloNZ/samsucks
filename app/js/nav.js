@@ -97,6 +97,25 @@ export function openLibrary(section) {
   openRoute(libraryRoute(section));
 }
 
+/**
+ * The route to a music library of one item type, filtered by one tag. The filter is a view that is not saved.
+ * @param {{ key: string|number, title: string }} section  The music section.
+ * @param {8 | 9} itemType  8 opens Artists, 9 opens Albums.
+ * @param {{ id: string, key: string|number, title: string }} filter  The filter id ('style' or 'mood'), the tag id and the tag name.
+ * @returns {import('./features/registry.js').Route}
+ */
+export function tagLibraryRoute(section, itemType, filter) {
+  return {
+    screen: 'music',
+    item: { type: 'artist', key: String(section.key), title: section.title },
+    opts: { itemType, filter: { id: filter.id, key: String(filter.key), title: filter.title } },
+  };
+}
+
+export function openTagLibrary(section, itemType, filter) {
+  openRoute(tagLibraryRoute(section, itemType, filter));
+}
+
 export function openSearch() {
   router.push(SearchScreen());
 }

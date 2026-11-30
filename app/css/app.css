@@ -887,6 +887,80 @@ html.fast .nav-track {
 .artist:not(.in-content) .grid .ring {
   opacity: 0;
 }
+/* About tab: the bio box, then the style and mood chips. Flex with margins; no outer 5%. */
+.artist-about {
+  position: absolute;
+  left: 96px;
+  top: 560px;
+  width: 1728px;
+}
+.about-bio {
+  box-sizing: border-box;
+  padding: 20px 28px;
+  border-radius: 12px;
+  font: 400 30px / 1.45 var(--body);
+  color: rgba(255, 247, 230, 0.85);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 220px;
+}
+.about-bio.focus {
+  background: rgba(255, 247, 230, 0.14);
+  color: var(--cream);
+}
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.about-chip {
+  margin: 0 12px 12px 0;
+  padding: 12px 28px;
+  border-radius: 28px;
+  background: rgba(255, 247, 230, 0.1);
+  font: 500 28px / 1 var(--body);
+  color: var(--cream);
+}
+.about-chip.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+/* The full-text panel: an overlay over the screen. The text scrolls by transform on the body. */
+.text-panel {
+  position: absolute;
+  left: 192px;
+  top: 108px;
+  width: 1536px;
+  height: 864px;
+  box-sizing: border-box;
+  z-index: 30;
+  border-radius: 16px;
+  background: var(--raised);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+  pointer-events: none;
+}
+.text-panel.open {
+  opacity: 1;
+  transform: none;
+}
+.text-panel-view {
+  position: absolute;
+  left: 48px;
+  top: 40px;
+  right: 48px;
+  bottom: 40px;
+  overflow: hidden;
+}
+.text-panel-body {
+  font: 400 30px / 1.5 var(--body);
+  color: var(--cream);
+  white-space: pre-wrap;
+  will-change: transform;
+}
 /* A part of a page fades in by opacity when its data lands; its loader shows after 100 ms. */
 .part {
   opacity: 0;

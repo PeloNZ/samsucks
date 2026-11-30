@@ -248,11 +248,11 @@ test('Popular shows as the first tab while the albums are still being typed', as
     release = resolve;
   });
   const { screen } = await open(SP, { gateAlbums });
-  assert.deepEqual(tabLabels(screen), ['Popular']);
+  assert.deepEqual(tabLabels(screen), ['Popular', 'About']); // each tab shows when its own data lands
   release();
   await flush();
-  assert.equal(tabLabels(screen)[0], 'Popular');
-  assert.equal(tabLabels(screen).length > 1, true);
+  const after = tabLabels(screen);
+  assert.deepEqual([after[0], after[1], after[after.length - 1]], ['Popular', 'Albums', 'About']);
 });
 
 test('118 track rows use a small pool of row elements, and scrolling moves them by transform and makes no DOM node', async () => {

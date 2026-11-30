@@ -1,5 +1,5 @@
 // The artist page: a hero (photo, name, genre and country, Play, Shuffle and, when the artist has a station, Radio),
-// a tab row with one tab per album type that holds albums (Albums, Singles and EPs, Live, Compilations, Other),
+// a tab row (Popular, one tab per album type that holds albums, About, each shown when its data has content),
 // and one pooled grid that shows the current tab's albums. Focus zones: hero buttons, tabs, content.
 // The shell draws at once from the item passed in; the detail and the albums load as parts, each with its own loader.
 // The album tabs appear when the albums and their types have loaded.
@@ -13,8 +13,10 @@ import { Grid } from '../ui/grid.js';
 import { createPopularList } from '../ui/popular-list.js';
 import { latestRelease, mostPlayedRows } from '../music/artist-popular.js';
 import { registry } from '../features/index.js';
-import { openItem, playMusic } from '../nav.js';
+import { openItem, openTagLibrary, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
+import { createAbout, hasAbout } from '../ui/artist-about.js';
+import { createTextPanel } from '../ui/text-panel.js';
 import { error } from '../util/log.js';
 
 const PHOTO = 360;
@@ -23,9 +25,9 @@ const GAP_X = 56; // six 240 px tiles end inside the right 5% margin
 
 /**
  * @param {any} artist
- * @param {{ timers?: import('../util/timers.js').Timers }} [deps]
+ * @param {{ timers?: import('../util/timers.js').Timers, measure?: () => { content: number, view: number } }} [deps]  `measure` gives the text panel's sizes (a test has no layout).
  */
-export function ArtistScreen(artist, { timers } = {}) {
+export function ArtistScreen(artist, { timers, measure } = {}) {
   const el = h('div', 'screen artist');
   const ambience = useAmbience();
   const photo = h('img', 'artist-photo', el);
@@ -68,9 +70,14 @@ export function ArtistScreen(artist, { timers } = {}) {
   });
   el.appendChild(popular.el);
   show(popular.el, false);
-  /** What the open tab holds: the popular list or the albums grid. */
+  const panel = createTextPanel(el, { measure });
+  /** The About view, once the detail has loaded with a bio or tags. */
+  let about = null;
+  let aboutTab = null;
+  /** What the open tab holds: the popular list, the About view or the albums grid. */
   const onPopular = () => tabList[current] === popularTab;
-  const contentCount = () => (onPopular() ? popular.count : albums.length);
+  const onAbout = () => !!aboutTab && tabList[current] === aboutTab;
+  const contentCount = () => (onPopular() ? popular.count : onAbout() ? 1 : albums.length);
 
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
@@ -98,6 +105,12 @@ export function ArtistScreen(artist, { timers } = {}) {
     });
     toggleClass(el, 'in-content', zone === 'content');
     popular.setActive(zone === 'content' && onPopular());
+    show(popular.el, onPopular());
+    toggleClass(grid.el, 'hidden', onPopular() || onAbout());
+    if (about) {
+      about.show(onAbout());
+      about.setFocus(zone === 'content' && onAbout());
+    }
   }
   render();
 
@@ -121,6 +134,17 @@ export function ArtistScreen(artist, { timers } = {}) {
       setText(facts, [tags(detail.Genre), tags(detail.Country)].filter(Boolean).join(' · '));
       ownColors = detail.UltraBlurColors || null;
       if (ownColors) paint(ownColors);
+      if (hasAbout(detail)) {
+        about = createAbout(el, detail, panel, (key, tag) =>
+          openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 8, {
+            id: key.toLowerCase(),
+            key: tag.id,
+            title: tag.tag,
+          }),
+        );
+        aboutTab = { id: 'about', label: 'About', about: true, el: tabEl('About') };
+        refreshTabs();
+      }
     } catch (e) {
       detail = undefined;
       error('artist detail failed', artist.title, e);
@@ -132,20 +156,27 @@ export function ArtistScreen(artist, { timers } = {}) {
   /** Shows one tab: the popular list, or the grid with that tab's albums from the first. */
   function showTab(i) {
     current = i;
-    show(popular.el, onPopular());
-    show(grid.el, !onPopular());
-    albums = tabList[i] && !onPopular() ? tabList[i].items : [];
+    albums = (tabList[i] && tabList[i].items) || [];
     grid.reset();
     grid.setTotal(albums.length);
     render();
   }
 
+  const tabEl = label => {
+    const el = h('div', 'artist-tab');
+    el.textContent = label;
+    el.setAttribute('role', 'tab');
+    el.setAttribute('aria-label', label);
+    return el;
+  };
+
   /** Rebuilds the tab order after a part lands. The open tab stays open, except while focus is still on the hero buttons. */
   function refreshTabs() {
     const keep = zone === 'hero' ? null : tabList[current];
-    tabList = (popular.count ? [popularTab] : []).concat(albumTabs);
+    // Each tab shows as soon as its own data says it has content: Popular first, the album tabs, then About.
+    tabList = (popular.count ? [popularTab] : []).concat(albumTabs, aboutTab ? [aboutTab] : []);
     // A tab joins the row only while it is shown, so the row holds exactly the visible tabs, in order.
-    for (const t of [popularTab].concat(albumTabs)) if (t.el.parentNode === tabs) tabs.removeChild(t.el);
+    for (const t of [popularTab].concat(albumTabs, aboutTab ? [aboutTab] : [])) if (t.el.parentNode === tabs) tabs.removeChild(t.el);
     for (const t of tabList) tabs.appendChild(t.el);
     const at = tabList.indexOf(keep);
     if (at === -1 || tabList[current] !== keep) showTab(at === -1 ? 0 : at);
@@ -191,13 +222,7 @@ export function ArtistScreen(artist, { timers } = {}) {
       const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
       if (!section) throw new Error('no library section for the artist');
       const typed = await loadAlbumTabs(session.server, section, artist.ratingKey);
-      albumTabs = typed.tabs.map(t => {
-        const el = h('div', 'artist-tab');
-        el.textContent = t.label;
-        el.setAttribute('role', 'tab');
-        el.setAttribute('aria-label', t.label);
-        return { ...t, el };
-      });
+      albumTabs = typed.tabs.map(t => ({ ...t, el: tabEl(t.label) }));
       allAlbums = typed.albums;
       renderPopular();
       await detailLoaded; // the artist's own colours win over the first album's
@@ -231,6 +256,15 @@ export function ArtistScreen(artist, { timers } = {}) {
       shown = false;
     },
     onKey(action) {
+      if (panel.isOpen) return panel.onKey(action);
+      if (zone === 'content' && onAbout()) {
+        if (about.onKey(action)) render();
+        else if (action === 'up') {
+          zone = 'tabs';
+          render();
+        } else return false;
+        return true;
+      }
       switch (action) {
         case 'up':
           if (zone === 'hero') return false; // Up goes to the chip (app.js)
