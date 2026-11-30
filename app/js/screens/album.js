@@ -346,7 +346,7 @@ function TrackPage(src) {
       detail = await src.about();
       if (mine !== aboutGeneration) return;
       if (detail.librarySectionID) sectionId = detail.librarySectionID;
-      if (!detail.guid.startsWith('local://')) {
+      if (!(detail.guid || '').startsWith('local://')) {
         about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), {
           facts: albumFacts(detail),
           chars: REVIEW_CHARS,
@@ -364,6 +364,10 @@ function TrackPage(src) {
   // The Go to artist list: the album artist, then the credit as one library artist or split into names.
   let sectionId = src.strip ? src.strip.current.librarySectionID : undefined; // the detail's section replaces it when About loads
   async function openArtistList(credit) {
+    if (!sectionId) {
+      const artist = await session.server.artist(src.albumArtist.ratingKey).catch(() => null);
+      sectionId = artist ? artist.librarySectionID : undefined;
+    }
     const find = name => session.server.artistByName(sectionId, name).catch(() => null);
     const whole = await find(credit);
     const names = whole ? [credit] : splitCredit(credit);
