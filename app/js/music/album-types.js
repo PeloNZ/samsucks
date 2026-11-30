@@ -24,7 +24,8 @@ export async function loadAlbumTabs(server, section, artistKey) {
   const items = {};
   for (const album of albums) {
     const id = byTab.get(String(album.ratingKey)) || 'albums';
-    (items[id] = items[id] || []).push(album);
+    if (!items[id]) items[id] = [];
+    items[id].push(album);
   }
   return { albums, tabs: TABS.filter(t => items[t.id]).map(t => ({ ...t, items: items[t.id] })) };
 }

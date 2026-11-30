@@ -257,7 +257,6 @@ test('Down through 100 albums moves the grid by transform and creates no DOM nod
   assert.equal(dom.created(), made);
 });
 
-
 // The tiles the user can see: in a shown row, shown themselves, and filled.
 const shownTiles = screen =>
   screen.el
