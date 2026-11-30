@@ -100,7 +100,7 @@ async function openList(lookups = { 'Black Sabbath': 'black-sabbath' }, mutate) 
   return o;
 }
 
-test('OK on "Artists ›" lists the album artist first, then each credit name; names not in the library are dimmed and marked', async () => {
+test('OK on "Artists ›" lists the album artist, then the credit names; names not in the library are dimmed and marked', async () => {
   const { screen } = await openList();
   assert.ok(listOf(screen).classList.contains('open'));
   assert.deepEqual(names(screen).map(nameText), ['DIO', 'Ronnie James Dio', 'Black Sabbath']);

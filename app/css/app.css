@@ -781,6 +781,43 @@ html.fast .nav-track {
   margin: 0 8px 8px 0;
   padding: 8px 20px;
 }
+/* Similar albums: two rows of three covers under About this album. */
+.similar-albums {
+  margin-top: 24px;
+}
+.similar-title {
+  margin: 0 20px 12px;
+  font: 700 28px / 1.3 var(--body);
+  color: var(--dim);
+}
+.similar-tiles {
+  display: flex;
+  flex-wrap: wrap;
+}
+.similar-tile {
+  width: 112px;
+  height: 112px;
+  margin: 0 16px 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 247, 230, 0.08);
+}
+.similar-cover {
+  width: 112px;
+  height: 112px;
+}
+.similar-name {
+  height: 36px;
+  margin: 0 20px;
+  font: 500 28px / 36px var(--body);
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.similar-tile.focus {
+  box-shadow: 0 0 0 4px var(--cream);
+}
 /* Artist page: hero (photo, name, facts, buttons), the tab row, then the tab's content. Nothing in the outer 5%. */
 .artist-photo {
   position: absolute;

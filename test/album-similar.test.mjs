@@ -1,0 +1,285 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { after, beforeEach, test } from 'node:test';
+import { FakeEl, installFakeDom } from './fake-dom.mjs';
+
+installFakeDom();
+
+const { Server } = await import('../app/js/plex/server.js');
+const { initClient } = await import('../app/js/plex/client.js');
+const { initMusic } = await import('../app/js/music/session.js');
+const { AlbumScreen } = await import('../app/js/screens/album.js');
+const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
+
+initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+
+const reset = () => {
+  router.init(new FakeEl('div'));
+  router.reset({ el: new FakeEl('div') });
+};
+beforeEach(reset);
+after(reset);
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const DIR = new URL('./fixtures/music/artist-album/', import.meta.url);
+const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8'));
+const detailOf = id => fixture('album-' + id + '-detail.json').MediaContainer.Metadata[0];
+
+// Plex behind fetch, answering with the ticket 01 probe responses.
+// `styleCalls` lists the style ids asked, in order. `hold` keeps the answers of the style ids it names until `release` runs.
+// `detail` replaces fields of an album's detail; an album with no fixture gets a matched detail with no styles.
+// `extra` adds albums to the front of a style's answer.
+function fakePlex({ hold = [], detail = {}, extra = {} } = {}) {
+  const styleCalls = [];
+  const held = {};
+  const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
+  const strip = fixture('chelsea-wolfe-albums.json').MediaContainer;
+  globalThis.fetch = async url => {
+    const u = new URL(String(url));
+    if (u.pathname === '/library/sections/5/all' && u.searchParams.get('type') === '9' && u.searchParams.get('style')) {
+      const id = u.searchParams.get('style');
+      styleCalls.push(id);
+      const mc = fixture('albums-style-' + id + '.json').MediaContainer;
+      const answer = reply({ ...mc, Metadata: [...(extra[id] || []), ...mc.Metadata] });
+      if (!hold.includes(id)) return answer;
+      return new Promise(resolve => {
+        held[id] = () => resolve(answer);
+      });
+    }
+    if (u.pathname === '/library/metadata/26788/children') return reply(strip);
+    const m = u.pathname.match(/^\/library\/metadata\/(\d+)(\/children)?$/);
+    if (!m) return { ok: false, status: 404, text: async () => '' };
+    if (m[2]) {
+      const file = 'album-' + m[1] + '-tracks.json';
+      return reply(existsSync(new URL(file, DIR)) ? fixture(file).MediaContainer : { size: 0, Metadata: [] });
+    }
+    const file = 'album-' + m[1] + '-detail.json';
+    const base = existsSync(new URL(file, DIR))
+      ? detailOf(m[1])
+      : { ...strip.Metadata.find(a => a.ratingKey === m[1]), guid: 'plex://album/x', librarySectionID: 5, Style: [] };
+    return reply({ size: 1, Metadata: [{ ...base, ...detail[m[1]] }] });
+  };
+  return { styleCalls, release: id => held[id]() };
+}
+
+async function open(id, options) {
+  const plex = fakePlex(options);
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  session.userId = 7;
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (_k, fallback) => fallback, set() {} },
+    createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 }),
+    doc: { hidden: false, addEventListener() {} },
+  });
+  const screen = AlbumScreen(detailOf(id));
+  router.push(screen);
+  await flush();
+  return { screen, ...plex };
+}
+
+const tiles = screen => screen.el.all('similar-tile').filter(t => t.style.visibility !== 'hidden');
+const labels = screen => tiles(screen).map(t => t.getAttribute('aria-label'));
+
+// Abyss (26869, Chelsea Wolfe) has four styles. Counting the albums of other artists across the four style answers by hand: the first six
+// by styles shared (2 each), ties in the order the answers list them.
+const ABYSS = [
+  'The 1975 (Deluxe Edition) · The 1975',
+  'The Optimist · Anathema',
+  'The Optimist · Anathema',
+  'AM · Arctic Monkeys',
+  'Relationship of Command · At the Drive-In',
+  'The Big Come Up · The Black Keys',
+];
+
+test('an album shows similar albums by other artists, most shared styles first', async () => {
+  const { screen } = await open('26869');
+  assert.deepEqual(labels(screen), ABYSS);
+  assert.equal(screen.el.find('album-side').find('similar-albums') !== null, true);
+});
+
+test('albums by the same artist are not similar', async () => {
+  const { screen } = await open('26869');
+  assert.equal(
+    labels(screen).some(l => l.endsWith('· Chelsea Wolfe')),
+    false,
+  );
+});
+
+test('an album with no styles shows no Similar albums and asks for no style', async () => {
+  const { screen, styleCalls } = await open('30246');
+  assert.equal(screen.el.find('similar-albums'), null);
+  assert.equal(screen.el.find('album-side').children.length, 0);
+  assert.deepEqual(styleCalls, []);
+});
+
+// Three albums by one artist that every style answer lists: they share the most styles, yet only two may show.
+const zeds = ['z1', 'z2', 'z3'].map(k => ({
+  ratingKey: k,
+  type: 'album',
+  title: 'Zed ' + k,
+  parentTitle: 'Zed',
+  parentRatingKey: 'zed',
+  thumb: '/library/metadata/' + k + '/thumb/1',
+}));
+
+test('no artist has more than two albums, and the next album by another artist takes the place', async () => {
+  const extra = { 48476: zeds, 49094: zeds, 48684: zeds, 48475: zeds };
+  const { screen } = await open('26869', { extra });
+  assert.deepEqual(labels(screen), ['Zed z1 · Zed', 'Zed z2 · Zed', ...ABYSS.slice(0, 4)]);
+});
+
+test('a similar tile asks for its cover at the exact tile size', async () => {
+  const { screen } = await open('26869');
+  const src = new URL(tiles(screen)[0].find('similar-cover').src);
+  assert.equal(src.searchParams.get('width'), '112');
+  assert.equal(src.searchParams.get('height'), '112');
+  assert.equal(src.searchParams.get('url'), '/library/metadata/32808/thumb/1772680280');
+});
+
+// The strip runs oldest first: ... I Love You All The Time, Abyss (Deluxe Edition) (26869), Hiss Spun, ..., Birth of Violence (26856) ...
+const toStrip = screen => {
+  screen.onKey('up'); // list to buttons
+  screen.onKey('up'); // buttons to strip
+};
+async function stripTo(screen, title, key) {
+  for (let i = 0; i < 12 && screen.el.find('album-title').textContent !== title; i++) {
+    screen.onKey(key);
+    await flush();
+  }
+  assert.equal(screen.el.find('album-title').textContent, title);
+}
+const BIRTH = 'Birth of Violence';
+const ABYSS_TITLE = 'Abyss (Deluxe Edition)';
+// Style 48475 alone: the albums of other artists it lists, two per artist, in the answer's order.
+const STYLE_48475 = [
+  'Aladdin Sane · David Bowie',
+  'Legacy [Deluxe Edition] · David Bowie',
+  'Amputechture · The Mars Volta',
+  'In Absentia · Porcupine Tree',
+  'Amnesiac (1) · Radiohead',
+  'Hail to the Thief · Radiohead',
+];
+
+test('a strip move shows the similar albums of the new album', async () => {
+  const { screen } = await open('26869', { detail: { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  assert.deepEqual(labels(screen), STYLE_48475);
+});
+
+test('a strip move to an album with no styles removes Similar albums', async () => {
+  const { screen } = await open('26869', { detail: { 26856: { Style: [] } } });
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  assert.equal(screen.el.find('similar-albums'), null);
+});
+
+test('a style asked for twice, by two albums or by a move back, is fetched once', async () => {
+  const detail = {
+    26856: {
+      Style: [
+        { id: 48475, tag: 'Experimental Rock' },
+        { id: 48476, tag: 'Alternative/Indie Rock' },
+      ],
+    },
+  };
+  const { screen, styleCalls } = await open('26869', { detail });
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  await stripTo(screen, ABYSS_TITLE, 'left');
+  assert.deepEqual([...styleCalls].sort(), ['48475', '48476', '48684', '49094']);
+  assert.deepEqual(labels(screen), ABYSS);
+});
+
+test("a late style answer for the old album never shows on the new album's page", async () => {
+  const detail = { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } };
+  const { screen, release } = await open('26869', { hold: ['48476'], detail });
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  release('48476');
+  await flush();
+  assert.deepEqual(labels(screen), STYLE_48475);
+  assert.equal(screen.el.all('similar-albums').length, 1);
+});
+
+const focused = screen =>
+  screen.el
+    .all('focus')
+    .map(e => (e.find('track-title') ? 'track ' + e.find('track-title').textContent : e.getAttribute('aria-label') || e.textContent))
+    .join('|');
+const focusedTile = screen => tiles(screen).findIndex(t => t.classList.contains('focus'));
+
+test('Down from the last chip row reaches the first similar tile, and Up returns to that chip row', async () => {
+  const { screen } = await open('26869');
+  screen.onKey('right'); // review box
+  screen.onKey('down'); // style chips
+  screen.onKey('down'); // mood chips
+  assert.equal(focused(screen), 'Bleak');
+  assert.equal(focusedTile(screen), -1);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(focusedTile(screen), 0);
+  assert.equal(focused(screen), ABYSS[0]);
+  assert.equal(screen.onKey('up'), true);
+  assert.equal(focused(screen), 'Bleak');
+});
+
+test('Left and Right move along a row of tiles, Down and Up between the two rows', async () => {
+  const { screen } = await open('26869');
+  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
+  screen.onKey('right');
+  screen.onKey('right');
+  assert.equal(focusedTile(screen), 2);
+  assert.equal(screen.onKey('right'), true);
+  assert.equal(focusedTile(screen), 2);
+  screen.onKey('down');
+  assert.equal(focusedTile(screen), 5);
+  assert.equal(screen.onKey('down'), true);
+  assert.equal(focusedTile(screen), 5);
+  screen.onKey('up');
+  assert.equal(focusedTile(screen), 2);
+  screen.onKey('left');
+  assert.equal(focusedTile(screen), 1);
+});
+
+test('Left from the first tile of a row returns to the track row that was focused', async () => {
+  const { screen } = await open('26869');
+  screen.onKey('down');
+  screen.onKey('down');
+  const row = focused(screen);
+  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
+  screen.onKey('down');
+  assert.equal(focusedTile(screen), 3);
+  assert.equal(screen.onKey('left'), true);
+  assert.equal(focused(screen), row);
+});
+
+test('OK on a similar tile opens that album page', async () => {
+  const { screen } = await open('26869');
+  ['right', 'down', 'down', 'down'].forEach(k => screen.onKey(k));
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  assert.equal(router.top().name, 'album');
+  assert.equal(router.top().el.find('album-title').textContent, 'The Optimist');
+});
+
+test('with no About box, Right from a track goes to the first similar tile', async () => {
+  const { screen } = await open('30246', { detail: { 30246: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
+  assert.equal(screen.el.find('about-bio'), null);
+  assert.equal(screen.onKey('right'), true);
+  assert.equal(focusedTile(screen), 0);
+});
+
+test('the focused similar tile shows its title and artist as a caption; the caption is empty without focus', async () => {
+  const { screen } = await open('26869');
+  assert.equal(screen.el.find('similar-name').textContent, '');
+  ['right', 'down', 'down', 'down', 'right'].forEach(k => screen.onKey(k));
+  assert.equal(screen.el.find('similar-name').textContent, ABYSS[1]);
+  screen.onKey('left');
+  screen.onKey('left');
+  assert.equal(screen.el.find('similar-name').textContent, '');
+});
