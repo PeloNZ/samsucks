@@ -1,6 +1,8 @@
 // The artist's About content: the bio in one box, cut to fit, and the style and mood chips.
 import { h, toggleClass } from '../util/dom.js';
 
+const ROWS = ['Style', 'Mood']; // chips: styles, then moods
+
 const BIO_CHARS = 400; // about four lines at 28 px in the 1728 px box
 
 /**
@@ -17,7 +19,8 @@ export function cutText(text, chars = BIO_CHARS) {
 }
 
 /**
- * The About view: a focusable bio box that opens the full text in the panel.
+ * The About view: a focusable bio box that opens the full text in the panel, then a row of style chips and a row of mood chips.
+ * OK on a chip does nothing yet.
  * @param {HTMLElement} parent
  * @param {any} detail  The artist detail.
  * @param {{ open(text: string): void }} panel
@@ -26,10 +29,24 @@ export function createAbout(parent, detail, panel) {
   const el = h('div', 'artist-about hidden', parent);
   const bio = detail.summary ? h('div', 'about-bio', el) : null;
   if (bio) bio.textContent = cutText(detail.summary);
+  /** The focusable rows, top to bottom: the bio box (one item) and each chip row. */
+  const rows = bio ? [[bio]] : [];
+  ROWS.forEach(key => {
+    const tags = detail[key] || [];
+    if (!tags.length) return;
+    const row = h('div', 'about-chips', el);
+    rows.push(
+      tags.map(t => {
+        const chip = h('div', 'about-chip', row);
+        chip.textContent = t.tag;
+        return chip;
+      }),
+    );
+  });
   let focus = false;
-  const render = () => {
-    if (bio) toggleClass(bio, 'focus', focus);
-  };
+  let r = 0;
+  let c = 0;
+  const render = () => rows.forEach((row, i) => row.forEach((item, j) => toggleClass(item, 'focus', focus && i === r && j === c)));
   return {
     el,
     /** Shows or hides the view; it takes no focus until the screen gives it. */
@@ -38,13 +55,31 @@ export function createAbout(parent, detail, panel) {
     },
     /** Gives the view focus (true) or takes it back (false). */
     setFocus(on) {
+      if (on && !focus) {
+        r = 0;
+        c = 0;
+      }
       focus = on;
       render();
     },
     /** Returns false for a key the view does not use: Up from its first item, Back, and the rest. */
     onKey(action) {
-      if (action === 'enter' && bio) panel.open(detail.summary);
-      return action === 'enter' || action === 'down' || action === 'left' || action === 'right';
+      if (action === 'enter') {
+        if (r === 0 && bio) panel.open(detail.summary);
+      } else if (action === 'up') {
+        if (r === 0) return false;
+        r--;
+        c = Math.min(c, rows[r].length - 1);
+      } else if (action === 'down') {
+        if (r < rows.length - 1) {
+          r++;
+          c = Math.min(c, rows[r].length - 1);
+        }
+      } else if (action === 'left') c = Math.max(0, c - 1);
+      else if (action === 'right') c = Math.min(rows[r].length - 1, c + 1);
+      else return false;
+      render();
+      return true;
     },
   };
 }
