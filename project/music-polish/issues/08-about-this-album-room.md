@@ -1,6 +1,6 @@
 # 08: About this album fills the right column
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 07
 Spec: `project/music-polish/spec.md`
 User stories: 54–55
