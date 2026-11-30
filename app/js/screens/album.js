@@ -7,6 +7,7 @@ import { createPool } from '../ui/pool.js';
 import { createAbout } from '../ui/artist-about.js';
 import { createTextPanel } from '../ui/text-panel.js';
 import { useAmbience } from '../ui/backdrop.js';
+import { sameName } from '../util/names.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
@@ -88,7 +89,7 @@ function albumParts(album) {
     // The playing track is on this album and has this track's ratingKey.
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
     number: t => trackLabel(t, multiDisc),
-    artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
+    artist: t => (t.originalTitle && !sameName(t.originalTitle, t.grandparentTitle || '') ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
   };
 }
