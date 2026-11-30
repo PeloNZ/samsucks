@@ -1,6 +1,6 @@
 // Music: the second feature module. Pure data and pure functions; imports no screen, router, session or DOM.
 // Audiobook libraries have the same Plex section type as Music and show as music.
-// An item's `play` route names the now-playing screen: nav.js plays the item, then opens that screen.
+// An item's `play` route names the now-playing screen: nav.js plays the item and does not open that screen.
 import { trackCount } from '../util/format.js';
 
 // Played means nothing for music: its tiles carry no badge.

@@ -1,6 +1,7 @@
 // The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, an album strip above them, a pooled track list and a right column
 // with About this album and Similar albums. Focus opens on track 1. The strip replaces the album shown in place.
-// Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
+// Play, Shuffle and Enter on a track start the music session and keep the page on top; the playing track's row has a marker.
+// The Play button shows Pause while this album is the music source and the state is not paused.
 // The Artists › button of a track with a credit opens the Go to artist list.
 import { createAlbumSide } from '../ui/album-side.js';
 import { createAlbumStrip } from '../ui/album-strip.js';

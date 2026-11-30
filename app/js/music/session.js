@@ -383,7 +383,8 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       } catch (e) {
         if (seq === playSeq && stops === userStops) {
           starting = false;
-          if (index < 0) setNotice(CANT_PLAY); // with music playing, the failed choice leaves it alone
+          // With music playing, the failed choice leaves it alone.
+          if (index < 0) setNotice(CANT_PLAY);
           else changed();
         }
         throw e;
