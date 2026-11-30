@@ -1392,6 +1392,35 @@ test('a play while music plays moves the source and the state to the new play on
   assert.equal(music.isSource('album', '777'), true);
 });
 
+test('isPlayingSource is true for the source that loads or plays, and false once it is paused or stopped', async () => {
+  const { music } = setup();
+  assert.equal(music.isPlayingSource('album', '32270'), false);
+  const playing = music.play({ kind: 'album', item: ALBUM });
+  assert.equal(music.isPlayingSource('album', '32270'), true);
+  await playing;
+  assert.equal(music.isPlayingSource('album', '32270'), true);
+  assert.equal(music.isPlayingSource('album', '999'), false);
+  music.pause();
+  assert.equal(music.isPlayingSource('album', '32270'), false);
+  music.resume();
+  assert.equal(music.isPlayingSource('album', '32270'), true);
+  music.stop();
+  assert.equal(music.isPlayingSource('album', '32270'), false);
+});
+
+test('toggle cancels a load, resumes a paused track and pauses a playing one', async () => {
+  const { music } = setup();
+  const loading = music.play({ kind: 'album', item: ALBUM });
+  music.toggle();
+  assert.equal(music.state(), 'stopped');
+  await loading.catch(() => {});
+  await music.play({ kind: 'album', item: ALBUM });
+  music.toggle();
+  assert.equal(music.state(), 'paused');
+  music.toggle();
+  assert.equal(music.state(), 'playing');
+});
+
 test('a play that fails while music plays leaves the old source and the state playing', async () => {
   const { music } = setup();
   await music.play({ kind: 'album', item: ALBUM });
