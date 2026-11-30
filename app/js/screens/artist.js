@@ -15,8 +15,8 @@ import { latestRelease, mostPlayedRows } from '../music/artist-popular.js';
 import { registry } from '../features/index.js';
 import { openDetailTag, openItem, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
-import { loadSimilar } from '../music/similar.js';
-import { createAbout, hasAbout } from '../ui/artist-about.js';
+import { loadSimilarArtists } from '../music/similar.js';
+import { createAbout, hasAbout } from '../ui/about.js';
 import { createTextPanel } from '../ui/text-panel.js';
 import { error } from '../util/log.js';
 
@@ -89,7 +89,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   toggleClass(similarGrid.el, 'hidden', true);
   el.appendChild(similarGrid.el);
   const similarNames = h('div', 'artist-similar-names hidden', el);
-  const similarPart = createPart(similarNames, el, 'similar-loader', timers);
+  const similarPart = createPart(similarNames, el, 'names-loader', timers);
   /** The grid that shows the current tab. */
   let shownGrid = grid;
 
@@ -270,14 +270,15 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   async function addAboutTab(detailLoaded) {
     const detail = await detailLoaded;
     if (!hasAbout(detail)) return;
-    about = createAbout(el, detail, panel, (key, tag) => openDetailTag(detail, 8, key, tag));
+    about = createAbout(el, panel, (key, tag) => openDetailTag(detail, 8, key, tag));
+    about.set(detail);
     setGroup('about', [makeTab('About', { about: true })]);
   }
 
   /** Adds the Similar tab once the library similar artists and the detail's names are known. */
   async function addSimilarTab(detailLoaded) {
     try {
-      const { artists, names } = await loadSimilar(session.server, artist.ratingKey, detailLoaded);
+      const { artists, names } = await loadSimilarArtists(session.server, artist.ratingKey, detailLoaded);
       if (artists.length || names.length) {
         setGroup('similar', [makeTab('Similar', { id: 'similar', items: artists, names })]);
       }

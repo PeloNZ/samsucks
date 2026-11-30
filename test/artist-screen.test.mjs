@@ -492,7 +492,7 @@ test('the Similar names are a part: a loader after 100 ms, a fade when the simil
   });
   const timers = fakeTimers();
   const { screen } = await open(SP, { gates: { '/library/metadata/30087/similar': gate }, timers });
-  const loader = screen.el.find('similar-loader');
+  const loader = screen.el.find('names-loader');
   const names = screen.el.find('artist-similar-names');
   timers.fire();
   assert.equal(loader.classList.contains('on'), true);

@@ -269,15 +269,17 @@ test('a strip move starts the About part again: it fades out and its loader show
 });
 
 test('a strip move refills the About box: the same review and chip elements show the new album', async () => {
-  const { screen } = await open('30263');
+  const { screen } = await open('30177');
   const bio = screen.el.find('about-bio');
   const chips = screen.el.all('about-chip');
+  const review = bio.textContent;
   toStrip(screen);
   screen.onKey('right');
   await flush();
+  assert.equal(screen.el.find('album-title').textContent, 'MACHINA/the machines of God');
   assert.equal(screen.el.find('about-bio'), bio);
   assert.equal(screen.el.all('about-chip')[0], chips[0]);
-  assert.notEqual(screen.el.find('about-bio').textContent, '');
+  assert.notEqual(bio.textContent, review);
 });
 
 test('a strip move to an unmatched album removes the box', async () => {

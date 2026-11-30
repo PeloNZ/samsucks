@@ -14,8 +14,15 @@ export const LOADER_MS = 100;
 export function createPart(el, loaderParent, loaderClass, timers = realTimers) {
   el.classList.add('part');
   const loader = h('div', 'part-loader ' + loaderClass, loaderParent);
-  const timer = timers.setTimeout(() => toggleClass(loader, 'on', true), LOADER_MS);
-  return {
+  let timer;
+  const part = {
+    /** The data is on its way: hide the part and show the loader if the data takes `LOADER_MS`. A part starts when it is made; call this again to load it again. */
+    start() {
+      timers.clearTimeout(timer);
+      toggleClass(loader, 'on', false);
+      toggleClass(el, 'on', false);
+      timer = timers.setTimeout(() => toggleClass(loader, 'on', true), LOADER_MS);
+    },
     /** The data landed, or failed: stop the loader and show the part. */
     done() {
       timers.clearTimeout(timer);
@@ -23,4 +30,6 @@ export function createPart(el, loaderParent, loaderClass, timers = realTimers) {
       toggleClass(el, 'on', true);
     },
   };
+  part.start();
+  return part;
 }

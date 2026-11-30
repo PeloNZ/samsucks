@@ -8,7 +8,7 @@ import { nameKey } from '../util/names.js';
  * @param {Promise<any>} detailLoaded  Resolves the artist detail, or something falsy when it failed.
  * @returns {Promise<{ artists: any[], names: string[] }>} The library artists as tile items, and the `Similar[]` names not among them.
  */
-export async function loadSimilar(server, artistKey, detailLoaded) {
+export async function loadSimilarArtists(server, artistKey, detailLoaded) {
   const [artists, detail] = await Promise.all([server.similarArtists(artistKey), detailLoaded]);
   const inLibrary = new Set(artists.map(a => nameKey(a.title)));
   const names = ((detail && detail.Similar) || []).map(t => t.tag).filter(n => !inLibrary.has(nameKey(n)));

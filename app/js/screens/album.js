@@ -1,32 +1,26 @@
-// The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, a pooled track list and a right column with About this album. Focus opens on track 1.
-// The playlist page shares the track list: a playlist's cover, title, tracks and numbering, with focus on Play and no right column.
+// The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, an album strip above them, a pooled track list and a right column
+// with About this album and Similar albums. Focus opens on track 1. The strip replaces the album shown in place.
 // Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
-import { h, setHtml, setText, setTransform, toggleClass } from '../util/dom.js';
-import { playArrow, shuffle as shuffleIcon } from '../ui/icons.js';
-import { createPool } from '../ui/pool.js';
-import { createAbout } from '../ui/artist-about.js';
-import { createTextPanel } from '../ui/text-panel.js';
+// The Artists › button of a track with a credit opens the Go to artist list.
+import { createAlbumSide } from '../ui/album-side.js';
+import { createAlbumStrip } from '../ui/album-strip.js';
 import { createArtistList } from '../ui/artist-list.js';
-import { createSimilar, rankSimilar } from '../ui/similar-albums.js';
+import { rankSimilar } from '../ui/similar-albums.js';
+import { createHead } from '../ui/track-head.js';
+import { createTrackList } from '../ui/track-list.js';
+import { createTextPanel } from '../ui/text-panel.js';
 import { useAmbience } from '../ui/backdrop.js';
+import { h } from '../util/dom.js';
 import { sameName } from '../util/names.js';
 import { splitCredit } from '../util/credit.js';
-import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
+import { isMultiDisc, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
-import { openItem, openTagLibrary, playMusic } from '../nav.js';
+import { openDetailTag, openItem, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
-const COVER = 600;
-const ROW_H = 64;
-const LIST_H = 576; // nine rows
-const POOL = LIST_H / ROW_H + 2;
-const STRIP_TILE = 96; // album strip cover size
-const STRIP_STEP = STRIP_TILE + 16;
-const STRIP_W = 1728; // 96 px margin each side
-const STRIP_POOL = Math.floor(STRIP_W / STRIP_STEP) + 2;
-const ARTISTS = 'Artists ›'; // the button on a row with a credit
-const REVIEW_CHARS = 120; // about six lines at 28 px in the 400 px column
+// The playlist page lives in its own module; nav and tests import it from here too.
+export { PlaylistScreen } from './playlist.js';
 
 /**
  * The About this album facts the detail has, in display order. A missing field is left out.
@@ -43,26 +37,6 @@ function albumFacts(detail) {
 }
 
 /**
- * What a track page needs from its source.
- * @typedef {object} TrackPageSource
- * @property {string} name                        Screen name.
- * @property {string} cover                       Plex image path.
- * @property {string} title
- * @property {string} meta
- * @property {() => Promise<any[]>} load          The tracks, in display order.
- * @property {() => Promise<any>} [about]           The album detail About this album shows.
- * @property {(track: any, now: any, from: import('../music/session.js').QueueSource) => boolean} isPlaying
- *   True when `now`, the playing queue item of the queue made from `from`, is this track of this page.
- * @property {(track: any, i: number) => string | number} number  The number column of the track at position `i`.
- * @property {(track: any) => string} artist      The artist column.
- * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
- * @property {any} [albumArtist]                    The album artist's item, for the Go to artist list.
- * @property {boolean} [album]                      Album layout: focus opens on the first track and a right column sits beside the tracks.
- * @property {{ current: any, load: () => Promise<any[]>, parts: (album: any) => Partial<TrackPageSource> }} [strip]
- *   Album strip: the album first shown, the artist's albums, and the source parts of another album.
- */
-
-/**
  * The artist's albums, oldest first. Albums with no date go last; equal dates keep the server's order (Chromium 56 sorts unstably).
  * @param {any[]} albums
  */
@@ -77,7 +51,6 @@ function oldestFirst(albums) {
 /**
  * What changes with the album shown: the page header, the tracks and the play source.
  * @param {any} album
- * @returns {Pick<TrackPageSource, 'cover' | 'title' | 'meta' | 'load' | 'about' | 'isPlaying' | 'number' | 'artist' | 'play' | 'albumArtist'>}
  */
 function albumParts(album) {
   let multiDisc = false;
@@ -90,190 +63,67 @@ function albumParts(album) {
       multiDisc = isMultiDisc(tracks);
       return tracks;
     },
-    about: () => session.server.metadata(album.ratingKey),
+    detail: () => session.server.metadata(album.ratingKey),
     // The playing track is on this album and has this track's ratingKey.
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
     number: t => trackLabel(t, multiDisc),
-    artist: t => (t.originalTitle && !sameName(t.originalTitle, t.grandparentTitle || '') ? t.originalTitle : ''),
+    credit: t => (t.originalTitle && !sameName(t.originalTitle, t.grandparentTitle || '') ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
     // The album artist, as the item that opens its artist page.
     albumArtist: { type: 'artist', ratingKey: album.parentRatingKey, title: album.parentTitle, thumb: album.parentThumb },
   };
 }
 
-/** The album page. */
-export function AlbumScreen(album) {
-  return TrackPage({
-    name: 'album',
-    ...albumParts(album),
-    album: true,
-    strip: {
-      current: album,
-      parts: albumParts,
-      load: async () => (album.parentRatingKey ? oldestFirst(await session.server.children(album.parentRatingKey)) : []),
-    },
-  });
-}
-
-/** The playlist page: tracks from any albums, numbered by place, each with its artist. */
-export function PlaylistScreen(playlist) {
-  return TrackPage({
-    name: 'playlist',
-    cover: playlist.composite || playlist.thumb,
-    title: playlist.title,
-    meta: trackCount(playlist.leafCount || 0),
-    load: () => session.server.playlistItems(playlist.ratingKey),
-    isPlaying: (t, now, from) => from.kind === 'playlist' && from.item.ratingKey === playlist.ratingKey && now.ratingKey === t.ratingKey,
-    number: (_t, i) => i + 1,
-    artist: t => t.grandparentTitle || '',
-    play: { kind: 'playlist', item: playlist },
-  });
-}
-
-/** @param {TrackPageSource} src */
-function TrackPage(src) {
-  const el = h('div', src.album ? 'screen album album-l3' : 'screen album');
+/**
+ * The album page.
+ * @param {any} album
+ * @param {{ timers?: import('../util/timers.js').Timers }} [deps]
+ */
+export function AlbumScreen(album, { timers } = {}) {
+  const el = h('div', 'screen album album-l3');
   const ambience = useAmbience();
-  const cover = h('img', 'album-cover', el);
-  cover.src = session.server.image(src.cover, COVER, COVER);
-  const info = h('div', 'album-info', el);
-  const title = h('h1', 'album-title', info);
-  const meta = h('div', 'album-meta', info);
-  title.textContent = src.title;
-  meta.textContent = src.meta;
-  const buttons = h('div', 'album-buttons', info);
-  const iconButton = (label, icon) => {
-    const b = h('div', 'btn btn-icon album-button', buttons);
-    b.setAttribute('role', 'button');
-    b.setAttribute('aria-label', label);
-    setHtml(b, icon);
-    return b;
-  };
-  const play = iconButton('Play', playArrow);
-  const shuffle = iconButton('Shuffle', shuffleIcon);
-
-  // The album strip: pooled tiles on a track that moves by transform.
-  /** @type {any[]} */
-  let albums = [];
-  /** @type {{ el: any, index: number, img: any }[]} */
-  const stripTiles = [];
-  let stripTrack = null;
-  if (src.strip) {
-    const strip = h('div', 'album-strip', el);
-    stripTrack = h('div', 'strip-track', strip);
-    for (let i = 0; i < STRIP_POOL; i++) {
-      const tile = h('div', 'strip-tile', stripTrack);
-      tile.setAttribute('role', 'img');
-      tile.style.visibility = 'hidden';
-      stripTiles.push({ el: tile, index: -1, img: h('img', 'strip-cover', tile) });
-    }
-  }
-  const stripPool = createPool(STRIP_POOL, {
-    onAssign(slot, i) {
-      const t = stripTiles[slot];
-      t.el.setAttribute('aria-label', albums[i].title);
-      t.img.src = session.server.image(albums[i].thumb, STRIP_TILE, STRIP_TILE);
-      t.index = i;
-      t.el.style.visibility = '';
-      setTransform(t.el, 'translateX(' + i * STRIP_STEP + 'px)');
+  let parts = albumParts(album);
+  const head = createHead(el, session.server);
+  head.set(parts);
+  const strip = createAlbumStrip(el, session.server);
+  const panel = createTextPanel(el);
+  const artistList = createArtistList(el, artist => openItem(artist));
+  const side = createAlbumSide(el, {
+    panel,
+    server: session.server,
+    onTag: (key, tag) => openDetailTag(currentDetail, 9, key, tag),
+    onOpen: openItem,
+    timers,
+  });
+  const list = createTrackList(head.info, {
+    number: (t, i) => parts.number(t, i),
+    credit: t => parts.credit(t),
+    isPlaying: t => {
+      const now = music.current();
+      const from = music.source();
+      return !!now && !!from && parts.isPlaying(t, now, from);
     },
-    onHide: slot => {
-      stripTiles[slot].index = -1;
-      stripTiles[slot].el.style.visibility = 'hidden';
-    },
+    withButtons: true,
   });
 
-  const list = h('div', 'track-list', info);
-  list.style.height = LIST_H + 'px';
-  const side = src.album ? h('div', 'album-side', el) : null; // About this album; ticket 11 adds Similar albums
-  const panel = src.album ? createTextPanel(el) : null;
-  const artistList = src.album ? createArtistList(el, artist => openItem(artist)) : null;
-  const track = h('div', 'track-track', list);
-  const rows = [];
-  for (let i = 0; i < POOL; i++) {
-    const row = h('div', 'track-row', track);
-    rows.push({
-      el: row,
-      index: -1,
-      num: h('span', 'track-num', row),
-      title: h('span', 'track-title', row),
-      artist: h('span', 'track-artist', row),
-      time: h('span', 'track-time', row),
-      artists: src.album ? h('span', 'track-artists', row) : null,
-    });
-    row.style.visibility = 'hidden';
-  }
-
-  /** @type {any[]} */
-  let tracks = [];
-  let zone = src.album ? 'list' : 'buttons'; // 'strip', 'buttons', 'list' or 'side' (the right column)
-  let sidePart = 'about'; // the block of the right column with focus: 'about' or 'similar'
-  let stripIndex = -1; // the strip tile of the album shown
+  let zone = 'list'; // 'strip', 'buttons', 'list' or 'side' (the right column)
   let button = 0; // 0 Play, 1 Shuffle
-  let focus = 0; // focused track
-  let onArtists = false; // focus is on the Artists › button of the focused track
+  let currentDetail = null; // the detail of the album shown, for the chips
 
-  function isPlaying(t) {
-    const now = music.current();
-    const from = music.source();
-    return !!now && !!from && src.isPlaying(t, now, from);
-  }
-
-  function markPlaying() {
-    for (const row of rows) toggleClass(row.el, 'playing', row.index >= 0 && isPlaying(tracks[row.index]));
-  }
-
-  function fill(slot, i) {
-    const row = rows[slot];
-    const t = tracks[i];
-    row.index = i;
-    toggleClass(row.el, 'playing', isPlaying(t));
-    row.el.style.visibility = '';
-    setTransform(row.el, 'translateY(' + i * ROW_H + 'px)');
-    setText(row.num, src.number(t, i));
-    setText(row.title, t.title);
-    const credit = src.artist(t);
-    setText(row.artist, credit);
-    setText(row.time, clock(t.duration || 0));
-    if (row.artists) setText(row.artists, credit ? ARTISTS : '');
-  }
-
-  const pool = createPool(POOL, {
-    onAssign: fill,
-    onHide: slot => {
-      rows[slot].index = -1;
-      rows[slot].el.style.visibility = 'hidden';
-    },
-  });
-
-  // The focused row sits fourth from the top once the list scrolls.
   function render() {
-    const stripFirst = Math.max(0, Math.min(stripIndex - 3, albums.length - Math.floor(STRIP_W / STRIP_STEP)));
-    if (stripTrack) {
-      stripPool.show(stripFirst, Math.min(albums.length, stripFirst + STRIP_POOL));
-      setTransform(stripTrack, 'translateX(' + -stripFirst * STRIP_STEP + 'px)');
-    }
-    const first = Math.max(0, Math.min(focus - 3, tracks.length - (POOL - 2)));
-    pool.show(first, Math.min(tracks.length, first + POOL));
-    setTransform(track, 'translateY(' + -first * ROW_H + 'px)');
-    for (const t of stripTiles) toggleClass(t.el, 'focus', zone === 'strip' && t.index === stripIndex);
-    toggleClass(play, 'focus', zone === 'buttons' && button === 0);
-    toggleClass(shuffle, 'focus', zone === 'buttons' && button === 1);
-    for (const row of rows) {
-      toggleClass(row.el, 'focus', zone === 'list' && row.index === focus);
-      if (row.artists) toggleClass(row.artists, 'focus', zone === 'list' && onArtists && row.index === focus);
-    }
-    if (about) about.setFocus(zone === 'side' && sidePart === 'about');
-    if (similar) similar.setFocus(zone === 'side' && sidePart === 'similar');
+    head.setFocus(zone === 'buttons' ? button : -1);
+    strip.setFocus(zone === 'strip');
+    list.setActive(zone === 'list');
+    side.setFocus(zone === 'side');
   }
 
   async function loadStrip() {
     try {
-      albums = await src.strip.load();
-      stripIndex = albums.findIndex(a => a.ratingKey === src.strip.current.ratingKey);
+      const siblings = album.parentRatingKey ? oldestFirst(await session.server.children(album.parentRatingKey)) : [];
+      strip.set(siblings, album.ratingKey);
       render();
     } catch (e) {
-      error('album strip load failed', src.title, e);
+      error('album strip load failed', parts.title, e);
     }
   }
 
@@ -282,135 +132,101 @@ function TrackPage(src) {
   async function load() {
     const mine = ++generation;
     try {
-      const answer = await src.load();
+      const answer = await parts.load();
       if (mine !== generation) return;
-      tracks = answer;
+      list.setTracks(answer);
       render();
     } catch (e) {
-      if (mine === generation) error('track page load failed', src.name, src.title, e);
+      if (mine === generation) error('album tracks load failed', parts.title, e);
     }
   }
 
-  // A strip move replaces the album in place: same screen, new header, tracks and About.
-  function showAlbum(next) {
-    Object.assign(src, src.strip.parts(next));
-    cover.src = session.server.image(src.cover, COVER, COVER);
-    setText(title, src.title);
-    setText(meta, src.meta);
-    tracks = [];
-    focus = 0;
-    onArtists = false;
-    load();
-    loadAbout();
-  }
-  // A chip opens the Albums library of the album's section with that style or mood.
-  const openChip = (detail, key, tag) =>
-    openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 9, {
-      id: key.toLowerCase(),
-      key: tag.id,
-      title: tag.tag,
-    });
-
-  // About this album for the album shown: built when its detail lands, absent for an unmatched album.
-  let about = null;
-  let aboutGeneration = 0;
-  function clearAbout() {
-    if (about) side.removeChild(about.el);
-    about = null;
+  // The right column of the album shown. Its answers carry the same kind of number.
+  let sideGeneration = 0;
+  async function loadSide() {
+    const mine = ++sideGeneration;
+    side.start();
     if (zone === 'side') zone = 'list';
-  }
-  // Similar albums by other artists, ranked by the styles of the album shown: hidden when it has none.
-  let similar = null;
-  function clearSimilar() {
-    if (similar) side.removeChild(similar.el);
-    similar = null;
-  }
-  async function loadSimilar(detail, mine) {
-    const styles = detail.Style || [];
-    if (!styles.length) return;
-    try {
-      const lists = await Promise.all(styles.map(s => session.server.albumsWithStyle(detail.librarySectionID, s.id)));
-      if (mine !== aboutGeneration) return;
-      const albums = rankSimilar(lists, detail.parentRatingKey);
-      if (albums.length) similar = createSimilar(side, albums, session.server, openItem);
-    } catch (e) {
-      error('similar albums failed', src.title, e);
-    }
-  }
-  async function loadAbout() {
-    const mine = ++aboutGeneration;
-    clearAbout();
-    clearSimilar();
     let detail;
     try {
-      detail = await src.about();
-      if (mine !== aboutGeneration) return;
-      if (detail.librarySectionID) sectionId = detail.librarySectionID;
-      if (!(detail.guid || '').startsWith('local://')) {
-        about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), {
-          facts: albumFacts(detail),
-          chars: REVIEW_CHARS,
-          className: 'album-about',
-          leftExits: true,
-        });
-        about.show(true);
-      }
+      detail = await parts.detail();
     } catch (e) {
-      error('album about failed', src.title, e);
+      error('album about failed', parts.title, e);
+      if (mine === sideGeneration) {
+        side.showAbout(null);
+        side.showSimilar([]);
+      }
       return;
     }
-    await loadSimilar(detail, mine);
+    if (mine !== sideGeneration) return;
+    currentDetail = detail;
+    if (detail.librarySectionID) sectionId = detail.librarySectionID;
+    // A local:// album has no match on the server, so no About.
+    side.showAbout((detail.guid || '').startsWith('local://') ? null : detail, albumFacts(detail));
+    const similar = await similarOf(detail, mine);
+    if (mine !== sideGeneration) return;
+    side.showSimilar(similar);
+    render();
   }
+
+  // Similar albums by other artists, ranked by the styles of the album shown. None when it has no styles or the answers fail.
+  async function similarOf(detail, mine) {
+    const styles = detail.Style || [];
+    if (!styles.length) return [];
+    try {
+      const lists = await Promise.all(styles.map(s => session.server.albumsWithStyle(detail.librarySectionID, s.id)));
+      return rankSimilar(lists, detail.parentRatingKey);
+    } catch (e) {
+      if (mine === sideGeneration) error('similar albums failed', parts.title, e);
+      return [];
+    }
+  }
+
+  // A strip move replaces the album in place: same screen, new header, tracks and right column.
+  function showAlbum(next) {
+    parts = albumParts(next);
+    head.set(parts);
+    list.setTracks([]);
+    load();
+    loadSide();
+  }
+
   // The Go to artist list: the album artist, then the credit as one library artist or split into names.
-  let sectionId = src.strip ? src.strip.current.librarySectionID : undefined; // the detail's section replaces it when About loads
+  let sectionId = album.librarySectionID; // the detail's section replaces it when the right column loads
   async function openArtistList(credit) {
     if (!sectionId) {
-      const artist = await session.server.artist(src.albumArtist.ratingKey).catch(() => null);
+      const artist = await session.server.artist(parts.albumArtist.ratingKey).catch(() => null);
       sectionId = artist ? artist.librarySectionID : undefined;
     }
     const find = name => session.server.artistByName(sectionId, name).catch(() => null);
     const whole = await find(credit);
     const names = whole ? [credit] : splitCredit(credit);
     const found = whole ? [whole] : await Promise.all(names.map(find));
-    const list = [{ name: src.albumArtist.title, artist: src.albumArtist }];
-    names.forEach((name, i) => list.push({ name, artist: found[i] }));
-    artistList.open(list.filter((e, i) => list.findIndex(o => sameName(o.name, e.name)) === i));
+    const entries = [{ name: parts.albumArtist.title, artist: parts.albumArtist }];
+    names.forEach((name, i) => entries.push({ name, artist: found[i] }));
+    artistList.open(entries.filter((e, i) => entries.findIndex(o => sameName(o.name, e.name)) === i));
   }
+
   render();
   load();
-  if (src.album) loadAbout();
-  if (src.strip) loadStrip();
+  loadSide();
+  loadStrip();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
-  const off = music.onChange(markPlaying);
+  const off = music.onChange(list.markPlaying);
 
-  const start = source => playMusic(Object.assign({}, src.play, source));
+  const start = source => playMusic(Object.assign({}, parts.play, source));
 
-  const screen = {
+  return {
     el,
-    name: src.name,
+    name: 'album',
     ambience,
     destroy: off,
     onKey(action) {
-      if (panel && panel.isOpen) return panel.onKey(action);
-      if (artistList && artistList.isOpen) return artistList.onKey(action);
+      if (panel.isOpen) return panel.onKey(action);
+      if (artistList.isOpen) return artistList.onKey(action);
       if (zone === 'side') {
-        if (sidePart === 'about') {
-          if (action === 'down' && similar && about.atEnd()) {
-            sidePart = 'similar';
-            render();
-            return true;
-          }
-          if (about.onKey(action)) return true;
-        } else {
-          if (similar.onKey(action)) return true;
-          if (action === 'up' && about) {
-            sidePart = 'about';
-            about.setFocus(true, true);
-            render();
-            return true;
-          }
-        }
+        if (side.onKey(action)) return true;
         if (action === 'left') {
           zone = 'list';
           render();
@@ -419,11 +235,8 @@ function TrackPage(src) {
       }
       if (zone === 'strip') {
         if (action === 'left' || action === 'right') {
-          const next = stripIndex + (action === 'left' ? -1 : 1);
-          if (next >= 0 && next < albums.length) {
-            stripIndex = next;
-            showAlbum(albums[next]);
-          }
+          const next = strip.step(action === 'left' ? -1 : 1);
+          if (next) showAlbum(next);
         } else if (action === 'down') {
           zone = 'buttons';
           button = 0;
@@ -434,7 +247,7 @@ function TrackPage(src) {
       if (zone === 'buttons') {
         switch (action) {
           case 'up':
-            if (stripIndex < 0) return false;
+            if (!strip.hasCurrent) return false;
             zone = 'strip';
             break;
           case 'left':
@@ -442,7 +255,7 @@ function TrackPage(src) {
             button = action === 'left' ? 0 : 1;
             break;
           case 'down':
-            if (tracks.length) zone = 'list';
+            if (list.count) zone = 'list';
             break;
           case 'enter':
             start(button === 1 ? { shuffle: true } : {});
@@ -453,30 +266,25 @@ function TrackPage(src) {
         render();
         return true;
       }
-      if (action !== 'right' && action !== 'enter') onArtists = false;
+      if (action !== 'right' && action !== 'enter') list.fromButton();
       switch (action) {
         case 'up':
-          if (focus === 0) {
+          if (!list.up()) {
             zone = 'buttons';
             button = 0;
-          } else focus--;
+          }
           break;
         case 'down':
-          if (focus < tracks.length - 1) focus++;
+          list.down();
           break;
         case 'left':
           break;
         case 'right':
-          if (src.album && !onArtists && src.artist(tracks[focus])) onArtists = true;
-          else if (about || similar) {
-            onArtists = false;
-            zone = 'side';
-            sidePart = about ? 'about' : 'similar';
-          }
+          if (!list.toButton() && side.hasContent) zone = 'side';
           break;
         case 'enter':
-          if (onArtists) openArtistList(src.artist(tracks[focus]));
-          else start({ track: tracks[focus] });
+          if (list.onButton) openArtistList(parts.credit(list.current));
+          else start({ track: list.current });
           return true;
         default:
           return false;
@@ -485,5 +293,4 @@ function TrackPage(src) {
       return true;
     },
   };
-  return screen;
 }
