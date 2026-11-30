@@ -302,7 +302,7 @@ const keysOf = file => fixture(FX + file).MediaContainer.Metadata.map(a => Numbe
 
 test('Black Sabbath albums split into five tabs, in order, no tab with the whole 100', async () => {
   const { screen } = await open(BS);
-  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Compilations', 'Other']);
+  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Compilations', 'Other', 'About']);
   assert.equal(currentTab(screen), 'Albums');
 });
 
@@ -348,18 +348,18 @@ test('a Demo or Soundtrack album is only under Other; a Single with no subformat
 
 test('a tab with no albums is hidden and Left and Right skip it, with no wrap at either end', async () => {
   const { screen } = await open(CW);
-  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Other']); // no Compilations
+  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Other', 'About']); // no Compilations
   key(screen, 'down');
   assert.equal(focused(screen), 'Albums');
   screen.onKey('left'); // first Left does nothing
   assert.equal(focused(screen), 'Albums');
-  for (const expect of ['Singles and EPs', 'Live', 'Other', 'Other']) {
+  for (const expect of ['Singles and EPs', 'Live', 'Other', 'About', 'About']) {
     assert.equal(screen.onKey('right'), true);
     assert.equal(focused(screen), expect);
     assert.equal(currentTab(screen), expect);
   }
   screen.onKey('left');
-  assert.equal(focused(screen), 'Live');
+  assert.equal(focused(screen), 'Other');
 });
 
 test('the tab changes at once: the grid shows the new tab and OK on a tile opens its album page', async () => {

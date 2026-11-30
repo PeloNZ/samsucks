@@ -13,6 +13,8 @@ import { Grid } from '../ui/grid.js';
 import { registry } from '../features/index.js';
 import { openItem, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
+import { createAbout, hasAbout } from '../ui/artist-about.js';
+import { createTextPanel } from '../ui/text-panel.js';
 import { error } from '../util/log.js';
 
 const PHOTO = 360;
@@ -21,9 +23,9 @@ const GAP_X = 56; // six 240 px tiles end inside the right 5% margin
 
 /**
  * @param {any} artist
- * @param {{ timers?: import('../util/timers.js').Timers }} [deps]
+ * @param {{ timers?: import('../util/timers.js').Timers, measure?: () => { content: number, view: number } }} [deps]  `measure` gives the text panel's sizes (a test has no layout).
  */
-export function ArtistScreen(artist, { timers } = {}) {
+export function ArtistScreen(artist, { timers, measure } = {}) {
   const el = h('div', 'screen artist');
   const ambience = useAmbience();
   const photo = h('img', 'artist-photo', el);
@@ -52,6 +54,10 @@ export function ArtistScreen(artist, { timers } = {}) {
   });
   el.appendChild(grid.el);
   const gridPart = createPart(grid.el, el, 'albums-loader', timers);
+  const panel = createTextPanel(el, { measure });
+  /** The About view, once the detail has loaded with a bio or tags. */
+  let about = null;
+  const onAbout = () => !!(about && tabList[current] && tabList[current].about);
 
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
@@ -78,6 +84,11 @@ export function ArtistScreen(artist, { timers } = {}) {
       toggleClass(t.el, 'focus', zone === 'tabs' && i === current);
     });
     toggleClass(el, 'in-content', zone === 'content');
+    if (about) {
+      about.show(onAbout());
+      about.setFocus(zone === 'content' && onAbout());
+    }
+    toggleClass(grid.el, 'hidden', onAbout());
   }
   render();
 
@@ -112,10 +123,18 @@ export function ArtistScreen(artist, { timers } = {}) {
   /** Shows one album tab: the grid takes that tab's albums and starts at the first. */
   function showTab(i) {
     current = i;
-    albums = tabList[i] ? tabList[i].items : [];
+    albums = (tabList[i] && tabList[i].items) || [];
     grid.reset();
     grid.setTotal(albums.length);
     render();
+  }
+
+  function addTab(label, tab) {
+    const el = h('div', 'artist-tab', tabs);
+    el.textContent = label;
+    el.setAttribute('role', 'tab');
+    el.setAttribute('aria-label', label);
+    tabList.push({ ...tab, label, el });
   }
 
   async function loadAlbums(detailLoaded) {
@@ -123,19 +142,19 @@ export function ArtistScreen(artist, { timers } = {}) {
       const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
       if (!section) throw new Error('no library section for the artist');
       const typed = await loadAlbumTabs(session.server, section, artist.ratingKey);
-      tabList = typed.tabs.map(t => {
-        const el = h('div', 'artist-tab', tabs);
-        el.textContent = t.label;
-        el.setAttribute('role', 'tab');
-        el.setAttribute('aria-label', t.label);
-        return { ...t, el };
-      });
+      tabList = [];
+      typed.tabs.forEach(t => addTab(t.label, t));
       showTab(0);
       await detailLoaded; // the artist's own colours win over the first album's
       const first = typed.albums.find(a => a.UltraBlurColors);
       if (!ownColors && first) paint(first.UltraBlurColors);
     } catch (e) {
       error('artist albums failed', artist.title, e);
+    }
+    const detail = await detailLoaded;
+    if (hasAbout(detail)) {
+      about = createAbout(el, detail, panel);
+      addTab('About', { about: true });
     }
     gridPart.done();
   }
@@ -160,6 +179,15 @@ export function ArtistScreen(artist, { timers } = {}) {
       shown = false;
     },
     onKey(action) {
+      if (panel.isOpen) return panel.onKey(action);
+      if (zone === 'content' && onAbout()) {
+        if (about.onKey(action)) render();
+        else if (action === 'up') {
+          zone = 'tabs';
+          render();
+        } else return false;
+        return true;
+      }
       switch (action) {
         case 'up':
           if (zone === 'hero') return false; // Up goes to the chip (app.js)
@@ -168,7 +196,7 @@ export function ArtistScreen(artist, { timers } = {}) {
           break;
         case 'down':
           if (zone === 'hero') zone = tabList.length ? 'tabs' : 'hero';
-          else if (zone === 'tabs' && albums.length) zone = 'content';
+          else if (zone === 'tabs' && (albums.length || onAbout())) zone = 'content';
           else if (zone === 'content') grid.move(0, 1);
           break;
         case 'left':
