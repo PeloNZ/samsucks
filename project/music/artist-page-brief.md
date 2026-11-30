@@ -122,9 +122,11 @@ Data facts seen while building it:
 
 ## Open questions
 
-1. Popular tracks come only from matched albums. Is "Most played" a good fallback title for unmatched artists?
-2. Which tab variation (T1 to T4)? The album page uses **L3, the album strip** (chosen 2026-11-30).
-3. Should the album strip skip duplicate copies of the same album?
+1. Popular tracks come only from matched albums. "Most played" is the title of the first list for an unmatched artist.
+2. The artist page uses tab variation T1 (focus opens on Play). The album page uses **L3, the album strip** (chosen 2026-11-30).
+3. The album strip and Previous and Next show every copy of a duplicate album.
+
+The spec is `project/music-artist-album/spec.md`.
 
 ## Collaborations: what this server gives (live, 2026-11-30)
 
