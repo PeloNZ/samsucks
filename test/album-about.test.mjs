@@ -67,10 +67,27 @@ async function open(id, options) {
     createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
-  const screen = AlbumScreen(detailOf(id));
+  const screen = AlbumScreen(detailOf(id), { timers: options && options.timers });
   router.push(screen);
   await flush();
   return { screen, ...plex };
+}
+
+// Timers the test moves by hand.
+function fakeTimers() {
+  const pending = new Map();
+  let next = 1;
+  return {
+    now: () => 0,
+    setTimeout: (fn, ms) => {
+      pending.set(next, { fn, ms });
+      return next++;
+    },
+    clearTimeout: id => pending.delete(id),
+    fire: () => {
+      for (const t of [...pending.values()]) t.fn();
+    },
+  };
 }
 
 const side = screen => screen.el.find('album-side');
@@ -222,6 +239,45 @@ test("a strip move shows the new album's About this album", async () => {
   assert.equal(fact(screen, 'Label'), 'Q101');
   assert.equal(fact(screen, 'Critic rating'), '6');
   assert.equal(fact(screen, 'Released'), '2000-01-01');
+});
+
+test('About this album is a part: a loader after 100 ms, a fade when the detail lands', async () => {
+  const timers = fakeTimers();
+  const { screen, release } = await open('30263', { hold: ['30263'], timers });
+  timers.fire();
+  assert.equal(screen.el.find('about-loader').classList.contains('on'), true);
+  assert.equal(screen.el.find('album-about'), null);
+  release('30263');
+  await flush();
+  assert.equal(screen.el.find('about-loader').classList.contains('on'), false);
+  assert.equal(screen.el.find('album-about').classList.contains('on'), true);
+});
+
+test('a strip move starts the About part again: it fades out and its loader shows until the new detail lands', async () => {
+  const timers = fakeTimers();
+  const { screen, release } = await open('30263', { hold: ['30177'], timers });
+  toStrip(screen);
+  screen.onKey('right');
+  await flush();
+  assert.equal(screen.el.find('album-about'), null);
+  timers.fire();
+  assert.equal(screen.el.find('about-loader').classList.contains('on'), true);
+  release('30177');
+  await flush();
+  assert.equal(screen.el.find('about-loader').classList.contains('on'), false);
+  assert.equal(screen.el.find('album-about').classList.contains('on'), true);
+});
+
+test('a strip move refills the About box: the same review and chip elements show the new album', async () => {
+  const { screen } = await open('30263');
+  const bio = screen.el.find('about-bio');
+  const chips = screen.el.all('about-chip');
+  toStrip(screen);
+  screen.onKey('right');
+  await flush();
+  assert.equal(screen.el.find('about-bio'), bio);
+  assert.equal(screen.el.all('about-chip')[0], chips[0]);
+  assert.notEqual(screen.el.find('about-bio').textContent, '');
 });
 
 test('a strip move to an unmatched album removes the box', async () => {
