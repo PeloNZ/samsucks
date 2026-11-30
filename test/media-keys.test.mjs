@@ -81,3 +81,25 @@ test('with music playing, every media key acts on music from any screen', async 
     assert.equal(music.state(), state, action);
   }
 });
+
+test('a screen that takes media keys for itself does not block them while music plays or is paused', async () => {
+  for (const action of ['playpause', 'play', 'pause', 'stop', 'ff', 'rw', 'nexttrack', 'prevtrack']) {
+    const { audio } = await playing();
+    const seen = [];
+    router.reset(screen({ onKey: a => seen.push(a) > 0 }));
+    assert.equal(inject(action), true, action);
+    assert.deepEqual(seen, [], action);
+    assert.ok(audio.calls.length > 0 || action === 'play' || action === 'nexttrack' || action === 'prevtrack', action);
+  }
+});
+
+test('the video player keeps every media key while music plays', async () => {
+  for (const action of ['playpause', 'play', 'pause', 'stop', 'ff', 'rw', 'nexttrack', 'prevtrack']) {
+    const { audio } = await playing();
+    const seen = [];
+    router.reset(screen({ ownsMediaKeys: true, onKey: a => seen.push(a) > 0 }));
+    assert.equal(inject(action), true, action);
+    assert.deepEqual(seen, [action]);
+    assert.deepEqual(audio.calls, [], action);
+  }
+});
