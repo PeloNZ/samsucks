@@ -68,7 +68,10 @@ export function AlbumScreen(album) {
     artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
     album: true,
-    strip: { current: album, load: async () => oldestFirst(await session.server.children(album.parentRatingKey)) },
+    strip: {
+      current: album,
+      load: async () => (album.parentRatingKey ? oldestFirst(await session.server.children(album.parentRatingKey)) : []),
+    },
   });
 }
 
@@ -110,6 +113,7 @@ function TrackPage(src) {
   // The album strip: pooled tiles on a track that moves by transform.
   /** @type {any[]} */
   let albums = [];
+  /** @type {{ el: any, index: number, img: any }[]} */
   const stripTiles = [];
   let stripTrack = null;
   if (src.strip) {
@@ -119,7 +123,7 @@ function TrackPage(src) {
       const tile = h('div', 'strip-tile', stripTrack);
       tile.setAttribute('role', 'img');
       tile.style.visibility = 'hidden';
-      stripTiles.push({ el: tile, img: h('img', 'strip-cover', tile) });
+      stripTiles.push({ el: tile, index: -1, img: h('img', 'strip-cover', tile) });
     }
   }
   const stripPool = createPool(STRIP_POOL, {
@@ -127,10 +131,12 @@ function TrackPage(src) {
       const t = stripTiles[slot];
       t.el.setAttribute('aria-label', albums[i].title);
       t.img.src = session.server.image(albums[i].thumb, STRIP_TILE, STRIP_TILE);
+      t.index = i;
       t.el.style.visibility = '';
       setTransform(t.el, 'translateX(' + i * STRIP_STEP + 'px)');
     },
     onHide: slot => {
+      stripTiles[slot].index = -1;
       stripTiles[slot].el.style.visibility = 'hidden';
     },
   });
@@ -155,7 +161,8 @@ function TrackPage(src) {
 
   /** @type {any[]} */
   let tracks = [];
-  let zone = src.album ? 'list' : 'buttons'; // 'buttons' or 'list'
+  let zone = src.album ? 'list' : 'buttons'; // 'strip', 'buttons' or 'list'
+  let stripIndex = -1; // the strip tile of the album shown
   let button = 0; // 0 Play, 1 Shuffle
   let focus = 0; // focused track
 
@@ -195,6 +202,7 @@ function TrackPage(src) {
     const first = Math.max(0, Math.min(focus - 3, tracks.length - (POOL - 2)));
     pool.show(first, Math.min(tracks.length, first + POOL));
     setTransform(track, 'translateY(' + -first * ROW_H + 'px)');
+    for (const t of stripTiles) toggleClass(t.el, 'focus', zone === 'strip' && t.index === stripIndex);
     toggleClass(play, 'focus', zone === 'buttons' && button === 0);
     toggleClass(shuffle, 'focus', zone === 'buttons' && button === 1);
     for (const row of rows) toggleClass(row.el, 'focus', zone === 'list' && row.index === focus);
@@ -203,7 +211,9 @@ function TrackPage(src) {
   async function loadStrip() {
     try {
       albums = await src.strip.load();
+      stripIndex = albums.findIndex(a => a.ratingKey === src.strip.current.ratingKey);
       stripPool.show(0, Math.min(albums.length, STRIP_POOL));
+      render();
     } catch (e) {
       error('album strip load failed', src.title, e);
     }
@@ -232,8 +242,19 @@ function TrackPage(src) {
     ambience,
     destroy: off,
     onKey(action) {
+      if (zone === 'strip') {
+        if (action !== 'down') return false;
+        zone = 'buttons';
+        button = 0;
+        render();
+        return true;
+      }
       if (zone === 'buttons') {
         switch (action) {
+          case 'up':
+            if (stripIndex < 0) return false;
+            zone = 'strip';
+            break;
           case 'left':
           case 'right':
             button = action === 'left' ? 0 : 1;
