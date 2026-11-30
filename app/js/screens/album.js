@@ -1,5 +1,5 @@
 // The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, an album strip above them, a pooled track list and a right column
-// with About this album. Similar albums is a full-width grid below the screen, in the same page element. Focus opens on track 1. The strip replaces the album shown in place.
+// with About this album. Similar albums is a four-column grid below the screen, in the same page element, with the right column running down beside it. Focus opens on track 1. The strip replaces the album shown in place.
 // Play, Shuffle and Enter on a track start the music session and keep the page on top; the playing track's row has a marker.
 // The Play button shows Pause while this album is the music source and the state is not paused.
 // Down from the last track or the bottom of the right column enters Similar albums and scrolls the page up; Up returns; Back goes to Play.

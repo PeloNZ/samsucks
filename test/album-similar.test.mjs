@@ -130,18 +130,34 @@ test('an album shows similar albums by other artists, most shared styles first',
   assert.equal(screen.el.find('album-side').find('similar-albums'), null);
 });
 
-test('Similar albums is a full-width grid below the album, on tiles the size of the Albums library grid', async () => {
+test('Similar albums is a 4-column grid below the album, left of the right column, on tiles the size of the Albums library grid', async () => {
   const { screen } = await open('26869');
   const page = screen.el.find('album-page');
   assert.equal(page.find('similar-albums').parentNode, page);
   const tile = gridTiles(screen)[0];
   assert.equal(tile.find('tile-frame').style.width, '240px');
   assert.equal(tile.find('tile-frame').style.height, '240px');
-  // One row of six tiles, 304 px apart (240 px and the 64 px gap of the Albums library grid), the whole width of the page.
-  assert.deepEqual(
-    gridTiles(screen).map(t => t.style.transform),
-    [0, 1, 2, 3, 4, 5].map(c => 'translateX(' + c * 304 + 'px)'),
-  );
+  // Six albums in rows of four, 304 px apart (240 px and the 64 px gap of the Albums library grid): four, then two.
+  const rows = screen.el
+    .find('similar-albums')
+    .all('grid-row')
+    .filter(r => r.style.visibility !== 'hidden')
+    .map(r =>
+      r
+        .all('tile')
+        .filter(t => t.style.visibility !== 'hidden')
+        .map(t => t.style.transform),
+    );
+  const at = c => 'translateX(' + c * 304 + 'px)';
+  assert.deepEqual(rows, [[0, 1, 2, 3].map(at), [0, 1].map(at)]);
+});
+
+test('the Similar albums grid ends left of the right column, which starts at 1424 px', () => {
+  const css = readFileSync(new URL('../app/css/app.css', import.meta.url), 'utf8');
+  const rule = sel => [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].find(m => m[1].trim() === sel);
+  const px = (sel, prop) => Number(new RegExp(prop + ':\\s*(\\d+)px').exec(rule(sel)[2])[1]);
+  const right = px('.grid', 'left') + px('.similar-albums .grid', 'width');
+  assert.ok(right <= px('.album-side', 'left') - 48, 'grid ends at ' + right);
 });
 
 test('an album detail with no guid still shows About and Similar albums', async () => {
@@ -357,17 +373,27 @@ test('Back from the grid puts focus on Play and scrolls back to the top', async 
   assert.equal(scrollOf(screen), TOP);
 });
 
-test('Left and Right move along the grid row and stop at its ends; Down and Up stay in a one-row grid', async () => {
+// The ring's row: rows are 338 px apart (240 px tile, 70 px caption, 28 px gap) and the ring sits 8 px above its tile.
+const ringRow = screen => {
+  const m = /translate\(-?\d+px,\s*(-?\d+)px/.exec(screen.el.find('similar-albums').find('ring').style.transform);
+  return (Number(m[1]) + 8) / 338;
+};
+
+test('Left and Right move along a grid row and stop at its ends; Down and Up move between the two rows', async () => {
   const { screen } = await open('26869');
   toLastTrack(screen);
   screen.onKey('down');
   assert.equal(screen.onKey('left'), true);
   assert.equal(ringCol(screen), 0);
   for (let i = 0; i < 7; i++) assert.equal(screen.onKey('right'), true);
-  assert.equal(ringCol(screen), 5);
+  assert.equal(ringCol(screen), 3);
   screen.onKey('left');
-  assert.equal(ringCol(screen), 4);
+  assert.equal(ringCol(screen), 2);
   assert.equal(screen.onKey('down'), true);
+  assert.equal(ringRow(screen), 1);
+  assert.equal(inGrid(screen), true);
+  assert.equal(screen.onKey('up'), true);
+  assert.equal(ringRow(screen), 0);
   assert.equal(inGrid(screen), true);
 });
 

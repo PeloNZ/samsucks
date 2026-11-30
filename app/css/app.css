@@ -805,7 +805,7 @@ html.fast .nav-track {
 .album-side .about-bio {
   padding: 16px 20px;
   font-size: 28px;
-  -webkit-line-clamp: 12; /* the clamp ends the text with an ellipsis; paragraph gaps add height, so no max-height */
+  -webkit-line-clamp: 24; /* the clamp ends the text with an ellipsis; paragraph gaps add height, so no max-height */
   max-height: none;
 }
 .about-fact {
@@ -834,12 +834,16 @@ html.fast .nav-track {
   will-change: transform;
   transition: transform 260ms var(--ease);
 }
-/* Similar albums: a full-width grid one screen below the top of the page; the page scrolls up 1080 px, which puts the grid 54 px below the top edge. */
+/* Similar albums: a four-column grid one screen below the top of the page, left of the right column, which runs down beside it.
+   The page scrolls up 1080 px, which puts the grid 54 px below the top edge. */
 .similar-albums {
   position: absolute;
   top: 1134px;
   left: 0;
-  width: 1920px;
+  width: 1376px;
+}
+.similar-albums .grid {
+  width: 1200px;
 }
 .similar-title {
   margin: 0 96px 12px;

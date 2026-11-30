@@ -4,7 +4,7 @@ import { h, place } from '../util/dom.js';
 import { createAbout } from './about.js';
 import { createPart } from './part.js';
 
-const REVIEW_CHARS = 280; // about twelve lines at 28 px in the 400 px column
+const REVIEW_CHARS = 560; // about 24 lines at 28 px in the 400 px column, which runs down beside Similar albums
 
 /**
  * @param {HTMLElement} screenEl  The page; the loader goes here, not in the column.

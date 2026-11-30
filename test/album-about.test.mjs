@@ -369,13 +369,25 @@ test('a long review shows more than the old six lines of text (120 characters) a
   assert.ok(screen.el.find('text-panel').classList.contains('open'));
 });
 
-test('the review box keeps 28 px text and clamps to at least 12 lines inside the column', () => {
+// Ticket 14: the right column runs down beside the Similar albums grid, so the review shows about twice the old twelve lines.
+test('a long review shows more than 480 characters, about twenty lines, beside the grid', async () => {
+  const { screen } = await open('25667');
+  const shown = screen.el
+    .find('about-bio')
+    .all('about-para')
+    .map(p => p.textContent)
+    .join('\n');
+  assert.ok(shown.length > 480, 'shown ' + shown.length);
+  assert.ok(shown.endsWith('…'));
+});
+
+test('the review box keeps 28 px text and clamps to at least 20 lines inside the column', () => {
   const css = readFileSync(new URL('../app/css/app.css', import.meta.url), 'utf8');
   const rule = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].find(m => m[1].trim() === '.album-side .about-bio');
   assert.ok(rule, 'rule exists');
   assert.match(rule[2], /font-size:\s*28px/);
   const lines = Number(/-webkit-line-clamp:\s*(\d+)/.exec(rule[2])[1]);
-  assert.ok(lines >= 12, 'clamp ' + lines);
+  assert.ok(lines >= 20, 'clamp ' + lines);
   // Paragraph gaps add height, so a px max-height would cut the last line; the clamp ends the text with an ellipsis.
   assert.match(rule[2], /max-height:\s*none/);
 });

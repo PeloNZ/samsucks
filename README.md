@@ -320,6 +320,22 @@ Artist and album pages, measured on the same 2018 NU7090 on 2026-11-30, dev buil
 
 The old artist page had one album row and no tabs, so its row has no exact match on the new page. The worst frame
 while switching tabs is 67–101 ms.
+
+Music polish, measured on the same 2018 NU7090 on 2026-11-30, dev builds of `chris-dev` (before) and `music-polish`
+(after), three `__bench` runs each, with *The 2nd Law* (Muse) playing so the after build shows its mark in the Albums grid:
+
+| Screen and keys | Build | fps | p50 | p95 | max |
+| --- | --- | --- | --- | --- | --- |
+| Music, Albums grid: 15 × Down, 250 ms | before | 49 | 19–20 ms | 30–38 ms | 59–67 ms |
+| Music, Albums grid: 15 × Down, 250 ms | after | 49–50 | 20 ms | 29–39 ms | 58–63 ms |
+| Album page, *Around the Fur*: 14 × Down from track 1, 250 ms | before | 60 | 17 ms | 17–18 ms | 23–28 ms |
+| Album page, *Around the Fur*: 14 × Down from track 1, 250 ms | after | 59–60 | 17 ms | 21 ms | 29–33 ms |
+| Album page, *Around the Fur*: 14 × Down from track 1, 250 ms | after, Similar albums beside About | 59–60 | 17 ms | 22–23 ms | 28–36 ms |
+| Artist page, Deftones, Albums tab grid: 5 × Right, Down, 5 × Left, Up, 250 ms | before | 53–55 | 19 ms | 28 ms | 30–52 ms |
+| Artist page, Deftones, Albums tab grid: 5 × Right, Down, 5 × Left, Up, 250 ms | after | 54–56 | 19–20 ms | 28–29 ms | 48–52 ms |
+
+On the album page the before build stays in the track list, while the after build scrolls the page into the Similar
+albums grid; that scroll costs 3–4 ms at p95 and up to 33 ms at worst, with no drop in fps.
 </details>
 
 <details>

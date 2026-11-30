@@ -19,7 +19,7 @@ Music becomes one play state that every screen shows and every media key control
 - Play on an album, artist, station or playlist starts it in place. The button turns to Pause at once. The chip shows the track when it starts. Now-playing opens only from the chip.
 - Every Play button for the source that plays shows Pause. Every cover of the album that holds the current track carries the chip's quarter-note mark.
 - Album tiles lose the ✓. The Up next columns line up. Bios keep their paragraphs, with a half-line gap between them.
-- On the album page, Similar albums become a full-width grid below the album, and About this album takes the freed column. The artist page's album grid scrolls with focus.
+- On the album page, Similar albums become a four-column grid below the album, and About this album takes the freed column and runs down beside the grid. The artist page's album grid scrolls with focus.
 - Left on the Discover tab opens Home at once.
 
 ## User Stories
@@ -94,7 +94,7 @@ Music becomes one play state that every screen shows and every media key control
 
 ### Album page layout
 
-48. As a listener, I want Similar albums in a full-width grid below the album, so that I can see all of them.
+48. As a listener, I want Similar albums in a grid below the album, beside About this album, so that I can see all of them.
 49. As a listener, I want Similar albums tiles the same size as the Albums library grid, so that the pages look the same.
 50. As a listener, I want Down from the last track to move focus into Similar albums and scroll them into view, so that I can reach them.
 51. As a listener, I want Down from the bottom of the right column to move focus into Similar albums, so that I can reach them from there too.
@@ -167,7 +167,7 @@ Music becomes one play state that every screen shows and every media key control
 
 ### Album page layout
 
-- Similar albums leave the right column and become a full-width pooled grid under the album, with the Albums library grid tile kind. The grid starts below the screen.
+- Similar albums leave the right column and become a four-column pooled grid under the album, left of the right column, with the Albums library grid tile kind. The grid starts below the screen. The right column runs down beside it.
 - The album page gets a vertical scroll that moves the page by `transform` when focus enters or leaves the grid.
 - Focus: Down from the last track or the bottom of the right column enters the grid's top row. Up from the grid's top row returns to the focus held before. Back from the grid returns focus to the top of the page (the Play button) and scrolls back.
 - About this album fills the right column. The text stays 28 px; the box shows more lines.
