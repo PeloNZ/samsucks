@@ -4,12 +4,13 @@
 // The shell draws at once from the item passed in; the detail and the albums load as parts, each with its own loader.
 // The album tabs appear when the albums and their types have loaded.
 // Up from the hero is left to the app, so the chip can take focus. Back is never handled: it leaves the page from any zone.
-import { h, setHtml, setText, toggleClass } from '../util/dom.js';
+import { h, setHtml, setText, show, toggleClass } from '../util/dom.js';
 import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPart } from '../ui/part.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { Grid } from '../ui/grid.js';
+import { createPopularList } from '../ui/popular-list.js';
 import { registry } from '../features/index.js';
 import { openItem, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
@@ -33,7 +34,13 @@ export function ArtistScreen(artist, { timers } = {}) {
   const factsPart = createPart(facts, el, 'facts-loader', timers);
 
   const tabs = h('div', 'artist-tabs', el);
+  const popularTab = { id: 'popular', label: 'Popular', el: h('div', 'artist-tab') };
+  popularTab.el.textContent = popularTab.label;
+  popularTab.el.setAttribute('role', 'tab');
+  popularTab.el.setAttribute('aria-label', popularTab.label);
   /** The album type tabs that hold albums: { label, items, el }. */
+  let albumTabs = [];
+  /** The visible tabs, in order: Popular when it has content, then the album tabs. */
   let tabList = [];
   let current = 0;
 
@@ -52,6 +59,16 @@ export function ArtistScreen(artist, { timers } = {}) {
   });
   el.appendChild(grid.el);
   const gridPart = createPart(grid.el, el, 'albums-loader', timers);
+  const popular = createPopularList({
+    top: GRID_TOP,
+    height: 1080 - GRID_TOP - 54,
+    onPlay: t => playMusic({ kind: 'artist', item: artist, track: { key: t.key } }),
+  });
+  el.appendChild(popular.el);
+  show(popular.el, false);
+  /** What the open tab holds: the popular list or the albums grid. */
+  const onPopular = () => tabList[current] === popularTab;
+  const contentCount = () => (onPopular() ? popular.count : albums.length);
 
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
@@ -109,13 +126,41 @@ export function ArtistScreen(artist, { timers } = {}) {
     return detail;
   }
 
-  /** Shows one album tab: the grid takes that tab's albums and starts at the first. */
+  /** Shows one tab: the popular list, or the grid with that tab's albums from the first. */
   function showTab(i) {
     current = i;
-    albums = tabList[i] ? tabList[i].items : [];
+    show(popular.el, onPopular());
+    show(grid.el, !onPopular());
+    albums = tabList[i] && !onPopular() ? tabList[i].items : [];
     grid.reset();
     grid.setTotal(albums.length);
     render();
+  }
+
+  /** Rebuilds the tab order after a part lands. The open tab stays open, except while focus is still on the hero buttons. */
+  function refreshTabs() {
+    const keep = zone === 'hero' ? null : tabList[current];
+    tabList = (popularTracks.length ? [popularTab] : []).concat(albumTabs);
+    // A tab joins the row only while it is shown, so the row holds exactly the visible tabs, in order.
+    for (const t of [popularTab].concat(albumTabs)) if (t.el.parentNode === tabs) tabs.removeChild(t.el);
+    for (const t of tabList) tabs.appendChild(t.el);
+    const at = tabList.indexOf(keep);
+    if (at === -1 || tabList[current] !== keep) showTab(at === -1 ? 0 : at);
+    else render();
+  }
+
+  /** @type {any[]} */
+  let popularTracks = [];
+  async function loadPopular(detailLoaded) {
+    try {
+      const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
+      if (!section) throw new Error('no library section for the artist');
+      popularTracks = await session.server.popularTracks(section, artist.ratingKey);
+      popular.setTracks(popularTracks);
+      refreshTabs();
+    } catch (e) {
+      error('artist popular tracks failed', artist.title, e);
+    }
   }
 
   async function loadAlbums(detailLoaded) {
@@ -123,14 +168,14 @@ export function ArtistScreen(artist, { timers } = {}) {
       const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
       if (!section) throw new Error('no library section for the artist');
       const typed = await loadAlbumTabs(session.server, section, artist.ratingKey);
-      tabList = typed.tabs.map(t => {
-        const el = h('div', 'artist-tab', tabs);
+      albumTabs = typed.tabs.map(t => {
+        const el = h('div', 'artist-tab');
         el.textContent = t.label;
         el.setAttribute('role', 'tab');
         el.setAttribute('aria-label', t.label);
         return { ...t, el };
       });
-      showTab(0);
+      refreshTabs();
       await detailLoaded; // the artist's own colours win over the first album's
       const first = typed.albums.find(a => a.UltraBlurColors);
       if (!ownColors && first) paint(first.UltraBlurColors);
@@ -139,7 +184,9 @@ export function ArtistScreen(artist, { timers } = {}) {
     }
     gridPart.done();
   }
-  loadAlbums(loadDetail());
+  const detailLoaded = loadDetail();
+  loadAlbums(detailLoaded);
+  loadPopular(detailLoaded);
 
   function activate() {
     const b = heroButtons()[hero];
@@ -163,27 +210,27 @@ export function ArtistScreen(artist, { timers } = {}) {
       switch (action) {
         case 'up':
           if (zone === 'hero') return false; // Up goes to the chip (app.js)
-          if (zone === 'content' && grid.row > 0) grid.move(0, -1);
-          else zone = zone === 'content' ? 'tabs' : 'hero';
+          if (zone === 'content' && (onPopular() ? popular.move(-1) : grid.row > 0 && grid.move(0, -1))) break;
+          zone = zone === 'content' ? 'tabs' : 'hero';
           break;
         case 'down':
           if (zone === 'hero') zone = tabList.length ? 'tabs' : 'hero';
-          else if (zone === 'tabs' && albums.length) zone = 'content';
-          else if (zone === 'content') grid.move(0, 1);
+          else if (zone === 'tabs' && contentCount()) zone = 'content';
+          else if (zone === 'content') (onPopular() ? popular : grid).move(0, 1);
           break;
         case 'left':
           if (zone === 'hero') hero = Math.max(0, hero - 1);
           else if (zone === 'tabs') showTab(Math.max(0, current - 1));
-          else grid.move(-1, 0);
+          else if (!onPopular()) grid.move(-1, 0);
           break;
         case 'right':
           if (zone === 'hero') hero = Math.min(heroButtons().length - 1, hero + 1);
           else if (zone === 'tabs') showTab(Math.min(tabList.length - 1, current + 1));
-          else grid.move(1, 0);
+          else if (!onPopular()) grid.move(1, 0);
           break;
         case 'enter':
           if (zone === 'hero') activate();
-          else if (zone === 'content') grid.select();
+          else if (zone === 'content') (onPopular() ? popular : grid).select();
           break;
         default:
           return false;
