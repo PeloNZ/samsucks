@@ -10,7 +10,7 @@ import { useAmbience } from '../ui/backdrop.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
-import { playMusic } from '../nav.js';
+import { openTagLibrary, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
@@ -283,13 +283,17 @@ function TrackPage(src) {
     focus = 0;
     load();
   }
+  // A chip opens the Albums library of the album's section with that style or mood.
+  const openChip = (detail, key, tag) =>
+    openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, 9, { id: key.toLowerCase(), key: tag.id, title: tag.tag });
+
   // About this album for the album shown: built when its detail lands, absent for an unmatched album.
   let about = null;
   async function loadAbout() {
     try {
       const detail = await src.about();
       if (detail.guid.startsWith('local://')) return;
-      about = createAbout(side, detail, panel, undefined, { facts: albumFacts(detail), chars: REVIEW_CHARS, className: 'album-about', leftExits: true });
+      about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), { facts: albumFacts(detail), chars: REVIEW_CHARS, className: 'album-about', leftExits: true });
       about.show(true);
     } catch (e) {
       error('album about failed', src.title, e);
