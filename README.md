@@ -304,6 +304,20 @@ Music, measured on a 2018 NU7090 (Tizen 4.0, Chromium 56) on 2026-11-30, three `
 
 Home and the Movies grid match the build before the music work. The gap between two tracks is about 400 ms
 (398–423 ms by the player clock).
+
+Artist and album pages, measured on the same 2018 NU7090 on 2026-11-30, dev builds of `chris-dev` (before) and
+`music-artist-album` (after), Smashing Pumpkins for the artist page, three `__bench` runs each (six for the album grid after):
+
+| Screen and keys | Build | fps | p50 | p95 | max |
+| --- | --- | --- | --- | --- | --- |
+| Music, Albums grid: 15 × Down, 250 ms | before | 48–50 | 19–20 ms | 32–43 ms | 46–62 ms |
+| Music, Albums grid: 15 × Down, 250 ms | after | 49–50 | 20 ms | 30–42 ms | 50–76 ms |
+| Artist page, album row: 12 × Right, 250 ms | before | 49–51 | 20 ms | 27–39 ms | 53–62 ms |
+| Artist page, Albums tab grid: 5 × Right, Down, 5 × Left, Up, 250 ms | after | 54–55 | 19–20 ms | 28–29 ms | 39–48 ms |
+| Artist page, tab bar: 5 × Right, 5 × Left, 400 ms | after | 53–55 | 17 ms | 17–27 ms | 67–101 ms |
+
+The old artist page had one album row and no tabs, so its row has no exact match on the new page. The worst frame
+while switching tabs is 67–101 ms.
 </details>
 
 <details>
