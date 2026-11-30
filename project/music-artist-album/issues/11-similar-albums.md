@@ -7,7 +7,7 @@ User stories: 50a–50c
 
 ## What to build
 
-Show similar albums by other artists in the right column, below About this album. One `/library/sections/{id}/all?type=9&style={id}` call per album style, cached by style id for the session. Keep other artists only, rank by styles shared, and keep at most 2 albums per artist. Hide the block when the album has no styles. The tiles join the right-column focus order after the chips; OK opens the album page.
+Show similar albums by other artists in the right column, below About this album. One `/library/sections/{id}/all?type=9&style={id}` call per album style, cached by style id for the session. Keep other artists only, rank by styles shared, and keep at most 2 albums per artist. Hide the block when the album has no styles. Each style call takes the first page of 100 albums (totals reach 542); rank within those pages only. List items carry no `Style`, so styles shared = the number of the album's style calls that return that album. Fixtures: `test/fixtures/music/artist-album/albums-style-*.json` for Abyss (26869) and 13 (25667). The tiles join the right-column focus order after the chips; OK opens the album page.
 
 ## Acceptance criteria
 

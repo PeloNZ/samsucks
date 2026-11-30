@@ -19,7 +19,7 @@ Focus zones: hero buttons, tabs, content. Arrows move to the nearest item; no wr
 - [ ] Shuffle plays the artist shuffled.
 - [ ] Radio shows when the detail has a station and plays it as a station; with no station there is no Radio button and the focus order has no gap.
 - [ ] Name and photo (at the exact on-screen size) show before any call returns; genre and country show when the detail returns them.
-- [ ] The page background takes its colours from `UltraBlurColors`.
+- [ ] The page background takes its colours from the artist's `UltraBlurColors`; when the artist has none (AGONICA), from its first album's `UltraBlurColors`.
 - [ ] Down from the hero buttons reaches the tab row; Down from the tab reaches the content; Up from the hero returns false (chip).
 - [ ] Back leaves the screen from the hero, the tabs and the content. The no-scroll-to-top choice is recorded in the ticket comments.
 - [ ] A part that takes 100 ms or more shows a loader; each part fades in with `opacity` only.

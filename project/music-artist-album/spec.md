@@ -65,7 +65,7 @@ The album page gets a strip of the artist's albums at the top (oldest first; Lef
 
 32. As a listener, I want similar artists that are in my library as tiles, so that I can open them.
 33. As a listener, I want names of similar artists that are not in my library as plain text under the tiles, so that I learn about them without a dead link.
-34. As a listener, I want the Similar tab hidden when the server gives no similar artists of either kind, so that Chelsea Wolfe and AGONICA do not show an empty tab.
+34. As a listener, I want the Similar tab hidden when the server gives no similar artists of either kind, so that AGONICA does not show an empty tab.
 
 ### About tab
 
@@ -221,6 +221,8 @@ Add to `GLOSSARY.md`: **Artist page**, **Album strip**, **Credit** (the track's 
 - Go to artist finds a library artist with `/library/sections/{id}/all?type=8&title={name}` (ticket 01). `title` matches a substring without case ("Sabbath" gives 5 artists), so the client applies the name compare to the results. Send the name with a leading "The " removed: "The Smashing Pumpkins" finds nothing, because the library name is "Smashing Pumpkins".
 - Album typing needs every format and subformat call before the album tabs draw. Run them in parallel after the tag-id calls. The tab row shows Popular, Similar and About first and adds the album tabs when typing completes. Not measured on the TV.
 - An artist's style id filters the Artists library (`type=8&style=48476` gives 98 artists), and tag ids are shared between the artist and album item types: all 125 style names in both lists have the same id (ticket 01).
-- Chelsea Wolfe has no library similar artists but 30 `Similar[]` names, so her Similar tab shows names only. AGONICA has no `UltraBlurColors`; its page uses the default background (ticket 01, `project/music/probe.md`).
+- Chelsea Wolfe has no library similar artists but 30 `Similar[]` names, so her Similar tab shows names only. AGONICA has no `UltraBlurColors` on the artist, but its album has them; the artist page uses the first album's `UltraBlurColors` when the artist has none (ticket 01, `project/music/probe.md`).
+- "Unmatched" means the item `guid` starts with `local://`. 10 of 15 Smashing Pumpkins albums are unmatched. Adore Demos II (30263) is matched but has only one mood and the label "[no label]": its About this album shows them as the server gives them.
+- The style calls for Similar albums take the first page of 100 albums per style (totals reach 542); ranking uses those pages only. List items carry no `Style`: count styles shared by the number of style calls an album appears in.
 - "Most played" stays the section name when it comes first for an unmatched artist.
 - Plexamp 4.7 and 4.8 show the same credit line and Go To Artist menu (`collab-artists-research.md`).
