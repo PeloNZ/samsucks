@@ -1,6 +1,6 @@
 # 02: Play in place, and Play/Pause on the album page
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01
 Spec: `project/music-polish/spec.md`
 User stories: 13–23
