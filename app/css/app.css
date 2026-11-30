@@ -567,6 +567,20 @@ html.fast .tile-img {
 .strip-note.on {
   display: block;
 }
+/* A station tile that plays: two bars, the Pause mark, in place of the note. */
+.tile-note.pause {
+  font-size: 0;
+}
+.tile-note.pause::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 7px;
+  height: 24px;
+  background: var(--cream);
+  box-shadow: 13px 0 0 var(--cream);
+}
 .strip-note {
   top: 4px;
   left: 4px;
