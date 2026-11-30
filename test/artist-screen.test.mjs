@@ -92,7 +92,11 @@ async function open(artist = SP, { gates, timers } = {}) {
   return { screen, calls, opened };
 }
 
-const focused = screen => screen.el.all('focus').map(e => e.getAttribute('aria-label')).join();
+const focused = screen =>
+  screen.el
+    .all('focus')
+    .map(e => e.getAttribute('aria-label'))
+    .join();
 const post = calls => calls.find(c => c.method === 'POST');
 
 test('the artist photo is requested at 360 by 360', async () => {
@@ -159,7 +163,7 @@ test('an artist the server has no genre or country for shows no facts line', asy
   assert.equal(screen.el.find('artist-facts').textContent, '');
 });
 
-test('the page background takes the artist\'s UltraBlurColors', async () => {
+test("the page background takes the artist's UltraBlurColors", async () => {
   await open(SP);
   assert.deepEqual(currentColors(), { topLeft: '072b60', topRight: '102f6d', bottomRight: '2b255b', bottomLeft: '15337d' });
 });
@@ -243,16 +247,23 @@ function fakeTimers() {
   let next = 1;
   return {
     now: () => 0,
-    setTimeout: (fn, ms) => (pending.set(next, { fn, ms }), next++),
+    setTimeout: (fn, ms) => {
+      pending.set(next, { fn, ms });
+      return next++;
+    },
     clearTimeout: id => pending.delete(id),
     ms: () => [...pending.values()].map(t => t.ms),
-    fire: () => [...pending.values()].forEach(t => t.fn()),
+    fire: () => {
+      for (const t of pending.values()) t.fn();
+    },
   };
 }
 
 test('a part that takes 100 ms shows a loader, then fades in when its data lands', async () => {
   let release;
-  const gate = new Promise(resolve => (release = resolve));
+  const gate = new Promise(resolve => {
+    release = resolve;
+  });
   const timers = fakeTimers();
   const { screen } = await open(SP, { gates: { '/library/sections/5/all': gate }, timers });
   const loader = screen.el.find('albums-loader');
@@ -278,7 +289,9 @@ test('a part that arrives before 100 ms never shows its loader', async () => {
 
 test('colours that arrive after the user left the page do not repaint the background', async () => {
   let release;
-  const gate = new Promise(resolve => (release = resolve));
+  const gate = new Promise(resolve => {
+    release = resolve;
+  });
   const { screen } = await open(BS, { gates: { '/library/metadata/25444': gate } });
   onRouter(screen);
   const before = currentColors();
@@ -291,9 +304,14 @@ test('colours that arrive after the user left the page do not repaint the backgr
 
 test('with the section id on the item, the albums load without waiting for the detail', async () => {
   let release;
-  const gate = new Promise(resolve => (release = resolve));
+  const gate = new Promise(resolve => {
+    release = resolve;
+  });
   const { screen } = await open({ ...SP, librarySectionID: 5 }, { gates: { '/library/metadata/30087': gate } });
-  const titles = screen.el.all('tile').map(t => t.find('tile-cap').textContent).filter(Boolean);
+  const titles = screen.el
+    .all('tile')
+    .map(t => t.find('tile-cap').textContent)
+    .filter(Boolean);
   assert.equal(titles.length > 0, true);
   release();
   await flush();
