@@ -103,3 +103,52 @@ test('the video player keeps every media key while music plays', async () => {
     assert.deepEqual(audio.calls, [], action);
   }
 });
+
+// Music that played and then stopped: the queue stays stored.
+async function stopped() {
+  const rig = await playing();
+  rig.music.stop();
+  rig.audio.calls.length = 0;
+  return rig;
+}
+
+test('with music stopped the hook takes no key and the top screen gets Play first', async () => {
+  for (const action of ['play', 'playpause']) {
+    const { audio, music } = await stopped();
+    const seen = [];
+    router.reset(screen({ onKey: a => seen.push(a) > 0 }));
+    assert.equal(inject(action), true, action);
+    assert.deepEqual(seen, [action]);
+    assert.equal(music.state(), 'stopped', action);
+    assert.deepEqual(audio.calls, [], action);
+  }
+});
+
+test('with music stopped and no screen taking it, Play or Play/Pause resumes the stored queue in place', async () => {
+  for (const action of ['play', 'playpause']) {
+    const { music } = await stopped();
+    const shown = screen();
+    router.reset(shown);
+    assert.equal(inject(action), true, action);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(music.state(), 'playing', action);
+    assert.equal(music.current().title, 'Track 1');
+    assert.equal(router.top(), shown, 'the screen stays the same');
+  }
+});
+
+test('with music stopped, the other media keys are not taken', async () => {
+  for (const action of ['pause', 'stop', 'ff', 'rw', 'nexttrack', 'prevtrack']) {
+    const { audio } = await stopped();
+    router.reset(screen());
+    assert.equal(inject(action), false, action);
+    assert.deepEqual(audio.calls, [], action);
+  }
+});
+
+test('with nothing stored, Play is not taken', async () => {
+  const { music } = setup();
+  router.reset(screen());
+  assert.equal(inject('play'), false);
+  assert.equal(music.state(), 'stopped');
+});
