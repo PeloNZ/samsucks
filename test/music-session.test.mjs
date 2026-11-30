@@ -1300,3 +1300,61 @@ test('when the server refuses to shuffle a queue, a new shuffled queue starts fr
   assert.equal(music.shuffled(), true);
   assert.equal(music.current().title, 'Track 2');
 });
+
+test('a play sets the source and the state loading on the press, before the queue returns; one change on the press and one when the track starts', async () => {
+  const { music, audio } = setup();
+  let changes = 0;
+  music.onChange(() => changes++);
+  assert.equal(music.isSource('album', '32270'), false);
+  const playing = music.play({ kind: 'album', item: ALBUM });
+  assert.equal(music.state(), 'loading');
+  assert.equal(music.isSource('album', '32270'), true);
+  assert.equal(music.isSource('album', '999'), false);
+  assert.equal(music.isSource('artist', '32270'), false);
+  assert.equal(changes, 1);
+  await playing;
+  assert.equal(music.state(), 'playing');
+  assert.equal(changes, 2);
+  assert.equal(audio.opened.length, 1);
+});
+
+test('isSource holds while playing and paused, and is false after stop', async () => {
+  const { music } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  assert.equal(music.isSource('album', '32270'), true);
+  music.pause();
+  assert.equal(music.state(), 'paused');
+  assert.equal(music.isSource('album', '32270'), true);
+  music.stop();
+  assert.equal(music.state(), 'stopped');
+  assert.equal(music.isSource('album', '32270'), false);
+});
+
+test('a station is the source by its key', async () => {
+  const { music } = setup();
+  const playing = music.play({ kind: 'station', item: { key: '/library/sections/5/stations/1', title: 'Radio' } });
+  assert.equal(music.isSource('station', '/library/sections/5/stations/1'), true);
+  await playing.catch(() => {});
+});
+
+test('a stop while the queue loads cancels the play: the state goes back to stopped and nothing plays', async () => {
+  const { music, audio } = setup();
+  let changes = 0;
+  const playing = music.play({ kind: 'album', item: ALBUM });
+  music.onChange(() => changes++);
+  music.stop();
+  assert.equal(music.state(), 'stopped');
+  assert.equal(music.isSource('album', '32270'), false);
+  assert.equal(changes, 1);
+  await playing;
+  assert.equal(music.state(), 'stopped');
+  assert.deepEqual(audio.opened, []);
+});
+
+test('a play that fails while loading goes back to stopped and clears the source', async () => {
+  const { music } = setup();
+  globalThis.fetch = async () => ({ ok: false, status: 500, text: async () => '' });
+  await assert.rejects(music.play({ kind: 'album', item: ALBUM }));
+  assert.equal(music.state(), 'stopped');
+  assert.equal(music.isSource('album', '32270'), false);
+});
