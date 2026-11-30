@@ -714,6 +714,37 @@ html.fast .nav-track {
 .album-l3 .track-row {
   width: 600px;
 }
+/* Album strip: small covers along the top, moved by transform. */
+.album-strip {
+  position: absolute;
+  left: 96px;
+  top: 54px;
+  width: 1728px;
+  height: 96px;
+  overflow: hidden;
+}
+.strip-track {
+  position: relative;
+  height: 96px;
+  transition: transform 180ms ease-out;
+}
+.strip-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 247, 230, 0.08);
+}
+.strip-cover {
+  width: 96px;
+  height: 96px;
+}
+.strip-tile.focus {
+  box-shadow: 0 0 0 4px var(--cream);
+}
 .album-side {
   position: absolute;
   left: 1424px;

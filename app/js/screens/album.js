@@ -15,6 +15,10 @@ const COVER = 600;
 const ROW_H = 64;
 const LIST_H = 576; // nine rows
 const POOL = LIST_H / ROW_H + 2;
+const STRIP_TILE = 96; // album strip cover size
+const STRIP_STEP = STRIP_TILE + 16;
+const STRIP_W = 1728; // 96 px margin each side
+const STRIP_POOL = Math.floor(STRIP_W / STRIP_STEP) + 2;
 
 /**
  * What a track page needs from its source.
@@ -30,7 +34,20 @@ const POOL = LIST_H / ROW_H + 2;
  * @property {(track: any) => string} artist      The artist column.
  * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
  * @property {boolean} [album]                      Album layout: focus opens on the first track and a right column sits beside the tracks.
+ * @property {{ current: any, load: () => Promise<any[]> }} [strip]  Album strip: the album now shown and the artist's albums.
  */
+
+/**
+ * The artist's albums, oldest first. Albums with no date go last; equal dates keep the server's order (Chromium 56 sorts unstably).
+ * @param {any[]} albums
+ */
+function oldestFirst(albums) {
+  const when = a => a.originallyAvailableAt || (a.year ? String(a.year) : '9999');
+  return albums
+    .map((a, i) => ({ a, i }))
+    .sort((x, y) => (when(x.a) < when(y.a) ? -1 : when(x.a) > when(y.a) ? 1 : x.i - y.i))
+    .map(x => x.a);
+}
 
 /** The album page. */
 export function AlbumScreen(album) {
@@ -51,6 +68,7 @@ export function AlbumScreen(album) {
     artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
     album: true,
+    strip: { current: album, load: async () => oldestFirst(await session.server.children(album.parentRatingKey)) },
   });
 }
 
@@ -88,6 +106,34 @@ function TrackPage(src) {
   };
   const play = iconButton('Play', playArrow);
   const shuffle = iconButton('Shuffle', shuffleIcon);
+
+  // The album strip: pooled tiles on a track that moves by transform.
+  /** @type {any[]} */
+  let albums = [];
+  const stripTiles = [];
+  let stripTrack = null;
+  if (src.strip) {
+    const strip = h('div', 'album-strip', el);
+    stripTrack = h('div', 'strip-track', strip);
+    for (let i = 0; i < STRIP_POOL; i++) {
+      const tile = h('div', 'strip-tile', stripTrack);
+      tile.setAttribute('role', 'img');
+      tile.style.visibility = 'hidden';
+      stripTiles.push({ el: tile, img: h('img', 'strip-cover', tile) });
+    }
+  }
+  const stripPool = createPool(STRIP_POOL, {
+    onAssign(slot, i) {
+      const t = stripTiles[slot];
+      t.el.setAttribute('aria-label', albums[i].title);
+      t.img.src = session.server.image(albums[i].thumb, STRIP_TILE, STRIP_TILE);
+      t.el.style.visibility = '';
+      setTransform(t.el, 'translateX(' + i * STRIP_STEP + 'px)');
+    },
+    onHide: slot => {
+      stripTiles[slot].el.style.visibility = 'hidden';
+    },
+  });
 
   const list = h('div', 'track-list', info);
   list.style.height = LIST_H + 'px';
@@ -154,6 +200,15 @@ function TrackPage(src) {
     for (const row of rows) toggleClass(row.el, 'focus', zone === 'list' && row.index === focus);
   }
 
+  async function loadStrip() {
+    try {
+      albums = await src.strip.load();
+      stripPool.show(0, Math.min(albums.length, STRIP_POOL));
+    } catch (e) {
+      error('album strip load failed', src.title, e);
+    }
+  }
+
   async function load() {
     try {
       tracks = await src.load();
@@ -164,6 +219,7 @@ function TrackPage(src) {
   }
   render();
   load();
+  if (src.strip) loadStrip();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
   const off = music.onChange(markPlaying);
