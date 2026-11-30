@@ -27,6 +27,8 @@ const SP = { ratingKey: '30087', type: 'artist', title: 'Smashing Pumpkins', thu
 const CW = { ratingKey: '26788', type: 'artist', title: 'Chelsea Wolfe', thumb: '/library/metadata/26788/thumb/1' };
 const AG = { ratingKey: '21776', type: 'artist', title: 'AGONICA', thumb: '' };
 const SLUG = { 30087: 'smashing-pumpkins', 26788: 'chelsea-wolfe', 21776: 'agonica', 25444: 'black-sabbath' };
+// The fake server numbers its format and subformat tags this far from the recorded ids, so nothing can rely on a recorded id.
+const ID_SHIFT = 1000;
 const SP_STATION = 'server://m1/com.plexapp.plugins.library/library/metadata/30087/station/c7b035bc-683e-4f0b-af01-976266cd0386?type=10';
 
 // Plex behind fetch, answering with the ticket 01 probe responses (test/fixtures/music/README.md).
@@ -45,8 +47,22 @@ function fakePlex(gates = {}) {
     let body = null;
     const detail = u.pathname.match(/^\/library\/metadata\/(\d+)$/);
     if (detail && SLUG[detail[1]]) body = fixture(FX + SLUG[detail[1]] + '-detail.json');
-    if (u.pathname === '/library/sections/5/all' && params.type === '9' && SLUG[params['artist.id']])
-      body = fixture(FX + SLUG[params['artist.id']] + '-albums.json');
+    const tagList = u.pathname.match(/^\/library\/sections\/5\/(format|subformat)$/);
+    if (tagList && params.type === '9') {
+      body = fixture(FX + 'tags-' + tagList[1] + '.json');
+      body.MediaContainer.Directory.forEach(d => {
+        d.key = String(Number(d.key) + ID_SHIFT);
+      });
+    }
+    if (u.pathname === '/library/sections/5/all' && params.type === '9' && SLUG[params['artist.id']]) {
+      const kind = params.format ? 'format' : params.subformat ? 'subformat' : '';
+      if (!kind) body = fixture(FX + SLUG[params['artist.id']] + '-albums.json');
+      else {
+        const tags = fixture(FX + 'tags-' + kind + '.json').MediaContainer.Directory;
+        const tag = tags.find(d => Number(d.key) + ID_SHIFT === Number(params[kind]));
+        if (tag) body = fixture(FX + SLUG[params['artist.id']] + '-albums-' + kind + '-' + tag.title.toLowerCase() + '.json');
+      }
+    }
     if (!body) return { ok: false, status: 404, text: async () => '' };
     if (gates[u.pathname]) await gates[u.pathname];
     return reply(body.MediaContainer);
@@ -216,7 +232,7 @@ test('the Albums tab lists every album as a tile; OK on the second opens its alb
   const tiles = screen.el.all('tile').filter(t => t.find('tile-cap').textContent);
   assert.deepEqual(
     tiles.slice(0, 2).map(t => t.find('tile-cap').textContent),
-    [albums[0].title, albums[1].title],
+    [albums[0].title, albums[2].title], // Adore Demos II (a demo) is under Other
   );
   onRouter(screen);
   inject('down');
@@ -224,7 +240,7 @@ test('the Albums tab lists every album as a tile; OK on the second opens its alb
   inject('right');
   inject('enter');
   assert.equal(router.top().name, 'album');
-  assert.equal(router.top().el.find('album-title').textContent, albums[1].title);
+  assert.equal(router.top().el.find('album-title').textContent, albums[2].title);
 });
 
 test('Down through 100 albums moves the grid by transform and creates no DOM node', async () => {
@@ -239,6 +255,158 @@ test('Down through 100 albums moves the grid by transform and creates no DOM nod
   assert.notEqual(track.style.transform, before);
   assert.match(track.style.transform, /^translateY\(-\d+px\)$/);
   assert.equal(dom.created(), made);
+});
+
+
+const tabLabels = screen => screen.el.all('artist-tab').map(t => t.getAttribute('aria-label'));
+const currentTab = screen =>
+  screen.el
+    .all('artist-tab')
+    .filter(t => t.classList.contains('on'))
+    .map(t => t.getAttribute('aria-label'))
+    .join();
+const key = (screen, ...actions) => actions.forEach(a => screen.onKey(a));
+// Reads the visible tab's grid from the tab row: Down into the content, Down to the last row, then Up back to the tab row.
+function readTab(screen) {
+  const seen = new Map();
+  const collect = () => {
+    for (const row of screen.el.all('grid-row')) {
+      if (row.style.visibility === 'hidden') continue;
+      for (const t of row.all('tile')) {
+        if (t.style.visibility === 'hidden') continue;
+        seen.set(row.style.transform + '|' + t.style.transform, t.find('tile-cap').textContent);
+      }
+    }
+  };
+  screen.onKey('down');
+  collect();
+  for (let i = 0; i < 40; i++) {
+    screen.onKey('down');
+    collect();
+  }
+  while (focused(screen) === '') screen.onKey('up');
+  return [...seen.values()];
+}
+const wanted = screen =>
+  screen.el
+    .all('tile')
+    .filter(t => t.style.visibility !== 'hidden')
+    .map(t => t.find('tile-img')._want)
+    .filter(Boolean)
+    .map(u => Number(decodeURIComponent(u).match(/metadata\/(\d+)\/thumb/)[1]));
+const keysOf = file => fixture(FX + file).MediaContainer.Metadata.map(a => Number(a.ratingKey));
+
+test('Black Sabbath albums split into five tabs, in order, no tab with the whole 100', async () => {
+  const { screen } = await open(BS);
+  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Compilations', 'Other']);
+  assert.equal(currentTab(screen), 'Albums');
+});
+
+test('every Black Sabbath album sits in exactly one tab: 50, 15, 16, 17 and 2', async () => {
+  const { screen } = await open(BS);
+  screen.onKey('down');
+  const sizes = [];
+  for (let i = 0; i < 5; i++) {
+    sizes.push(readTab(screen).length);
+    screen.onKey('right');
+  }
+  assert.deepEqual(sizes, [50, 15, 16, 17, 2]);
+});
+
+test('an album with no format is under Albums; a subformat Live album is only under Live', async () => {
+  const { screen } = await open(BS);
+  screen.onKey('down');
+  const albums = readTab(screen);
+  assert.equal(albums.includes('Essentials'), true); // no format and no subformat
+  assert.equal(albums.includes('Live At Last'), false);
+  key(screen, 'right', 'right');
+  assert.equal(currentTab(screen), 'Live');
+  const live = readTab(screen);
+  assert.equal(live.includes('Live At Last'), true);
+  assert.equal(live.includes('The End (EP) [none]'), true); // format EP and subformats Live and Compilation: Live wins
+  assert.equal(readTab(screen).includes('Essentials'), false);
+});
+
+test('a Demo or Soundtrack album is only under Other; a Single with no subformat is under Singles and EPs', async () => {
+  const { screen } = await open(BS);
+  screen.onKey('down');
+  key(screen, 'right');
+  const singles = readTab(screen);
+  assert.equal(singles.includes('Black Moon (CDS) [IRSD-002]'), true);
+  assert.equal(singles.includes('Time Machine (CDS) [PRO-CD-5311]'), false); // a Single that is also a Soundtrack
+  key(screen, 'right', 'right', 'right');
+  assert.equal(currentTab(screen), 'Other');
+  assert.deepEqual(readTab(screen).sort(), ['Star Of India (Demo Archive Seventh Star Sessions - With Jeff Fenholt) (Demo)', 'Time Machine (CDS) [PRO-CD-5311]']);
+});
+
+test('a tab with no albums is hidden and Left and Right skip it, with no wrap at either end', async () => {
+  const { screen } = await open(CW);
+  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Other']); // no Compilations
+  key(screen, 'down');
+  assert.equal(focused(screen), 'Albums');
+  screen.onKey('left'); // first Left does nothing
+  assert.equal(focused(screen), 'Albums');
+  for (const expect of ['Singles and EPs', 'Live', 'Other', 'Other']) {
+    assert.equal(screen.onKey('right'), true);
+    assert.equal(focused(screen), expect);
+    assert.equal(currentTab(screen), expect);
+  }
+  screen.onKey('left');
+  assert.equal(focused(screen), 'Live');
+});
+
+test('the tab changes at once: the grid shows the new tab and OK on a tile opens its album page', async () => {
+  const { screen } = await open(CW);
+  onRouter(screen);
+  inject('down');
+  inject('right');
+  inject('right');
+  assert.deepEqual(
+    screen.el
+      .all('tile')
+      .filter(t => t.style.visibility !== 'hidden')
+      .map(t => t.find('tile-cap').textContent),
+    ['Live at Roadburn 2012'],
+  );
+  inject('down');
+  inject('enter');
+  assert.equal(router.top().name, 'album');
+  assert.equal(router.top().el.find('album-title').textContent, 'Live at Roadburn 2012');
+});
+
+test('an artist with one album and no format (AGONICA) shows only the Albums tab', async () => {
+  const { screen } = await open(AG);
+  assert.deepEqual(tabLabels(screen), ['Albums']);
+  screen.onKey('down');
+  screen.onKey('right');
+  assert.equal(focused(screen), 'Albums');
+});
+
+test('only the visible tab requests its images', async () => {
+  const { screen } = await open(BS);
+  const live = keysOf('black-sabbath-albums-subformat-live.json');
+  const albums = wanted(screen);
+  assert.equal(albums.length > 0, true);
+  assert.equal(
+    albums.some(k => live.includes(k)),
+    false,
+  );
+  key(screen, 'down', 'right', 'right');
+  const shown = wanted(screen);
+  assert.equal(shown.length, 16);
+  assert.equal(
+    shown.every(k => live.includes(k)),
+    true,
+  );
+});
+
+test('the format and subformat ids come from the tag calls; the albums call runs once', async () => {
+  const { calls } = await open(BS);
+  const tagCalls = calls.filter(c => /\/(format|subformat)$/.test(c.path));
+  assert.deepEqual(tagCalls.map(c => c.path).sort(), ['/library/sections/5/format', '/library/sections/5/subformat']);
+  const typed = calls.filter(c => c.params.format || c.params.subformat);
+  assert.deepEqual(typed.map(c => Number(c.params.format || c.params.subformat) - ID_SHIFT).sort(), [48479, 48480, 48596, 48641, 48656, 49100, 50523]);
+  assert.equal(calls.filter(c => c.path === '/library/sections/5/all' && !c.params.format && !c.params.subformat).length, 1);
 });
 
 // Timers that run only when the test says so.
