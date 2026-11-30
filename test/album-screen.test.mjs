@@ -389,3 +389,19 @@ test('the strip shows the artist\'s albums oldest first, with both copies of a d
   assert.deepEqual(stripTitles(screen), ['Help!', 'Abbey Road', 'Abbey Road', '1']);
   assert.ok(calls.includes('/library/metadata/90/children'));
 });
+
+const focusedTile = screen => screen.el.all('strip-tile').filter(t => t.classList.contains('focus')).map(t => t.getAttribute('aria-label'));
+const focusedButton = screen => screen.el.all('album-button').filter(b => b.classList.contains('focus')).map(b => b.getAttribute('aria-label'));
+
+test('Up from Play reaches the strip on the current album, Up from the strip is left to the chip, Down returns to Play', async () => {
+  const { screen } = await openStrip();
+  assert.deepEqual(focusedTile(screen), []);
+  screen.onKey('up'); // track 1 to Play
+  assert.equal(screen.onKey('up'), true);
+  assert.deepEqual(focusedTile(screen), ['1']);
+  assert.deepEqual(focusedButton(screen), []);
+  assert.equal(screen.onKey('up'), false);
+  assert.equal(screen.onKey('down'), true);
+  assert.deepEqual(focusedTile(screen), []);
+  assert.deepEqual(focusedButton(screen), ['Play']);
+});
