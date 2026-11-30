@@ -1,6 +1,7 @@
 // The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, an album strip above them, a pooled track list and a right column
 // with About this album. Similar albums is a full-width grid below the screen, in the same page element. Focus opens on track 1. The strip replaces the album shown in place.
 // Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
+// Down from the last track or the bottom of the right column enters Similar albums and scrolls the page up; Up returns; Back goes to Play.
 // The Artists › button of a track with a credit opens the Go to artist list.
 import { createAlbumSide } from '../ui/album-side.js';
 import { createAlbumStrip } from '../ui/album-strip.js';
@@ -11,7 +12,7 @@ import { createHead } from '../ui/track-head.js';
 import { createTrackList } from '../ui/track-list.js';
 import { createTextPanel } from '../ui/text-panel.js';
 import { useAmbience } from '../ui/backdrop.js';
-import { h } from '../util/dom.js';
+import { h, setTransform, toggleClass } from '../util/dom.js';
 import { sameName } from '../util/names.js';
 import { splitCredit } from '../util/credit.js';
 import { isMultiDisc, trackLabel } from '../util/format.js';
@@ -20,6 +21,8 @@ import { oldestFirst } from '../music/release-order.js';
 import { music } from '../music/session.js';
 import { openDetailTag, openItem, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
+
+const PAGE_H = 1080; // the page scrolls this far up to show Similar albums, which starts one screen below the top
 
 // The playlist page lives in its own module; nav and tests import it from here too.
 
@@ -92,6 +95,7 @@ export function AlbumScreen(album, { timers } = {}) {
     if (!on && similar.el.parentNode === page) page.removeChild(similar.el);
   };
   const showSimilar = albums => {
+    hasSimilar = albums.length > 0;
     if (albums.length) similar.set(albums);
     placeSimilar(albums.length > 0);
     similarPart.done();
@@ -107,7 +111,10 @@ export function AlbumScreen(album, { timers } = {}) {
     withButtons: true,
   });
 
-  let zone = 'list'; // 'strip', 'buttons', 'list' or 'side' (the right column)
+  let zone = 'list'; // 'strip', 'buttons', 'list', 'side' (the right column) or 'similar' (the grid below the page)
+  let before = 'list'; // the zone Similar albums was entered from: 'list' or 'side'
+  let toEnd = false; // the right column takes focus on its last row, as Up from Similar albums returns there
+  let hasSimilar = false;
   let button = 0; // 0 Play, 1 Shuffle
   let currentDetail = null; // the detail of the album shown, for the chips
 
@@ -115,7 +122,18 @@ export function AlbumScreen(album, { timers } = {}) {
     head.setFocus(zone === 'buttons' ? button : -1);
     strip.setFocus(zone === 'strip');
     list.setActive(zone === 'list');
-    side.setFocus(zone === 'side');
+    side.setFocus(zone === 'side', toEnd);
+    toggleClass(el, 'in-similar', zone === 'similar');
+    setTransform(page, 'translateY(' + (zone === 'similar' ? -PAGE_H : 0) + 'px)');
+  }
+
+  /** Down from the last track or the bottom of the right column. */
+  function enterSimilar(from) {
+    before = from;
+    zone = 'similar';
+    similar.grid.focusIndex(0);
+    render();
+    return true;
   }
 
   async function loadStrip() {
@@ -151,6 +169,7 @@ export function AlbumScreen(album, { timers } = {}) {
   async function loadSide(mine) {
     side.start();
     placeSimilar(false);
+    hasSimilar = false;
     similarPart.start();
     if (zone === 'side') zone = 'list';
     let detail;
@@ -235,11 +254,44 @@ export function AlbumScreen(album, { timers } = {}) {
       if (artistList.isOpen) return artistList.onKey(action);
       if (zone === 'side') {
         if (side.onKey(action)) return true;
+        if (action === 'down' && hasSimilar) return enterSimilar('side');
         if (action === 'left') {
           zone = 'list';
           render();
         }
         return action === 'left' || action === 'up';
+      }
+      if (zone === 'similar') {
+        switch (action) {
+          case 'up':
+            if (similar.grid.row > 0) similar.grid.move(0, -1);
+            else {
+              zone = before;
+              toEnd = true;
+            }
+            break;
+          case 'down':
+            similar.grid.move(0, 1);
+            break;
+          case 'left':
+            similar.grid.move(-1, 0);
+            break;
+          case 'right':
+            similar.grid.move(1, 0);
+            break;
+          case 'enter':
+            similar.grid.select();
+            return true;
+          case 'back':
+            zone = 'buttons';
+            button = 0;
+            break;
+          default:
+            return false;
+        }
+        render();
+        toEnd = false;
+        return true;
       }
       if (zone === 'strip') {
         if (action === 'left' || action === 'right') {
@@ -283,7 +335,7 @@ export function AlbumScreen(album, { timers } = {}) {
           }
           break;
         case 'down':
-          list.down();
+          if (!list.down() && hasSimilar) return enterSimilar('list');
           break;
         case 'left':
           break;

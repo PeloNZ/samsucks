@@ -19,8 +19,9 @@ export function createAlbumSide(screenEl, { panel, onTag, timers }) {
   const aboutPart = createPart(about.el, screenEl, 'about-loader', timers);
   let aboutPlaced = false;
   let focus = false;
+  let atEnd = false;
 
-  const render = () => about.setFocus(focus && aboutPlaced && about.hasItems);
+  const render = () => about.setFocus(focus && aboutPlaced && about.hasItems, atEnd);
   /** Puts About in the column, or takes it out. */
   const place = on => {
     if (on && about.el.parentNode !== el) el.appendChild(about.el);
@@ -54,13 +55,15 @@ export function createAlbumSide(screenEl, { panel, onTag, timers }) {
       place(aboutPlaced);
       aboutPart.done();
     },
-    /** Gives the column focus (true) or takes it back (false). */
-    setFocus(on) {
+    /** Gives the column focus (true) or takes it back (false). It starts on the first row, or on the last with `last`. */
+    setFocus(on, last = false) {
+      atEnd = last;
       focus = on;
       render();
     },
-    /** Returns false for a key the column does not use. */
+    /** Returns false for a key the column does not use, which includes Down from its last row. */
     onKey(action) {
+      if (action === 'down' && about.atEnd()) return false;
       return about.onKey(action);
     },
   };

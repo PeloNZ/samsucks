@@ -109,7 +109,8 @@ const gridTiles = screen => {
     .flatMap(r => r.all('tile'))
     .filter(t => t.style.visibility !== 'hidden');
 };
-const labels = screen => gridTiles(screen).map(t => t.find('tile-cap').textContent + ' · ' + t.find('tile-sub').textContent.split(' · ')[0]);
+const labels = screen =>
+  gridTiles(screen).map(t => t.find('tile-cap').textContent + ' · ' + t.find('tile-sub').textContent.split(' · ')[0]);
 
 // Abyss (26869, Chelsea Wolfe) has four styles. Counting the albums of other artists across the four style answers by hand: the first six
 // by styles shared (2 each), ties in the order the answers list them.
