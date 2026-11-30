@@ -138,14 +138,12 @@ export function openNowPlaying() {
 }
 
 /**
- * Plays a music source, then opens now-playing, unless the user left the screen that asked for it while the queue was made.
+ * Plays a music source and keeps the user on the screen they are on. Now-playing opens from the chip (`openMusic`).
  * @param {import('./music/session.js').PlaySource} source
  */
 export function playMusic(source) {
-  const asker = router.top();
   return music
     .play(source)
-    .then(() => music.current() && router.top() === asker && openNowPlaying())
     .catch(e => error('music play failed', source.kind, source.item.title, e));
 }
 
