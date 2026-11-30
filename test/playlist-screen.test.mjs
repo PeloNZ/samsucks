@@ -8,7 +8,7 @@ installFakeDom();
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic, music } = await import('../app/js/music/session.js');
-const { PlaylistScreen } = await import('../app/js/screens/album.js');
+const { PlaylistScreen } = await import('../app/js/screens/playlist.js');
 const { session } = await import('../app/js/session.js');
 
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });

@@ -4,7 +4,8 @@ import { connection } from './connection.js';
 import { registry } from './features/index.js';
 import { error, warn } from './util/log.js';
 import { music } from './music/session.js';
-import { AlbumScreen, PlaylistScreen } from './screens/album.js';
+import { AlbumScreen } from './screens/album.js';
+import { PlaylistScreen } from './screens/playlist.js';
 import { ArtistScreen } from './screens/artist.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
@@ -115,10 +116,6 @@ export function tagLibraryRoute(section, itemType, filter, reg = registry) {
   };
 }
 
-export function openTagLibrary(section, itemType, filter) {
-  openRoute(tagLibraryRoute(section, itemType, filter));
-}
-
 /**
  * Opens the library of one item type in the music section of an artist or album detail, filtered by one of its chips.
  * @param {{ librarySectionID: string|number, librarySectionTitle: string }} detail
@@ -127,11 +124,8 @@ export function openTagLibrary(section, itemType, filter) {
  * @param {{ id: number, tag: string }} tag
  */
 export function openDetailTag(detail, itemType, key, tag) {
-  openTagLibrary({ key: detail.librarySectionID, title: detail.librarySectionTitle }, itemType, {
-    id: key.toLowerCase(),
-    key: tag.id,
-    title: tag.tag,
-  });
+  const section = { key: detail.librarySectionID, title: detail.librarySectionTitle };
+  openRoute(tagLibraryRoute(section, itemType, { id: key.toLowerCase(), key: tag.id, title: tag.tag }));
 }
 
 export function openSearch() {

@@ -142,6 +142,19 @@ function defaultFixtures(overrides = {}) {
               body: JSON.stringify({ MediaContainer: { ...body.MediaContainer, size: 1, totalSize: 1, Metadata: kept } }),
             };
           }
+          // The artist page: its albums by `artist.id`, and no popular or most played tracks.
+          if (url.searchParams.get('type') === '10') return { status: 200, body: '{"MediaContainer":{"size":0,"totalSize":0}}' };
+          const artistId = url.searchParams.get('artist.id');
+          if (artistId) {
+            const body = JSON.parse(file('albums.json').body);
+            const kept = body.MediaContainer.Metadata.filter(a => a.parentRatingKey === artistId);
+            return {
+              status: 200,
+              body: JSON.stringify({
+                MediaContainer: { ...body.MediaContainer, size: kept.length, totalSize: kept.length, Metadata: kept },
+              }),
+            };
+          }
           return file(url.searchParams.get('type') === '8' ? 'artists.json' : 'albums.json');
         }
         // The Albums and Artists libraries: a letter index and the filter value lists.
@@ -149,12 +162,20 @@ function defaultFixtures(overrides = {}) {
           return { status: 200, body: JSON.stringify({ MediaContainer: { Directory: [{ title: 'T', size: 3 }] } }) };
         if (/^\/library\/sections\/5\/(genre|style|mood|decade|country)$/.test(path))
           return file(url.searchParams.get('type') === '8' ? 'library-genre-artists.json' : 'library-genre-albums.json');
+        // The artist page's album type tags: the test albums carry none.
+        if (/^\/library\/sections\/5\/(format|subformat)$/.test(path)) return { status: 200, body: '{"MediaContainer":{"size":0}}' };
         // Now-playing reads the album's colours from its metadata.
         if (path === '/library/metadata/2001') {
           const colors = { topLeft: '0a1a4f', topRight: '10286e', bottomLeft: '050b26', bottomRight: '081a3d' };
           const album = { ratingKey: '2001', type: 'album', UltraBlurColors: colors };
           return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: [album] } }) };
         }
+        // The artist page reads the artist's library section from its detail, and finds no similar artists.
+        if (path === '/library/metadata/1001') {
+          const artist = JSON.parse(file('artists.json').body).MediaContainer.Metadata.find(a => a.ratingKey === '1001');
+          return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: [{ ...artist, librarySectionID: 5 }] } }) };
+        }
+        if (path === '/library/metadata/1001/similar') return { status: 200, body: '{"MediaContainer":{"size":0}}' };
         if (path === '/library/metadata/2001/children')
           return { status: 200, body: JSON.stringify({ MediaContainer: { Metadata: ALBUM_TRACKS } }) };
         if (path === '/library/metadata/1001/children') {
@@ -876,19 +897,21 @@ const scenarios = {
     t.expect('Artists keeps its own view: A–Z ascending', (await t.text('.music .lib-sort')) === 'A–Z ▲');
     await t.shot('artists');
 
-    // The artist page lists the albums and plays every track.
+    // The artist page has Popular and Albums tabs, and plays every track.
     await key('ArrowDown'); // the grid, on the first artist
     await key('Enter');
     t.expect('Enter on an artist opens its page', await t.until(() => document.querySelector('.artist:not(.hidden)') !== null));
     t.expect('the artist page shows the name', (await t.text('.artist .artist-name')) === 'Test Artist One');
     t.expect(
-      'the albums row reads "Artist · year"',
+      'the tabs are Popular and Albums',
+      await t.until(() => [...document.querySelectorAll('.artist .artist-tab')].map(e => e.textContent).join() === 'Popular,Albums'),
+    );
+    t.expect(
+      'the album tiles read "Artist · year"',
       await t.until(
         () =>
-          [...document.querySelectorAll('.artist .tile-sub')]
-            .map(e => e.textContent)
-            .filter(Boolean)
-            .join() === 'Test Artist One · 1997,Test Artist One · 2003',
+          [...new Set([...document.querySelectorAll('.artist .tile-sub')].map(e => e.textContent).filter(Boolean))].sort().join() ===
+          'Test Artist One · 1997,Test Artist One · 2003',
       ),
     );
     await t.shot('artist');
@@ -904,7 +927,9 @@ const scenarios = {
     t.expect('Play all opens now-playing', await t.until(() => document.querySelector('.nowplaying:not(.hidden)') !== null));
     await key('Escape'); // music plays on under the artist page
     t.expect('Back from now-playing shows the artist page', await t.until(() => document.querySelector('.artist:not(.hidden)') !== null));
-    await key('ArrowDown'); // the albums row
+    await key('ArrowDown'); // the tab bar
+    await key('ArrowRight'); // the Albums tab
+    await key('ArrowDown'); // the album grid
     await key('Enter');
     t.expect(
       'Enter on an album opens its page',

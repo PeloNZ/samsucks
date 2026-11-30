@@ -27,7 +27,8 @@ const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8'));
 const detailOf = id => fixture('album-' + id + '-detail.json').MediaContainer.Metadata[0];
 
 // Plex behind fetch, answering with the ticket 01 probe responses. `hold` keeps the detail answers of the albums it names until `release` runs.
-function fakePlex({ hold = [] } = {}) {
+// `edit` changes each album detail answer.
+function fakePlex({ hold = [], edit = mc => mc } = {}) {
   const calls = [];
   const queries = [];
   const held = {};
@@ -44,7 +45,7 @@ function fakePlex({ hold = [] } = {}) {
     const m = u.pathname.match(/^\/library\/metadata\/(\d+)(\/children)?$/);
     const file = m && 'album-' + m[1] + (m[2] ? '-tracks' : '-detail') + '.json';
     if (file && existsSync(new URL(file, DIR))) {
-      const answer = reply(fixture(file).MediaContainer);
+      const answer = reply(m[2] ? fixture(file).MediaContainer : edit(fixture(file).MediaContainer));
       if (m[2] || !hold.includes(m[1])) return answer;
       return new Promise(resolve => {
         held[m[1]] = () => resolve(answer);
@@ -192,6 +193,27 @@ test('with no review, Right from a track goes to the first chip', async () => {
   const { screen } = await open('30263');
   screen.onKey('right');
   assert.equal(focused(screen), 'Brooding');
+});
+
+test('with only facts (no review, style or mood), Right from a track stays on the track', async () => {
+  const factsOnly = mc => ({ ...mc, Metadata: mc.Metadata.map(d => ({ ...d, summary: undefined, Style: undefined, Mood: undefined })) });
+  const { screen } = await open('25667', { edit: factsOnly });
+  assert.equal(fact(screen, 'Label'), 'Vertigo');
+  assert.equal(screen.onKey('right'), true);
+  assert.match(focused(screen), /^track /);
+  assert.equal(screen.onKey('right'), true);
+  assert.equal(screen.onKey('enter'), true);
+  assert.ok(!panelOf(screen).classList.contains('open'));
+});
+
+test('a detail answer with no album shows no About and stops both loaders', async () => {
+  const timers = fakeTimers();
+  const { screen } = await open('25667', { edit: mc => ({ ...mc, Metadata: [] }), timers });
+  await flush();
+  timers.fire();
+  assert.equal(screen.el.find('album-about'), null);
+  assert.equal(screen.el.find('about-loader').classList.contains('on'), false);
+  assert.equal(screen.el.find('similar-loader').classList.contains('on'), false);
 });
 
 test('with no About box, Right does nothing', async () => {

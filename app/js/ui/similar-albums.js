@@ -1,10 +1,13 @@
 // Similar albums: the albums of other artists that share the most styles with the album shown.
-import { h, setText, toggleClass } from '../util/dom.js';
+import { h, setStyle, setText, toggleClass } from '../util/dom.js';
+import { gridMove } from './pool.js';
 
-export const SIMILAR_MAX = 6; // tiles in the column; two rows of three
+const SIMILAR_MAX = 6; // tiles in the column; two rows of three
 const PER_ARTIST = 2;
 const TILE = 112; // cover size
 const PER_ROW = 3;
+/** [dx, dy] of each arrow. */
+const MOVES = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
 
 /**
  * The albums of other artists in the style answers, most styles shared first. An album's styles shared is the number of answers that list it.
@@ -68,7 +71,7 @@ export function createSimilar(server, onOpen) {
       albums = next;
       names = albums.map(album => album.title + ' · ' + album.parentTitle);
       tiles.forEach((t, j) => {
-        t.el.style.visibility = j < albums.length ? '' : 'hidden';
+        setStyle(t.el, 'visibility', j < albums.length ? '' : 'hidden');
         if (j >= albums.length) return;
         t.el.setAttribute('aria-label', names[j]);
         t.img.src = server.image(albums[j].thumb, TILE, TILE);
@@ -83,16 +86,16 @@ export function createSimilar(server, onOpen) {
       render();
     },
     onKey(action) {
-      if (action === 'enter') onOpen(albums[i]);
-      else if (action === 'left') {
-        if (i % PER_ROW === 0) return false;
-        i--;
-      } else if (action === 'right') i = Math.min(albums.length - 1, i + (i % PER_ROW === PER_ROW - 1 ? 0 : 1));
-      else if (action === 'up') {
-        if (i < PER_ROW) return false;
-        i -= PER_ROW;
-      } else if (action === 'down') i = Math.min(albums.length - 1, i + PER_ROW);
-      else return false;
+      if (action === 'enter') {
+        onOpen(albums[i]);
+        return true;
+      }
+      const [dx, dy] = MOVES[action] || [];
+      if (dx === undefined) return false;
+      const next = gridMove(i, dx, dy, albums.length, PER_ROW);
+      // Left from the first column and Up from the first row leave the block; other edges stay put.
+      if (next < 0) return !(dx < 0 || dy < 0);
+      i = next;
       render();
       return true;
     },

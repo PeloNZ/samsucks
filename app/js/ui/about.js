@@ -1,9 +1,9 @@
 // The About content of an artist or an album: the bio or review in one box, cut to fit, and the style and mood chips.
-import { h, toggleClass } from '../util/dom.js';
+import { h, setText, toggleClass } from '../util/dom.js';
 
 const ROWS = ['Style', 'Mood']; // chips: styles, then moods
 
-const BIO_CHARS = 400; // about four lines at 28 px in the 1728 px box
+const BIO_CHARS = 400; // about four lines at 30 px in the 1728 px box
 
 /**
  * An artist has About content when it has a bio, a style or a mood.
@@ -12,10 +12,11 @@ const BIO_CHARS = 400; // about four lines at 28 px in the 1728 px box
 export const hasAbout = detail => !!detail && !!(detail.summary || (detail.Style || []).length || (detail.Mood || []).length);
 
 /** The text cut at a word to about `BIO_CHARS` characters, with an ellipsis, or whole when it is short. */
-export function cutText(text, chars = BIO_CHARS) {
+function cutText(text, chars = BIO_CHARS) {
   if (text.length <= chars) return text;
   const cut = text.slice(0, chars);
-  return cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : chars).replace(/[\s.,;:]+$/, '') + '…';
+  const space = cut.lastIndexOf(' ');
+  return cut.slice(0, space > 0 ? space : chars).replace(/[\s.,;:]+$/, '') + '…';
 }
 
 /**
@@ -65,7 +66,7 @@ export function createAbout(parent, panel, onTag, { chars, className = '', leftE
       rows = [];
       sources = [];
       if (detail.summary) {
-        bio.textContent = cutText(detail.summary, chars);
+        setText(bio, cutText(detail.summary, chars));
         el.appendChild(bio);
         rows.push([bio]);
         sources.push(null);
@@ -75,8 +76,8 @@ export function createAbout(parent, panel, onTag, { chars, className = '', leftE
           const line = h('div', 'about-fact', null);
           factLines[i] = { line, label: h('span', 'about-fact-label', line), value: h('span', 'about-fact-value', line) };
         }
-        factLines[i].label.textContent = f.label;
-        factLines[i].value.textContent = f.value;
+        setText(factLines[i].label, f.label);
+        setText(factLines[i].value, f.value);
         el.appendChild(factLines[i].line);
       });
       chipRows.forEach(row => {
@@ -84,7 +85,7 @@ export function createAbout(parent, panel, onTag, { chars, className = '', leftE
         if (!tags.length) return;
         while (row.chips.length < tags.length) row.chips.push(h('div', 'about-chip', null));
         tags.forEach((t, i) => {
-          row.chips[i].textContent = t.tag;
+          setText(row.chips[i], t.tag);
           row.el.appendChild(row.chips[i]);
         });
         el.appendChild(row.el);
@@ -107,6 +108,10 @@ export function createAbout(parent, panel, onTag, { chars, className = '', leftE
       }
       focus = on;
       render();
+    },
+    /** True when the view has an item to focus: the text box or a chip. Fact lines take no focus. */
+    get hasItems() {
+      return rows.length > 0;
     },
     /** True when the focus is on the last row. */
     atEnd: () => r === rows.length - 1,

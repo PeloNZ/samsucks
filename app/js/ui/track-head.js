@@ -1,6 +1,6 @@
 // The head of the album and playlist pages: the cover, the title, the line under it, and the Play and Shuffle buttons.
-import { h, setHtml, setText, toggleClass } from '../util/dom.js';
-import { playArrow, shuffle as shuffleIcon } from './icons.js';
+import { h, setText, toggleClass } from '../util/dom.js';
+import { iconButton, playArrow, shuffle as shuffleIcon } from './icons.js';
 
 const COVER = 600;
 
@@ -14,15 +14,8 @@ export function createHead(parent, server) {
   const title = h('h1', 'album-title', info);
   const meta = h('div', 'album-meta', info);
   const buttons = h('div', 'album-buttons', info);
-  const iconButton = (label, icon) => {
-    const b = h('div', 'btn btn-icon album-button', buttons);
-    b.setAttribute('role', 'button');
-    b.setAttribute('aria-label', label);
-    setHtml(b, icon);
-    return b;
-  };
-  const play = iconButton('Play', playArrow);
-  const shuffle = iconButton('Shuffle', shuffleIcon);
+  const play = iconButton(buttons, 'album-button', 'Play', playArrow);
+  const shuffle = iconButton(buttons, 'album-button', 'Shuffle', shuffleIcon);
   return {
     /** Where the track list goes. */
     info,

@@ -13,7 +13,7 @@ const SUBFORMAT_TAB = { Live: 'live', Compilation: 'compilations' }; // any othe
 const SUBFORMAT_ORDER = ['live', 'compilations', 'other'];
 
 /**
- * The artist's albums, one call, split by type. Only tabs that hold albums come back, in tab order.
+ * The artist's albums, split by type: one albums call, then the format and subformat tags and their albums. Only tabs that hold albums come back, in tab order.
  * @param {import('../plex/server.js').Server} server
  * @param {string|number} section
  * @param {string|number} artistKey
@@ -30,13 +30,17 @@ export async function loadAlbumTabs(server, section, artistKey) {
   return { albums, tabs: TABS.filter(t => items[t.id]).map(t => ({ ...t, items: items[t.id] })) };
 }
 
-/** Maps each album key that has a format or subformat tag to its tab id. */
+/** Maps each album key that has a format or subformat tag to its tab id. A failed tag call gives no tags, so its albums stay under Albums. */
 async function loadTypes(server, section, artistKey) {
   const [formats, subformats] = await Promise.all([
-    server.filterValues(section, 'format', 9),
-    server.filterValues(section, 'subformat', 9),
+    server.filterValues(section, 'format', 9).catch(() => []),
+    server.filterValues(section, 'subformat', 9).catch(() => []),
   ]);
-  const albumsOf = (tag, id) => server.artistAlbums(section, artistKey, tag).then(list => ({ id, list }));
+  const albumsOf = (tag, id) =>
+    server
+      .artistAlbums(section, artistKey, tag)
+      .catch(() => [])
+      .then(list => ({ id, list }));
   const [byFormat, bySubformat] = await Promise.all([
     Promise.all(formats.filter(f => FORMAT_TAB[f.title]).map(f => albumsOf({ format: f.key }, FORMAT_TAB[f.title]))),
     Promise.all(subformats.map(s => albumsOf({ subformat: s.key }, SUBFORMAT_TAB[s.title] || 'other'))),

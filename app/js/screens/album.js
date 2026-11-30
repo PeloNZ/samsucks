@@ -21,7 +21,6 @@ import { openDetailTag, openItem, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 // The playlist page lives in its own module; nav and tests import it from here too.
-export { PlaylistScreen } from './playlist.js';
 
 /**
  * The About this album facts the detail has, in display order. A missing field is left out.
@@ -116,10 +115,15 @@ export function AlbumScreen(album, { timers } = {}) {
     }
   }
 
-  // Each load takes a number; an answer for an album no longer shown is dropped.
+  // Each album shown takes a number; an answer for an album no longer shown is dropped.
   let generation = 0;
-  async function load() {
+  /** Loads the tracks and the right column of the album in `parts`. */
+  function loadAlbum() {
     const mine = ++generation;
+    load(mine);
+    loadSide(mine);
+  }
+  async function load(mine) {
     try {
       const answer = await parts.load();
       if (mine !== generation) return;
@@ -130,30 +134,29 @@ export function AlbumScreen(album, { timers } = {}) {
     }
   }
 
-  // The right column of the album shown. Its answers carry the same kind of number.
-  let sideGeneration = 0;
-  async function loadSide() {
-    const mine = ++sideGeneration;
+  // The right column of the album shown.
+  async function loadSide(mine) {
     side.start();
     if (zone === 'side') zone = 'list';
     let detail;
     try {
       detail = await parts.detail();
+      if (!detail) throw new Error('the server has no such album');
     } catch (e) {
       error('album about failed', parts.title, e);
-      if (mine === sideGeneration) {
+      if (mine === generation) {
         side.showAbout(null);
         side.showSimilar([]);
       }
       return;
     }
-    if (mine !== sideGeneration) return;
+    if (mine !== generation) return;
     currentDetail = detail;
     if (detail.librarySectionID) sectionId = detail.librarySectionID;
     // A local:// album has no match on the server, so no About.
     side.showAbout((detail.guid || '').startsWith('local://') ? null : detail, albumFacts(detail));
     const similar = await similarOf(detail, mine);
-    if (mine !== sideGeneration) return;
+    if (mine !== generation) return;
     side.showSimilar(similar);
     render();
   }
@@ -166,7 +169,7 @@ export function AlbumScreen(album, { timers } = {}) {
       const lists = await Promise.all(styles.map(s => session.server.albumsWithStyle(detail.librarySectionID, s.id)));
       return rankSimilar(lists, detail.parentRatingKey);
     } catch (e) {
-      if (mine === sideGeneration) error('similar albums failed', parts.title, e);
+      if (mine === generation) error('similar albums failed', parts.title, e);
       return [];
     }
   }
@@ -176,13 +179,14 @@ export function AlbumScreen(album, { timers } = {}) {
     parts = albumParts(next);
     head.set(parts);
     list.setTracks([]);
-    load();
-    loadSide();
+    loadAlbum();
   }
 
   // The Go to artist list: the album artist, then the credit as one library artist or split into names.
+  // A strip move during the lookups drops the list, as it drops the other answers for an album no longer shown.
   let sectionId = album.librarySectionID; // the detail's section replaces it when the right column loads
   async function openArtistList(credit) {
+    const mine = generation;
     if (!sectionId) {
       const artist = await session.server.artist(parts.albumArtist.ratingKey).catch(() => null);
       sectionId = artist ? artist.librarySectionID : undefined;
@@ -191,14 +195,14 @@ export function AlbumScreen(album, { timers } = {}) {
     const whole = await find(credit);
     const names = whole ? [credit] : splitCredit(credit);
     const found = whole ? [whole] : await Promise.all(names.map(find));
+    if (mine !== generation) return;
     const entries = [{ name: parts.albumArtist.title, artist: parts.albumArtist }];
     names.forEach((name, i) => entries.push({ name, artist: found[i] }));
     artistList.open(entries.filter((e, i) => entries.findIndex(o => sameName(o.name, e.name)) === i));
   }
 
   render();
-  load();
-  loadSide();
+  loadAlbum();
   loadStrip();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
@@ -269,7 +273,10 @@ export function AlbumScreen(album, { timers } = {}) {
         case 'left':
           break;
         case 'right':
-          if (!list.toButton() && side.hasContent) zone = 'side';
+          if (!list.toButton() && side.hasContent) {
+            list.fromButton(); // Left from the column returns to the track row
+            zone = 'side';
+          }
           break;
         case 'enter':
           if (list.onButton) openArtistList(parts.credit(list.current));

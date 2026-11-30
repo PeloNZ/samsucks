@@ -1,5 +1,5 @@
 // The album strip: the artist's album covers in a row, a pooled set of tiles on a track that moves by transform.
-import { h, setTransform, toggleClass } from '../util/dom.js';
+import { h, setStyle, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from './pool.js';
 
 const TILE = 96; // cover size
@@ -19,7 +19,7 @@ export function createAlbumStrip(parent, server) {
   for (let i = 0; i < POOL; i++) {
     const tile = h('div', 'strip-tile', track);
     tile.setAttribute('role', 'img');
-    tile.style.visibility = 'hidden';
+    setStyle(tile, 'visibility', 'hidden');
     tiles.push({ el: tile, index: -1, img: h('img', 'strip-cover', tile) });
   }
   /** @type {any[]} */
@@ -32,12 +32,12 @@ export function createAlbumStrip(parent, server) {
       t.el.setAttribute('aria-label', albums[i].title);
       t.img.src = server.image(albums[i].thumb, TILE, TILE);
       t.index = i;
-      t.el.style.visibility = '';
+      setStyle(t.el, 'visibility', '');
       setTransform(t.el, 'translateX(' + i * STEP + 'px)');
     },
     onHide: slot => {
       tiles[slot].index = -1;
-      tiles[slot].el.style.visibility = 'hidden';
+      setStyle(tiles[slot].el, 'visibility', 'hidden');
     },
   });
   function render() {

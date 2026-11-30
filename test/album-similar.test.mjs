@@ -11,6 +11,7 @@ const { initMusic } = await import('../app/js/music/session.js');
 const { AlbumScreen } = await import('../app/js/screens/album.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
+const { createSimilar } = await import('../app/js/ui/similar-albums.js');
 
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
@@ -273,6 +274,18 @@ test('Down from the last chip row reaches the first similar tile, and Up returns
   assert.equal(focused(screen), ABYSS[0]);
   assert.equal(screen.onKey('up'), true);
   assert.equal(focused(screen), 'Bleak');
+});
+
+test('with one row of tiles, Down keeps the focus on its tile', () => {
+  const block = createSimilar({ image: () => '' }, () => {});
+  block.set(['A', 'B', 'C'].map((title, i) => ({ ratingKey: String(i), title, parentTitle: 'X', thumb: '' })));
+  block.setFocus(true);
+  block.onKey('right');
+  assert.equal(block.onKey('down'), true);
+  assert.equal(
+    block.el.all('similar-tile').findIndex(t => t.classList.contains('focus')),
+    1,
+  );
 });
 
 test('Left and Right move along a row of tiles, Down and Up between the two rows', async () => {

@@ -1,7 +1,7 @@
 // The Go to artist list: an overlay over the album page that lists the artists on a track.
 // While it is open it takes every key: Up and Down move between names in the library, OK opens one, Back closes.
 // A name not in the library is dimmed, marked, and skipped by focus.
-import { h, setText, toggleClass } from '../util/dom.js';
+import { h, setStyle, setText, toggleClass } from '../util/dom.js';
 import { createOverlay } from './overlay.js';
 
 const POOL = 8; // names shown; a longer credit is cut
@@ -17,7 +17,7 @@ export function createArtistList(parent, onPick) {
   for (let i = 0; i < POOL; i++) {
     const row = h('div', 'artist-list-row', el);
     rows.push({ el: row, name: h('span', 'artist-list-name', row), note: h('span', 'artist-list-note', row) });
-    row.style.visibility = 'hidden';
+    setStyle(row, 'visibility', 'hidden');
   }
   /** @type {{ name: string, artist: any }[]} */
   let entries = [];
@@ -52,7 +52,7 @@ export function createArtistList(parent, onPick) {
       entries = list.slice(0, POOL);
       rows.forEach((row, i) => {
         const entry = entries[i];
-        row.el.style.visibility = entry ? '' : 'hidden';
+        setStyle(row.el, 'visibility', entry ? '' : 'hidden');
         setText(row.name, entry ? entry.name : '');
         setText(row.note, entry && !entry.artist ? 'not in your library' : '');
         toggleClass(row.el, 'dim', !!entry && !entry.artist);

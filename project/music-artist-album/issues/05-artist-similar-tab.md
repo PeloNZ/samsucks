@@ -22,4 +22,4 @@ Add the Similar tab. Library similar artists (`/library/metadata/{a}/similar`) s
 
 ## Answer
 
-Merged from branch `worktree-agent-a6301a5e65ef43a0c` (696fd41). `app/js/music/similar.js` and `Server.similarArtists()`. The tab row is built from groups (`setGroup`: albums, similar, about); Similar and About show as soon as their data lands, and the album tabs are inserted before them when typing completes. Names not in the library are clamped to 3 lines under tiles, 11 with no tiles. The name compare is private to `similar.js`; ticket 12 should share it. `check.sh` passes.
+Merged from branch `worktree-agent-a6301a5e65ef43a0c` (696fd41). `app/js/music/similar.js` and `Server.similarArtists()`. The tab row is built from groups (`setGroup`: albums, similar, about); Similar and About show as soon as their data lands, and the album tabs are inserted before them when typing completes. Names not in the library are clamped to 3 lines under tiles, 11 with no tiles. The name compare is `app/js/util/names.js`, shared with the album credit (ticket 12). `check.sh` passes.

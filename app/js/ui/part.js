@@ -3,7 +3,7 @@
 import { h, toggleClass } from '../util/dom.js';
 import { realTimers } from '../util/timers.js';
 
-export const LOADER_MS = 100;
+const LOADER_MS = 100;
 
 /**
  * @param {HTMLElement} el  The part. It gets `part`, and `on` once `done()` runs.

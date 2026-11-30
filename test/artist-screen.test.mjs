@@ -33,7 +33,8 @@ const SP_STATION = 'server://m1/com.plexapp.plugins.library/library/metadata/300
 
 // Plex behind fetch, answering with the ticket 01 probe responses (test/fixtures/music/README.md).
 // `gates` maps a path to a promise that the answer waits for.
-function fakePlex(gates = {}) {
+// `fail` lists paths that answer 500.
+function fakePlex(gates = {}, fail = []) {
   const calls = [];
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
   globalThis.fetch = async (url, init = {}) => {
@@ -66,6 +67,7 @@ function fakePlex(gates = {}) {
     const similar = u.pathname.match(/^\/library\/metadata\/(\d+)\/similar$/);
     if (similar && SLUG[similar[1]]) body = fixture(FX + SLUG[similar[1]] + '-similar.json');
     if (gates[u.pathname]) await gates[u.pathname];
+    if (fail.includes(u.pathname)) return { ok: false, status: 500, text: async () => '' };
     if (!body) return { ok: false, status: 404, text: async () => '' };
     return reply(body.MediaContainer);
   };
@@ -92,8 +94,8 @@ const reset = () => {
 afterEach(reset);
 after(reset);
 
-async function open(artist = SP, { gates, timers } = {}) {
-  const calls = fakePlex(gates);
+async function open(artist = SP, { gates, timers, fail } = {}) {
+  const calls = fakePlex(gates, fail);
   const opened = [];
   const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
   session.server = server;
@@ -134,6 +136,16 @@ test('focus opens on Play; Enter creates a queue for the artist and plays its fi
   assert.equal(post(calls).params.key, undefined);
   assert.equal(post(calls).params.shuffle, undefined);
   assert.equal(opened.length, 1);
+});
+
+test('Enter on Play opens now-playing once the queue plays', async () => {
+  const { screen } = await open();
+  startRouter();
+  router.reset(screen);
+  inject('enter');
+  assert.equal(router.top(), screen); // the queue is not made yet
+  await flush();
+  assert.equal(router.top().name, 'nowplaying');
 });
 
 test('Shuffle, right of Play, plays the artist shuffled', async () => {
@@ -322,6 +334,13 @@ test('every Black Sabbath album sits in exactly one tab: 50, 15, 16, 17 and 2', 
     screen.onKey('right');
   }
   assert.deepEqual(sizes, [50, 15, 16, 17, 2]);
+});
+
+test('failed format and subformat tag calls put every Black Sabbath album under Albums: one tab of 100', async () => {
+  const { screen } = await open(BS, { fail: ['/library/sections/5/format', '/library/sections/5/subformat'] });
+  assert.deepEqual(tabLabels(screen), ['Popular', 'Albums', 'Similar', 'About']);
+  key(screen, 'down', 'right');
+  assert.equal(readTab(screen).length, 100);
 });
 
 test('an album with no format is under Albums; a subformat Live album is only under Live', async () => {
@@ -570,13 +589,14 @@ test('OK on a Similar tile opens that artist page', async () => {
 
 test('names in Similar[] that the library has are not repeated: Smashing Pumpkins lists 20 names under its 10 tiles', async () => {
   const { screen } = await open(SP);
-  const tags = fixture(FX + 'smashing-pumpkins-detail.json').MediaContainer.Metadata[0].Similar.map(s => s.tag);
-  const inLibrary = libraryTitles('smashing-pumpkins');
   const names = similarNames(screen);
   assert.equal(names, '');
   key(screen, 'down');
   for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
-  assert.equal(similarNames(screen), tags.filter(t => !inLibrary.includes(t)).join(', '));
+  assert.equal(
+    similarNames(screen),
+    "Zwan, Billy Corgan, Bush, Local H, Jane's Addiction, Temple of the Dog, Pixies, Toadies, Screaming Trees, Veruca Salt, Dinosaur Jr., Everclear, Hum, Blind Melon, Garbage, Mother Love Bone, Mudhoney, Mad Season, Filter, Soul Asylum",
+  );
   assert.equal(similarNames(screen).split(', ').length, 20);
   assert.equal(screen.el.find('artist-similar-names').classList.contains('hidden'), false);
 });
@@ -607,6 +627,19 @@ test('Chelsea Wolfe has a Similar tab with 30 names, no tiles and no Radio; Down
   assert.equal(screen.el.classList.contains('in-content'), false);
   screen.onKey('up');
   assert.equal(focused(screen), 'Play');
+});
+
+test('a failed similar artists call still lists the Similar[] names: Chelsea Wolfe shows its 30', async () => {
+  const shown = async fail => {
+    const { screen } = await open(CW, { fail });
+    key(screen, 'down');
+    for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
+    assert.equal(currentTab(screen), 'Similar');
+    return similarNames(screen);
+  };
+  const names = await shown([]);
+  assert.match(names, /^\S/);
+  assert.equal(await shown(['/library/metadata/26788/similar']), names);
 });
 
 test('AGONICA has no Similar tab and the names block stays hidden', async () => {

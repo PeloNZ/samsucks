@@ -173,8 +173,14 @@ export class Server {
    * @param {string} name
    */
   async artistByName(sectionId, name) {
-    const { items } = await this.items(sectionId, 0, 50, { type: 8, title: name.replace(/^the /i, '') });
-    return items.find(a => sameName(a.title, name)) || null;
+    const title = name.replace(/^the /i, '');
+    // `title` matches a substring, so the exact name can sort after other matches: read pages of 50 until it shows or they run out.
+    for (let start = 0; ; start += 50) {
+      const { total, items } = await this.items(sectionId, start, 50, { type: 8, title });
+      const found = items.find(a => sameName(a.title, name));
+      if (found) return found;
+      if (!items.length || start + 50 >= total) return null;
+    }
   }
 
   /**

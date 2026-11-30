@@ -31,6 +31,8 @@ const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8')).Med
 // Plex behind fetch: the album's real tracks and detail from the ticket 01 probe. `mutate` edits each track.
 // `lookups` maps a title searched in the Artists library to the fixture that answers it; any other title finds nothing.
 // `tweak.item` edits the album item the screen opens from; `tweak.noDetail` makes the album detail fail. The album's artist detail always answers with the section.
+// `tweak.detail` edits the album detail answer. `tweak.held` collects the Artists library lookups: each waits until its function runs.
+// `tweak.strip` gives the album strip its albums.
 async function open(id, mutate = t => t, lookups = {}, tweak = {}) {
   const detailFile = 'album-' + id + '-detail.json';
   const detail = existsSync(new URL(detailFile, DIR))
@@ -52,15 +54,19 @@ async function open(id, mutate = t => t, lookups = {}, tweak = {}) {
     calls.push(u.pathname + u.search);
     if (u.pathname === '/library/sections/5/all' && u.searchParams.get('type') === '8') {
       const file = lookups[u.searchParams.get('title')];
-      return reply(file ? fixture('artist-by-title-' + file + '.json') : { size: 0, totalSize: 0 });
+      const answer = reply(file ? fixture('artist-by-title-' + file + '.json') : { size: 0, totalSize: 0 });
+      return tweak.held ? new Promise(resolve => tweak.held.push(() => resolve(answer))) : answer;
     }
     if (u.pathname === '/library/metadata/' + id + '/children') return reply({ size: tracks.length, Metadata: tracks });
     if (u.pathname === '/library/metadata/' + id) {
-      return tweak.noDetail ? { ok: false, status: 500, text: async () => '' } : reply({ Metadata: [detail] });
+      if (tweak.noDetail) return { ok: false, status: 500, text: async () => '' };
+      return reply({ Metadata: [tweak.detail ? tweak.detail(detail) : detail] });
     }
     if (u.pathname === '/library/metadata/' + detail.parentRatingKey) {
       return reply({ Metadata: [{ ratingKey: detail.parentRatingKey, librarySectionID: 5 }] });
     }
+    const strip = '/library/metadata/' + detail.parentRatingKey + '/children';
+    if (tweak.strip && u.pathname === strip) return reply({ Metadata: tweak.strip(detail) });
     if (u.pathname.endsWith('/children')) return reply({ size: 0, Metadata: [] }); // the album strip
     if (init.method === 'POST' && u.pathname === '/playQueues') {
       const items = tracks.map((t, i) => ({ ...t, playQueueItemID: 2000 + i }));
@@ -107,6 +113,36 @@ async function openList(lookups = { 'Black Sabbath': 'black-sabbath' }, mutate =
   await flush();
   return o;
 }
+
+test('a Go to artist list still looking up names when the strip moves to another album never opens', async () => {
+  const held = [];
+  const later = d => ({ ratingKey: '99999', type: 'album', title: 'Later', parentRatingKey: d.parentRatingKey, parentTitle: 'DIO' });
+  const { screen } = await open('27834', t => t, { 'Black Sabbath': 'black-sabbath' }, { held, strip: d => [d, later(d)] });
+  goTo(screen, 'Country Girl');
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  while (screen.onKey('up')); // the tracks, the buttons, then the strip
+  screen.onKey('right');
+  assert.equal(screen.el.find('album-title').textContent, 'Later');
+  while (held.length) {
+    held.shift()();
+    await flush();
+  }
+  assert.ok(!listOf(screen).classList.contains('open'));
+});
+
+test('Left from the right column returns to the track row, not to its Artists button', async () => {
+  const { screen } = await open('27834', t => t, {}, { detail: d => ({ ...d, guid: 'plex://album/1', summary: 'A review.' }) });
+  await flush();
+  const row = goTo(screen, 'Country Girl');
+  screen.onKey('right'); // Artists ›
+  screen.onKey('right'); // the review box
+  assert.ok(screen.el.find('about-bio').classList.contains('focus'));
+  screen.onKey('left');
+  assert.ok(row.classList.contains('focus'));
+  assert.ok(!row.find('track-artists').classList.contains('focus'));
+});
 
 test('OK on "Artists ›" lists the album artist, then the credit names; names not in the library are dimmed and marked', async () => {
   const { screen } = await openList();

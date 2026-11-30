@@ -1,6 +1,6 @@
 // The Popular tab's content: labelled lists of track rows and one album card, scrolled by transform.
 // Track rows are pooled: a fixed set of row elements is refilled as the list scrolls. A label or the card is one element.
-import { h, setText, setTransform, toggleClass } from '../util/dom.js';
+import { h, setStyle, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from './pool.js';
 import { createTile, fillTile } from './tile.js';
 
@@ -28,7 +28,7 @@ export function createPopularList({ top, height, onPlay, onOpen }) {
   const slots = [];
   for (let i = 0; i < POOL; i++) {
     const row = h('div', 'pop-row', track);
-    row.style.visibility = 'hidden';
+    setStyle(row, 'visibility', 'hidden');
     slots.push({
       el: row,
       index: -1,
@@ -52,7 +52,7 @@ export function createPopularList({ top, height, onPlay, onOpen }) {
       const s = slots[slot];
       const r = rowList[i];
       s.index = i;
-      s.el.style.visibility = '';
+      setStyle(s.el, 'visibility', '');
       setTransform(s.el, 'translateY(' + r.y + 'px)');
       setText(s.title, r.track.title);
       setText(s.count, r.count);
@@ -61,7 +61,7 @@ export function createPopularList({ top, height, onPlay, onOpen }) {
     },
     onHide(slot) {
       slots[slot].index = -1;
-      slots[slot].el.style.visibility = 'hidden';
+      setStyle(slots[slot].el, 'visibility', 'hidden');
     },
   });
 

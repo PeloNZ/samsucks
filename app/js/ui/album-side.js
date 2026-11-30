@@ -22,13 +22,15 @@ export function createAlbumSide(screenEl, { panel, server, onTag, onOpen, timers
   const similar = createSimilar(server, onOpen);
   const aboutPart = createPart(about.el, screenEl, 'about-loader', timers);
   const similarPart = createPart(similar.el, screenEl, 'similar-loader', timers);
-  let hasAbout = false;
+  let aboutPlaced = false;
+  /** About is in the column and has an item to focus. */
+  const aboutFocusable = () => aboutPlaced && about.hasItems;
   let hasSimilar = false;
   let focus = false;
   let part = 'about'; // the block with focus: 'about' or 'similar'
 
   const render = () => {
-    about.setFocus(focus && part === 'about' && hasAbout);
+    about.setFocus(focus && part === 'about' && aboutFocusable());
     similar.setFocus(focus && part === 'similar' && hasSimilar);
   };
   /** Puts a block in the column, or takes it out. */
@@ -39,13 +41,13 @@ export function createAlbumSide(screenEl, { panel, server, onTag, onOpen, timers
 
   return {
     el,
-    /** True when a block is in the column. */
+    /** True when the column has an item to focus. */
     get hasContent() {
-      return hasAbout || hasSimilar;
+      return aboutFocusable() || hasSimilar;
     },
     /** A new album is loading: both blocks leave the column and both parts start again. */
     start() {
-      hasAbout = false;
+      aboutPlaced = false;
       hasSimilar = false;
       focus = false;
       place(about, false);
@@ -59,12 +61,12 @@ export function createAlbumSide(screenEl, { panel, server, onTag, onOpen, timers
      * @param {{ label: string, value: string }[]} [facts]
      */
     showAbout(detail, facts) {
-      hasAbout = !!detail;
+      aboutPlaced = !!detail;
       if (detail) {
         about.set(detail, facts);
         about.show(true);
       }
-      place(about, hasAbout);
+      place(about, aboutPlaced);
       aboutPart.done();
     },
     /** @param {any[]} albums  The similar albums; none leaves the block out. */
@@ -76,7 +78,7 @@ export function createAlbumSide(screenEl, { panel, server, onTag, onOpen, timers
     },
     /** Gives the column focus on its first block (true) or takes it back (false). */
     setFocus(on) {
-      if (on && !focus) part = hasAbout ? 'about' : 'similar';
+      if (on && !focus) part = aboutFocusable() ? 'about' : 'similar';
       focus = on;
       render();
     },
@@ -91,7 +93,7 @@ export function createAlbumSide(screenEl, { panel, server, onTag, onOpen, timers
         return about.onKey(action);
       }
       if (similar.onKey(action)) return true;
-      if (action === 'up' && hasAbout) {
+      if (action === 'up' && aboutFocusable()) {
         part = 'about';
         about.setFocus(true, true);
         render();

@@ -25,4 +25,4 @@ Build the panel so ticket 10 reuses it for the album review.
 
 ## Answer
 
-Merged from branch `worktree-agent-a4442b86caee16dee` (41c185a). Panel: `app/js/ui/text-panel.js` (reused by ticket 10; scrolls with `translateY`). About view: `app/js/ui/about.js` (renamed in the code review fixes; the album page uses it too) (bio cut at 400 characters with an ellipsis, chip rows). Ticket 05 changed the order: About shows as soon as the detail lands, and the album tabs are inserted before Similar and About when typing completes. Not tested: no bio with tags (no fixture has it).
+Merged from branch `worktree-agent-a4442b86caee16dee` (41c185a). Panel: `app/js/ui/text-panel.js` (reused by ticket 10; scrolls with `translateY`). About view: `app/js/ui/about.js`, which the album page uses too (bio cut at 400 characters with an ellipsis, chip rows). Tab order follows ticket 05: About shows as soon as the detail lands, and the album tabs are inserted before Similar and About when typing completes. Not tested: no bio with tags (no fixture has it).

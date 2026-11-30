@@ -269,7 +269,8 @@ test('Popular shows as the first tab while the albums are still being typed', as
     release = resolve;
   });
   const { screen } = await open(SP, { gateAlbums });
-  assert.deepEqual(tabLabels(screen), ['Popular', 'About']); // each tab shows when its own data lands
+  // Each tab shows when its own data lands. This fake has no similar artists, so Similar holds the detail's names.
+  assert.deepEqual(tabLabels(screen), ['Popular', 'Similar', 'About']);
   release();
   await flush();
   const after = tabLabels(screen);
@@ -296,6 +297,5 @@ test('after scrolling, the focused row holds the focused track: 24 Downs from th
   down(24); // 20 popular rows, then Most played
   const focus = rows(screen).filter(r => r.classList.contains('focus'));
   assert.equal(focus.length, 1);
-  const titles = [...new Set(fixture(FX + 'smashing-pumpkins-most-played.json').MediaContainer.Metadata.map(t => t.title))];
-  assert.equal(text(focus[0], 'pop-title'), titles[4]);
+  assert.equal(text(focus[0], 'pop-title'), 'I of the Mourning');
 });

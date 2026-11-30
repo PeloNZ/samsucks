@@ -4,8 +4,8 @@
 // The shell draws at once from the item passed in; the detail and the albums load as parts, each with its own loader.
 // The album tabs appear when the albums and their types have loaded.
 // Up from the hero is left to the app, so the chip can take focus. Back is never handled: it leaves the page from any zone.
-import { h, setHtml, setText, show, toggleClass } from '../util/dom.js';
-import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
+import { h, setText, show, toggleClass } from '../util/dom.js';
+import { iconButton, playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPart } from '../ui/part.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
@@ -22,6 +22,7 @@ import { error } from '../util/log.js';
 
 const PHOTO = 360;
 const GRID_TOP = 560;
+const GRID_H = 1080 - GRID_TOP - 54; // to 54 px above the bottom of the screen
 const GAP_X = 56; // six 240 px tiles end inside the right 5% margin
 const SIMILAR_H = 330; // one row of similar tiles; the names that are not in the library sit under it
 
@@ -49,7 +50,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   const tile = registry.kinds.square;
   const grid = new Grid({
     top: GRID_TOP,
-    height: 1080 - GRID_TOP - 54,
+    height: GRID_H,
     kind: 'square',
     cols: tile.cols,
     gapX: GAP_X,
@@ -60,7 +61,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   const gridPart = createPart(grid.el, el, 'albums-loader', timers);
   const popular = createPopularList({
     top: GRID_TOP,
-    height: 1080 - GRID_TOP - 54,
+    height: GRID_H,
     onPlay: t => playMusic({ kind: 'artist', item: artist, track: { key: t.key } }),
     onOpen: album => openItem(album),
   });
@@ -94,16 +95,9 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   let shownGrid = grid;
 
   const buttons = h('div', 'artist-buttons', el);
-  const button = (className, label, icon) => {
-    const b = h('div', 'btn btn-icon ' + className, buttons);
-    b.setAttribute('role', 'button');
-    b.setAttribute('aria-label', label);
-    setHtml(b, icon);
-    return b;
-  };
-  const play = button('artist-play', 'Play', playArrow);
-  const shuffle = button('artist-shuffle', 'Shuffle', shuffleIcon);
-  const radio = button('artist-radio hidden', 'Radio', radioIcon);
+  const play = iconButton(buttons, 'artist-play', 'Play', playArrow);
+  const shuffle = iconButton(buttons, 'artist-shuffle', 'Shuffle', shuffleIcon);
+  const radio = iconButton(buttons, 'artist-radio hidden', 'Radio', radioIcon);
   /** The station the detail names, or null. */
   let station = null;
   /** The visible hero buttons, left to right. */

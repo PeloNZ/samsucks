@@ -1,5 +1,5 @@
 // The pooled track list of the album and playlist pages: a fixed set of rows refilled as the list scrolls. The focused row sits fourth from the top once the list scrolls.
-import { h, setText, setTransform, toggleClass } from '../util/dom.js';
+import { h, setStyle, setText, setTransform, toggleClass } from '../util/dom.js';
 import { clock } from '../util/format.js';
 import { createPool } from './pool.js';
 
@@ -32,7 +32,7 @@ export function createTrackList(parent, { number, credit, isPlaying, withButtons
       time: h('span', 'track-time', row),
       button: withButtons ? h('span', 'track-artists', row) : null,
     });
-    row.style.visibility = 'hidden';
+    setStyle(row, 'visibility', 'hidden');
   }
   /** @type {any[]} */
   let tracks = [];
@@ -45,7 +45,7 @@ export function createTrackList(parent, { number, credit, isPlaying, withButtons
     const t = tracks[i];
     row.index = i;
     toggleClass(row.el, 'playing', isPlaying(t));
-    row.el.style.visibility = '';
+    setStyle(row.el, 'visibility', '');
     setTransform(row.el, 'translateY(' + i * ROW_H + 'px)');
     setText(row.num, number(t, i));
     setText(row.title, t.title);
@@ -59,7 +59,7 @@ export function createTrackList(parent, { number, credit, isPlaying, withButtons
     onAssign: fill,
     onHide: slot => {
       rows[slot].index = -1;
-      rows[slot].el.style.visibility = 'hidden';
+      setStyle(rows[slot].el, 'visibility', 'hidden');
     },
   });
 

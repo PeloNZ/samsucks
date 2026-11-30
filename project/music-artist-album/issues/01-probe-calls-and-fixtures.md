@@ -29,7 +29,7 @@ Probe work: tests skipped, no app code.
 
 The user ran `build/probe-artist.mjs` and `build/probe-artist-2.mjs` (GET only; the agent sandbox cannot read `.env`): 139 calls, all 200. Fixtures: `test/fixtures/music/artist-album/` (table in `test/fixtures/music/README.md`). Calls and findings: `project/music/probe.md`, "Artist and album pages".
 
-1. `type=8&title={name}` finds artists; `title` matches a substring without case. Remove a leading "The " before the call ("The Smashing Pumpkins" finds nothing). Ticket 13 is edited to say so.
+1. `type=8&title={name}` finds artists; `title` matches a substring without case. Remove a leading "The " before the call ("The Smashing Pumpkins" finds nothing). Ticket 13 says so.
 2. An artist style id filters the Artists library. Ticket 07 needs no change.
 3. Tag ids are shared between artist and album item types.
 
