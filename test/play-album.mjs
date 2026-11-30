@@ -18,7 +18,8 @@ export async function playAlbum(music, albumKey) {
       const mc = { playQueueID: 77, playQueueSelectedItemID: item.playQueueItemID, playQueueTotalCount: 1, Metadata: [item] };
       return { ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) };
     }
-    if (u.pathname === '/audio/:/transcode/universal/decision') return { ok: true, text: async () => fixture('transcode-decision-ok.json') };
+    if (u.pathname === '/audio/:/transcode/universal/decision')
+      return { ok: true, text: async () => fixture('transcode-decision-ok.json') };
     if (u.pathname.startsWith('/:/') || u.pathname.startsWith('/audio/')) return { ok: true, text: async () => '' };
     return other(url, init);
   };

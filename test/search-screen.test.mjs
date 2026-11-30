@@ -31,7 +31,13 @@ test('a search row of albums shows the note mark on the playing album, and a cha
     createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
-  const albums = ['a1', 'a2', 'a3'].map(k => ({ ratingKey: k, type: 'album', title: 'Album ' + k, parentTitle: 'Artist', thumb: '/t/' + k }));
+  const albums = ['a1', 'a2', 'a3'].map(k => ({
+    ratingKey: k,
+    type: 'album',
+    title: 'Album ' + k,
+    parentTitle: 'Artist',
+    thumb: '/t/' + k,
+  }));
   server.search = async () => [{ title: 'Albums', type: 'album', Metadata: albums }];
   const screen = SearchScreen();
   const input = screen.el.find('search-input');
