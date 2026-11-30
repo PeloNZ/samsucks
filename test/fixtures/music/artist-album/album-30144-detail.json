@@ -1,273 +1,273 @@
 {
- "MediaContainer": {
-  "size": 1,
-  "allowSync": true,
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "Metadata": [
-   {
-    "ratingKey": "30144",
-    "key": "/library/metadata/30144/children",
-    "parentRatingKey": "30087",
-    "guid": "plex://album/5d07c18d403c640290854730",
-    "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "studio": "Virgin",
-    "type": "album",
-    "title": "Rotten Apples: Greatest Hits",
-    "parentKey": "/library/metadata/30087",
-    "librarySectionTitle": "Music",
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
     "librarySectionID": 5,
-    "librarySectionKey": "/library/sections/5",
-    "parentTitle": "Smashing Pumpkins",
-    "summary": "Like many alt-rock bands, the Smashing Pumpkins sound better than expected as a singles band -- probably because their high points were singles, no matter how carefully created their albums were. The Smashing Pumpkins fit this bill particularly well for two reasons. For one, they rose up through the ranks in indie rock circles, where limited-edition singles on Sub Pop meant as much as a full-lengths on Caroline. Then, after they made it through the indie jungle, they had to fight their way onto MTV airwaves with songs and videos that sold their intricate albums. This was a good, even prosperous, situation when the Pumpkins (OK, when their leader, Billy Corgan) could balance their knack for great singles with their desire to make sweeping neo-concept albums like Siamese Dream and Mellon Collie and the Infinite Sadness. They did for a few years, conquering the alt-rock pack after Nirvana imploded, but the group itself eventually turned in on itself -- either because of Corgan's own hubris or the group's complacency. They had more than enough great material for a good compilation, and Greatest Hits almost fits the bill. Its main problem is that, like most even-handed compilations, it gives too much credence to the music made after the group's peak, at the expense of some of the group's better material. Essentially, anything that most listeners will want to hear wraps up 11 tracks into the 18-track album, when the collection dives into material from Adore and MACHINA -- two albums that aren't embarrassments, but really only of interest to the hardcore, particularly in how they desperately attempt to embrace the fleeting electronica fad of the '90s (something almost all alt-rock bands did, almost always to no avail). So, this collection bogs down more than it should, and because its final eight tracks are taken from the Pumpkins past their peak; consequently, it's hard to recommend this to anyone who just wants an album with all the hits. Yes, it does have many of the cuts that they'll want on one disc, including the non-LP \"Drown\" and \"Landslide,\" but the desire to justify two albums nobody bought -- especially at the expense of \"I Am One,\" \"Rocket,\" \"Geek USA,\" and \"Here Is No Why,\" among others -- hurts a collection that should have showcased the Pumpkins at their peak. ~ Stephen Thomas Erlewine",
-    "index": 1,
-    "rating": 8,
-    "year": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30087/thumb/1795836640",
-    "originallyAvailableAt": "2001-01-01",
-    "leafCount": 18,
-    "addedAt": 1758019271,
-    "updatedAt": 1772680082,
-    "loudnessAnalysisVersion": "2",
-    "Image": [
-     {
-      "alt": "Rotten Apples: Greatest Hits",
-      "type": "coverPoster",
-      "url": "/library/metadata/30144/thumb/1772680082"
-     },
-     {
-      "alt": "Rotten Apples: Greatest Hits",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "UltraBlurColors": {
-     "topLeft": "322c2b",
-     "topRight": "382e2e",
-     "bottomRight": "2c0d0f",
-     "bottomLeft": "2b2221"
-    },
-    "Genre": [
-     {
-      "id": 48461,
-      "filter": "genre=48461",
-      "tag": "Pop/Rock"
-     }
-    ],
-    "Style": [
-     {
-      "id": 49578,
-      "filter": "style=49578",
-      "tag": "Post-Grunge"
-     },
-     {
-      "id": 48684,
-      "filter": "style=48684",
-      "tag": "Indie Rock"
-     },
-     {
-      "id": 48476,
-      "filter": "style=48476",
-      "tag": "Alternative/Indie Rock"
-     },
-     {
-      "id": 48710,
-      "filter": "style=48710",
-      "tag": "Alternative Pop/Rock"
-     }
-    ],
-    "Format": [
-     {
-      "id": 48478,
-      "filter": "format=48478",
-      "tag": "Album"
-     }
-    ],
-    "Subformat": [
-     {
-      "id": 48479,
-      "filter": "subformat=48479",
-      "tag": "Compilation"
-     }
-    ],
-    "Guid": [
-     {
-      "id": "mbid://6b81f51b-c186-4559-b041-23ea362fa440"
-     }
-    ],
-    "Mood": [
-     {
-      "id": 48555,
-      "filter": "mood=48555",
-      "tag": "Literate"
-     },
-     {
-      "id": 48830,
-      "filter": "mood=48830",
-      "tag": "Stylish"
-     },
-     {
-      "id": 48565,
-      "filter": "mood=48565",
-      "tag": "Reflective"
-     },
-     {
-      "id": 48719,
-      "filter": "mood=48719",
-      "tag": "Snide"
-     },
-     {
-      "id": 49904,
-      "filter": "mood=49904",
-      "tag": "Plaintive"
-     },
-     {
-      "id": 48466,
-      "filter": "mood=48466",
-      "tag": "Epic"
-     },
-     {
-      "id": 48566,
-      "filter": "mood=48566",
-      "tag": "Atmospheric"
-     },
-     {
-      "id": 48558,
-      "filter": "mood=48558",
-      "tag": "Cathartic"
-     },
-     {
-      "id": 49859,
-      "filter": "mood=49859",
-      "tag": "Wry"
-     },
-     {
-      "id": 48690,
-      "filter": "mood=48690",
-      "tag": "Fiery"
-     },
-     {
-      "id": 48557,
-      "filter": "mood=48557",
-      "tag": "Dramatic"
-     },
-     {
-      "id": 48492,
-      "filter": "mood=48492",
-      "tag": "Visceral"
-     },
-     {
-      "id": 48503,
-      "filter": "mood=48503",
-      "tag": "Intense"
-     },
-     {
-      "id": 48490,
-      "filter": "mood=48490",
-      "tag": "Brooding"
-     },
-     {
-      "id": 48486,
-      "filter": "mood=48486",
-      "tag": "Angst-Ridden"
-     },
-     {
-      "id": 48559,
-      "filter": "mood=48559",
-      "tag": "Volatile"
-     },
-     {
-      "id": 50441,
-      "filter": "mood=50441",
-      "tag": "Precious"
-     },
-     {
-      "id": 48504,
-      "filter": "mood=48504",
-      "tag": "Gloomy"
-     },
-     {
-      "id": 48553,
-      "filter": "mood=48553",
-      "tag": "Somber"
-     },
-     {
-      "id": 48682,
-      "filter": "mood=48682",
-      "tag": "Brash"
-     },
-     {
-      "id": 49669,
-      "filter": "mood=49669",
-      "tag": "Gentle"
-     },
-     {
-      "id": 50477,
-      "filter": "mood=50477",
-      "tag": "Restrained"
-     },
-     {
-      "id": 49667,
-      "filter": "mood=49667",
-      "tag": "Laid-Back/Mellow"
-     },
-     {
-      "id": 48569,
-      "filter": "mood=48569",
-      "tag": "Aggressive"
-     },
-     {
-      "id": 48902,
-      "filter": "mood=48902",
-      "tag": "Poignant"
-     },
-     {
-      "id": 49902,
-      "filter": "mood=49902",
-      "tag": "Bittersweet"
-     },
-     {
-      "id": 48495,
-      "filter": "mood=48495",
-      "tag": "Theatrical"
-     },
-     {
-      "id": 48918,
-      "filter": "mood=48918",
-      "tag": "Melancholy"
-     },
-     {
-      "id": 49670,
-      "filter": "mood=49670",
-      "tag": "Wistful"
-     },
-     {
-      "id": 48507,
-      "filter": "mood=48507",
-      "tag": "Eerie"
-     },
-     {
-      "id": 48853,
-      "filter": "mood=48853",
-      "tag": "Sprawling"
-     },
-     {
-      "id": 48689,
-      "filter": "mood=48689",
-      "tag": "Energetic"
-     },
-     {
-      "id": 48677,
-      "filter": "mood=48677",
-      "tag": "Rousing"
-     }
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "30144",
+        "key": "/library/metadata/30144/children",
+        "parentRatingKey": "30087",
+        "guid": "plex://album/5d07c18d403c640290854730",
+        "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "studio": "Virgin",
+        "type": "album",
+        "title": "Rotten Apples: Greatest Hits",
+        "parentKey": "/library/metadata/30087",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Smashing Pumpkins",
+        "summary": "Like many alt-rock bands, the Smashing Pumpkins sound better than expected as a singles band -- probably because their high points were singles, no matter how carefully created their albums were. The Smashing Pumpkins fit this bill particularly well for two reasons. For one, they rose up through the ranks in indie rock circles, where limited-edition singles on Sub Pop meant as much as a full-lengths on Caroline. Then, after they made it through the indie jungle, they had to fight their way onto MTV airwaves with songs and videos that sold their intricate albums. This was a good, even prosperous, situation when the Pumpkins (OK, when their leader, Billy Corgan) could balance their knack for great singles with their desire to make sweeping neo-concept albums like Siamese Dream and Mellon Collie and the Infinite Sadness. They did for a few years, conquering the alt-rock pack after Nirvana imploded, but the group itself eventually turned in on itself -- either because of Corgan's own hubris or the group's complacency. They had more than enough great material for a good compilation, and Greatest Hits almost fits the bill. Its main problem is that, like most even-handed compilations, it gives too much credence to the music made after the group's peak, at the expense of some of the group's better material. Essentially, anything that most listeners will want to hear wraps up 11 tracks into the 18-track album, when the collection dives into material from Adore and MACHINA -- two albums that aren't embarrassments, but really only of interest to the hardcore, particularly in how they desperately attempt to embrace the fleeting electronica fad of the '90s (something almost all alt-rock bands did, almost always to no avail). So, this collection bogs down more than it should, and because its final eight tracks are taken from the Pumpkins past their peak; consequently, it's hard to recommend this to anyone who just wants an album with all the hits. Yes, it does have many of the cuts that they'll want on one disc, including the non-LP \"Drown\" and \"Landslide,\" but the desire to justify two albums nobody bought -- especially at the expense of \"I Am One,\" \"Rocket,\" \"Geek USA,\" and \"Here Is No Why,\" among others -- hurts a collection that should have showcased the Pumpkins at their peak. ~ Stephen Thomas Erlewine",
+        "index": 1,
+        "rating": 8,
+        "year": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30087/thumb/1795836640",
+        "originallyAvailableAt": "2001-01-01",
+        "leafCount": 18,
+        "addedAt": 1758019271,
+        "updatedAt": 1772680082,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "Rotten Apples: Greatest Hits",
+            "type": "coverPoster",
+            "url": "/library/metadata/30144/thumb/1772680082"
+          },
+          {
+            "alt": "Rotten Apples: Greatest Hits",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "322c2b",
+          "topRight": "382e2e",
+          "bottomRight": "2c0d0f",
+          "bottomLeft": "2b2221"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Style": [
+          {
+            "id": 49578,
+            "filter": "style=49578",
+            "tag": "Post-Grunge"
+          },
+          {
+            "id": 48684,
+            "filter": "style=48684",
+            "tag": "Indie Rock"
+          },
+          {
+            "id": 48476,
+            "filter": "style=48476",
+            "tag": "Alternative/Indie Rock"
+          },
+          {
+            "id": 48710,
+            "filter": "style=48710",
+            "tag": "Alternative Pop/Rock"
+          }
+        ],
+        "Format": [
+          {
+            "id": 48478,
+            "filter": "format=48478",
+            "tag": "Album"
+          }
+        ],
+        "Subformat": [
+          {
+            "id": 48479,
+            "filter": "subformat=48479",
+            "tag": "Compilation"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://6b81f51b-c186-4559-b041-23ea362fa440"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48555,
+            "filter": "mood=48555",
+            "tag": "Literate"
+          },
+          {
+            "id": 48830,
+            "filter": "mood=48830",
+            "tag": "Stylish"
+          },
+          {
+            "id": 48565,
+            "filter": "mood=48565",
+            "tag": "Reflective"
+          },
+          {
+            "id": 48719,
+            "filter": "mood=48719",
+            "tag": "Snide"
+          },
+          {
+            "id": 49904,
+            "filter": "mood=49904",
+            "tag": "Plaintive"
+          },
+          {
+            "id": 48466,
+            "filter": "mood=48466",
+            "tag": "Epic"
+          },
+          {
+            "id": 48566,
+            "filter": "mood=48566",
+            "tag": "Atmospheric"
+          },
+          {
+            "id": 48558,
+            "filter": "mood=48558",
+            "tag": "Cathartic"
+          },
+          {
+            "id": 49859,
+            "filter": "mood=49859",
+            "tag": "Wry"
+          },
+          {
+            "id": 48690,
+            "filter": "mood=48690",
+            "tag": "Fiery"
+          },
+          {
+            "id": 48557,
+            "filter": "mood=48557",
+            "tag": "Dramatic"
+          },
+          {
+            "id": 48492,
+            "filter": "mood=48492",
+            "tag": "Visceral"
+          },
+          {
+            "id": 48503,
+            "filter": "mood=48503",
+            "tag": "Intense"
+          },
+          {
+            "id": 48490,
+            "filter": "mood=48490",
+            "tag": "Brooding"
+          },
+          {
+            "id": 48486,
+            "filter": "mood=48486",
+            "tag": "Angst-Ridden"
+          },
+          {
+            "id": 48559,
+            "filter": "mood=48559",
+            "tag": "Volatile"
+          },
+          {
+            "id": 50441,
+            "filter": "mood=50441",
+            "tag": "Precious"
+          },
+          {
+            "id": 48504,
+            "filter": "mood=48504",
+            "tag": "Gloomy"
+          },
+          {
+            "id": 48553,
+            "filter": "mood=48553",
+            "tag": "Somber"
+          },
+          {
+            "id": 48682,
+            "filter": "mood=48682",
+            "tag": "Brash"
+          },
+          {
+            "id": 49669,
+            "filter": "mood=49669",
+            "tag": "Gentle"
+          },
+          {
+            "id": 50477,
+            "filter": "mood=50477",
+            "tag": "Restrained"
+          },
+          {
+            "id": 49667,
+            "filter": "mood=49667",
+            "tag": "Laid-Back/Mellow"
+          },
+          {
+            "id": 48569,
+            "filter": "mood=48569",
+            "tag": "Aggressive"
+          },
+          {
+            "id": 48902,
+            "filter": "mood=48902",
+            "tag": "Poignant"
+          },
+          {
+            "id": 49902,
+            "filter": "mood=49902",
+            "tag": "Bittersweet"
+          },
+          {
+            "id": 48495,
+            "filter": "mood=48495",
+            "tag": "Theatrical"
+          },
+          {
+            "id": 48918,
+            "filter": "mood=48918",
+            "tag": "Melancholy"
+          },
+          {
+            "id": 49670,
+            "filter": "mood=49670",
+            "tag": "Wistful"
+          },
+          {
+            "id": 48507,
+            "filter": "mood=48507",
+            "tag": "Eerie"
+          },
+          {
+            "id": 48853,
+            "filter": "mood=48853",
+            "tag": "Sprawling"
+          },
+          {
+            "id": 48689,
+            "filter": "mood=48689",
+            "tag": "Energetic"
+          },
+          {
+            "id": 48677,
+            "filter": "mood=48677",
+            "tag": "Rousing"
+          }
+        ]
+      }
     ]
-   }
-  ]
- }
+  }
 }

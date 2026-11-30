@@ -1,734 +1,734 @@
 {
- "MediaContainer": {
-  "size": 17,
-  "allowSync": true,
-  "art": "/library/metadata/30087/art/1795836640",
-  "grandparentRatingKey": 30087,
-  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-  "grandparentTitle": "Smashing Pumpkins",
-  "identifier": "com.plexapp.plugins.library",
-  "key": "30263",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "parentIndex": 1,
-  "parentTitle": "Adore Demos II",
-  "parentYear": 1999,
-  "thumb": "/library/metadata/30263/thumb/1772680076",
-  "title1": "Smashing Pumpkins",
-  "title2": "Adore Demos II",
-  "viewGroup": "track",
-  "viewMode": 65593,
-  "Metadata": [
-   {
-    "ratingKey": "30264",
-    "key": "/library/metadata/30264",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cf8e403c6402901f109a",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Lover",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
+  "MediaContainer": {
+    "size": 17,
+    "allowSync": true,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentRatingKey": 30087,
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
     "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 1,
+    "identifier": "com.plexapp.plugins.library",
+    "key": "30263",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
     "parentIndex": 1,
-    "ratingCount": 3132,
+    "parentTitle": "Adore Demos II",
     "parentYear": 1999,
     "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 170800,
-    "addedAt": 1741970382,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Lover",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Lover",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
+    "title1": "Smashing Pumpkins",
+    "title2": "Adore Demos II",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "30264",
+        "key": "/library/metadata/30264",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cf8e403c6402901f109a",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Lover",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 3132,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 170800,
+        "addedAt": 1741970382,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Lover",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Lover",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30265",
+        "key": "/library/metadata/30265",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cf8e403c6402901f109c",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Let Me Give The World To You",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 31505,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 251920,
+        "addedAt": 1741970404,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Let Me Give The World To You",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Let Me Give The World To You",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30266",
+        "key": "/library/metadata/30266",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d8ffa",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Because You Are",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 27664,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 236346,
+        "addedAt": 1741969918,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Because You Are",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Because You Are",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30267",
+        "key": "/library/metadata/30267",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d8b08",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Satellites",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 959,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 213733,
+        "addedAt": 1741970096,
+        "updatedAt": 1791866300,
+        "Image": [
+          {
+            "alt": "Satellites",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Satellites",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30268",
+        "key": "/library/metadata/30268",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d8bc1",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Without You",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 1226,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 221493,
+        "addedAt": 1741970024,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Without You",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Without You",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30269",
+        "key": "/library/metadata/30269",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d8bb2",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Joy",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 942,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 121640,
+        "addedAt": 1741970410,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Joy",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Joy",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30270",
+        "key": "/library/metadata/30270",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d9246",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Blissed And Gone",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 59,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 265666,
+        "addedAt": 1741970421,
+        "updatedAt": 1779250194,
+        "Image": [
+          {
+            "alt": "Blissed And Gone",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Blissed And Gone",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30271",
+        "key": "/library/metadata/30271",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde4403c640290f96bcc",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Saturnine",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 42409,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 228293,
+        "addedAt": 1741970421,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Saturnine",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Saturnine",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30272",
+        "key": "/library/metadata/30272",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21d403c6402905d9403",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Cross (cut)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 484,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 178040,
+        "addedAt": 1741970374,
+        "updatedAt": 1789099246,
+        "Image": [
+          {
+            "alt": "Cross (cut)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Cross (cut)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30273",
+        "key": "/library/metadata/30273",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d929d",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Winterlong",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "ratingCount": 26788,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 304333,
+        "addedAt": 1741970370,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Winterlong",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Winterlong",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30274",
+        "key": "/library/metadata/30274",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d8f9c",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Soot And Stars",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "ratingCount": 22474,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 397493,
+        "addedAt": 1741970219,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Soot And Stars",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Soot And Stars",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30275",
+        "key": "/library/metadata/30275",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07d1bf403c64029051baab",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Chewing Gum",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "ratingCount": 3780,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 177733,
+        "addedAt": 1741970253,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Chewing Gum",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Chewing Gum",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30276",
+        "key": "/library/metadata/30276",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07d1bf403c64029051b2d6",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Do You Close Your Eyes",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "ratingCount": 3798,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 185840,
+        "addedAt": 1741970416,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Do You Close Your Eyes",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Do You Close Your Eyes",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30277",
+        "key": "/library/metadata/30277",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde4403c640290f96bc1",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "My Mistake",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 1,
+        "ratingCount": 30221,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 239800,
+        "addedAt": 1741970383,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "My Mistake",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "My Mistake",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30278",
+        "key": "/library/metadata/30278",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d8c75",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Jersey Shore",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 15,
+        "parentIndex": 1,
+        "ratingCount": 893,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 224333,
+        "addedAt": 1741970377,
+        "updatedAt": 1791866300,
+        "Image": [
+          {
+            "alt": "Jersey Shore",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Jersey Shore",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30279",
+        "key": "/library/metadata/30279",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d90fa",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Valentine",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 16,
+        "parentIndex": 1,
+        "ratingCount": 954,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 265866,
+        "addedAt": 1741970378,
+        "updatedAt": 1794545475,
+        "Image": [
+          {
+            "alt": "Valentine",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Valentine",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30280",
+        "key": "/library/metadata/30280",
+        "parentRatingKey": "30263",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07e21c403c6402905d919d",
+        "parentGuid": "plex://album/5d07c670403c640290b1139d",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "[no label]",
+        "type": "track",
+        "title": "Waiting (cut)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30263",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Adore Demos II",
+        "summary": "",
+        "index": 17,
+        "parentIndex": 1,
+        "ratingCount": 482,
+        "parentYear": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30263/thumb/1772680076",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 81106,
+        "addedAt": 1741970108,
+        "updatedAt": 1783914725,
+        "Image": [
+          {
+            "alt": "Waiting (cut)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Waiting (cut)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "ratingKey": "30265",
-    "key": "/library/metadata/30265",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cf8e403c6402901f109c",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Let Me Give The World To You",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 2,
-    "parentIndex": 1,
-    "ratingCount": 31505,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 251920,
-    "addedAt": 1741970404,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Let Me Give The World To You",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Let Me Give The World To You",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30266",
-    "key": "/library/metadata/30266",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d8ffa",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Because You Are",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 3,
-    "parentIndex": 1,
-    "ratingCount": 27664,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 236346,
-    "addedAt": 1741969918,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Because You Are",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Because You Are",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30267",
-    "key": "/library/metadata/30267",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d8b08",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Satellites",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 4,
-    "parentIndex": 1,
-    "ratingCount": 959,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 213733,
-    "addedAt": 1741970096,
-    "updatedAt": 1791866300,
-    "Image": [
-     {
-      "alt": "Satellites",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Satellites",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30268",
-    "key": "/library/metadata/30268",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d8bc1",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Without You",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 5,
-    "parentIndex": 1,
-    "ratingCount": 1226,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 221493,
-    "addedAt": 1741970024,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Without You",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Without You",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30269",
-    "key": "/library/metadata/30269",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d8bb2",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Joy",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 6,
-    "parentIndex": 1,
-    "ratingCount": 942,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 121640,
-    "addedAt": 1741970410,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Joy",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Joy",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30270",
-    "key": "/library/metadata/30270",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d9246",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Blissed And Gone",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 7,
-    "parentIndex": 1,
-    "ratingCount": 59,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 265666,
-    "addedAt": 1741970421,
-    "updatedAt": 1779250194,
-    "Image": [
-     {
-      "alt": "Blissed And Gone",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Blissed And Gone",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30271",
-    "key": "/library/metadata/30271",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde4403c640290f96bcc",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Saturnine",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 8,
-    "parentIndex": 1,
-    "ratingCount": 42409,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 228293,
-    "addedAt": 1741970421,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Saturnine",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Saturnine",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30272",
-    "key": "/library/metadata/30272",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21d403c6402905d9403",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Cross (cut)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 9,
-    "parentIndex": 1,
-    "ratingCount": 484,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 178040,
-    "addedAt": 1741970374,
-    "updatedAt": 1789099246,
-    "Image": [
-     {
-      "alt": "Cross (cut)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Cross (cut)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30273",
-    "key": "/library/metadata/30273",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d929d",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Winterlong",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 10,
-    "parentIndex": 1,
-    "ratingCount": 26788,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 304333,
-    "addedAt": 1741970370,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Winterlong",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Winterlong",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30274",
-    "key": "/library/metadata/30274",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d8f9c",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Soot And Stars",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 11,
-    "parentIndex": 1,
-    "ratingCount": 22474,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 397493,
-    "addedAt": 1741970219,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Soot And Stars",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Soot And Stars",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30275",
-    "key": "/library/metadata/30275",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07d1bf403c64029051baab",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Chewing Gum",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 12,
-    "parentIndex": 1,
-    "ratingCount": 3780,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 177733,
-    "addedAt": 1741970253,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Chewing Gum",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Chewing Gum",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30276",
-    "key": "/library/metadata/30276",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07d1bf403c64029051b2d6",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Do You Close Your Eyes",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 13,
-    "parentIndex": 1,
-    "ratingCount": 3798,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 185840,
-    "addedAt": 1741970416,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Do You Close Your Eyes",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Do You Close Your Eyes",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30277",
-    "key": "/library/metadata/30277",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde4403c640290f96bc1",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "My Mistake",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 14,
-    "parentIndex": 1,
-    "ratingCount": 30221,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 239800,
-    "addedAt": 1741970383,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "My Mistake",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "My Mistake",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30278",
-    "key": "/library/metadata/30278",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d8c75",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Jersey Shore",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 15,
-    "parentIndex": 1,
-    "ratingCount": 893,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 224333,
-    "addedAt": 1741970377,
-    "updatedAt": 1791866300,
-    "Image": [
-     {
-      "alt": "Jersey Shore",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Jersey Shore",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30279",
-    "key": "/library/metadata/30279",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d90fa",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Valentine",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 16,
-    "parentIndex": 1,
-    "ratingCount": 954,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 265866,
-    "addedAt": 1741970378,
-    "updatedAt": 1794545475,
-    "Image": [
-     {
-      "alt": "Valentine",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Valentine",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30280",
-    "key": "/library/metadata/30280",
-    "parentRatingKey": "30263",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07e21c403c6402905d919d",
-    "parentGuid": "plex://album/5d07c670403c640290b1139d",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "[no label]",
-    "type": "track",
-    "title": "Waiting (cut)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30263",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Adore Demos II",
-    "summary": "",
-    "index": 17,
-    "parentIndex": 1,
-    "ratingCount": 482,
-    "parentYear": 1999,
-    "thumb": "/library/metadata/30263/thumb/1772680076",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30263/thumb/1772680076",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 81106,
-    "addedAt": 1741970108,
-    "updatedAt": 1783914725,
-    "Image": [
-     {
-      "alt": "Waiting (cut)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Waiting (cut)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   }
-  ]
- }
+  }
 }

@@ -1,286 +1,286 @@
 {
- "MediaContainer": {
-  "size": 1,
-  "allowSync": true,
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "Metadata": [
-   {
-    "ratingKey": "30203",
-    "key": "/library/metadata/30203/children",
-    "parentRatingKey": "30087",
-    "guid": "plex://album/5d07c170403c640290845463",
-    "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "studio": "Hut Recordings",
-    "type": "album",
-    "title": "MACHINA/the machines of God",
-    "parentKey": "/library/metadata/30087",
-    "librarySectionTitle": "Music",
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
     "librarySectionID": 5,
-    "librarySectionKey": "/library/sections/5",
-    "parentTitle": "Smashing Pumpkins",
-    "summary": "Any record called MACHINA/The Machines of God couldn't be a pure rock album. The title suggests this is a concept album, which are at least a little progressive. As it happens, MACHINA is a lot progressive. Though it's damn near impossible to figure out the story line, the album plays like a concept album, with each track floating into the next, winding up with an album artier than Adore. That's not a liability, since the Smashing Pumpkins were always arty, yet Billy Corgan was very clever in camouflaging his artiness. \"The Everlasting Gaze\" rocks more overtly than anything on Adore, and the storybook-styled artwork deliberately evokes memories of Mellon Collie. Enthusiasts will find moments to admire throughout MACHINA, but ultimately, they might be disappointed with a record that crosses Mellon Collie with Adore without relying on the strengths of either. MACHINA appears to be ornately straightforward, yet as it progresses, it becomes increasingly insular. By the time it gets to \"Heavy Metal Machine,\" designed as the record's crushing centerpiece, its weaknesses become apparent. \"Heavy Metal Machine\" should be a brutal, bruising experience, yet it's toothless, processed within an inch of its life. It becomes clear that the chief strength of the album is production. Not once does MACHINA ever feel like the work of a band; it feels as if it was painstakingly assembled by Corgan and Flood. The Smashing Pumpkins have always been Corgan's band, but they've never sounded like a solo vehicle the way that they do here. ~ Stephen Thomas Erlewine",
-    "index": 1,
-    "rating": 6,
-    "year": 2000,
-    "thumb": "/library/metadata/30203/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30087/thumb/1795836640",
-    "originallyAvailableAt": "2000-02-28",
-    "leafCount": 15,
-    "addedAt": 1758019275,
-    "updatedAt": 1772680078,
-    "loudnessAnalysisVersion": "2",
-    "Image": [
-     {
-      "alt": "MACHINA/the machines of God",
-      "type": "coverPoster",
-      "url": "/library/metadata/30203/thumb/1772680078"
-     },
-     {
-      "alt": "MACHINA/the machines of God",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "UltraBlurColors": {
-     "topLeft": "4f1914",
-     "topRight": "a72530",
-     "bottomRight": "532217",
-     "bottomLeft": "a9202e"
-    },
-    "Genre": [
-     {
-      "id": 48461,
-      "filter": "genre=48461",
-      "tag": "Pop/Rock"
-     }
-    ],
-    "Style": [
-     {
-      "id": 48710,
-      "filter": "style=48710",
-      "tag": "Alternative Pop/Rock"
-     },
-     {
-      "id": 48476,
-      "filter": "style=48476",
-      "tag": "Alternative/Indie Rock"
-     },
-     {
-      "id": 49578,
-      "filter": "style=49578",
-      "tag": "Post-Grunge"
-     }
-    ],
-    "Format": [
-     {
-      "id": 48478,
-      "filter": "format=48478",
-      "tag": "Album"
-     }
-    ],
-    "Guid": [
-     {
-      "id": "mbid://55ef32fe-13ec-353d-b768-48216b3fd821"
-     }
-    ],
-    "Mood": [
-     {
-      "id": 48853,
-      "filter": "mood=48853",
-      "tag": "Sprawling"
-     },
-     {
-      "id": 49859,
-      "filter": "mood=49859",
-      "tag": "Wry"
-     },
-     {
-      "id": 48553,
-      "filter": "mood=48553",
-      "tag": "Somber"
-     },
-     {
-      "id": 49904,
-      "filter": "mood=49904",
-      "tag": "Plaintive"
-     },
-     {
-      "id": 48488,
-      "filter": "mood=48488",
-      "tag": "Nocturnal"
-     },
-     {
-      "id": 48682,
-      "filter": "mood=48682",
-      "tag": "Brash"
-     },
-     {
-      "id": 48554,
-      "filter": "mood=48554",
-      "tag": "Urgent"
-     },
-     {
-      "id": 48503,
-      "filter": "mood=48503",
-      "tag": "Intense"
-     },
-     {
-      "id": 48557,
-      "filter": "mood=48557",
-      "tag": "Dramatic"
-     },
-     {
-      "id": 48689,
-      "filter": "mood=48689",
-      "tag": "Energetic"
-     },
-     {
-      "id": 48959,
-      "filter": "mood=48959",
-      "tag": "Dreamy"
-     },
-     {
-      "id": 50441,
-      "filter": "mood=50441",
-      "tag": "Precious"
-     },
-     {
-      "id": 50440,
-      "filter": "mood=50440",
-      "tag": "Sweet"
-     },
-     {
-      "id": 50390,
-      "filter": "mood=50390",
-      "tag": "Smooth"
-     },
-     {
-      "id": 48902,
-      "filter": "mood=48902",
-      "tag": "Poignant"
-     },
-     {
-      "id": 48486,
-      "filter": "mood=48486",
-      "tag": "Angst-Ridden"
-     },
-     {
-      "id": 48495,
-      "filter": "mood=48495",
-      "tag": "Theatrical"
-     },
-     {
-      "id": 48569,
-      "filter": "mood=48569",
-      "tag": "Aggressive"
-     },
-     {
-      "id": 48558,
-      "filter": "mood=48558",
-      "tag": "Cathartic"
-     },
-     {
-      "id": 48484,
-      "filter": "mood=48484",
-      "tag": "Confrontational"
-     },
-     {
-      "id": 48677,
-      "filter": "mood=48677",
-      "tag": "Rousing"
-     },
-     {
-      "id": 48566,
-      "filter": "mood=48566",
-      "tag": "Atmospheric"
-     },
-     {
-      "id": 48821,
-      "filter": "mood=48821",
-      "tag": "Lively"
-     },
-     {
-      "id": 48866,
-      "filter": "mood=48866",
-      "tag": "Exuberant"
-     },
-     {
-      "id": 49902,
-      "filter": "mood=49902",
-      "tag": "Bittersweet"
-     },
-     {
-      "id": 48504,
-      "filter": "mood=48504",
-      "tag": "Gloomy"
-     },
-     {
-      "id": 48490,
-      "filter": "mood=48490",
-      "tag": "Brooding"
-     },
-     {
-      "id": 48925,
-      "filter": "mood=48925",
-      "tag": "Yearning"
-     },
-     {
-      "id": 48555,
-      "filter": "mood=48555",
-      "tag": "Literate"
-     },
-     {
-      "id": 48563,
-      "filter": "mood=48563",
-      "tag": "Refined"
-     },
-     {
-      "id": 50477,
-      "filter": "mood=50477",
-      "tag": "Restrained"
-     },
-     {
-      "id": 50410,
-      "filter": "mood=50410",
-      "tag": "Soothing"
-     },
-     {
-      "id": 49822,
-      "filter": "mood=49822",
-      "tag": "Intimate"
-     },
-     {
-      "id": 49903,
-      "filter": "mood=49903",
-      "tag": "Delicate"
-     },
-     {
-      "id": 48564,
-      "filter": "mood=48564",
-      "tag": "Ethereal"
-     },
-     {
-      "id": 50389,
-      "filter": "mood=50389",
-      "tag": "Light"
-     },
-     {
-      "id": 48918,
-      "filter": "mood=48918",
-      "tag": "Melancholy"
-     },
-     {
-      "id": 48562,
-      "filter": "mood=48562",
-      "tag": "Hypnotic"
-     }
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "30203",
+        "key": "/library/metadata/30203/children",
+        "parentRatingKey": "30087",
+        "guid": "plex://album/5d07c170403c640290845463",
+        "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "studio": "Hut Recordings",
+        "type": "album",
+        "title": "MACHINA/the machines of God",
+        "parentKey": "/library/metadata/30087",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Smashing Pumpkins",
+        "summary": "Any record called MACHINA/The Machines of God couldn't be a pure rock album. The title suggests this is a concept album, which are at least a little progressive. As it happens, MACHINA is a lot progressive. Though it's damn near impossible to figure out the story line, the album plays like a concept album, with each track floating into the next, winding up with an album artier than Adore. That's not a liability, since the Smashing Pumpkins were always arty, yet Billy Corgan was very clever in camouflaging his artiness. \"The Everlasting Gaze\" rocks more overtly than anything on Adore, and the storybook-styled artwork deliberately evokes memories of Mellon Collie. Enthusiasts will find moments to admire throughout MACHINA, but ultimately, they might be disappointed with a record that crosses Mellon Collie with Adore without relying on the strengths of either. MACHINA appears to be ornately straightforward, yet as it progresses, it becomes increasingly insular. By the time it gets to \"Heavy Metal Machine,\" designed as the record's crushing centerpiece, its weaknesses become apparent. \"Heavy Metal Machine\" should be a brutal, bruising experience, yet it's toothless, processed within an inch of its life. It becomes clear that the chief strength of the album is production. Not once does MACHINA ever feel like the work of a band; it feels as if it was painstakingly assembled by Corgan and Flood. The Smashing Pumpkins have always been Corgan's band, but they've never sounded like a solo vehicle the way that they do here. ~ Stephen Thomas Erlewine",
+        "index": 1,
+        "rating": 6,
+        "year": 2000,
+        "thumb": "/library/metadata/30203/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30087/thumb/1795836640",
+        "originallyAvailableAt": "2000-02-28",
+        "leafCount": 15,
+        "addedAt": 1758019275,
+        "updatedAt": 1772680078,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "MACHINA/the machines of God",
+            "type": "coverPoster",
+            "url": "/library/metadata/30203/thumb/1772680078"
+          },
+          {
+            "alt": "MACHINA/the machines of God",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "4f1914",
+          "topRight": "a72530",
+          "bottomRight": "532217",
+          "bottomLeft": "a9202e"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Style": [
+          {
+            "id": 48710,
+            "filter": "style=48710",
+            "tag": "Alternative Pop/Rock"
+          },
+          {
+            "id": 48476,
+            "filter": "style=48476",
+            "tag": "Alternative/Indie Rock"
+          },
+          {
+            "id": 49578,
+            "filter": "style=49578",
+            "tag": "Post-Grunge"
+          }
+        ],
+        "Format": [
+          {
+            "id": 48478,
+            "filter": "format=48478",
+            "tag": "Album"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://55ef32fe-13ec-353d-b768-48216b3fd821"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48853,
+            "filter": "mood=48853",
+            "tag": "Sprawling"
+          },
+          {
+            "id": 49859,
+            "filter": "mood=49859",
+            "tag": "Wry"
+          },
+          {
+            "id": 48553,
+            "filter": "mood=48553",
+            "tag": "Somber"
+          },
+          {
+            "id": 49904,
+            "filter": "mood=49904",
+            "tag": "Plaintive"
+          },
+          {
+            "id": 48488,
+            "filter": "mood=48488",
+            "tag": "Nocturnal"
+          },
+          {
+            "id": 48682,
+            "filter": "mood=48682",
+            "tag": "Brash"
+          },
+          {
+            "id": 48554,
+            "filter": "mood=48554",
+            "tag": "Urgent"
+          },
+          {
+            "id": 48503,
+            "filter": "mood=48503",
+            "tag": "Intense"
+          },
+          {
+            "id": 48557,
+            "filter": "mood=48557",
+            "tag": "Dramatic"
+          },
+          {
+            "id": 48689,
+            "filter": "mood=48689",
+            "tag": "Energetic"
+          },
+          {
+            "id": 48959,
+            "filter": "mood=48959",
+            "tag": "Dreamy"
+          },
+          {
+            "id": 50441,
+            "filter": "mood=50441",
+            "tag": "Precious"
+          },
+          {
+            "id": 50440,
+            "filter": "mood=50440",
+            "tag": "Sweet"
+          },
+          {
+            "id": 50390,
+            "filter": "mood=50390",
+            "tag": "Smooth"
+          },
+          {
+            "id": 48902,
+            "filter": "mood=48902",
+            "tag": "Poignant"
+          },
+          {
+            "id": 48486,
+            "filter": "mood=48486",
+            "tag": "Angst-Ridden"
+          },
+          {
+            "id": 48495,
+            "filter": "mood=48495",
+            "tag": "Theatrical"
+          },
+          {
+            "id": 48569,
+            "filter": "mood=48569",
+            "tag": "Aggressive"
+          },
+          {
+            "id": 48558,
+            "filter": "mood=48558",
+            "tag": "Cathartic"
+          },
+          {
+            "id": 48484,
+            "filter": "mood=48484",
+            "tag": "Confrontational"
+          },
+          {
+            "id": 48677,
+            "filter": "mood=48677",
+            "tag": "Rousing"
+          },
+          {
+            "id": 48566,
+            "filter": "mood=48566",
+            "tag": "Atmospheric"
+          },
+          {
+            "id": 48821,
+            "filter": "mood=48821",
+            "tag": "Lively"
+          },
+          {
+            "id": 48866,
+            "filter": "mood=48866",
+            "tag": "Exuberant"
+          },
+          {
+            "id": 49902,
+            "filter": "mood=49902",
+            "tag": "Bittersweet"
+          },
+          {
+            "id": 48504,
+            "filter": "mood=48504",
+            "tag": "Gloomy"
+          },
+          {
+            "id": 48490,
+            "filter": "mood=48490",
+            "tag": "Brooding"
+          },
+          {
+            "id": 48925,
+            "filter": "mood=48925",
+            "tag": "Yearning"
+          },
+          {
+            "id": 48555,
+            "filter": "mood=48555",
+            "tag": "Literate"
+          },
+          {
+            "id": 48563,
+            "filter": "mood=48563",
+            "tag": "Refined"
+          },
+          {
+            "id": 50477,
+            "filter": "mood=50477",
+            "tag": "Restrained"
+          },
+          {
+            "id": 50410,
+            "filter": "mood=50410",
+            "tag": "Soothing"
+          },
+          {
+            "id": 49822,
+            "filter": "mood=49822",
+            "tag": "Intimate"
+          },
+          {
+            "id": 49903,
+            "filter": "mood=49903",
+            "tag": "Delicate"
+          },
+          {
+            "id": 48564,
+            "filter": "mood=48564",
+            "tag": "Ethereal"
+          },
+          {
+            "id": 50389,
+            "filter": "mood=50389",
+            "tag": "Light"
+          },
+          {
+            "id": 48918,
+            "filter": "mood=48918",
+            "tag": "Melancholy"
+          },
+          {
+            "id": 48562,
+            "filter": "mood=48562",
+            "tag": "Hypnotic"
+          }
+        ]
+      }
     ]
-   }
-  ]
- }
+  }
 }

@@ -1,48 +1,48 @@
 {
- "MediaContainer": {
-  "size": 1,
-  "totalSize": 1,
-  "offset": 0,
-  "allowSync": true,
-  "art": "/:/resources/artist-fanart.jpg",
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "thumb": "/:/resources/artist.png",
-  "title1": "Music",
-  "title2": "All Artists",
-  "viewGroup": "artist",
-  "viewMode": 65592,
-  "Metadata": [
-   {
-    "ratingKey": "30087",
-    "key": "/library/metadata/30087/children",
-    "guid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "artist",
-    "title": "Smashing Pumpkins",
-    "index": 1,
-    "thumb": "/library/metadata/30087/thumb/1795836640",
-    "art": "/library/metadata/30087/art/1795836640",
-    "UltraBlurColors": {
-     "topLeft": "072b60",
-     "topRight": "102f6d",
-     "bottomRight": "2b255b",
-     "bottomLeft": "15337d"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ],
-    "Country": [
-     {
-      "tag": "United States of America"
-     }
+  "MediaContainer": {
+    "size": 1,
+    "totalSize": 1,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "30087",
+        "key": "/library/metadata/30087/children",
+        "guid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "artist",
+        "title": "Smashing Pumpkins",
+        "index": 1,
+        "thumb": "/library/metadata/30087/thumb/1795836640",
+        "art": "/library/metadata/30087/art/1795836640",
+        "UltraBlurColors": {
+          "topLeft": "072b60",
+          "topRight": "102f6d",
+          "bottomRight": "2b255b",
+          "bottomLeft": "15337d"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "United States of America"
+          }
+        ]
+      }
     ]
-   }
-  ]
- }
+  }
 }

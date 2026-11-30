@@ -1,545 +1,545 @@
 {
- "MediaContainer": {
-  "size": 14,
-  "allowSync": true,
-  "art": "/library/metadata/30087/art/1795836640",
-  "grandparentRatingKey": 30087,
-  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-  "grandparentTitle": "Smashing Pumpkins",
-  "identifier": "com.plexapp.plugins.library",
-  "key": "30296",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "parentIndex": 1,
-  "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-  "parentYear": 1995,
-  "title1": "Smashing Pumpkins",
-  "title2": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-  "viewGroup": "track",
-  "viewMode": 65593,
-  "Metadata": [
-   {
-    "ratingKey": "30297",
-    "key": "/library/metadata/30297",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30297",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Mellon Collie And The Infinite Sadness",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 1,
-    "parentIndex": 1,
-    "parentYear": 1995,
+  "MediaContainer": {
+    "size": 14,
+    "allowSync": true,
     "art": "/library/metadata/30087/art/1795836640",
+    "grandparentRatingKey": 30087,
     "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 172093,
-    "addedAt": 1741970205,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Mellon Collie And The Infinite Sadness",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Mellon Collie And The Infinite Sadness",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30298",
-    "key": "/library/metadata/30298",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30298",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Tonight Tonight",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
     "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 2,
+    "identifier": "com.plexapp.plugins.library",
+    "key": "30296",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
     "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 254706,
-    "addedAt": 1741970417,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Tonight Tonight",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Tonight Tonight",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30299",
-    "key": "/library/metadata/30299",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30299",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Jellybelly",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
     "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 3,
-    "parentIndex": 1,
     "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 181359,
-    "addedAt": 1741970364,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Jellybelly",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Jellybelly",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
+    "title1": "Smashing Pumpkins",
+    "title2": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "30297",
+        "key": "/library/metadata/30297",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30297",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Mellon Collie And The Infinite Sadness",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 172093,
+        "addedAt": 1741970205,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Mellon Collie And The Infinite Sadness",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Mellon Collie And The Infinite Sadness",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30298",
+        "key": "/library/metadata/30298",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30298",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Tonight Tonight",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 254706,
+        "addedAt": 1741970417,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Tonight Tonight",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Tonight Tonight",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30299",
+        "key": "/library/metadata/30299",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30299",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Jellybelly",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 181359,
+        "addedAt": 1741970364,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Jellybelly",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Jellybelly",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30300",
+        "key": "/library/metadata/30300",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30300",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Zero",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 160466,
+        "addedAt": 1741970377,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Zero",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Zero",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30301",
+        "key": "/library/metadata/30301",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30301",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Here Is No Why",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 225000,
+        "addedAt": 1741970415,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Here Is No Why",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Here Is No Why",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30302",
+        "key": "/library/metadata/30302",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30302",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Bullet With Butterfly Wings",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 257706,
+        "addedAt": 1741970421,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Bullet With Butterfly Wings",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Bullet With Butterfly Wings",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30303",
+        "key": "/library/metadata/30303",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30303",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "To Forgive",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 256733,
+        "addedAt": 1741970368,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "To Forgive",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "To Forgive",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30304",
+        "key": "/library/metadata/30304",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30304",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "An Ode To No One",
+        "titleSort": "Ode To No One",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 290960,
+        "addedAt": 1741970426,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "An Ode To No One",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "An Ode To No One",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30305",
+        "key": "/library/metadata/30305",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30305",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Love",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 261506,
+        "addedAt": 1741970361,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Love",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Love",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30306",
+        "key": "/library/metadata/30306",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30306",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Cupid De Locke",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 170226,
+        "addedAt": 1741970407,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Cupid De Locke",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Cupid De Locke",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30307",
+        "key": "/library/metadata/30307",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30307",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Galapogos",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 286506,
+        "addedAt": 1741970409,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Galapogos",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Galapogos",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30308",
+        "key": "/library/metadata/30308",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30308",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Muzzle",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 224093,
+        "addedAt": 1741970400,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Muzzle",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Muzzle",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30309",
+        "key": "/library/metadata/30309",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30309",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Porcelina Of The Vast Oceans",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 561173,
+        "addedAt": 1741970397,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Porcelina Of The Vast Oceans",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Porcelina Of The Vast Oceans",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30310",
+        "key": "/library/metadata/30310",
+        "parentRatingKey": "30296",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30310",
+        "parentGuid": "local://30296",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Take Me Down",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30296",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 172293,
+        "addedAt": 1741970370,
+        "updatedAt": 1772680080,
+        "Image": [
+          {
+            "alt": "Take Me Down",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Take Me Down",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "ratingKey": "30300",
-    "key": "/library/metadata/30300",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30300",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Zero",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 4,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 160466,
-    "addedAt": 1741970377,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Zero",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Zero",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30301",
-    "key": "/library/metadata/30301",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30301",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Here Is No Why",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 5,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 225000,
-    "addedAt": 1741970415,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Here Is No Why",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Here Is No Why",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30302",
-    "key": "/library/metadata/30302",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30302",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Bullet With Butterfly Wings",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 6,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 257706,
-    "addedAt": 1741970421,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Bullet With Butterfly Wings",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Bullet With Butterfly Wings",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30303",
-    "key": "/library/metadata/30303",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30303",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "To Forgive",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 7,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 256733,
-    "addedAt": 1741970368,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "To Forgive",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "To Forgive",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30304",
-    "key": "/library/metadata/30304",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30304",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "An Ode To No One",
-    "titleSort": "Ode To No One",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 8,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 290960,
-    "addedAt": 1741970426,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "An Ode To No One",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "An Ode To No One",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30305",
-    "key": "/library/metadata/30305",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30305",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Love",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 9,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 261506,
-    "addedAt": 1741970361,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Love",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Love",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30306",
-    "key": "/library/metadata/30306",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30306",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Cupid De Locke",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 10,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 170226,
-    "addedAt": 1741970407,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Cupid De Locke",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Cupid De Locke",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30307",
-    "key": "/library/metadata/30307",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30307",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Galapogos",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 11,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 286506,
-    "addedAt": 1741970409,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Galapogos",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Galapogos",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30308",
-    "key": "/library/metadata/30308",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30308",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Muzzle",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 12,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 224093,
-    "addedAt": 1741970400,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Muzzle",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Muzzle",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30309",
-    "key": "/library/metadata/30309",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30309",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Porcelina Of The Vast Oceans",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 13,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 561173,
-    "addedAt": 1741970397,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Porcelina Of The Vast Oceans",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Porcelina Of The Vast Oceans",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30310",
-    "key": "/library/metadata/30310",
-    "parentRatingKey": "30296",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30310",
-    "parentGuid": "local://30296",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Take Me Down",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30296",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie And The Infinite Sadness Disc 1 Dawn To Dusk",
-    "summary": "",
-    "index": 14,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 172293,
-    "addedAt": 1741970370,
-    "updatedAt": 1772680080,
-    "Image": [
-     {
-      "alt": "Take Me Down",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Take Me Down",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   }
-  ]
- }
+  }
 }

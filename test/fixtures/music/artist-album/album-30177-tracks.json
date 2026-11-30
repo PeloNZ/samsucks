@@ -1,1068 +1,1068 @@
 {
- "MediaContainer": {
-  "size": 25,
-  "allowSync": true,
-  "art": "/library/metadata/30087/art/1795836640",
-  "grandparentRatingKey": 30087,
-  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-  "grandparentTitle": "Smashing Pumpkins",
-  "identifier": "com.plexapp.plugins.library",
-  "key": "30177",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "parentIndex": 1,
-  "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-  "parentYear": 2000,
-  "summary": "Having decided that the earlier Friends and Enemies effort at getting rare songs out to the Pumpkins' fan base surreptitiously was successful, Billy Corgan organized a more formal effort with Machina II, borrowing the original tape title while revamping the contents. Twenty-five copies were made on three 10\" and two 12\" vinyl discs. Instructions were given to distribute the material on the Web; artwork was also made available online, making this possibly the first full release of an album strictly as a free Web effort. The first 10\" disc includes the heavy-yet-dreamy \"Slow Down\" and a \"spacy\" version of \"Glass' Theme\"; the second features one of the Pumpkins' most surprising covers, James Brown's \"Soul Power,\" which turns out to be a great Pumpkins bash-and-thrash fest. It also includes the Adore outtake \"Cash Car Star,\" a fantastic hyper-thrash assault with some insane guitar work, and a fantastic version of the \"Stand Inside Your Love\" B-side \"Speed Kills.\" The final 10\" contains a piano/vocals version of \"If There Is a God,\" and a lighter take on \"Try, Try, Try.\" The two 12\" disc releases -- the \"official\" Friends and Enemies release -- features alternate takes of the original cassette's tracks, including \"Dross,\" and a heavy rip through \"Blue Skies Bring Tears,\" while \"Le Deux Machina\" and the loud, sparkling soar of \"Real Love\" remain unchanged. New songs include a fine James Iha number, \"Go,\" the haunting \"Innosense,\" and the official release of \"Let Me Give the World to You,\" here given a triumphant total-band take. As a high-class artifact and a gift to a loyal fan base, Machina II is a winner. ~ Ned Raggett",
-  "thumb": "/library/metadata/30177/thumb/1772680078",
-  "title1": "Smashing Pumpkins",
-  "title2": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-  "viewGroup": "track",
-  "viewMode": 65593,
-  "Metadata": [
-   {
-    "ratingKey": "30178",
-    "key": "/library/metadata/30178",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde4403c640290f96bbf",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Slow Dawn",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
+  "MediaContainer": {
+    "size": 25,
+    "allowSync": true,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentRatingKey": 30087,
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
     "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 1,
+    "identifier": "com.plexapp.plugins.library",
+    "key": "30177",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
     "parentIndex": 1,
-    "ratingCount": 38803,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 191626,
-    "addedAt": 1741970483,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Slow Dawn",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Slow Dawn",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30179",
-    "key": "/library/metadata/30179",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe143d",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Vanity",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
     "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 2,
-    "parentIndex": 1,
-    "ratingCount": 29605,
     "parentYear": 2000,
+    "summary": "Having decided that the earlier Friends and Enemies effort at getting rare songs out to the Pumpkins' fan base surreptitiously was successful, Billy Corgan organized a more formal effort with Machina II, borrowing the original tape title while revamping the contents. Twenty-five copies were made on three 10\" and two 12\" vinyl discs. Instructions were given to distribute the material on the Web; artwork was also made available online, making this possibly the first full release of an album strictly as a free Web effort. The first 10\" disc includes the heavy-yet-dreamy \"Slow Down\" and a \"spacy\" version of \"Glass' Theme\"; the second features one of the Pumpkins' most surprising covers, James Brown's \"Soul Power,\" which turns out to be a great Pumpkins bash-and-thrash fest. It also includes the Adore outtake \"Cash Car Star,\" a fantastic hyper-thrash assault with some insane guitar work, and a fantastic version of the \"Stand Inside Your Love\" B-side \"Speed Kills.\" The final 10\" contains a piano/vocals version of \"If There Is a God,\" and a lighter take on \"Try, Try, Try.\" The two 12\" disc releases -- the \"official\" Friends and Enemies release -- features alternate takes of the original cassette's tracks, including \"Dross,\" and a heavy rip through \"Blue Skies Bring Tears,\" while \"Le Deux Machina\" and the loud, sparkling soar of \"Real Love\" remain unchanged. New songs include a fine James Iha number, \"Go,\" the haunting \"Innosense,\" and the official release of \"Let Me Give the World to You,\" here given a triumphant total-band take. As a high-class artifact and a gift to a loyal fan base, Machina II is a winner. ~ Ned Raggett",
     "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 249640,
-    "addedAt": 1741970432,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Vanity",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Vanity",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
+    "title1": "Smashing Pumpkins",
+    "title2": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "30178",
+        "key": "/library/metadata/30178",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde4403c640290f96bbf",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Slow Dawn",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 38803,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 191626,
+        "addedAt": 1741970483,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Slow Dawn",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Slow Dawn",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30179",
+        "key": "/library/metadata/30179",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe143d",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Vanity",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 29605,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 249640,
+        "addedAt": 1741970432,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Vanity",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Vanity",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30180",
+        "key": "/library/metadata/30180",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe143f",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Satur9",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 8085,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 240760,
+        "addedAt": 1741970136,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Satur9",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Satur9",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30181",
+        "key": "/library/metadata/30181",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe1442",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Glass (Alternate Version)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 3803,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 171733,
+        "addedAt": 1741970499,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Glass (Alternate Version)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Glass (Alternate Version)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30182",
+        "key": "/library/metadata/30182",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe1444",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Soul Power [James Brown]",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 19447,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 179165,
+        "addedAt": 1741970436,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Soul Power [James Brown]",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Soul Power [James Brown]",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30183",
+        "key": "/library/metadata/30183",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe1446",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Cash Car Star (Version 1)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 6339,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 225426,
+        "addedAt": 1741970504,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Cash Car Star (Version 1)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Cash Car Star (Version 1)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30184",
+        "key": "/library/metadata/30184",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde4403c640290f96bb9",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Lucky 13",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 50024,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 193266,
+        "addedAt": 1741970489,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Lucky 13",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Lucky 13",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30185",
+        "key": "/library/metadata/30185",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe144e",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Speed Kills But Beauty Lives Forever",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 4041,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 290200,
+        "addedAt": 1741970443,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Speed Kills But Beauty Lives Forever",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Speed Kills But Beauty Lives Forever",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30186",
+        "key": "/library/metadata/30186",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe1451",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "If There Is A God (Piano And Voice)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 6866,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 158040,
+        "addedAt": 1741970467,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "If There Is A God (Piano And Voice)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "If There Is A God (Piano And Voice)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30187",
+        "key": "/library/metadata/30187",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe1454",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Try (Version 1)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "ratingCount": 3762,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 271426,
+        "addedAt": 1741970493,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Try (Version 1)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Try (Version 1)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30188",
+        "key": "/library/metadata/30188",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce15403c640290fe1458",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Heavy Metal Machine  (Version 1 Alternate Mix)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "ratingCount": 1558,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 399400,
+        "addedAt": 1741970491,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Heavy Metal Machine  (Version 1 Alternate Mix)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Heavy Metal Machine  (Version 1 Alternate Mix)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30189",
+        "key": "/library/metadata/30189",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c473",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Glass",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 2,
+        "ratingCount": 11122,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 114466,
+        "addedAt": 1741970427,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Glass",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Glass",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30190",
+        "key": "/library/metadata/30190",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c479",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Cash Car Star",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 2,
+        "ratingCount": 32255,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 203160,
+        "addedAt": 1741970069,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Cash Car Star",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Cash Car Star",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30191",
+        "key": "/library/metadata/30191",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9bd82",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Dross",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 2,
+        "ratingCount": 30463,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 214533,
+        "addedAt": 1741970501,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Dross",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Dross",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30192",
+        "key": "/library/metadata/30192",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9bd85",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Real Love",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 2,
+        "ratingCount": 110136,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 258173,
+        "addedAt": 1741970490,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Real Love",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Real Love",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30193",
+        "key": "/library/metadata/30193",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9bd88",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Go",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 2,
+        "ratingCount": 28398,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 230560,
+        "addedAt": 1741970503,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Go",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Go",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30194",
+        "key": "/library/metadata/30194",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c47d",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Let Me Give The World To You",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 2,
+        "ratingCount": 31522,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 254066,
+        "addedAt": 1741970443,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Let Me Give The World To You",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Let Me Give The World To You",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30195",
+        "key": "/library/metadata/30195",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c480",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Innosense",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 2,
+        "ratingCount": 20853,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 156000,
+        "addedAt": 1741970475,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Innosense",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Innosense",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30196",
+        "key": "/library/metadata/30196",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c484",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Home",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 2,
+        "ratingCount": 28494,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 273240,
+        "addedAt": 1741970503,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Home",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Home",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30197",
+        "key": "/library/metadata/30197",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c487",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Blue Skies Bring Tears (version electrique)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 2,
+        "ratingCount": 2380,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 202160,
+        "addedAt": 1741970492,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "Blue Skies Bring Tears (version electrique)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Blue Skies Bring Tears (version electrique)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30198",
+        "key": "/library/metadata/30198",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c489",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "White Spyder",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 2,
+        "ratingCount": 13162,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 220573,
+        "addedAt": 1741970505,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "White Spyder",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "White Spyder",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30199",
+        "key": "/library/metadata/30199",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c48d",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "In My Body",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 2,
+        "ratingCount": 25935,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 416493,
+        "addedAt": 1741970505,
+        "updatedAt": 1795836643,
+        "Image": [
+          {
+            "alt": "In My Body",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "In My Body",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30200",
+        "key": "/library/metadata/30200",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9c490",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "If There Is A God",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 2,
+        "ratingCount": 20855,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 131573,
+        "addedAt": 1741970004,
+        "updatedAt": 1795836644,
+        "Image": [
+          {
+            "alt": "If There Is A God",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "If There Is A God",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30201",
+        "key": "/library/metadata/30201",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9bd8a",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Le Deux Machina",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 2,
+        "ratingCount": 14450,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 114666,
+        "addedAt": 1741970496,
+        "updatedAt": 1795836644,
+        "Image": [
+          {
+            "alt": "Le Deux Machina",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Le Deux Machina",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30202",
+        "key": "/library/metadata/30202",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9bd8c",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Q101",
+        "type": "track",
+        "title": "Atom Bomb",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 2,
+        "ratingCount": 9056,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 231266,
+        "addedAt": 1741970488,
+        "updatedAt": 1795836644,
+        "Image": [
+          {
+            "alt": "Atom Bomb",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Atom Bomb",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "ratingKey": "30180",
-    "key": "/library/metadata/30180",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe143f",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Satur9",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 3,
-    "parentIndex": 1,
-    "ratingCount": 8085,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 240760,
-    "addedAt": 1741970136,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Satur9",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Satur9",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30181",
-    "key": "/library/metadata/30181",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe1442",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Glass (Alternate Version)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 4,
-    "parentIndex": 1,
-    "ratingCount": 3803,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 171733,
-    "addedAt": 1741970499,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Glass (Alternate Version)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Glass (Alternate Version)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30182",
-    "key": "/library/metadata/30182",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe1444",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Soul Power [James Brown]",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 5,
-    "parentIndex": 1,
-    "ratingCount": 19447,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 179165,
-    "addedAt": 1741970436,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Soul Power [James Brown]",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Soul Power [James Brown]",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30183",
-    "key": "/library/metadata/30183",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe1446",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Cash Car Star (Version 1)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 6,
-    "parentIndex": 1,
-    "ratingCount": 6339,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 225426,
-    "addedAt": 1741970504,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Cash Car Star (Version 1)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Cash Car Star (Version 1)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30184",
-    "key": "/library/metadata/30184",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde4403c640290f96bb9",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Lucky 13",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 7,
-    "parentIndex": 1,
-    "ratingCount": 50024,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 193266,
-    "addedAt": 1741970489,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Lucky 13",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Lucky 13",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30185",
-    "key": "/library/metadata/30185",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe144e",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Speed Kills But Beauty Lives Forever",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 8,
-    "parentIndex": 1,
-    "ratingCount": 4041,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 290200,
-    "addedAt": 1741970443,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Speed Kills But Beauty Lives Forever",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Speed Kills But Beauty Lives Forever",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30186",
-    "key": "/library/metadata/30186",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe1451",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "If There Is A God (Piano And Voice)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 9,
-    "parentIndex": 1,
-    "ratingCount": 6866,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 158040,
-    "addedAt": 1741970467,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "If There Is A God (Piano And Voice)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "If There Is A God (Piano And Voice)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30187",
-    "key": "/library/metadata/30187",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe1454",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Try (Version 1)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 10,
-    "parentIndex": 1,
-    "ratingCount": 3762,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 271426,
-    "addedAt": 1741970493,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Try (Version 1)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Try (Version 1)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30188",
-    "key": "/library/metadata/30188",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce15403c640290fe1458",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Heavy Metal Machine  (Version 1 Alternate Mix)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 11,
-    "parentIndex": 1,
-    "ratingCount": 1558,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 399400,
-    "addedAt": 1741970491,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Heavy Metal Machine  (Version 1 Alternate Mix)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Heavy Metal Machine  (Version 1 Alternate Mix)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30189",
-    "key": "/library/metadata/30189",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c473",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Glass",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 1,
-    "parentIndex": 2,
-    "ratingCount": 11122,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 114466,
-    "addedAt": 1741970427,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Glass",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Glass",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30190",
-    "key": "/library/metadata/30190",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c479",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Cash Car Star",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 2,
-    "parentIndex": 2,
-    "ratingCount": 32255,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 203160,
-    "addedAt": 1741970069,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Cash Car Star",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Cash Car Star",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30191",
-    "key": "/library/metadata/30191",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9bd82",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Dross",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 3,
-    "parentIndex": 2,
-    "ratingCount": 30463,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 214533,
-    "addedAt": 1741970501,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Dross",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Dross",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30192",
-    "key": "/library/metadata/30192",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9bd85",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Real Love",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 4,
-    "parentIndex": 2,
-    "ratingCount": 110136,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 258173,
-    "addedAt": 1741970490,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Real Love",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Real Love",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30193",
-    "key": "/library/metadata/30193",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9bd88",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Go",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 5,
-    "parentIndex": 2,
-    "ratingCount": 28398,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 230560,
-    "addedAt": 1741970503,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Go",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Go",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30194",
-    "key": "/library/metadata/30194",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c47d",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Let Me Give The World To You",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 6,
-    "parentIndex": 2,
-    "ratingCount": 31522,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 254066,
-    "addedAt": 1741970443,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Let Me Give The World To You",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Let Me Give The World To You",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30195",
-    "key": "/library/metadata/30195",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c480",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Innosense",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 7,
-    "parentIndex": 2,
-    "ratingCount": 20853,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 156000,
-    "addedAt": 1741970475,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Innosense",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Innosense",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30196",
-    "key": "/library/metadata/30196",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c484",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Home",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 8,
-    "parentIndex": 2,
-    "ratingCount": 28494,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 273240,
-    "addedAt": 1741970503,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Home",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Home",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30197",
-    "key": "/library/metadata/30197",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c487",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Blue Skies Bring Tears (version electrique)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 9,
-    "parentIndex": 2,
-    "ratingCount": 2380,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 202160,
-    "addedAt": 1741970492,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "Blue Skies Bring Tears (version electrique)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Blue Skies Bring Tears (version electrique)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30198",
-    "key": "/library/metadata/30198",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c489",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "White Spyder",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 10,
-    "parentIndex": 2,
-    "ratingCount": 13162,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 220573,
-    "addedAt": 1741970505,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "White Spyder",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "White Spyder",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30199",
-    "key": "/library/metadata/30199",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c48d",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "In My Body",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 11,
-    "parentIndex": 2,
-    "ratingCount": 25935,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 416493,
-    "addedAt": 1741970505,
-    "updatedAt": 1795836643,
-    "Image": [
-     {
-      "alt": "In My Body",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "In My Body",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30200",
-    "key": "/library/metadata/30200",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9c490",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "If There Is A God",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 12,
-    "parentIndex": 2,
-    "ratingCount": 20855,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 131573,
-    "addedAt": 1741970004,
-    "updatedAt": 1795836644,
-    "Image": [
-     {
-      "alt": "If There Is A God",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "If There Is A God",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30201",
-    "key": "/library/metadata/30201",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9bd8a",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Le Deux Machina",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 13,
-    "parentIndex": 2,
-    "ratingCount": 14450,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 114666,
-    "addedAt": 1741970496,
-    "updatedAt": 1795836644,
-    "Image": [
-     {
-      "alt": "Le Deux Machina",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Le Deux Machina",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30202",
-    "key": "/library/metadata/30202",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9bd8c",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "parentStudio": "Q101",
-    "type": "track",
-    "title": "Atom Bomb",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "summary": "",
-    "index": 14,
-    "parentIndex": 2,
-    "ratingCount": 9056,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 231266,
-    "addedAt": 1741970488,
-    "updatedAt": 1795836644,
-    "Image": [
-     {
-      "alt": "Atom Bomb",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Atom Bomb",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   }
-  ]
- }
+  }
 }

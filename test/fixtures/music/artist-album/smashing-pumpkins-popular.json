@@ -1,573 +1,573 @@
 {
- "MediaContainer": {
-  "size": 20,
-  "totalSize": 85,
-  "offset": 0,
-  "allowSync": true,
-  "art": "/:/resources/artist-fanart.jpg",
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "thumb": "/:/resources/artist.png",
-  "title1": "Music",
-  "title2": "All Artists",
-  "viewGroup": "artist",
-  "viewMode": 65592,
-  "Metadata": [
-   {
-    "ratingKey": "30153",
-    "key": "/library/metadata/30153",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb6403c640290f51444",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "1979",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 9,
-    "parentIndex": 1,
-    "ratingCount": 1133199,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 263573,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
+  "MediaContainer": {
+    "size": 20,
+    "totalSize": 85,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "30153",
+        "key": "/library/metadata/30153",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb6403c640290f51444",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "1979",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 1133199,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 263573,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30149",
+        "key": "/library/metadata/30149",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb6403c640290f512f4",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Today",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 1096943,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 202133,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30152",
+        "key": "/library/metadata/30152",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb9403c640290f55e11",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Bullet With Butterfly Wings",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 832872,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 257226,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30158",
+        "key": "/library/metadata/30158",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb3403c640290f4d5b9",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Perfect",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 14,
+        "parentIndex": 1,
+        "ratingCount": 810446,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 202933,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30155",
+        "key": "/library/metadata/30155",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb9403c640290f55e05",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Tonight, Tonight",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 11,
+        "parentIndex": 1,
+        "ratingCount": 767997,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 255600,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30150",
+        "key": "/library/metadata/30150",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb6403c640290f5112e",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Disarm",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 709214,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 198466
+      },
+      {
+        "ratingKey": "30154",
+        "key": "/library/metadata/30154",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cd92403c640290f1bad4",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Zero",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 10,
+        "parentIndex": 1,
+        "ratingCount": 671509,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 161026,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30148",
+        "key": "/library/metadata/30148",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb6403c640290f512f2",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Cherub Rock",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 633493,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 299293,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30157",
+        "key": "/library/metadata/30157",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb3403c640290f4d5b6",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Ava Adore",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 13,
+        "parentIndex": 1,
+        "ratingCount": 601201,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 261333,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30160",
+        "key": "/library/metadata/30160",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde4403c640290f96b7a",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Stand Inside Your Love",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 16,
+        "parentIndex": 1,
+        "ratingCount": 397078,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 253666,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30159",
+        "key": "/library/metadata/30159",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce2b403c6402900029ae",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "The Everlasting Gaze",
+        "titleSort": "Everlasting Gaze",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 15,
+        "parentIndex": 1,
+        "ratingCount": 355291,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 242066
+      },
+      {
+        "ratingKey": "30156",
+        "key": "/library/metadata/30156",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdbd403c640290f5b856",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Eye",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 12,
+        "parentIndex": 1,
+        "ratingCount": 305787,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 294440,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30151",
+        "key": "/library/metadata/30151",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb1403c640290f492d8",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Landslide",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 274260,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 190173,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30145",
+        "key": "/library/metadata/30145",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cdb0403c640290f481e0",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Siva",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 261193,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 261093,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30209",
+        "key": "/library/metadata/30209",
+        "parentRatingKey": "30203",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde4403c640290f96b84",
+        "parentGuid": "plex://album/5d07c170403c640290845463",
+        "type": "track",
+        "title": "Try, Try, Try",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30203",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "MACHINA/the machines of God",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 202507,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30203/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30203/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 309026,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30207",
+        "key": "/library/metadata/30207",
+        "parentRatingKey": "30203",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce65403c640290056c96",
+        "parentGuid": "plex://album/5d07c170403c640290845463",
+        "type": "track",
+        "title": "I of the Mourning",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30203",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "MACHINA/the machines of God",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 120552,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30203/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30203/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 277400,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30211",
+        "key": "/library/metadata/30211",
+        "parentRatingKey": "30203",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce65403c640290056d28",
+        "parentGuid": "plex://album/5d07c170403c640290845463",
+        "type": "track",
+        "title": "This Time",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30203",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "MACHINA/the machines of God",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 116135,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30203/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30203/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 283906,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30161",
+        "key": "/library/metadata/30161",
+        "parentRatingKey": "30144",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9bd85",
+        "parentGuid": "plex://album/5d07c18d403c640290854730",
+        "type": "track",
+        "title": "Real Love (Bonus Track)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30144",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Rotten Apples: Greatest Hits",
+        "index": 17,
+        "parentIndex": 1,
+        "ratingCount": 110143,
+        "parentYear": 2001,
+        "thumb": "/library/metadata/30144/thumb/1772680082",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30144/thumb/1772680082",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 250600,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30192",
+        "key": "/library/metadata/30192",
+        "parentRatingKey": "30177",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07cde8403c640290f9bd85",
+        "parentGuid": "plex://album/5d07c194403c640290857fd8",
+        "type": "track",
+        "title": "Real Love",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30177",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+        "index": 4,
+        "parentIndex": 2,
+        "ratingCount": 110136,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30177/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30177/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 258173,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30210",
+        "key": "/library/metadata/30210",
+        "parentRatingKey": "30203",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07ce65403c640290057cd6",
+        "parentGuid": "plex://album/5d07c170403c640290845463",
+        "type": "track",
+        "title": "Heavy Metal Machine",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30203",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "MACHINA/the machines of God",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 101355,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/30203/thumb/1772680078",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30203/thumb/1772680078",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "duration": 352800,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "ratingKey": "30149",
-    "key": "/library/metadata/30149",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb6403c640290f512f4",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Today",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 5,
-    "parentIndex": 1,
-    "ratingCount": 1096943,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 202133,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30152",
-    "key": "/library/metadata/30152",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb9403c640290f55e11",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Bullet With Butterfly Wings",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 8,
-    "parentIndex": 1,
-    "ratingCount": 832872,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 257226,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30158",
-    "key": "/library/metadata/30158",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb3403c640290f4d5b9",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Perfect",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 14,
-    "parentIndex": 1,
-    "ratingCount": 810446,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 202933,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30155",
-    "key": "/library/metadata/30155",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb9403c640290f55e05",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Tonight, Tonight",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 11,
-    "parentIndex": 1,
-    "ratingCount": 767997,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 255600,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30150",
-    "key": "/library/metadata/30150",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb6403c640290f5112e",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Disarm",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 6,
-    "parentIndex": 1,
-    "ratingCount": 709214,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 198466
-   },
-   {
-    "ratingKey": "30154",
-    "key": "/library/metadata/30154",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cd92403c640290f1bad4",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Zero",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 10,
-    "parentIndex": 1,
-    "ratingCount": 671509,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 161026,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30148",
-    "key": "/library/metadata/30148",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb6403c640290f512f2",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Cherub Rock",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 4,
-    "parentIndex": 1,
-    "ratingCount": 633493,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 299293,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30157",
-    "key": "/library/metadata/30157",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb3403c640290f4d5b6",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Ava Adore",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 13,
-    "parentIndex": 1,
-    "ratingCount": 601201,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 261333,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30160",
-    "key": "/library/metadata/30160",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde4403c640290f96b7a",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Stand Inside Your Love",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 16,
-    "parentIndex": 1,
-    "ratingCount": 397078,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 253666,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30159",
-    "key": "/library/metadata/30159",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce2b403c6402900029ae",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "The Everlasting Gaze",
-    "titleSort": "Everlasting Gaze",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 15,
-    "parentIndex": 1,
-    "ratingCount": 355291,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 242066
-   },
-   {
-    "ratingKey": "30156",
-    "key": "/library/metadata/30156",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdbd403c640290f5b856",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Eye",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 12,
-    "parentIndex": 1,
-    "ratingCount": 305787,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 294440,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30151",
-    "key": "/library/metadata/30151",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb1403c640290f492d8",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Landslide",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 7,
-    "parentIndex": 1,
-    "ratingCount": 274260,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 190173,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30145",
-    "key": "/library/metadata/30145",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cdb0403c640290f481e0",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Siva",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 1,
-    "parentIndex": 1,
-    "ratingCount": 261193,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 261093,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30209",
-    "key": "/library/metadata/30209",
-    "parentRatingKey": "30203",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde4403c640290f96b84",
-    "parentGuid": "plex://album/5d07c170403c640290845463",
-    "type": "track",
-    "title": "Try, Try, Try",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30203",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "MACHINA/the machines of God",
-    "index": 6,
-    "parentIndex": 1,
-    "ratingCount": 202507,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30203/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30203/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 309026,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30207",
-    "key": "/library/metadata/30207",
-    "parentRatingKey": "30203",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce65403c640290056c96",
-    "parentGuid": "plex://album/5d07c170403c640290845463",
-    "type": "track",
-    "title": "I of the Mourning",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30203",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "MACHINA/the machines of God",
-    "index": 4,
-    "parentIndex": 1,
-    "ratingCount": 120552,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30203/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30203/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 277400,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30211",
-    "key": "/library/metadata/30211",
-    "parentRatingKey": "30203",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce65403c640290056d28",
-    "parentGuid": "plex://album/5d07c170403c640290845463",
-    "type": "track",
-    "title": "This Time",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30203",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "MACHINA/the machines of God",
-    "index": 8,
-    "parentIndex": 1,
-    "ratingCount": 116135,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30203/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30203/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 283906,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30161",
-    "key": "/library/metadata/30161",
-    "parentRatingKey": "30144",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9bd85",
-    "parentGuid": "plex://album/5d07c18d403c640290854730",
-    "type": "track",
-    "title": "Real Love (Bonus Track)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30144",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Rotten Apples: Greatest Hits",
-    "index": 17,
-    "parentIndex": 1,
-    "ratingCount": 110143,
-    "parentYear": 2001,
-    "thumb": "/library/metadata/30144/thumb/1772680082",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30144/thumb/1772680082",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 250600,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30192",
-    "key": "/library/metadata/30192",
-    "parentRatingKey": "30177",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07cde8403c640290f9bd85",
-    "parentGuid": "plex://album/5d07c194403c640290857fd8",
-    "type": "track",
-    "title": "Real Love",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30177",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Machina II / The Friends and Enemies of Modern Music (Q101)",
-    "index": 4,
-    "parentIndex": 2,
-    "ratingCount": 110136,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30177/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30177/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 258173,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30210",
-    "key": "/library/metadata/30210",
-    "parentRatingKey": "30203",
-    "grandparentRatingKey": "30087",
-    "guid": "plex://track/5d07ce65403c640290057cd6",
-    "parentGuid": "plex://album/5d07c170403c640290845463",
-    "type": "track",
-    "title": "Heavy Metal Machine",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30203",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "MACHINA/the machines of God",
-    "index": 7,
-    "parentIndex": 1,
-    "ratingCount": 101355,
-    "parentYear": 2000,
-    "thumb": "/library/metadata/30203/thumb/1772680078",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30203/thumb/1772680078",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "duration": 352800,
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   }
-  ]
- }
+  }
 }

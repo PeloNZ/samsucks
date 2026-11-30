@@ -1,372 +1,372 @@
 {
- "MediaContainer": {
-  "size": 50,
-  "totalSize": 98,
-  "offset": 0,
-  "allowSync": true,
-  "art": "/:/resources/artist-fanart.jpg",
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "thumb": "/:/resources/artist.png",
-  "title1": "Music",
-  "title2": "All Artists",
-  "viewGroup": "artist",
-  "viewMode": 65592,
-  "Metadata": [
-   {
-    "ratingKey": "32807",
-    "key": "/library/metadata/32807/children",
-    "type": "artist",
-    "title": "The 1975",
-    "thumb": "/library/metadata/32807/thumb/1795836840"
-   },
-   {
-    "ratingKey": "25188",
-    "key": "/library/metadata/25188/children",
-    "type": "artist",
-    "title": "Alice in Chains",
-    "thumb": "/library/metadata/25188/thumb/1795836350"
-   },
-   {
-    "ratingKey": "25406",
-    "key": "/library/metadata/25406/children",
-    "type": "artist",
-    "title": "Amyl And The Sniffers",
-    "thumb": "/library/metadata/25406/thumb/1795836362"
-   },
-   {
-    "ratingKey": "33282",
-    "key": "/library/metadata/33282/children",
-    "type": "artist",
-    "title": "Arctic Monkeys",
-    "thumb": "/library/metadata/33282/thumb/1795836926"
-   },
-   {
-    "ratingKey": "68562",
-    "key": "/library/metadata/68562/children",
-    "type": "artist",
-    "title": "At the Drive-In",
-    "thumb": "/library/metadata/68562/thumb/1795836284"
-   },
-   {
-    "ratingKey": "33264",
-    "key": "/library/metadata/33264/children",
-    "type": "artist",
-    "title": "Birds Of Tokyo",
-    "thumb": "/library/metadata/33264/thumb/1795836924"
-   },
-   {
-    "ratingKey": "21054",
-    "key": "/library/metadata/21054/children",
-    "type": "artist",
-    "title": "The Black Keys",
-    "thumb": "/library/metadata/21054/thumb/1795837107"
-   },
-   {
-    "ratingKey": "33141",
-    "key": "/library/metadata/33141/children",
-    "type": "artist",
-    "title": "Cake",
-    "thumb": "/library/metadata/33141/thumb/1795836909"
-   },
-   {
-    "ratingKey": "23291",
-    "key": "/library/metadata/23291/children",
-    "type": "artist",
-    "title": "Channel Z",
-    "thumb": "/library/metadata/23291/thumb/1795836934"
-   },
-   {
-    "ratingKey": "26788",
-    "key": "/library/metadata/26788/children",
-    "type": "artist",
-    "title": "Chelsea Wolfe",
-    "thumb": "/library/metadata/26788/thumb/1795836469"
-   },
-   {
-    "ratingKey": "33243",
-    "key": "/library/metadata/33243/children",
-    "type": "artist",
-    "title": "Coheed and Cambria",
-    "thumb": "/library/metadata/33243/thumb/1795836921"
-   },
-   {
-    "ratingKey": "33138",
-    "key": "/library/metadata/33138/children",
-    "type": "artist",
-    "title": "Coldplay",
-    "thumb": "/library/metadata/33138/thumb/1795836909"
-   },
-   {
-    "ratingKey": "33159",
-    "key": "/library/metadata/33159/children",
-    "type": "artist",
-    "title": "Collective Soul",
-    "thumb": "/library/metadata/33159/thumb/1795836911"
-   },
-   {
-    "ratingKey": "32798",
-    "key": "/library/metadata/32798/children",
-    "type": "artist",
-    "title": "The Cranberries",
-    "thumb": "/library/metadata/32798/thumb/1795836839"
-   },
-   {
-    "ratingKey": "32678",
-    "key": "/library/metadata/32678/children",
-    "type": "artist",
-    "title": "Crosses (†††)",
-    "thumb": "/library/metadata/32678/thumb/1795836942"
-   },
-   {
-    "ratingKey": "25040",
-    "key": "/library/metadata/25040/children",
-    "type": "artist",
-    "title": "Deftones",
-    "thumb": "/library/metadata/25040/thumb/1795836338"
-   },
-   {
-    "ratingKey": "22459",
-    "key": "/library/metadata/22459/children",
-    "type": "artist",
-    "title": "Dinosaur Pile-up",
-    "thumb": "/library/metadata/22459/thumb/1795837279"
-   },
-   {
-    "ratingKey": "32591",
-    "key": "/library/metadata/32591/children",
-    "type": "artist",
-    "title": "Earth Tongue",
-    "thumb": "/library/metadata/32591/thumb/1795836810"
-   },
-   {
-    "ratingKey": "32794",
-    "key": "/library/metadata/32794/children",
-    "type": "artist",
-    "title": "The Exponents",
-    "thumb": "/library/metadata/32794/thumb/1795836954"
-   },
-   {
-    "ratingKey": "30737",
-    "key": "/library/metadata/30737/children",
-    "type": "artist",
-    "title": "Faith No More",
-    "thumb": "/library/metadata/30737/thumb/1795836686"
-   },
-   {
-    "ratingKey": "33127",
-    "key": "/library/metadata/33127/children",
-    "type": "artist",
-    "title": "Fall Out Boy",
-    "thumb": "/library/metadata/33127/thumb/1795836908"
-   },
-   {
-    "ratingKey": "31594",
-    "key": "/library/metadata/31594/children",
-    "type": "artist",
-    "title": "Fear Factory",
-    "thumb": "/library/metadata/31594/thumb/1795836746"
-   },
-   {
-    "ratingKey": "32804",
-    "key": "/library/metadata/32804/children",
-    "type": "artist",
-    "title": "The Features",
-    "thumb": "/library/metadata/32804/thumb/1795836957"
-   },
-   {
-    "ratingKey": "29119",
-    "key": "/library/metadata/29119/children",
-    "type": "artist",
-    "title": "Foo Fighters",
-    "thumb": "/library/metadata/29119/thumb/1795836566"
-   },
-   {
-    "ratingKey": "33124",
-    "key": "/library/metadata/33124/children",
-    "type": "artist",
-    "title": "Foster the People",
-    "thumb": "/library/metadata/33124/thumb/1795836907"
-   },
-   {
-    "ratingKey": "32801",
-    "key": "/library/metadata/32801/children",
-    "type": "artist",
-    "title": "The Goo Goo Dolls",
-    "thumb": "/library/metadata/32801/thumb/1795836954"
-   },
-   {
-    "ratingKey": "32563",
-    "key": "/library/metadata/32563/children",
-    "type": "artist",
-    "title": "Green Day",
-    "thumb": "/library/metadata/32563/thumb/1795836807"
-   },
-   {
-    "ratingKey": "33093",
-    "key": "/library/metadata/33093/children",
-    "type": "artist",
-    "title": "Head Like A Hole",
-    "thumb": "/library/metadata/33093/thumb/1795836906"
-   },
-   {
-    "ratingKey": "21646",
-    "key": "/library/metadata/21646/children",
-    "type": "artist",
-    "title": "Health",
-    "thumb": "/library/metadata/21646/thumb/1795837210"
-   },
-   {
-    "ratingKey": "28256",
-    "key": "/library/metadata/28256/children",
-    "type": "artist",
-    "title": "Hole",
-    "thumb": "/library/metadata/28256/thumb/1795836511"
-   },
-   {
-    "ratingKey": "33035",
-    "key": "/library/metadata/33035/children",
-    "type": "artist",
-    "title": "How to Destroy Angels",
-    "thumb": "/library/metadata/33035/thumb/1795836873"
-   },
-   {
-    "ratingKey": "33063",
-    "key": "/library/metadata/33063/children",
-    "type": "artist",
-    "title": "Howie Day",
-    "thumb": "/library/metadata/33063/thumb/1767327022"
-   },
-   {
-    "ratingKey": "33013",
-    "key": "/library/metadata/33013/children",
-    "type": "artist",
-    "title": "I Am Giant",
-    "thumb": "/library/metadata/33013/thumb/1795836870"
-   },
-   {
-    "ratingKey": "23628",
-    "key": "/library/metadata/23628/children",
-    "type": "artist",
-    "title": "Idles",
-    "thumb": "/library/metadata/23628/thumb/1795837351"
-   },
-   {
-    "ratingKey": "33060",
-    "key": "/library/metadata/33060/children",
-    "type": "artist",
-    "title": "Idlewild",
-    "thumb": "/library/metadata/33060/thumb/1795836903"
-   },
-   {
-    "ratingKey": "22543",
-    "key": "/library/metadata/22543/children",
-    "type": "artist",
-    "title": "Incubus",
-    "thumb": "/library/metadata/22543/thumb/1795837285"
-   },
-   {
-    "ratingKey": "33032",
-    "key": "/library/metadata/33032/children",
-    "type": "artist",
-    "title": "Jack's Mannequin",
-    "thumb": "/library/metadata/33032/thumb/1795836872"
-   },
-   {
-    "ratingKey": "24637",
-    "key": "/library/metadata/24637/children",
-    "type": "artist",
-    "title": "Julie Christmas",
-    "thumb": "/library/metadata/24637/thumb/1795836304"
-   },
-   {
-    "ratingKey": "22688",
-    "key": "/library/metadata/22688/children",
-    "type": "artist",
-    "title": "Kelly Jones",
-    "thumb": "/library/metadata/22688/thumb/1795837302"
-   },
-   {
-    "ratingKey": "32788",
-    "key": "/library/metadata/32788/children",
-    "type": "artist",
-    "title": "The Killers",
-    "thumb": "/library/metadata/32788/thumb/1795837047"
-   },
-   {
-    "ratingKey": "24437",
-    "key": "/library/metadata/24437/children",
-    "type": "artist",
-    "title": "KMFDM",
-    "thumb": "/library/metadata/24437/thumb/1795836288"
-   },
-   {
-    "ratingKey": "32767",
-    "key": "/library/metadata/32767/children",
-    "type": "artist",
-    "title": "The Kooks",
-    "thumb": "/library/metadata/32767/thumb/1795836834"
-   },
-   {
-    "ratingKey": "28240",
-    "key": "/library/metadata/28240/children",
-    "type": "artist",
-    "title": "L7",
-    "thumb": "/library/metadata/28240/thumb/1795836509"
-   },
-   {
-    "ratingKey": "30613",
-    "key": "/library/metadata/30613/children",
-    "type": "artist",
-    "title": "Live",
-    "thumb": "/library/metadata/30613/thumb/1795836678"
-   },
-   {
-    "ratingKey": "32781",
-    "key": "/library/metadata/32781/children",
-    "type": "artist",
-    "title": "The Mars Volta",
-    "thumb": "/library/metadata/32781/thumb/1795836836"
-   },
-   {
-    "ratingKey": "30311",
-    "key": "/library/metadata/30311/children",
-    "type": "artist",
-    "title": "Mastodon",
-    "thumb": "/library/metadata/30311/thumb/1795836650"
-   },
-   {
-    "ratingKey": "31243",
-    "key": "/library/metadata/31243/children",
-    "type": "artist",
-    "title": "Muse",
-    "thumb": "/library/metadata/31243/thumb/1795836723"
-   },
-   {
-    "ratingKey": "32956",
-    "key": "/library/metadata/32956/children",
-    "type": "artist",
-    "title": "Mutemath",
-    "thumb": "/library/metadata/32956/thumb/1795836860"
-   },
-   {
-    "ratingKey": "32876",
-    "key": "/library/metadata/32876/children",
-    "type": "artist",
-    "title": "New Radicals",
-    "thumb": "/library/metadata/32876/thumb/1795836852"
-   },
-   {
-    "ratingKey": "32879",
-    "key": "/library/metadata/32879/children",
-    "type": "artist",
-    "title": "Nine Inch Nails",
-    "thumb": "/library/metadata/32879/thumb/1795836853"
-   }
-  ]
- }
+  "MediaContainer": {
+    "size": 50,
+    "totalSize": 98,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "32807",
+        "key": "/library/metadata/32807/children",
+        "type": "artist",
+        "title": "The 1975",
+        "thumb": "/library/metadata/32807/thumb/1795836840"
+      },
+      {
+        "ratingKey": "25188",
+        "key": "/library/metadata/25188/children",
+        "type": "artist",
+        "title": "Alice in Chains",
+        "thumb": "/library/metadata/25188/thumb/1795836350"
+      },
+      {
+        "ratingKey": "25406",
+        "key": "/library/metadata/25406/children",
+        "type": "artist",
+        "title": "Amyl And The Sniffers",
+        "thumb": "/library/metadata/25406/thumb/1795836362"
+      },
+      {
+        "ratingKey": "33282",
+        "key": "/library/metadata/33282/children",
+        "type": "artist",
+        "title": "Arctic Monkeys",
+        "thumb": "/library/metadata/33282/thumb/1795836926"
+      },
+      {
+        "ratingKey": "68562",
+        "key": "/library/metadata/68562/children",
+        "type": "artist",
+        "title": "At the Drive-In",
+        "thumb": "/library/metadata/68562/thumb/1795836284"
+      },
+      {
+        "ratingKey": "33264",
+        "key": "/library/metadata/33264/children",
+        "type": "artist",
+        "title": "Birds Of Tokyo",
+        "thumb": "/library/metadata/33264/thumb/1795836924"
+      },
+      {
+        "ratingKey": "21054",
+        "key": "/library/metadata/21054/children",
+        "type": "artist",
+        "title": "The Black Keys",
+        "thumb": "/library/metadata/21054/thumb/1795837107"
+      },
+      {
+        "ratingKey": "33141",
+        "key": "/library/metadata/33141/children",
+        "type": "artist",
+        "title": "Cake",
+        "thumb": "/library/metadata/33141/thumb/1795836909"
+      },
+      {
+        "ratingKey": "23291",
+        "key": "/library/metadata/23291/children",
+        "type": "artist",
+        "title": "Channel Z",
+        "thumb": "/library/metadata/23291/thumb/1795836934"
+      },
+      {
+        "ratingKey": "26788",
+        "key": "/library/metadata/26788/children",
+        "type": "artist",
+        "title": "Chelsea Wolfe",
+        "thumb": "/library/metadata/26788/thumb/1795836469"
+      },
+      {
+        "ratingKey": "33243",
+        "key": "/library/metadata/33243/children",
+        "type": "artist",
+        "title": "Coheed and Cambria",
+        "thumb": "/library/metadata/33243/thumb/1795836921"
+      },
+      {
+        "ratingKey": "33138",
+        "key": "/library/metadata/33138/children",
+        "type": "artist",
+        "title": "Coldplay",
+        "thumb": "/library/metadata/33138/thumb/1795836909"
+      },
+      {
+        "ratingKey": "33159",
+        "key": "/library/metadata/33159/children",
+        "type": "artist",
+        "title": "Collective Soul",
+        "thumb": "/library/metadata/33159/thumb/1795836911"
+      },
+      {
+        "ratingKey": "32798",
+        "key": "/library/metadata/32798/children",
+        "type": "artist",
+        "title": "The Cranberries",
+        "thumb": "/library/metadata/32798/thumb/1795836839"
+      },
+      {
+        "ratingKey": "32678",
+        "key": "/library/metadata/32678/children",
+        "type": "artist",
+        "title": "Crosses (†††)",
+        "thumb": "/library/metadata/32678/thumb/1795836942"
+      },
+      {
+        "ratingKey": "25040",
+        "key": "/library/metadata/25040/children",
+        "type": "artist",
+        "title": "Deftones",
+        "thumb": "/library/metadata/25040/thumb/1795836338"
+      },
+      {
+        "ratingKey": "22459",
+        "key": "/library/metadata/22459/children",
+        "type": "artist",
+        "title": "Dinosaur Pile-up",
+        "thumb": "/library/metadata/22459/thumb/1795837279"
+      },
+      {
+        "ratingKey": "32591",
+        "key": "/library/metadata/32591/children",
+        "type": "artist",
+        "title": "Earth Tongue",
+        "thumb": "/library/metadata/32591/thumb/1795836810"
+      },
+      {
+        "ratingKey": "32794",
+        "key": "/library/metadata/32794/children",
+        "type": "artist",
+        "title": "The Exponents",
+        "thumb": "/library/metadata/32794/thumb/1795836954"
+      },
+      {
+        "ratingKey": "30737",
+        "key": "/library/metadata/30737/children",
+        "type": "artist",
+        "title": "Faith No More",
+        "thumb": "/library/metadata/30737/thumb/1795836686"
+      },
+      {
+        "ratingKey": "33127",
+        "key": "/library/metadata/33127/children",
+        "type": "artist",
+        "title": "Fall Out Boy",
+        "thumb": "/library/metadata/33127/thumb/1795836908"
+      },
+      {
+        "ratingKey": "31594",
+        "key": "/library/metadata/31594/children",
+        "type": "artist",
+        "title": "Fear Factory",
+        "thumb": "/library/metadata/31594/thumb/1795836746"
+      },
+      {
+        "ratingKey": "32804",
+        "key": "/library/metadata/32804/children",
+        "type": "artist",
+        "title": "The Features",
+        "thumb": "/library/metadata/32804/thumb/1795836957"
+      },
+      {
+        "ratingKey": "29119",
+        "key": "/library/metadata/29119/children",
+        "type": "artist",
+        "title": "Foo Fighters",
+        "thumb": "/library/metadata/29119/thumb/1795836566"
+      },
+      {
+        "ratingKey": "33124",
+        "key": "/library/metadata/33124/children",
+        "type": "artist",
+        "title": "Foster the People",
+        "thumb": "/library/metadata/33124/thumb/1795836907"
+      },
+      {
+        "ratingKey": "32801",
+        "key": "/library/metadata/32801/children",
+        "type": "artist",
+        "title": "The Goo Goo Dolls",
+        "thumb": "/library/metadata/32801/thumb/1795836954"
+      },
+      {
+        "ratingKey": "32563",
+        "key": "/library/metadata/32563/children",
+        "type": "artist",
+        "title": "Green Day",
+        "thumb": "/library/metadata/32563/thumb/1795836807"
+      },
+      {
+        "ratingKey": "33093",
+        "key": "/library/metadata/33093/children",
+        "type": "artist",
+        "title": "Head Like A Hole",
+        "thumb": "/library/metadata/33093/thumb/1795836906"
+      },
+      {
+        "ratingKey": "21646",
+        "key": "/library/metadata/21646/children",
+        "type": "artist",
+        "title": "Health",
+        "thumb": "/library/metadata/21646/thumb/1795837210"
+      },
+      {
+        "ratingKey": "28256",
+        "key": "/library/metadata/28256/children",
+        "type": "artist",
+        "title": "Hole",
+        "thumb": "/library/metadata/28256/thumb/1795836511"
+      },
+      {
+        "ratingKey": "33035",
+        "key": "/library/metadata/33035/children",
+        "type": "artist",
+        "title": "How to Destroy Angels",
+        "thumb": "/library/metadata/33035/thumb/1795836873"
+      },
+      {
+        "ratingKey": "33063",
+        "key": "/library/metadata/33063/children",
+        "type": "artist",
+        "title": "Howie Day",
+        "thumb": "/library/metadata/33063/thumb/1767327022"
+      },
+      {
+        "ratingKey": "33013",
+        "key": "/library/metadata/33013/children",
+        "type": "artist",
+        "title": "I Am Giant",
+        "thumb": "/library/metadata/33013/thumb/1795836870"
+      },
+      {
+        "ratingKey": "23628",
+        "key": "/library/metadata/23628/children",
+        "type": "artist",
+        "title": "Idles",
+        "thumb": "/library/metadata/23628/thumb/1795837351"
+      },
+      {
+        "ratingKey": "33060",
+        "key": "/library/metadata/33060/children",
+        "type": "artist",
+        "title": "Idlewild",
+        "thumb": "/library/metadata/33060/thumb/1795836903"
+      },
+      {
+        "ratingKey": "22543",
+        "key": "/library/metadata/22543/children",
+        "type": "artist",
+        "title": "Incubus",
+        "thumb": "/library/metadata/22543/thumb/1795837285"
+      },
+      {
+        "ratingKey": "33032",
+        "key": "/library/metadata/33032/children",
+        "type": "artist",
+        "title": "Jack's Mannequin",
+        "thumb": "/library/metadata/33032/thumb/1795836872"
+      },
+      {
+        "ratingKey": "24637",
+        "key": "/library/metadata/24637/children",
+        "type": "artist",
+        "title": "Julie Christmas",
+        "thumb": "/library/metadata/24637/thumb/1795836304"
+      },
+      {
+        "ratingKey": "22688",
+        "key": "/library/metadata/22688/children",
+        "type": "artist",
+        "title": "Kelly Jones",
+        "thumb": "/library/metadata/22688/thumb/1795837302"
+      },
+      {
+        "ratingKey": "32788",
+        "key": "/library/metadata/32788/children",
+        "type": "artist",
+        "title": "The Killers",
+        "thumb": "/library/metadata/32788/thumb/1795837047"
+      },
+      {
+        "ratingKey": "24437",
+        "key": "/library/metadata/24437/children",
+        "type": "artist",
+        "title": "KMFDM",
+        "thumb": "/library/metadata/24437/thumb/1795836288"
+      },
+      {
+        "ratingKey": "32767",
+        "key": "/library/metadata/32767/children",
+        "type": "artist",
+        "title": "The Kooks",
+        "thumb": "/library/metadata/32767/thumb/1795836834"
+      },
+      {
+        "ratingKey": "28240",
+        "key": "/library/metadata/28240/children",
+        "type": "artist",
+        "title": "L7",
+        "thumb": "/library/metadata/28240/thumb/1795836509"
+      },
+      {
+        "ratingKey": "30613",
+        "key": "/library/metadata/30613/children",
+        "type": "artist",
+        "title": "Live",
+        "thumb": "/library/metadata/30613/thumb/1795836678"
+      },
+      {
+        "ratingKey": "32781",
+        "key": "/library/metadata/32781/children",
+        "type": "artist",
+        "title": "The Mars Volta",
+        "thumb": "/library/metadata/32781/thumb/1795836836"
+      },
+      {
+        "ratingKey": "30311",
+        "key": "/library/metadata/30311/children",
+        "type": "artist",
+        "title": "Mastodon",
+        "thumb": "/library/metadata/30311/thumb/1795836650"
+      },
+      {
+        "ratingKey": "31243",
+        "key": "/library/metadata/31243/children",
+        "type": "artist",
+        "title": "Muse",
+        "thumb": "/library/metadata/31243/thumb/1795836723"
+      },
+      {
+        "ratingKey": "32956",
+        "key": "/library/metadata/32956/children",
+        "type": "artist",
+        "title": "Mutemath",
+        "thumb": "/library/metadata/32956/thumb/1795836860"
+      },
+      {
+        "ratingKey": "32876",
+        "key": "/library/metadata/32876/children",
+        "type": "artist",
+        "title": "New Radicals",
+        "thumb": "/library/metadata/32876/thumb/1795836852"
+      },
+      {
+        "ratingKey": "32879",
+        "key": "/library/metadata/32879/children",
+        "type": "artist",
+        "title": "Nine Inch Nails",
+        "thumb": "/library/metadata/32879/thumb/1795836853"
+      }
+    ]
+  }
 }

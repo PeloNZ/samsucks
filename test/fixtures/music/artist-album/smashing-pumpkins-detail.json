@@ -1,312 +1,312 @@
 {
- "MediaContainer": {
-  "size": 1,
-  "allowSync": true,
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "Metadata": [
-   {
-    "ratingKey": "30087",
-    "key": "/library/metadata/30087/children",
-    "guid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "artist",
-    "title": "Smashing Pumpkins",
-    "librarySectionTitle": "Music",
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
     "librarySectionID": 5,
-    "librarySectionKey": "/library/sections/5",
-    "summary": "Alt-rock icons the Smashing Pumpkins are known for their amalgam of progressive rock, heavy metal, goth, psychedelia, and dream pop; a layered, powerful style driven by swirling, distorted guitars that churn beneath lead singer/songwriter Billy Corgan's angst-ridden lyrics. One of the most visible bands of '90s, alongside grunge acts like Nirvana and Pearl Jam, the Smashing Pumpkins achieved mainstream success over the decade with classic releases Siamese Dream and Mellon Collie and the Infinite Sadness. After a foray into electronic rock on Adore, Corgan issued a final pair of efforts before putting the group to sleep for an extended early-2000s hiatus that ended with 2007's Zeitgeist. Along with an ever-changing lineup, he continued to record under the Pumpkins moniker before reconvening most of the original lineup for a 2018 reunion tour and albums such as 2020's synth-heavy Cyr, 2023's Atum: A Rock Opera in Three Acts, and 2024's Aghori Mhori Mei. Along with several anniversary reissues, they offered the 2026 compilation, Zodeon at Crystal Hall, which contained additional material from the Atum project.\r\nThe son of a jazz guitarist, William Patrick Corgan grew up in a Chicago suburb, leaving home at the age of 19 to move to Florida with his fledgling goth metal band, the Marked. After the band failed down South he returned to Chicago around 1988, where he began working at a used-record store. At the shop he met James Iha (guitar), a graphic arts student at Loyola University, and the two began collaborating, performing, and recording songs with a drum machine. Corgan met D'Arcy Wretzky at a club show; after arguing about the merits of the Dan Reed Network, the two became friends and she joined the group as a bassist. Soon, the bandmembers, who named themselves the Smashing Pumpkins, had gained a dedicated local following, which included the head of a local club who booked them to open for Jane's Addiction. Before the pivotal concert, the band hired Jimmy Chamberlin, a former jazz musician, as their full-time drummer.\r\nIn 1990, the Smashing Pumpkins released their debut single, \"I Am One,\" on the local Chicago label Limited Potential. The single quickly sold out, and in December the band released \"Tristessa\" on Sub Pop. By this point, the Smashing Pumpkins had become the subject of a hot bidding war, and the group latched onto a clever way to move to a major label without losing indie credibility. They signed to Virgin Records, yet it was decided that the group's debut would be released on the Virgin subsidiary Caroline, and then the band would move to the majors. The strategy worked; Gish, a majestic mix of Black Sabbath and dream pop produced by Butch Vig, became a huge college and modern rock hit upon its spring 1991 release. The Pumpkins embarked on an extensive supporting tour for Gish, which lasted over a year and included opening slots for Red Hot Chili Peppers and Pearl Jam. During the Gish tour, tensions between bandmembers began to escalate, as former couple Iha and Wretzky went through a messy breakup, Chamberlin became addicted to drugs and alcohol, and Corgan entered a heavy depression. These tensions weren't resolved by the time the group entered the studio with Vig to record their second album.\r\nToward the beginning of the sessions, the Pumpkins were given significant exposure through the inclusion of \"Drown\" on the Singles soundtrack in the summer of 1992. As the sessions progressed, Corgan relieved himself of his depression by working heavily -- not only did he write a surplus of songs, he played nearly all of the guitars and bass on each recording, which meant that its release was delayed several times. The resulting album, Siamese Dream, was an immaculate production and was embraced by critics upon its July 1993 release. It was their first blockbuster, debuting at number ten on the charts and establishing the Smashing Pumpkins as stars. \"Cherub Rock,\" the first single, was a modern rock hit, yet it was \"Today\" and the acoustic \"Disarm\" that sent the album into the stratosphere. The Smashing Pumpkins became the headliners of Lollapalooza 1994, and following the tour's completion, the band went back into the studio to record a new album that Corgan had already claimed would be a double-disc set. To tide fans over until then, the Pumpkins released the B-sides and rarities album Pisces Iscariot in October 1994.\r\nWorking with producers Flood and Alan Moulder, the Smashing Pumpkins recorded as a full band for their third album, the double-disc set Mellon Collie and the Infinite Sadness, which became an even bigger hit than Siamese Dream, debuting at number one on the charts. On the strength of the singles \"Bullet with Butterfly Wings,\" \"1979,\" \"Zero,\" and \"Tonight, Tonight,\" it sold over four million copies in the U.S., eventually being certified platinum over eight times. The Pumpkins had graduated to stadium shows for the Mellon Collie tour, and the band was at the peak of its popularity when things began to spiral. On July 12, prior to two shows at Madison Square Garden, the group's touring keyboardist, Jonathan Melvoin, died from a heroin overdose; he was with Chamberlin, who survived his own overdose. In the wake of the tragedy, the remaining Pumpkins fired Chamberlin and spent two months on hiatus as they recovered and searched for a new drummer. Early in August, they announced that Filter member Matt Walker would be their touring drummer and Dennis Flemion, a member of the Frogs, would be their touring keyboardist for the remainder of the year. They returned to the stage at the end of August and spent the next five months on tour.\r\nIn spring, the Smashing Pumpkins recorded two songs for the soundtracks for Batman & Robin (the Grammy-winning \"The End Is the Beginning Is the End\") and Lost Highway (\"Eye\"). The latter track hinted at the direction of their next album, which took a surprise turn into subdued electronics. Shrouded by the death of Corgan's mother and a divorce, Adore followed a few months later. Despite topping international charts and peaking at number two on the Billboard 200, the effort's sales and reviews were disappointing, with many critics confused by their new direction. The band embarked on a tour, contributing 100-percent of the earnings to charity, and returned to the studio.\r\nPrior to the release of their fifth album, Chamberlin returned to the group and Wretzky made her exit, replaced by Hole bassist Melissa Auf der Maur. Bringing the band back to its early rock roots, MACHINA: The Machines of God landed in early 2000. Peaking at number three, MACHINA included the singles \"Stand Inside Your Love\" and \"The Everlasting Gaze.\" In the midst of album promotion, Corgan announced his intention to dissolve the band that year with a farewell tour. Fans received one last treat when Corgan and company finished tracks that were left over from the MACHINA sessions. Surprisingly, Virgin Records balked at the idea of releasing the 25-track set so close to the release of their previous album, so the band put the entire album (going by the official title of Machina II: The Friends and Enemies of Modern Music) on the Internet for fans to download for free. On December 2, 2000, the Pumpkins played a mammoth show at Chicago's Metro (also the venue at which the group played its first show back in 1988). Booked as a final farewell, it would actually just be their first official hiatus, the start of an uneven period for Corgan when the Pumpkins would become known as much for lineup and status changes as the music itself.\r\nDuring the break, former members of the band didn't wait long before carrying on with other projects. Corgan spent the summer of 2001 playing guitar with New Order on select concert dates, and later in the year unveiled his new band, Zwan, which included Chamberlin on drums (as well as former Chavez guitarist Matt Sweeney and bassist David \"Skullfisher\" Pajo). He also released a book of poetry. The other two former Pumpkins, Iha and Auf der Maur, began putting together an alt-rock supergroup dubbed the Virgins. Iha also began playing with A Perfect Circle. A pair of postmortem Pumpkins collections were also issued as a double-disc/DVD, both called Greatest Hits (aka Rotten Apples). Corgan released his first solo album, The Future Embrace, in 2005, and on the day it came out, he took out a full-page ad in The Chicago Tribune to announce that the Smashing Pumpkins were reuniting just five years after splitting. However, he hadn't informed any of his past bandmates, and only Chamberlin joined for the ride. The resulting album, Zeitgeist (Reprise Records), was issued in 2007. Although it peaked at number two, the effort continued the band's late-era decline in sales and critical acclaim. The new lineup -- which added guitarist Jeff Schroeder, bassist Ginger Reyes, and keyboardist Lisa Harriton -- embarked on a successful international tour, despite lukewarm reception to Zeitgeist.\r\nCorgan and Chamberlin released an EP, American Gothic, at the start of 2008, before Corgan shook things up once again by announcing that the group would no longer record albums and would instead only issue singles. Chamberlin parted ways with the band once again in March 2009 and Corgan was joined by Schroeder, bassist Nicole Fiorentino, and drummer Mike Byrne. Once the dust settled, Corgan followed through on his promise to issue only short-form releases, putting out the track \"A Song for a Son\" in December of 2009. Scattered songs from the band's Teargarden by Kaleidyscope concept were released over the next two years as free downloads, with physical collections of the tracks released in 2010 by way of the EP box sets Songs for a Sailor and The Solstice Bare.\r\nIn 2012, Corgan decided to take a break from the single-centric concept and released Oceania, the Smashing Pumpkins' official eighth studio album. A live companion, Oceania: Live in NYC, was released the following year. In 2014, Corgan announced that he would be releasing two albums the following year under a new deal with BMG, which would tie up the Teargarden concept; these would be titled Monuments to an Elegy and Day for Night. By this point, Fiorentino and Byrne had left the band, and drums on Monuments to an Elegy were played by Tommy Lee of Mötley Crüe. Monuments was released on December 9, 2014 and debuted in the Top 40 of the Billboard 200, making it their lowest-charting effort since their debut. Chamberlin returned to the band for a 2015 tour, although the promised Day for Night failed to materialize on schedule.\r\nIn early 2016, Iha reunited with Corgan and Chamberlin for a performance in Los Angeles, their first show together in almost two decades. Subsequent live shows followed, leading to an eventual reunion of the original lineup (sans Wretzky) for a 2018 tour. The Shiny and Oh So Bright Tour featured the three founding members and bassist Jack Bates (son of Peter Hook). To coincide with the summertime trek, the Pumpkins released \"Solara,\" the first single from their reunion album Shiny and Oh So Bright, Vol. 1/LP: No Past. No Future. No Sun. Produced by Rick Rubin, Shiny and Oh So Bright appeared in November 2018.\r\nIha and Chamberlin were also on board for the group's 11th studio album, 2020's Cyr. Produced by Corgan in Chicago, the double LP also featured contributions by longtime guitarist Schroeder and included the songs \"Cyr\" and \"The Colour of Love.\" Released in November of 2020, the album hit number ten on Billboard's Top Rock Albums chart. It was also released in conjunction with a five-part animated sci-fi series, In Ashes.\r\nA single, \"Beguiled,\" arrived in September 2022 as the first track released off 2023's Atum: A Rock Opera in Three Acts. Along with being the Pumpkins 12th studio album, Atum was the group's third concept album, a spiritual sequel to both 1995's Mellon Collie and the Infinite Sadness and 2000's MACHINA:The Machines of God. Also in 2023, guitarist Schroeder left the band with guitarist Kiki Wong filling his position on tour. Aghori Mhori Mei, the band's first album since Schroeder's departure and the fourth to feature the reunited line-up of Corgan, Iha, and Chamberlin, arrived in July 2024. A year later, the band celebrated the 25th anniversary of 2000's MACHINA with a remastered reissue. It was followed by the significantly more expansive Machina: Aranea Alba Edition, an ambitious eight-disc collection that included all the material from both Machina albums, plus 32 bonus tracks. The 2026 compilation, Zodeon at Crystal Hall consisted of bonus tracks from the Atum sessions. ~ Stephen Thomas Erlewine & Neil Z. Yeung",
-    "index": 1,
-    "thumb": "/library/metadata/30087/thumb/1795836640",
-    "art": "/library/metadata/30087/art/1795836640",
-    "addedAt": 1758019263,
-    "updatedAt": 1795836640,
-    "Image": [
-     {
-      "alt": "Smashing Pumpkins",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Smashing Pumpkins",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "UltraBlurColors": {
-     "topLeft": "072b60",
-     "topRight": "102f6d",
-     "bottomRight": "2b255b",
-     "bottomLeft": "15337d"
-    },
-    "Genre": [
-     {
-      "id": 48461,
-      "filter": "genre=48461",
-      "tag": "Pop/Rock"
-     }
-    ],
-    "Country": [
-     {
-      "id": 79,
-      "filter": "country=79",
-      "tag": "United States of America"
-     }
-    ],
-    "Style": [
-     {
-      "id": 48476,
-      "filter": "style=48476",
-      "tag": "Alternative/Indie Rock"
-     },
-     {
-      "id": 48710,
-      "filter": "style=48710",
-      "tag": "Alternative Pop/Rock"
-     },
-     {
-      "id": 48709,
-      "filter": "style=48709",
-      "tag": "Grunge"
-     },
-     {
-      "id": 48684,
-      "filter": "style=48684",
-      "tag": "Indie Rock"
-     }
-    ],
-    "Guid": [
-     {
-      "id": "mbid://ba0d6274-db14-4ef5-b28d-657ebde1a396"
-     }
-    ],
-    "Similar": [
-     {
-      "id": 97630,
-      "filter": "similar=97630",
-      "tag": "Zwan"
-     },
-     {
-      "id": 91369,
-      "filter": "similar=91369",
-      "tag": "Billy Corgan"
-     },
-     {
-      "id": 62830,
-      "filter": "similar=62830",
-      "tag": "Stone Temple Pilots"
-     },
-     {
-      "id": 62835,
-      "filter": "similar=62835",
-      "tag": "Pearl Jam"
-     },
-     {
-      "id": 62845,
-      "filter": "similar=62845",
-      "tag": "Bush"
-     },
-     {
-      "id": 62891,
-      "filter": "similar=62891",
-      "tag": "Soundgarden"
-     },
-     {
-      "id": 63239,
-      "filter": "similar=63239",
-      "tag": "Local H"
-     },
-     {
-      "id": 62831,
-      "filter": "similar=62831",
-      "tag": "Alice in Chains"
-     },
-     {
-      "id": 62851,
-      "filter": "similar=62851",
-      "tag": "Jane's Addiction"
-     },
-     {
-      "id": 62828,
-      "filter": "similar=62828",
-      "tag": "Temple of the Dog"
-     },
-     {
-      "id": 63201,
-      "filter": "similar=63201",
-      "tag": "Pixies"
-     },
-     {
-      "id": 62842,
-      "filter": "similar=62842",
-      "tag": "Silverchair"
-     },
-     {
-      "id": 62840,
-      "filter": "similar=62840",
-      "tag": "Nirvana"
-     },
-     {
-      "id": 62855,
-      "filter": "similar=62855",
-      "tag": "Toadies"
-     },
-     {
-      "id": 62850,
-      "filter": "similar=62850",
-      "tag": "Foo Fighters"
-     },
-     {
-      "id": 62836,
-      "filter": "similar=62836",
-      "tag": "Screaming Trees"
-     },
-     {
-      "id": 63822,
-      "filter": "similar=63822",
-      "tag": "Veruca Salt"
-     },
-     {
-      "id": 63868,
-      "filter": "similar=63868",
-      "tag": "Dinosaur Jr."
-     },
-     {
-      "id": 63148,
-      "filter": "similar=63148",
-      "tag": "Live"
-     },
-     {
-      "id": 63152,
-      "filter": "similar=63152",
-      "tag": "Everclear"
-     },
-     {
-      "id": 63443,
-      "filter": "similar=63443",
-      "tag": "Hum"
-     },
-     {
-      "id": 62848,
-      "filter": "similar=62848",
-      "tag": "Blind Melon"
-     },
-     {
-      "id": 63196,
-      "filter": "similar=63196",
-      "tag": "Garbage"
-     },
-     {
-      "id": 62833,
-      "filter": "similar=62833",
-      "tag": "Mother Love Bone"
-     },
-     {
-      "id": 62839,
-      "filter": "similar=62839",
-      "tag": "Mudhoney"
-     },
-     {
-      "id": 63869,
-      "filter": "similar=63869",
-      "tag": "Weezer"
-     },
-     {
-      "id": 62834,
-      "filter": "similar=62834",
-      "tag": "Mad Season"
-     },
-     {
-      "id": 63048,
-      "filter": "similar=63048",
-      "tag": "Filter"
-     },
-     {
-      "id": 63911,
-      "filter": "similar=63911",
-      "tag": "Soul Asylum"
-     },
-     {
-      "id": 62900,
-      "filter": "similar=62900",
-      "tag": "Radiohead"
-     }
-    ],
-    "Mood": [
-     {
-      "id": 48918,
-      "filter": "mood=48918",
-      "tag": "Melancholy"
-     },
-     {
-      "id": 49904,
-      "filter": "mood=49904",
-      "tag": "Plaintive"
-     },
-     {
-      "id": 48486,
-      "filter": "mood=48486",
-      "tag": "Angst-Ridden"
-     },
-     {
-      "id": 49921,
-      "filter": "mood=49921",
-      "tag": "Melodic"
-     },
-     {
-      "id": 48566,
-      "filter": "mood=48566",
-      "tag": "Atmospheric"
-     },
-     {
-      "id": 55403,
-      "filter": "mood=55403",
-      "tag": "Demonic"
-     },
-     {
-      "id": 55404,
-      "filter": "mood=55404",
-      "tag": "Lyrical"
-     },
-     {
-      "id": 49711,
-      "filter": "mood=49711",
-      "tag": "Uplifting"
-     },
-     {
-      "id": 48468,
-      "filter": "mood=48468",
-      "tag": "Ambitious"
-     },
-     {
-      "id": 55405,
-      "filter": "mood=55405",
-      "tag": "Ecstatic"
-     }
-    ],
-    "Stations": {
-     "size": 1,
-     "Metadata": [
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
       {
-       "key": "/library/metadata/30087/station/c7b035bc-683e-4f0b-af01-976266cd0386?type=10",
-       "guid": "",
-       "type": "playlist",
-       "title": "Smashing Pumpkins Radio",
-       "librarySectionTitle": "Music",
-       "librarySectionID": 5,
-       "librarySectionKey": "/library/sections/5",
-       "summary": "",
-       "smart": true,
-       "playlistType": "audio",
-       "leafCount": 0,
-       "icon": "playlist://image.radio",
-       "radio": "1"
+        "ratingKey": "30087",
+        "key": "/library/metadata/30087/children",
+        "guid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "artist",
+        "title": "Smashing Pumpkins",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "summary": "Alt-rock icons the Smashing Pumpkins are known for their amalgam of progressive rock, heavy metal, goth, psychedelia, and dream pop; a layered, powerful style driven by swirling, distorted guitars that churn beneath lead singer/songwriter Billy Corgan's angst-ridden lyrics. One of the most visible bands of '90s, alongside grunge acts like Nirvana and Pearl Jam, the Smashing Pumpkins achieved mainstream success over the decade with classic releases Siamese Dream and Mellon Collie and the Infinite Sadness. After a foray into electronic rock on Adore, Corgan issued a final pair of efforts before putting the group to sleep for an extended early-2000s hiatus that ended with 2007's Zeitgeist. Along with an ever-changing lineup, he continued to record under the Pumpkins moniker before reconvening most of the original lineup for a 2018 reunion tour and albums such as 2020's synth-heavy Cyr, 2023's Atum: A Rock Opera in Three Acts, and 2024's Aghori Mhori Mei. Along with several anniversary reissues, they offered the 2026 compilation, Zodeon at Crystal Hall, which contained additional material from the Atum project.\r\nThe son of a jazz guitarist, William Patrick Corgan grew up in a Chicago suburb, leaving home at the age of 19 to move to Florida with his fledgling goth metal band, the Marked. After the band failed down South he returned to Chicago around 1988, where he began working at a used-record store. At the shop he met James Iha (guitar), a graphic arts student at Loyola University, and the two began collaborating, performing, and recording songs with a drum machine. Corgan met D'Arcy Wretzky at a club show; after arguing about the merits of the Dan Reed Network, the two became friends and she joined the group as a bassist. Soon, the bandmembers, who named themselves the Smashing Pumpkins, had gained a dedicated local following, which included the head of a local club who booked them to open for Jane's Addiction. Before the pivotal concert, the band hired Jimmy Chamberlin, a former jazz musician, as their full-time drummer.\r\nIn 1990, the Smashing Pumpkins released their debut single, \"I Am One,\" on the local Chicago label Limited Potential. The single quickly sold out, and in December the band released \"Tristessa\" on Sub Pop. By this point, the Smashing Pumpkins had become the subject of a hot bidding war, and the group latched onto a clever way to move to a major label without losing indie credibility. They signed to Virgin Records, yet it was decided that the group's debut would be released on the Virgin subsidiary Caroline, and then the band would move to the majors. The strategy worked; Gish, a majestic mix of Black Sabbath and dream pop produced by Butch Vig, became a huge college and modern rock hit upon its spring 1991 release. The Pumpkins embarked on an extensive supporting tour for Gish, which lasted over a year and included opening slots for Red Hot Chili Peppers and Pearl Jam. During the Gish tour, tensions between bandmembers began to escalate, as former couple Iha and Wretzky went through a messy breakup, Chamberlin became addicted to drugs and alcohol, and Corgan entered a heavy depression. These tensions weren't resolved by the time the group entered the studio with Vig to record their second album.\r\nToward the beginning of the sessions, the Pumpkins were given significant exposure through the inclusion of \"Drown\" on the Singles soundtrack in the summer of 1992. As the sessions progressed, Corgan relieved himself of his depression by working heavily -- not only did he write a surplus of songs, he played nearly all of the guitars and bass on each recording, which meant that its release was delayed several times. The resulting album, Siamese Dream, was an immaculate production and was embraced by critics upon its July 1993 release. It was their first blockbuster, debuting at number ten on the charts and establishing the Smashing Pumpkins as stars. \"Cherub Rock,\" the first single, was a modern rock hit, yet it was \"Today\" and the acoustic \"Disarm\" that sent the album into the stratosphere. The Smashing Pumpkins became the headliners of Lollapalooza 1994, and following the tour's completion, the band went back into the studio to record a new album that Corgan had already claimed would be a double-disc set. To tide fans over until then, the Pumpkins released the B-sides and rarities album Pisces Iscariot in October 1994.\r\nWorking with producers Flood and Alan Moulder, the Smashing Pumpkins recorded as a full band for their third album, the double-disc set Mellon Collie and the Infinite Sadness, which became an even bigger hit than Siamese Dream, debuting at number one on the charts. On the strength of the singles \"Bullet with Butterfly Wings,\" \"1979,\" \"Zero,\" and \"Tonight, Tonight,\" it sold over four million copies in the U.S., eventually being certified platinum over eight times. The Pumpkins had graduated to stadium shows for the Mellon Collie tour, and the band was at the peak of its popularity when things began to spiral. On July 12, prior to two shows at Madison Square Garden, the group's touring keyboardist, Jonathan Melvoin, died from a heroin overdose; he was with Chamberlin, who survived his own overdose. In the wake of the tragedy, the remaining Pumpkins fired Chamberlin and spent two months on hiatus as they recovered and searched for a new drummer. Early in August, they announced that Filter member Matt Walker would be their touring drummer and Dennis Flemion, a member of the Frogs, would be their touring keyboardist for the remainder of the year. They returned to the stage at the end of August and spent the next five months on tour.\r\nIn spring, the Smashing Pumpkins recorded two songs for the soundtracks for Batman & Robin (the Grammy-winning \"The End Is the Beginning Is the End\") and Lost Highway (\"Eye\"). The latter track hinted at the direction of their next album, which took a surprise turn into subdued electronics. Shrouded by the death of Corgan's mother and a divorce, Adore followed a few months later. Despite topping international charts and peaking at number two on the Billboard 200, the effort's sales and reviews were disappointing, with many critics confused by their new direction. The band embarked on a tour, contributing 100-percent of the earnings to charity, and returned to the studio.\r\nPrior to the release of their fifth album, Chamberlin returned to the group and Wretzky made her exit, replaced by Hole bassist Melissa Auf der Maur. Bringing the band back to its early rock roots, MACHINA: The Machines of God landed in early 2000. Peaking at number three, MACHINA included the singles \"Stand Inside Your Love\" and \"The Everlasting Gaze.\" In the midst of album promotion, Corgan announced his intention to dissolve the band that year with a farewell tour. Fans received one last treat when Corgan and company finished tracks that were left over from the MACHINA sessions. Surprisingly, Virgin Records balked at the idea of releasing the 25-track set so close to the release of their previous album, so the band put the entire album (going by the official title of Machina II: The Friends and Enemies of Modern Music) on the Internet for fans to download for free. On December 2, 2000, the Pumpkins played a mammoth show at Chicago's Metro (also the venue at which the group played its first show back in 1988). Booked as a final farewell, it would actually just be their first official hiatus, the start of an uneven period for Corgan when the Pumpkins would become known as much for lineup and status changes as the music itself.\r\nDuring the break, former members of the band didn't wait long before carrying on with other projects. Corgan spent the summer of 2001 playing guitar with New Order on select concert dates, and later in the year unveiled his new band, Zwan, which included Chamberlin on drums (as well as former Chavez guitarist Matt Sweeney and bassist David \"Skullfisher\" Pajo). He also released a book of poetry. The other two former Pumpkins, Iha and Auf der Maur, began putting together an alt-rock supergroup dubbed the Virgins. Iha also began playing with A Perfect Circle. A pair of postmortem Pumpkins collections were also issued as a double-disc/DVD, both called Greatest Hits (aka Rotten Apples). Corgan released his first solo album, The Future Embrace, in 2005, and on the day it came out, he took out a full-page ad in The Chicago Tribune to announce that the Smashing Pumpkins were reuniting just five years after splitting. However, he hadn't informed any of his past bandmates, and only Chamberlin joined for the ride. The resulting album, Zeitgeist (Reprise Records), was issued in 2007. Although it peaked at number two, the effort continued the band's late-era decline in sales and critical acclaim. The new lineup -- which added guitarist Jeff Schroeder, bassist Ginger Reyes, and keyboardist Lisa Harriton -- embarked on a successful international tour, despite lukewarm reception to Zeitgeist.\r\nCorgan and Chamberlin released an EP, American Gothic, at the start of 2008, before Corgan shook things up once again by announcing that the group would no longer record albums and would instead only issue singles. Chamberlin parted ways with the band once again in March 2009 and Corgan was joined by Schroeder, bassist Nicole Fiorentino, and drummer Mike Byrne. Once the dust settled, Corgan followed through on his promise to issue only short-form releases, putting out the track \"A Song for a Son\" in December of 2009. Scattered songs from the band's Teargarden by Kaleidyscope concept were released over the next two years as free downloads, with physical collections of the tracks released in 2010 by way of the EP box sets Songs for a Sailor and The Solstice Bare.\r\nIn 2012, Corgan decided to take a break from the single-centric concept and released Oceania, the Smashing Pumpkins' official eighth studio album. A live companion, Oceania: Live in NYC, was released the following year. In 2014, Corgan announced that he would be releasing two albums the following year under a new deal with BMG, which would tie up the Teargarden concept; these would be titled Monuments to an Elegy and Day for Night. By this point, Fiorentino and Byrne had left the band, and drums on Monuments to an Elegy were played by Tommy Lee of Mötley Crüe. Monuments was released on December 9, 2014 and debuted in the Top 40 of the Billboard 200, making it their lowest-charting effort since their debut. Chamberlin returned to the band for a 2015 tour, although the promised Day for Night failed to materialize on schedule.\r\nIn early 2016, Iha reunited with Corgan and Chamberlin for a performance in Los Angeles, their first show together in almost two decades. Subsequent live shows followed, leading to an eventual reunion of the original lineup (sans Wretzky) for a 2018 tour. The Shiny and Oh So Bright Tour featured the three founding members and bassist Jack Bates (son of Peter Hook). To coincide with the summertime trek, the Pumpkins released \"Solara,\" the first single from their reunion album Shiny and Oh So Bright, Vol. 1/LP: No Past. No Future. No Sun. Produced by Rick Rubin, Shiny and Oh So Bright appeared in November 2018.\r\nIha and Chamberlin were also on board for the group's 11th studio album, 2020's Cyr. Produced by Corgan in Chicago, the double LP also featured contributions by longtime guitarist Schroeder and included the songs \"Cyr\" and \"The Colour of Love.\" Released in November of 2020, the album hit number ten on Billboard's Top Rock Albums chart. It was also released in conjunction with a five-part animated sci-fi series, In Ashes.\r\nA single, \"Beguiled,\" arrived in September 2022 as the first track released off 2023's Atum: A Rock Opera in Three Acts. Along with being the Pumpkins 12th studio album, Atum was the group's third concept album, a spiritual sequel to both 1995's Mellon Collie and the Infinite Sadness and 2000's MACHINA:The Machines of God. Also in 2023, guitarist Schroeder left the band with guitarist Kiki Wong filling his position on tour. Aghori Mhori Mei, the band's first album since Schroeder's departure and the fourth to feature the reunited line-up of Corgan, Iha, and Chamberlin, arrived in July 2024. A year later, the band celebrated the 25th anniversary of 2000's MACHINA with a remastered reissue. It was followed by the significantly more expansive Machina: Aranea Alba Edition, an ambitious eight-disc collection that included all the material from both Machina albums, plus 32 bonus tracks. The 2026 compilation, Zodeon at Crystal Hall consisted of bonus tracks from the Atum sessions. ~ Stephen Thomas Erlewine & Neil Z. Yeung",
+        "index": 1,
+        "thumb": "/library/metadata/30087/thumb/1795836640",
+        "art": "/library/metadata/30087/art/1795836640",
+        "addedAt": 1758019263,
+        "updatedAt": 1795836640,
+        "Image": [
+          {
+            "alt": "Smashing Pumpkins",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Smashing Pumpkins",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "072b60",
+          "topRight": "102f6d",
+          "bottomRight": "2b255b",
+          "bottomLeft": "15337d"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "id": 79,
+            "filter": "country=79",
+            "tag": "United States of America"
+          }
+        ],
+        "Style": [
+          {
+            "id": 48476,
+            "filter": "style=48476",
+            "tag": "Alternative/Indie Rock"
+          },
+          {
+            "id": 48710,
+            "filter": "style=48710",
+            "tag": "Alternative Pop/Rock"
+          },
+          {
+            "id": 48709,
+            "filter": "style=48709",
+            "tag": "Grunge"
+          },
+          {
+            "id": 48684,
+            "filter": "style=48684",
+            "tag": "Indie Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://ba0d6274-db14-4ef5-b28d-657ebde1a396"
+          }
+        ],
+        "Similar": [
+          {
+            "id": 97630,
+            "filter": "similar=97630",
+            "tag": "Zwan"
+          },
+          {
+            "id": 91369,
+            "filter": "similar=91369",
+            "tag": "Billy Corgan"
+          },
+          {
+            "id": 62830,
+            "filter": "similar=62830",
+            "tag": "Stone Temple Pilots"
+          },
+          {
+            "id": 62835,
+            "filter": "similar=62835",
+            "tag": "Pearl Jam"
+          },
+          {
+            "id": 62845,
+            "filter": "similar=62845",
+            "tag": "Bush"
+          },
+          {
+            "id": 62891,
+            "filter": "similar=62891",
+            "tag": "Soundgarden"
+          },
+          {
+            "id": 63239,
+            "filter": "similar=63239",
+            "tag": "Local H"
+          },
+          {
+            "id": 62831,
+            "filter": "similar=62831",
+            "tag": "Alice in Chains"
+          },
+          {
+            "id": 62851,
+            "filter": "similar=62851",
+            "tag": "Jane's Addiction"
+          },
+          {
+            "id": 62828,
+            "filter": "similar=62828",
+            "tag": "Temple of the Dog"
+          },
+          {
+            "id": 63201,
+            "filter": "similar=63201",
+            "tag": "Pixies"
+          },
+          {
+            "id": 62842,
+            "filter": "similar=62842",
+            "tag": "Silverchair"
+          },
+          {
+            "id": 62840,
+            "filter": "similar=62840",
+            "tag": "Nirvana"
+          },
+          {
+            "id": 62855,
+            "filter": "similar=62855",
+            "tag": "Toadies"
+          },
+          {
+            "id": 62850,
+            "filter": "similar=62850",
+            "tag": "Foo Fighters"
+          },
+          {
+            "id": 62836,
+            "filter": "similar=62836",
+            "tag": "Screaming Trees"
+          },
+          {
+            "id": 63822,
+            "filter": "similar=63822",
+            "tag": "Veruca Salt"
+          },
+          {
+            "id": 63868,
+            "filter": "similar=63868",
+            "tag": "Dinosaur Jr."
+          },
+          {
+            "id": 63148,
+            "filter": "similar=63148",
+            "tag": "Live"
+          },
+          {
+            "id": 63152,
+            "filter": "similar=63152",
+            "tag": "Everclear"
+          },
+          {
+            "id": 63443,
+            "filter": "similar=63443",
+            "tag": "Hum"
+          },
+          {
+            "id": 62848,
+            "filter": "similar=62848",
+            "tag": "Blind Melon"
+          },
+          {
+            "id": 63196,
+            "filter": "similar=63196",
+            "tag": "Garbage"
+          },
+          {
+            "id": 62833,
+            "filter": "similar=62833",
+            "tag": "Mother Love Bone"
+          },
+          {
+            "id": 62839,
+            "filter": "similar=62839",
+            "tag": "Mudhoney"
+          },
+          {
+            "id": 63869,
+            "filter": "similar=63869",
+            "tag": "Weezer"
+          },
+          {
+            "id": 62834,
+            "filter": "similar=62834",
+            "tag": "Mad Season"
+          },
+          {
+            "id": 63048,
+            "filter": "similar=63048",
+            "tag": "Filter"
+          },
+          {
+            "id": 63911,
+            "filter": "similar=63911",
+            "tag": "Soul Asylum"
+          },
+          {
+            "id": 62900,
+            "filter": "similar=62900",
+            "tag": "Radiohead"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48918,
+            "filter": "mood=48918",
+            "tag": "Melancholy"
+          },
+          {
+            "id": 49904,
+            "filter": "mood=49904",
+            "tag": "Plaintive"
+          },
+          {
+            "id": 48486,
+            "filter": "mood=48486",
+            "tag": "Angst-Ridden"
+          },
+          {
+            "id": 49921,
+            "filter": "mood=49921",
+            "tag": "Melodic"
+          },
+          {
+            "id": 48566,
+            "filter": "mood=48566",
+            "tag": "Atmospheric"
+          },
+          {
+            "id": 55403,
+            "filter": "mood=55403",
+            "tag": "Demonic"
+          },
+          {
+            "id": 55404,
+            "filter": "mood=55404",
+            "tag": "Lyrical"
+          },
+          {
+            "id": 49711,
+            "filter": "mood=49711",
+            "tag": "Uplifting"
+          },
+          {
+            "id": 48468,
+            "filter": "mood=48468",
+            "tag": "Ambitious"
+          },
+          {
+            "id": 55405,
+            "filter": "mood=55405",
+            "tag": "Ecstatic"
+          }
+        ],
+        "Stations": {
+          "size": 1,
+          "Metadata": [
+            {
+              "key": "/library/metadata/30087/station/c7b035bc-683e-4f0b-af01-976266cd0386?type=10",
+              "guid": "",
+              "type": "playlist",
+              "title": "Smashing Pumpkins Radio",
+              "librarySectionTitle": "Music",
+              "librarySectionID": 5,
+              "librarySectionKey": "/library/sections/5",
+              "summary": "",
+              "smart": true,
+              "playlistType": "audio",
+              "leafCount": 0,
+              "icon": "playlist://image.radio",
+              "radio": "1"
+            }
+          ]
+        }
       }
-     ]
-    }
-   }
-  ]
- }
+    ]
+  }
 }

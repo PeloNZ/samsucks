@@ -1,102 +1,102 @@
 {
- "MediaContainer": {
-  "size": 7,
-  "identifier": "com.plexapp.plugins.library",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "Metadata": [
-   {
-    "ratingKey": "26980",
-    "key": "/library/metadata/26980/children",
-    "type": "artist",
-    "title": "DIO",
-    "thumb": "/library/metadata/26980/thumb/1795836969",
-    "art": "/library/metadata/26980/art/1795836969"
-   },
-   {
-    "ratingKey": "24717",
-    "key": "/library/metadata/24717/children",
-    "type": "artist",
-    "title": "Motörhead",
-    "thumb": "/library/metadata/24717/thumb/1795836316",
-    "art": "/library/metadata/24717/art/1795836316",
-    "UltraBlurColors": {
-     "topLeft": "100f0f",
-     "topRight": "5b5450",
-     "bottomRight": "3b3a3f",
-     "bottomLeft": "5c3b18"
-    }
-   },
-   {
-    "ratingKey": "33042",
-    "key": "/library/metadata/33042/children",
-    "type": "artist",
-    "title": "Iron Maiden",
-    "thumb": "/library/metadata/33042/thumb/1795836875",
-    "art": "/library/metadata/33042/art/1795836875",
-    "UltraBlurColors": {
-     "topLeft": "4c1b21",
-     "topRight": "334d8a",
-     "bottomRight": "142748",
-     "bottomLeft": "385c9a"
-    }
-   },
-   {
-    "ratingKey": "75091",
-    "key": "/library/metadata/75091/children",
-    "type": "artist",
-    "title": "Megadeth",
-    "thumb": "/library/metadata/75091/thumb/1795837078",
-    "art": "/library/metadata/75091/art/1795837078",
-    "UltraBlurColors": {
-     "topLeft": "432511",
-     "topRight": "7c5429",
-     "bottomRight": "973d27",
-     "bottomLeft": "030403"
-    }
-   },
-   {
-    "ratingKey": "33296",
-    "key": "/library/metadata/33296/children",
-    "type": "artist",
-    "title": "AC/DC",
-    "thumb": "/library/metadata/33296/thumb/1795836927",
-    "art": "/library/metadata/33296/art/1795836927",
-    "UltraBlurColors": {
-     "topLeft": "181d1a",
-     "topRight": "9d2b5d",
-     "bottomRight": "9e2b59",
-     "bottomLeft": "173052"
-    }
-   },
-   {
-    "ratingKey": "29419",
-    "key": "/library/metadata/29419/children",
-    "type": "artist",
-    "title": "Metallica",
-    "thumb": "/library/metadata/29419/thumb/1795836587",
-    "art": "/library/metadata/29419/art/1795836587",
-    "UltraBlurColors": {
-     "topLeft": "292a29",
-     "topRight": "030403",
-     "bottomRight": "3c0377",
-     "bottomLeft": "043f03"
-    }
-   },
-   {
-    "ratingKey": "75306",
-    "key": "/library/metadata/75306/children",
-    "type": "artist",
-    "title": "Anthrax",
-    "thumb": "/library/metadata/75306/thumb/1795837079",
-    "art": "/library/metadata/75306/art/1795837079",
-    "UltraBlurColors": {
-     "topLeft": "560f1b",
-     "topRight": "923c57",
-     "bottomRight": "ac1635",
-     "bottomLeft": "aa1b35"
-    }
-   }
-  ]
- }
+  "MediaContainer": {
+    "size": 7,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "26980",
+        "key": "/library/metadata/26980/children",
+        "type": "artist",
+        "title": "DIO",
+        "thumb": "/library/metadata/26980/thumb/1795836969",
+        "art": "/library/metadata/26980/art/1795836969"
+      },
+      {
+        "ratingKey": "24717",
+        "key": "/library/metadata/24717/children",
+        "type": "artist",
+        "title": "Motörhead",
+        "thumb": "/library/metadata/24717/thumb/1795836316",
+        "art": "/library/metadata/24717/art/1795836316",
+        "UltraBlurColors": {
+          "topLeft": "100f0f",
+          "topRight": "5b5450",
+          "bottomRight": "3b3a3f",
+          "bottomLeft": "5c3b18"
+        }
+      },
+      {
+        "ratingKey": "33042",
+        "key": "/library/metadata/33042/children",
+        "type": "artist",
+        "title": "Iron Maiden",
+        "thumb": "/library/metadata/33042/thumb/1795836875",
+        "art": "/library/metadata/33042/art/1795836875",
+        "UltraBlurColors": {
+          "topLeft": "4c1b21",
+          "topRight": "334d8a",
+          "bottomRight": "142748",
+          "bottomLeft": "385c9a"
+        }
+      },
+      {
+        "ratingKey": "75091",
+        "key": "/library/metadata/75091/children",
+        "type": "artist",
+        "title": "Megadeth",
+        "thumb": "/library/metadata/75091/thumb/1795837078",
+        "art": "/library/metadata/75091/art/1795837078",
+        "UltraBlurColors": {
+          "topLeft": "432511",
+          "topRight": "7c5429",
+          "bottomRight": "973d27",
+          "bottomLeft": "030403"
+        }
+      },
+      {
+        "ratingKey": "33296",
+        "key": "/library/metadata/33296/children",
+        "type": "artist",
+        "title": "AC/DC",
+        "thumb": "/library/metadata/33296/thumb/1795836927",
+        "art": "/library/metadata/33296/art/1795836927",
+        "UltraBlurColors": {
+          "topLeft": "181d1a",
+          "topRight": "9d2b5d",
+          "bottomRight": "9e2b59",
+          "bottomLeft": "173052"
+        }
+      },
+      {
+        "ratingKey": "29419",
+        "key": "/library/metadata/29419/children",
+        "type": "artist",
+        "title": "Metallica",
+        "thumb": "/library/metadata/29419/thumb/1795836587",
+        "art": "/library/metadata/29419/art/1795836587",
+        "UltraBlurColors": {
+          "topLeft": "292a29",
+          "topRight": "030403",
+          "bottomRight": "3c0377",
+          "bottomLeft": "043f03"
+        }
+      },
+      {
+        "ratingKey": "75306",
+        "key": "/library/metadata/75306/children",
+        "type": "artist",
+        "title": "Anthrax",
+        "thumb": "/library/metadata/75306/thumb/1795837079",
+        "art": "/library/metadata/75306/art/1795837079",
+        "UltraBlurColors": {
+          "topLeft": "560f1b",
+          "topRight": "923c57",
+          "bottomRight": "ac1635",
+          "bottomLeft": "aa1b35"
+        }
+      }
+    ]
+  }
 }

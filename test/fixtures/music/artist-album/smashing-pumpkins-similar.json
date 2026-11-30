@@ -1,150 +1,150 @@
 {
- "MediaContainer": {
-  "size": 10,
-  "identifier": "com.plexapp.plugins.library",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "Metadata": [
-   {
-    "ratingKey": "23958",
-    "key": "/library/metadata/23958/children",
-    "type": "artist",
-    "title": "Stone Temple Pilots",
-    "thumb": "/library/metadata/23958/thumb/1795836258",
-    "art": "/library/metadata/23958/art/1795836258",
-    "UltraBlurColors": {
-     "topLeft": "19351b",
-     "topRight": "113f47",
-     "bottomRight": "1f3318",
-     "bottomLeft": "214d3d"
-    }
-   },
-   {
-    "ratingKey": "28726",
-    "key": "/library/metadata/28726/children",
-    "type": "artist",
-    "title": "Pearl Jam",
-    "thumb": "/library/metadata/28726/thumb/1795836547",
-    "art": "/library/metadata/28726/art/1795836547",
-    "UltraBlurColors": {
-     "topLeft": "4d1c1b",
-     "topRight": "3d5a9e",
-     "bottomRight": "395c9b",
-     "bottomLeft": "a02923"
-    }
-   },
-   {
-    "ratingKey": "21067",
-    "key": "/library/metadata/21067/children",
-    "type": "artist",
-    "title": "Soundgarden",
-    "thumb": "/library/metadata/21067/thumb/1795837120",
-    "art": "/library/metadata/21067/art/1795837120",
-    "UltraBlurColors": {
-     "topLeft": "0e0b0b",
-     "topRight": "56370b",
-     "bottomRight": "15110f",
-     "bottomLeft": "884c2a"
-    }
-   },
-   {
-    "ratingKey": "25188",
-    "key": "/library/metadata/25188/children",
-    "type": "artist",
-    "title": "Alice in Chains",
-    "thumb": "/library/metadata/25188/thumb/1795836350",
-    "art": "/library/metadata/25188/art/1795836350",
-    "UltraBlurColors": {
-     "topLeft": "123144",
-     "topRight": "163a4d",
-     "bottomRight": "0c2335",
-     "bottomLeft": "020b13"
-    }
-   },
-   {
-    "ratingKey": "23070",
-    "key": "/library/metadata/23070/children",
-    "type": "artist",
-    "title": "Silverchair",
-    "thumb": "/library/metadata/23070/thumb/1795837321",
-    "art": "/library/metadata/23070/art/1795837321",
-    "UltraBlurColors": {
-     "topLeft": "4a200c",
-     "topRight": "8c4829",
-     "bottomRight": "8d481f",
-     "bottomLeft": "252d5f"
-    }
-   },
-   {
-    "ratingKey": "28425",
-    "key": "/library/metadata/28425/children",
-    "type": "artist",
-    "title": "Nirvana",
-    "thumb": "/library/metadata/28425/thumb/1795836526",
-    "art": "/library/metadata/28425/art/1795836526",
-    "UltraBlurColors": {
-     "topLeft": "2a0405",
-     "topRight": "824f2b",
-     "bottomRight": "86442f",
-     "bottomLeft": "8b492b"
-    }
-   },
-   {
-    "ratingKey": "29119",
-    "key": "/library/metadata/29119/children",
-    "type": "artist",
-    "title": "Foo Fighters",
-    "thumb": "/library/metadata/29119/thumb/1795836566",
-    "art": "/library/metadata/29119/art/1795836566",
-    "UltraBlurColors": {
-     "topLeft": "252724",
-     "topRight": "200403",
-     "bottomRight": "1d1f1e",
-     "bottomLeft": "0e0202"
-    }
-   },
-   {
-    "ratingKey": "30613",
-    "key": "/library/metadata/30613/children",
-    "type": "artist",
-    "title": "Live",
-    "thumb": "/library/metadata/30613/thumb/1795836678",
-    "art": "/library/metadata/30613/art/1795836678",
-    "UltraBlurColors": {
-     "topLeft": "501a0c",
-     "topRight": "64321a",
-     "bottomRight": "963e1c",
-     "bottomLeft": "8a2e1e"
-    }
-   },
-   {
-    "ratingKey": "32684",
-    "key": "/library/metadata/32684/children",
-    "type": "artist",
-    "title": "Weezer",
-    "thumb": "/library/metadata/32684/thumb/1795836820",
-    "art": "/library/metadata/32684/art/1795836820",
-    "UltraBlurColors": {
-     "topLeft": "4f1a19",
-     "topRight": "933f45",
-     "bottomRight": "69489d",
-     "bottomLeft": "b10419"
-    }
-   },
-   {
-    "ratingKey": "29906",
-    "key": "/library/metadata/29906/children",
-    "type": "artist",
-    "title": "Radiohead",
-    "thumb": "/library/metadata/29906/thumb/1795836629",
-    "art": "/library/metadata/29906/art/1795836629",
-    "UltraBlurColors": {
-     "topLeft": "561106",
-     "topRight": "200403",
-     "bottomRight": "100208",
-     "bottomLeft": "23406e"
-    }
-   }
-  ]
- }
+  "MediaContainer": {
+    "size": 10,
+    "identifier": "com.plexapp.plugins.library",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "23958",
+        "key": "/library/metadata/23958/children",
+        "type": "artist",
+        "title": "Stone Temple Pilots",
+        "thumb": "/library/metadata/23958/thumb/1795836258",
+        "art": "/library/metadata/23958/art/1795836258",
+        "UltraBlurColors": {
+          "topLeft": "19351b",
+          "topRight": "113f47",
+          "bottomRight": "1f3318",
+          "bottomLeft": "214d3d"
+        }
+      },
+      {
+        "ratingKey": "28726",
+        "key": "/library/metadata/28726/children",
+        "type": "artist",
+        "title": "Pearl Jam",
+        "thumb": "/library/metadata/28726/thumb/1795836547",
+        "art": "/library/metadata/28726/art/1795836547",
+        "UltraBlurColors": {
+          "topLeft": "4d1c1b",
+          "topRight": "3d5a9e",
+          "bottomRight": "395c9b",
+          "bottomLeft": "a02923"
+        }
+      },
+      {
+        "ratingKey": "21067",
+        "key": "/library/metadata/21067/children",
+        "type": "artist",
+        "title": "Soundgarden",
+        "thumb": "/library/metadata/21067/thumb/1795837120",
+        "art": "/library/metadata/21067/art/1795837120",
+        "UltraBlurColors": {
+          "topLeft": "0e0b0b",
+          "topRight": "56370b",
+          "bottomRight": "15110f",
+          "bottomLeft": "884c2a"
+        }
+      },
+      {
+        "ratingKey": "25188",
+        "key": "/library/metadata/25188/children",
+        "type": "artist",
+        "title": "Alice in Chains",
+        "thumb": "/library/metadata/25188/thumb/1795836350",
+        "art": "/library/metadata/25188/art/1795836350",
+        "UltraBlurColors": {
+          "topLeft": "123144",
+          "topRight": "163a4d",
+          "bottomRight": "0c2335",
+          "bottomLeft": "020b13"
+        }
+      },
+      {
+        "ratingKey": "23070",
+        "key": "/library/metadata/23070/children",
+        "type": "artist",
+        "title": "Silverchair",
+        "thumb": "/library/metadata/23070/thumb/1795837321",
+        "art": "/library/metadata/23070/art/1795837321",
+        "UltraBlurColors": {
+          "topLeft": "4a200c",
+          "topRight": "8c4829",
+          "bottomRight": "8d481f",
+          "bottomLeft": "252d5f"
+        }
+      },
+      {
+        "ratingKey": "28425",
+        "key": "/library/metadata/28425/children",
+        "type": "artist",
+        "title": "Nirvana",
+        "thumb": "/library/metadata/28425/thumb/1795836526",
+        "art": "/library/metadata/28425/art/1795836526",
+        "UltraBlurColors": {
+          "topLeft": "2a0405",
+          "topRight": "824f2b",
+          "bottomRight": "86442f",
+          "bottomLeft": "8b492b"
+        }
+      },
+      {
+        "ratingKey": "29119",
+        "key": "/library/metadata/29119/children",
+        "type": "artist",
+        "title": "Foo Fighters",
+        "thumb": "/library/metadata/29119/thumb/1795836566",
+        "art": "/library/metadata/29119/art/1795836566",
+        "UltraBlurColors": {
+          "topLeft": "252724",
+          "topRight": "200403",
+          "bottomRight": "1d1f1e",
+          "bottomLeft": "0e0202"
+        }
+      },
+      {
+        "ratingKey": "30613",
+        "key": "/library/metadata/30613/children",
+        "type": "artist",
+        "title": "Live",
+        "thumb": "/library/metadata/30613/thumb/1795836678",
+        "art": "/library/metadata/30613/art/1795836678",
+        "UltraBlurColors": {
+          "topLeft": "501a0c",
+          "topRight": "64321a",
+          "bottomRight": "963e1c",
+          "bottomLeft": "8a2e1e"
+        }
+      },
+      {
+        "ratingKey": "32684",
+        "key": "/library/metadata/32684/children",
+        "type": "artist",
+        "title": "Weezer",
+        "thumb": "/library/metadata/32684/thumb/1795836820",
+        "art": "/library/metadata/32684/art/1795836820",
+        "UltraBlurColors": {
+          "topLeft": "4f1a19",
+          "topRight": "933f45",
+          "bottomRight": "69489d",
+          "bottomLeft": "b10419"
+        }
+      },
+      {
+        "ratingKey": "29906",
+        "key": "/library/metadata/29906/children",
+        "type": "artist",
+        "title": "Radiohead",
+        "thumb": "/library/metadata/29906/thumb/1795836629",
+        "art": "/library/metadata/29906/art/1795836629",
+        "UltraBlurColors": {
+          "topLeft": "561106",
+          "topRight": "200403",
+          "bottomRight": "100208",
+          "bottomLeft": "23406e"
+        }
+      }
+    ]
+  }
 }

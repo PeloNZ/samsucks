@@ -1,75 +1,75 @@
 {
- "MediaContainer": {
-  "size": 2,
-  "totalSize": 2,
-  "offset": 0,
-  "allowSync": true,
-  "art": "/:/resources/artist-fanart.jpg",
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "thumb": "/:/resources/artist.png",
-  "title1": "Music",
-  "title2": "All Artists",
-  "viewGroup": "artist",
-  "viewMode": 65592,
-  "Metadata": [
-   {
-    "ratingKey": "26804",
-    "key": "/library/metadata/26804/children",
-    "parentRatingKey": "26788",
-    "guid": "plex://album/5d07cb7a403c640290de7d6b",
-    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
-    "studio": "Play It Forward EODM",
-    "type": "album",
-    "title": "I Love You All The Time",
-    "parentKey": "/library/metadata/26788",
-    "parentTitle": "Chelsea Wolfe",
-    "index": 1,
-    "year": 2016,
-    "thumb": "/library/metadata/26804/thumb/1758018484",
-    "art": "/library/metadata/26788/art/1795836469",
-    "parentThumb": "/library/metadata/26788/thumb/1795836469",
-    "originallyAvailableAt": "2016-01-01",
-    "UltraBlurColors": {
-     "topLeft": "061f79",
-     "topRight": "2b0b14",
-     "bottomRight": "150303",
-     "bottomLeft": "040413"
-    }
-   },
-   {
-    "ratingKey": "26840",
-    "key": "/library/metadata/26840/children",
-    "parentRatingKey": "26788",
-    "guid": "plex://album/5d07c7ac403c640290b9e13f",
-    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
-    "studio": "Sargent House",
-    "type": "album",
-    "title": "Sing Songs Together...",
-    "parentKey": "/library/metadata/26788",
-    "parentTitle": "Chelsea Wolfe",
-    "index": 1,
-    "year": 2013,
-    "thumb": "/library/metadata/26840/thumb/1772506785",
-    "art": "/library/metadata/26788/art/1795836469",
-    "parentThumb": "/library/metadata/26788/thumb/1795836469",
-    "originallyAvailableAt": "2013-01-01",
-    "UltraBlurColors": {
-     "topLeft": "2f2d2c",
-     "topRight": "030403",
-     "bottomRight": "030403",
-     "bottomLeft": "33312f"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
+  "MediaContainer": {
+    "size": 2,
+    "totalSize": 2,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "26804",
+        "key": "/library/metadata/26804/children",
+        "parentRatingKey": "26788",
+        "guid": "plex://album/5d07cb7a403c640290de7d6b",
+        "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "studio": "Play It Forward EODM",
+        "type": "album",
+        "title": "I Love You All The Time",
+        "parentKey": "/library/metadata/26788",
+        "parentTitle": "Chelsea Wolfe",
+        "index": 1,
+        "year": 2016,
+        "thumb": "/library/metadata/26804/thumb/1758018484",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26788/thumb/1795836469",
+        "originallyAvailableAt": "2016-01-01",
+        "UltraBlurColors": {
+          "topLeft": "061f79",
+          "topRight": "2b0b14",
+          "bottomRight": "150303",
+          "bottomLeft": "040413"
+        }
+      },
+      {
+        "ratingKey": "26840",
+        "key": "/library/metadata/26840/children",
+        "parentRatingKey": "26788",
+        "guid": "plex://album/5d07c7ac403c640290b9e13f",
+        "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "studio": "Sargent House",
+        "type": "album",
+        "title": "Sing Songs Together...",
+        "parentKey": "/library/metadata/26788",
+        "parentTitle": "Chelsea Wolfe",
+        "index": 1,
+        "year": 2013,
+        "thumb": "/library/metadata/26840/thumb/1772506785",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26788/thumb/1795836469",
+        "originallyAvailableAt": "2013-01-01",
+        "UltraBlurColors": {
+          "topLeft": "2f2d2c",
+          "topRight": "030403",
+          "bottomRight": "030403",
+          "bottomLeft": "33312f"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      }
     ]
-   }
-  ]
- }
+  }
 }

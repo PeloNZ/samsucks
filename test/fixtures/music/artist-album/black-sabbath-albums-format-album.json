@@ -1,2408 +1,2408 @@
 {
- "MediaContainer": {
-  "size": 80,
-  "totalSize": 80,
-  "offset": 0,
-  "allowSync": true,
-  "art": "/:/resources/artist-fanart.jpg",
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "thumb": "/:/resources/artist.png",
-  "title1": "Music",
-  "title2": "All Artists",
-  "viewGroup": "artist",
-  "viewMode": 65592,
-  "Metadata": [
-   {
-    "ratingKey": "25667",
-    "key": "/library/metadata/25667/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c754403c640290b7750e",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "13 [B0018545-72]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 2013,
-    "thumb": "/library/metadata/25667/thumb/1772506633",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2013-01-01",
-    "UltraBlurColors": {
-     "topLeft": "26090e",
-     "topRight": "393d36",
-     "bottomRight": "411d03",
-     "bottomLeft": "844e24"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26000",
-    "key": "/library/metadata/26000/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1cd403c640290877eb4",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Raw Power",
-    "type": "album",
-    "title": "Between Heaven And Hell [RAW CD 104]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 1995,
-    "thumb": "/library/metadata/26000/thumb/1783741149",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1995-01-01",
-    "UltraBlurColors": {
-     "topLeft": "182d51",
-     "topRight": "466837",
-     "bottomRight": "8e4722",
-     "bottomLeft": "2f2c2c"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26324",
-    "key": "/library/metadata/26324/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b737",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Rhino",
-    "type": "album",
-    "title": "Black Box... [R2 73923]: Black Sabbath",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1970,
-    "thumb": "/library/metadata/26324/thumb/1783741149",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4b1e1a",
-     "topRight": "86312b",
-     "bottomRight": "713329",
-     "bottomLeft": "923f45"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26342",
-    "key": "/library/metadata/26342/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b740",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Black Box... [R2 73923]: Master Of Reality",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1971,
-    "thumb": "/library/metadata/26342/thumb/1783741150",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1971-01-01",
-    "UltraBlurColors": {
-     "topLeft": "302255",
-     "topRight": "3a2861",
-     "bottomRight": "323438",
-     "bottomLeft": "4b3480"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26287",
-    "key": "/library/metadata/26287/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17c403c64029084b206",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "Black Box... [R2 73923]: Never Say Die",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 3,
-    "year": 1978,
-    "thumb": "/library/metadata/26287/thumb/1783741151",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1978-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4e1b15",
-     "topRight": "25211f",
-     "bottomRight": "8e471c",
-     "bottomLeft": "904614"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26351",
-    "key": "/library/metadata/26351/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b67d",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Warner Bros. Records",
-    "type": "album",
-    "title": "Black Box... [R2 73923]: Paranoid",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1970,
-    "thumb": "/library/metadata/26351/thumb/1783741152",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "1d2a56",
-     "topRight": "9e2863",
-     "bottomRight": "403d84",
-     "bottomLeft": "903b63"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26297",
-    "key": "/library/metadata/26297/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b734",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Black Box... [R2 73923]: Sabbath Bloody Sabbath",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1973,
-    "thumb": "/library/metadata/26297/thumb/1795836372",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1973-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26306",
-    "key": "/library/metadata/26306/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d11b",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Black Box... [R2 73923]: Sabotage",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1975,
-    "thumb": "/library/metadata/26306/thumb/1783741154",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1975-01-01",
-    "UltraBlurColors": {
-     "topLeft": "501815",
-     "topRight": "9d3438",
-     "bottomRight": "6a2e27",
-     "bottomLeft": "335c9f"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26315",
-    "key": "/library/metadata/26315/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b747",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Victor",
-    "type": "album",
-    "title": "Black Box... [R2 73923]: Technical Ecstasy",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 4,
-    "year": 1976,
-    "thumb": "/library/metadata/26315/thumb/1783741155",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1976-01-01",
-    "UltraBlurColors": {
-     "topLeft": "531418",
-     "topRight": "7c392e",
-     "bottomRight": "83262e",
-     "bottomLeft": "4c1b23"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26331",
-    "key": "/library/metadata/26331/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17c403c64029084b2c4",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Black Box... [R2 73923]: Vol. 4",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1972,
-    "thumb": "/library/metadata/26331/thumb/1783741156",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1972-01-01",
-    "UltraBlurColors": {
-     "topLeft": "3c2b02",
-     "topRight": "60480b",
-     "bottomRight": "312a0f",
-     "bottomLeft": "80530a"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26430",
-    "key": "/library/metadata/26430/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b737",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Communications",
-    "type": "album",
-    "title": "Black Sabbath [1986, NELCD 6002]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1970,
-    "thumb": "/library/metadata/26430/thumb/1783741159",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4f1b10",
-     "topRight": "b00f05",
-     "bottomRight": "4e0c09",
-     "bottomLeft": "355e97"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25652",
-    "key": "/library/metadata/25652/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b737",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Warner Bros. Records",
-    "type": "album",
-    "title": "Black Sabbath [1987, 1871-2]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1970,
-    "thumb": "/library/metadata/25652/thumb/1783741159",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4c1c21",
-     "topRight": "924040",
-     "bottomRight": "933c52",
-     "bottomLeft": "311c4a"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25644",
-    "key": "/library/metadata/25644/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b737",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Black Sabbath [1989, 23PD-133]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1970,
-    "thumb": "/library/metadata/25644/thumb/1783741160",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "492011",
-     "topRight": "8f4434",
-     "bottomRight": "8f4436",
-     "bottomLeft": "6f3c23"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26592",
-    "key": "/library/metadata/26592/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b737",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Black Sabbath [2012, UIGY-9094]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1970,
-    "thumb": "/library/metadata/26592/thumb/1783741161",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "133046",
-     "topRight": "92403f",
-     "bottomRight": "924042",
-     "bottomLeft": "a22b41"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26016",
-    "key": "/library/metadata/26016/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1b4403c64029086a032",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "Blackest Sabbath [PPD-1083]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "year": 1989,
-    "thumb": "/library/metadata/26016/thumb/1783741162",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1989-01-01",
-    "UltraBlurColors": {
-     "topLeft": "152d53",
-     "topRight": "200715",
-     "bottomRight": "292326",
-     "bottomLeft": "9d343a"
-    }
-   },
-   {
-    "ratingKey": "25537",
-    "key": "/library/metadata/25537/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1e7403c6402908867d1",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "Born Again [1990, PHCR-2054]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 3,
-    "year": 1983,
-    "thumb": "/library/metadata/25537/thumb/1783741163",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1983-01-01",
-    "UltraBlurColors": {
-     "topLeft": "1d2958",
-     "topRight": "343c96",
-     "bottomRight": "ab200f",
-     "bottomLeft": "a32f12"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26659",
-    "key": "/library/metadata/26659/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1e7403c6402908867d1",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "Born Again [2011, 2770406]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 3,
-    "year": 1983,
-    "thumb": "/library/metadata/26659/thumb/1783741164",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1983-01-01",
-    "UltraBlurColors": {
-     "topLeft": "122764",
-     "topRight": "1c1b4b",
-     "bottomRight": "a42d10",
-     "bottomLeft": "1d3280"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25516",
-    "key": "/library/metadata/25516/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d135",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "I.R.S. Records",
-    "type": "album",
-    "title": "Cross Purposes [TOCP-8128]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 1994,
-    "thumb": "/library/metadata/25516/thumb/1783741165",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1994-01-01",
-    "UltraBlurColors": {
-     "topLeft": "560d1f",
-     "topRight": "99383f",
-     "bottomRight": "523173",
-     "bottomLeft": "a11e67"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25805",
-    "key": "/library/metadata/25805/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/64b6e50290136b0646ff071d",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "I.R.S. Records",
-    "type": "album",
-    "title": "Cross Purposes ~ Live [7243 8 30069 2 2]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "year": 1995,
-    "thumb": "/library/metadata/25805/thumb/1772506662",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1995-01-01",
-    "UltraBlurColors": {
-     "topLeft": "501913",
-     "topRight": "604ca1",
-     "bottomRight": "182f52",
-     "bottomLeft": "2f618f"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26600",
-    "key": "/library/metadata/26600/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d12f",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "I.R.S. Records",
-    "type": "album",
-    "title": "Dehumanizer [2011, EIRSCDX 1064]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 5,
-    "year": 1992,
-    "thumb": "/library/metadata/26600/thumb/1783741167",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1992-01-01",
-    "UltraBlurColors": {
-     "topLeft": "312255",
-     "topRight": "381e4d",
-     "bottomRight": "493173",
-     "bottomLeft": "39265c"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25494",
-    "key": "/library/metadata/25494/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d12f",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Reprise Records",
-    "type": "album",
-    "title": "Dehumanizer [TOCP-7255]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 5,
-    "year": 1992,
-    "thumb": "/library/metadata/25494/thumb/1783741168",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1992-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4c1c1e",
-     "topRight": "5e2723",
-     "bottomRight": "4856a3",
-     "bottomLeft": "452512"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25967",
-    "key": "/library/metadata/25967/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c273403c6402908d9103",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "BMG Direct Marketing, Inc.",
-    "type": "album",
-    "title": "The Dio Years [WPCR-12622]",
-    "titleSort": "Dio Years [WPCR-12622]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 2007,
-    "thumb": "/library/metadata/25967/thumb/1783741169",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2007-01-01",
-    "UltraBlurColors": {
-     "topLeft": "1d191d",
-     "topRight": "1a061a",
-     "bottomRight": "0b0413",
-     "bottomLeft": "483a3d"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25547",
-    "key": "/library/metadata/25547/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c189403c640290852059",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "The Eternal Idol [32PD-294]",
-    "titleSort": "Eternal Idol [32PD-294]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 1987,
-    "thumb": "/library/metadata/25547/thumb/1783741171",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1987-01-01",
-    "UltraBlurColors": {
-     "topLeft": "062f52",
-     "topRight": "874c22",
-     "bottomRight": "312e10",
-     "bottomLeft": "2f628b"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26619",
-    "key": "/library/metadata/26619/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c189403c640290852059",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "The Eternal Idol [2010, 2752460]",
-    "titleSort": "Eternal Idol [2010, 2752460]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 1987,
-    "thumb": "/library/metadata/26619/thumb/1783741172",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1987-01-01",
-    "UltraBlurColors": {
-     "topLeft": "5b0603",
-     "topRight": "834f2b",
-     "bottomRight": "492414",
-     "bottomLeft": "733e25"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25482",
-    "key": "/library/metadata/25482/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1b4403c64029086a037",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "I.R.S. Records",
-    "type": "album",
-    "title": "Forbidden [TOCP-8586]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 3,
-    "year": 1995,
-    "thumb": "/library/metadata/25482/thumb/1772506678",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1995-01-01",
-    "UltraBlurColors": {
-     "topLeft": "570e0f",
-     "topRight": "2d4a82",
-     "bottomRight": "26638a",
-     "bottomLeft": "9c382a"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25445",
-    "key": "/library/metadata/25445/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c287403c6402908e4539",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "NEMS",
-    "type": "album",
-    "title": "Greatest Hits",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "year": 1970,
-    "thumb": "/library/metadata/25445/thumb/1783741176",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "541500",
-     "topRight": "914517",
-     "bottomRight": "441c15",
-     "bottomLeft": "914233"
-    }
-   },
-   {
-    "ratingKey": "26777",
-    "key": "/library/metadata/26777/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c287403c6402908e4539",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Power Sound 2001",
-    "type": "album",
-    "title": "Greatest Hits (2016 Remaster)",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 2016,
-    "thumb": "/library/metadata/26777/thumb/1783741177",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2016-01-01",
-    "UltraBlurColors": {
-     "topLeft": "541500",
-     "topRight": "914517",
-     "bottomRight": "441c15",
-     "bottomLeft": "914233"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25528",
-    "key": "/library/metadata/25528/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d12c",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "I.R.S. Records",
-    "type": "album",
-    "title": "Headless Cross [VDP-1449]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 1989,
-    "thumb": "/library/metadata/25528/thumb/1783741179",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1989-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292558",
-     "topRight": "43444b",
-     "bottomRight": "874c2d",
-     "bottomLeft": "554fa3"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26680",
-    "key": "/library/metadata/26680/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d129",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Rhino/Warner Records",
-    "type": "album",
-    "title": "Heaven and Hell (Deluxe Edition)",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 2021,
-    "thumb": "/library/metadata/26680/thumb/1793161795",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2021-03-05",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25578",
-    "key": "/library/metadata/25578/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d129",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Victor",
-    "type": "album",
-    "title": "Heaven And Hell [1989, 23PD-123]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1980,
-    "thumb": "/library/metadata/25578/thumb/1783741181",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1980-01-01",
-    "UltraBlurColors": {
-     "topLeft": "112074",
-     "topRight": "953e30",
-     "bottomRight": "963e31",
-     "bottomLeft": "b20506"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25952",
-    "key": "/library/metadata/25952/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c3ae403c640290990312",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Iron Man: The Best Of Black Sabbath [4605026711785]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 2012,
-    "thumb": "/library/metadata/25952/thumb/1783741183",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2012-01-01",
-    "UltraBlurColors": {
-     "topLeft": "461648",
-     "topRight": "883984",
-     "bottomRight": "5d2b65",
-     "bottomLeft": "642e67"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25779",
-    "key": "/library/metadata/25779/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c29a403c6402908efd77",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Rhino",
-    "type": "album",
-    "title": "Live At Hammersmith Odeon [RHM2 07735]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 2007,
-    "thumb": "/library/metadata/25779/thumb/1783741184",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2007-01-01",
-    "UltraBlurColors": {
-     "topLeft": "030310",
-     "topRight": "101014",
-     "bottomRight": "0b0b0e",
-     "bottomLeft": "0d020e"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25820",
-    "key": "/library/metadata/25820/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1ab403c640290864ae4",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Midline",
-    "type": "album",
-    "title": "Live At Last [1989, 23PD-124]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 4,
-    "year": 1980,
-    "thumb": "/library/metadata/25820/thumb/1783741185",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1980-01-01",
-    "UltraBlurColors": {
-     "topLeft": "042b60",
-     "topRight": "8d4633",
-     "bottomRight": "6b2f27",
-     "bottomLeft": "af1316"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26733",
-    "key": "/library/metadata/26733/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1ab403c640290864ae4",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Midline",
-    "type": "album",
-    "title": "Live At Last [2010, 2749910]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 4,
-    "year": 1980,
-    "thumb": "/library/metadata/26733/thumb/1783741185",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1980-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4a1e19",
-     "topRight": "355e98",
-     "bottomRight": "934034",
-     "bottomLeft": "953e3b"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26556",
-    "key": "/library/metadata/26556/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07cc6f403c640290e7ce45",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "type": "album",
-    "title": "Live at Montreux 1970",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "year": 2020,
-    "thumb": "/library/metadata/26556/thumb/1758018417",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2020-01-01",
-    "UltraBlurColors": {
-     "topLeft": "58071f",
-     "topRight": "8e2353",
-     "bottomRight": "521f81",
-     "bottomLeft": "6c2822"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25868",
-    "key": "/library/metadata/25868/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1cb403c6402908764b8",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "Live Evil [1989, 9 23742-2]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 4,
-    "year": 1982,
-    "thumb": "/library/metadata/25868/thumb/1772506695",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1982-01-01",
-    "UltraBlurColors": {
-     "topLeft": "2c2f2c",
-     "topRight": "261f1d",
-     "bottomRight": "904525",
-     "bottomLeft": "9d380e"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26762",
-    "key": "/library/metadata/26762/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1cb403c6402908764b8",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Live Evil [2010, 2733929]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 4,
-    "year": 1982,
-    "thumb": "/library/metadata/26762/thumb/1772506696",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1982-01-01",
-    "UltraBlurColors": {
-     "topLeft": "232a29",
-     "topRight": "2b686c",
-     "bottomRight": "393313",
-     "bottomLeft": "313b34"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26565",
-    "key": "/library/metadata/26565/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1b3403c64029086908b",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Far Out Records",
-    "type": "album",
-    "title": "Live in Brussels 1970",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "year": 2020,
-    "thumb": "/library/metadata/26565/thumb/1758018417",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2020-01-01",
-    "UltraBlurColors": {
-     "topLeft": "58071f",
-     "topRight": "8e2353",
-     "bottomRight": "521f81",
-     "bottomLeft": "6c2822"
-    }
-   },
-   {
-    "ratingKey": "25794",
-    "key": "/library/metadata/25794/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c7fa403c640290bc25ae",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Universal",
-    "type": "album",
-    "title": "Live... Gathered In Their Masses [00602537540884]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "year": 2013,
-    "thumb": "/library/metadata/25794/thumb/1772506698",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2013-01-01",
-    "UltraBlurColors": {
-     "topLeft": "3c1859",
-     "topRight": "9a2324",
-     "bottomRight": "031216",
-     "bottomLeft": "551468"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26420",
-    "key": "/library/metadata/26420/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b740",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Creative Sounds Ltd.",
-    "type": "album",
-    "title": "Master Of Reality [1986, NELCD 6004]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1971,
-    "thumb": "/library/metadata/26420/thumb/1793161808",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1971-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25606",
-    "key": "/library/metadata/25606/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b740",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Master Of Reality [1989, 23PD-135]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1971,
-    "thumb": "/library/metadata/25606/thumb/1783741194",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1971-01-01",
-    "UltraBlurColors": {
-     "topLeft": "09246f",
-     "topRight": "440403",
-     "bottomRight": "131416",
-     "bottomLeft": "440403"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26505",
-    "key": "/library/metadata/26505/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b740",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Master Of Reality [2011, UIGY 9503]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1971,
-    "thumb": "/library/metadata/26505/thumb/1783741194",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1971-01-01",
-    "UltraBlurColors": {
-     "topLeft": "232857",
-     "topRight": "4a236a",
-     "bottomRight": "061a21",
-     "bottomLeft": "1d4c6c"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25568",
-    "key": "/library/metadata/25568/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d123",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Rhino",
-    "type": "album",
-    "title": "Mob Rules [1989, 23PD-126]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 1981,
-    "thumb": "/library/metadata/25568/thumb/1783741196",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1981-01-01",
-    "UltraBlurColors": {
-     "topLeft": "5a0907",
-     "topRight": "a81f1f",
-     "bottomRight": "8f4531",
-     "bottomLeft": "a03228"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25596",
-    "key": "/library/metadata/25596/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17c403c64029084b206",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Never Say Die! [1990, PHCR-2053]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 3,
-    "year": 1978,
-    "thumb": "/library/metadata/25596/thumb/1783741197",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1978-01-01",
-    "UltraBlurColors": {
-     "topLeft": "192850",
-     "topRight": "8e4535",
-     "bottomRight": "3d5a9e",
-     "bottomLeft": "b00d0d"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26439",
-    "key": "/library/metadata/26439/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17c403c64029084b206",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Never Say Die! [2009, 2716533]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 3,
-    "year": 1978,
-    "thumb": "/library/metadata/26439/thumb/1783741198",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1978-01-01",
-    "UltraBlurColors": {
-     "topLeft": "521618",
-     "topRight": "2c2d31",
-     "bottomRight": "474894",
-     "bottomLeft": "33302e"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26132",
-    "key": "/library/metadata/26132/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c2a4403c6402908f5e2a",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Communications",
-    "type": "album",
-    "title": "The Ozzy Osbourne Years [ESBCD 142]",
-    "titleSort": "Ozzy Osbourne Years [ESBCD 142]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 1991,
-    "thumb": "/library/metadata/26132/thumb/1795836423",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1991-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26583",
-    "key": "/library/metadata/26583/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b67d",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Warner Bros. Records",
-    "type": "album",
-    "title": "Paranoid (remastered)",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 2020,
-    "thumb": "/library/metadata/26583/thumb/1783741202",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2020-01-01",
-    "UltraBlurColors": {
-     "topLeft": "58071f",
-     "topRight": "8e2353",
-     "bottomRight": "521f81",
-     "bottomLeft": "6c2822"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26410",
-    "key": "/library/metadata/26410/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b67d",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Communications",
-    "type": "album",
-    "title": "Paranoid [1986, NELCD 6003]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1970,
-    "thumb": "/library/metadata/26410/thumb/1783741202",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "501526",
-     "topRight": "924040",
-     "bottomRight": "6e3128",
-     "bottomLeft": "8d4431"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25658",
-    "key": "/library/metadata/25658/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b67d",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Warner Bros. Records",
-    "type": "album",
-    "title": "Paranoid [1989, 23PD-134]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1970,
-    "thumb": "/library/metadata/25658/thumb/1783741203",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "162d52",
-     "topRight": "953d3d",
-     "bottomRight": "91413e",
-     "bottomLeft": "9c3826"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26743",
-    "key": "/library/metadata/26743/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c189403c640290852060",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Past Lives [2010, 2749907]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 2002,
-    "thumb": "/library/metadata/26743/thumb/1783741205",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2002-01-01",
-    "UltraBlurColors": {
-     "topLeft": "570e0c",
-     "topRight": "923f44",
-     "bottomRight": "874b2d",
-     "bottomLeft": "74342b"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25830",
-    "key": "/library/metadata/25830/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c189403c640290852060",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Past Lives [06076-84561~2]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 2002,
-    "thumb": "/library/metadata/25830/thumb/1783741206",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2002-01-01",
-    "UltraBlurColors": {
-     "topLeft": "580d09",
-     "topRight": "361311",
-     "bottomRight": "a13117",
-     "bottomLeft": "4d2118"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25849",
-    "key": "/library/metadata/25849/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c190403c640290855eae",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Epic",
-    "type": "album",
-    "title": "Reunion [SRCS 8807~8]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 1998,
-    "thumb": "/library/metadata/25849/thumb/1783741208",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1998-01-01",
-    "UltraBlurColors": {
-     "topLeft": "5a0702",
-     "topRight": "904339",
-     "bottomRight": "aa210e",
-     "bottomLeft": "ad1908"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26251",
-    "key": "/library/metadata/26251/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d12f",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Reprise Records",
-    "type": "album",
-    "title": "The Rules Of Hell [R2 460156]: Dehumanizer",
-    "titleSort": "Rules Of Hell [R2 460156]: Dehumanizer",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 5,
-    "year": 1992,
-    "thumb": "/library/metadata/26251/thumb/1783741209",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1992-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4c1c20",
-     "topRight": "383270",
-     "bottomRight": "464490",
-     "bottomLeft": "3e2f6e"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26263",
-    "key": "/library/metadata/26263/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d129",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Victor",
-    "type": "album",
-    "title": "The Rules Of Hell [R2 460156]: Heaven And Hell",
-    "titleSort": "Rules Of Hell [R2 460156]: Heaven And Hell",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1980,
-    "thumb": "/library/metadata/26263/thumb/1783741210",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1980-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4a1f17",
-     "topRight": "6a2d29",
-     "bottomRight": "313033",
-     "bottomLeft": "91423a"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26272",
-    "key": "/library/metadata/26272/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c1cb403c6402908764b8",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "The Rules Of Hell [R2 460156]: Live Evil",
-    "titleSort": "Rules Of Hell [R2 460156]: Live Evil",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 4,
-    "year": 1982,
-    "thumb": "/library/metadata/26272/thumb/1772506722",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1982-01-01",
-    "UltraBlurColors": {
-     "topLeft": "2b2f2b",
-     "topRight": "2d6483",
-     "bottomRight": "333531",
-     "bottomLeft": "874c2d"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26241",
-    "key": "/library/metadata/26241/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d123",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Rhino",
-    "type": "album",
-    "title": "The Rules Of Hell [R2 460156]: Mob Rules",
-    "titleSort": "Rules Of Hell [R2 460156]: Mob Rules",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 1981,
-    "thumb": "/library/metadata/26241/thumb/1783741211",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1981-01-01",
-    "UltraBlurColors": {
-     "topLeft": "452412",
-     "topRight": "6b5d27",
-     "bottomRight": "2a2e2c",
-     "bottomLeft": "93422b"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26388",
-    "key": "/library/metadata/26388/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b734",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Communications",
-    "type": "album",
-    "title": "Sabbath Bloody Sabbath [1986, NELCD 6017]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1973,
-    "thumb": "/library/metadata/26388/thumb/1795836436",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1973-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25615",
-    "key": "/library/metadata/25615/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b734",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Sabbath Bloody Sabbath [1989, 23PD-125]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1973,
-    "thumb": "/library/metadata/25615/thumb/1795836437",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1973-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26496",
-    "key": "/library/metadata/26496/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b734",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "Sabbath Bloody Sabbath [2012, UIGY-9087]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1973,
-    "thumb": "/library/metadata/26496/thumb/1795836438",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1973-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25984",
-    "key": "/library/metadata/25984/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c23e403c6402908b8d3e",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "I.R.S. Records",
-    "type": "album",
-    "title": "The Sabbath Stones [TOCP-8881]",
-    "titleSort": "Sabbath Stones [TOCP-8881]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 1996,
-    "thumb": "/library/metadata/25984/thumb/1795836439",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1996-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25635",
-    "key": "/library/metadata/25635/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d11b",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "BMG",
-    "type": "album",
-    "title": "Sabotage (Super Deluxe Edition)",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 2021,
-    "thumb": "/library/metadata/25635/thumb/1793161833",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2021-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26378",
-    "key": "/library/metadata/26378/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d11b",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Communications",
-    "type": "album",
-    "title": "Sabotage [1986, NELCD 6018]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1975,
-    "thumb": "/library/metadata/26378/thumb/1783741218",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1975-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4d1c0e",
-     "topRight": "8d481c",
-     "bottomRight": "6a2a19",
-     "bottomLeft": "af1107"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26458",
-    "key": "/library/metadata/26458/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d11b",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Sabotage [2009, 2716664]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1975,
-    "thumb": "/library/metadata/26458/thumb/1783741219",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1975-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4f1a12",
-     "topRight": "9a392f",
-     "bottomRight": "77362c",
-     "bottomLeft": "612923"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26363",
-    "key": "/library/metadata/26363/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c26a403c6402908d37bd",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "The Singles (1970-1978) [CMKBX002]: Evil Woman/Wicked World",
-    "titleSort": "Singles (1970-1978) [CMKBX002]: Evil Woman/Wicked World",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 2000,
-    "thumb": "/library/metadata/26363/thumb/1783741220",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2000-01-01",
-    "UltraBlurColors": {
-     "topLeft": "312f0f",
-     "topRight": "92441c",
-     "bottomRight": "785629",
-     "bottomLeft": "824f2b"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26360",
-    "key": "/library/metadata/26360/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c26a403c6402908d37bd",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "The Singles (1970-1978) [CMKBX002]: Hard Road",
-    "titleSort": "Singles (1970-1978) [CMKBX002]: Hard Road",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 2000,
-    "thumb": "/library/metadata/26360/thumb/1783741220",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2000-01-01",
-    "UltraBlurColors": {
-     "topLeft": "1b2b54",
-     "topRight": "7c3e1c",
-     "bottomRight": "695927",
-     "bottomLeft": "854f1a"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26375",
-    "key": "/library/metadata/26375/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c26a403c6402908d37bd",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "The Singles (1970-1978) [CMKBX002]: Paranoid/The Wizard",
-    "titleSort": "Singles (1970-1978) [CMKBX002]: Paranoid/The Wizard",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 2000,
-    "thumb": "/library/metadata/26375/thumb/1783741222",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2000-01-01",
-    "UltraBlurColors": {
-     "topLeft": "28302b",
-     "topRight": "2d3025",
-     "bottomRight": "2b270d",
-     "bottomLeft": "1b1f1b"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26372",
-    "key": "/library/metadata/26372/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c26a403c6402908d37bd",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "The Singles (1970-1978) [CMKBX002]: Sabbath Bloody Sabbath",
-    "titleSort": "Singles (1970-1978) [CMKBX002]: Sabbath Bloody Sabbath",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 2000,
-    "thumb": "/library/metadata/26372/thumb/1783741222",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2000-01-01",
-    "UltraBlurColors": {
-     "topLeft": "3d2910",
-     "topRight": "4c3617",
-     "bottomRight": "7d541d",
-     "bottomLeft": "8c491a"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26366",
-    "key": "/library/metadata/26366/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c26a403c6402908d37bd",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "The Singles (1970-1978) [CMKBX002]: Tomorrow's Dream",
-    "titleSort": "Singles (1970-1978) [CMKBX002]: Tomorrow's Dream",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 2000,
-    "thumb": "/library/metadata/26366/thumb/1783741222",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2000-01-01",
-    "UltraBlurColors": {
-     "topLeft": "402807",
-     "topRight": "6f5527",
-     "bottomRight": "7c541d",
-     "bottomLeft": "695125"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25741",
-    "key": "/library/metadata/25741/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c52f403c640290a671dc",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Bondage Music",
-    "type": "album",
-    "title": "Star Of India (Demo Archive Seventh Star Sessions - With Jeff Fenholt) (Demo)",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 1985,
-    "thumb": "/library/metadata/25741/thumb/1772506737",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1985-01-01",
-    "UltraBlurColors": {
-     "topLeft": "472310",
-     "topRight": "4e1b25",
-     "bottomRight": "9e342f",
-     "bottomLeft": "373534"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26049",
-    "key": "/library/metadata/26049/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c2a4403c6402908f635c",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Rhino",
-    "type": "album",
-    "title": "Symptom Of The Universe: The Original Black Sabbath 1970-1978 [R2 73772]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 2002,
-    "thumb": "/library/metadata/26049/thumb/1795836450",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2002-01-01",
-    "UltraBlurColors": {
-     "topLeft": "292828",
-     "topRight": "373737",
-     "bottomRight": "2b2b2b",
-     "bottomLeft": "141314"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25587",
-    "key": "/library/metadata/25587/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b747",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Victor",
-    "type": "album",
-    "title": "Technical Ecstasy [1989, 23PD-137]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 4,
-    "year": 1976,
-    "thumb": "/library/metadata/25587/thumb/1783741226",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1976-01-01",
-    "UltraBlurColors": {
-     "topLeft": "570e06",
-     "topRight": "954026",
-     "bottomRight": "a2301a",
-     "bottomLeft": "a23019"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26449",
-    "key": "/library/metadata/26449/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b747",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Victor",
-    "type": "album",
-    "title": "Technical Ecstasy [2009, 2716550]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 4,
-    "year": 1976,
-    "thumb": "/library/metadata/26449/thumb/1783741227",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1976-01-01",
-    "UltraBlurColors": {
-     "topLeft": "53131b",
-     "topRight": "863a3a",
-     "bottomRight": "963431",
-     "bottomLeft": "952e33"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26174",
-    "key": "/library/metadata/26174/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07cbce403c640290e217f4",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Sanctuary Records",
-    "type": "album",
-    "title": "The Ten Year War",
-    "titleSort": "Ten Year War",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "year": 2017,
-    "thumb": "/library/metadata/26174/thumb/1783741228",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2017-01-01",
-    "UltraBlurColors": {
-     "topLeft": "332b2b",
-     "topRight": "4c4843",
-     "bottomRight": "30265c",
-     "bottomLeft": "46403b"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25506",
-    "key": "/library/metadata/25506/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c180403c64029084d115",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "I.R.S. Metal",
-    "type": "album",
-    "title": "Tyr [VICP-67]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 6,
-    "year": 1990,
-    "thumb": "/library/metadata/25506/thumb/1783741232",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1990-01-01",
-    "UltraBlurColors": {
-     "topLeft": "283213",
-     "topRight": "8b4a0a",
-     "bottomRight": "ad1a18",
-     "bottomLeft": "253c6d"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26079",
-    "key": "/library/metadata/26079/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c3ed403c6402909b23ac",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Essential! Records",
-    "type": "album",
-    "title": "Under Wheels Of Confusion [ESF CD 419]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 8,
-    "year": 1996,
-    "thumb": "/library/metadata/26079/thumb/1783741234",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1996-01-01",
-    "UltraBlurColors": {
-     "topLeft": "232624",
-     "topRight": "282f31",
-     "bottomRight": "11030c",
-     "bottomLeft": "1a2225"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "26398",
-    "key": "/library/metadata/26398/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17c403c64029084b2c4",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "Vol. 4 [1986, NELCD 6005]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1972,
-    "thumb": "/library/metadata/26398/thumb/1783741235",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1972-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4d1e01",
-     "topRight": "964007",
-     "bottomRight": "5d2c04",
-     "bottomLeft": "8b340c"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25624",
-    "key": "/library/metadata/25624/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17c403c64029084b2c4",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Music",
-    "type": "album",
-    "title": "Vol. 4 [1989, 23PD-136]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 10,
-    "year": 1972,
-    "thumb": "/library/metadata/25624/thumb/1783741238",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1972-01-01",
-    "UltraBlurColors": {
-     "topLeft": "0d2173",
-     "topRight": "030310",
-     "bottomRight": "030310",
-     "bottomLeft": "b10707"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25718",
-    "key": "/library/metadata/25718/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c3fd403c6402909bba7e",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "[no label]",
-    "type": "album",
-    "title": "Walpurgis (The Peel Session)",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "year": 1970,
-    "thumb": "/library/metadata/25718/thumb/1772506757",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1970-01-01",
-    "UltraBlurColors": {
-     "topLeft": "4a1a34",
-     "topRight": "8f3b67",
-     "bottomRight": "74451f",
-     "bottomLeft": "7f5319"
-    }
-   },
-   {
-    "ratingKey": "26032",
-    "key": "/library/metadata/26032/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c17d403c64029084b743",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Castle Communications",
-    "type": "album",
-    "title": "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 1975,
-    "thumb": "/library/metadata/26032/thumb/1783741240",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "1975-01-01",
-    "UltraBlurColors": {
-     "topLeft": "551211",
-     "topRight": "061c1f",
-     "bottomRight": "051b1c",
-     "bottomLeft": "123432"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   },
-   {
-    "ratingKey": "25465",
-    "key": "/library/metadata/25465/children",
-    "parentRatingKey": "25444",
-    "guid": "plex://album/5d07c754403c640290b7750e",
-    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
-    "studio": "Vertigo",
-    "type": "album",
-    "title": "XIII Unloaded",
-    "parentKey": "/library/metadata/25444",
-    "parentTitle": "Black Sabbath",
-    "index": 1,
-    "rating": 9,
-    "year": 2017,
-    "thumb": "/library/metadata/25465/thumb/1758018097",
-    "art": "/library/metadata/25444/art/1795836365",
-    "parentThumb": "/library/metadata/25444/thumb/1795836365",
-    "originallyAvailableAt": "2017-01-01",
-    "UltraBlurColors": {
-     "topLeft": "35116c",
-     "topRight": "60389d",
-     "bottomRight": "290d54",
-     "bottomLeft": "281842"
-    },
-    "Genre": [
-     {
-      "tag": "Pop/Rock"
-     }
-    ]
-   }
-  ]
- }
+  "MediaContainer": {
+    "size": 80,
+    "totalSize": 80,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "25667",
+        "key": "/library/metadata/25667/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c754403c640290b7750e",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "13 [B0018545-72]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2013-01-01",
+        "UltraBlurColors": {
+          "topLeft": "26090e",
+          "topRight": "393d36",
+          "bottomRight": "411d03",
+          "bottomLeft": "844e24"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26000",
+        "key": "/library/metadata/26000/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1cd403c640290877eb4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Raw Power",
+        "type": "album",
+        "title": "Between Heaven And Hell [RAW CD 104]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1995-01-01",
+        "UltraBlurColors": {
+          "topLeft": "182d51",
+          "topRight": "466837",
+          "bottomRight": "8e4722",
+          "bottomLeft": "2f2c2c"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26324",
+        "key": "/library/metadata/26324/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b737",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Rhino",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Black Sabbath",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1970,
+        "thumb": "/library/metadata/26324/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4b1e1a",
+          "topRight": "86312b",
+          "bottomRight": "713329",
+          "bottomLeft": "923f45"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26342",
+        "key": "/library/metadata/26342/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b740",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Master Of Reality",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1971,
+        "thumb": "/library/metadata/26342/thumb/1783741150",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1971-01-01",
+        "UltraBlurColors": {
+          "topLeft": "302255",
+          "topRight": "3a2861",
+          "bottomRight": "323438",
+          "bottomLeft": "4b3480"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26287",
+        "key": "/library/metadata/26287/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17c403c64029084b206",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Never Say Die",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 1978,
+        "thumb": "/library/metadata/26287/thumb/1783741151",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1978-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4e1b15",
+          "topRight": "25211f",
+          "bottomRight": "8e471c",
+          "bottomLeft": "904614"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26351",
+        "key": "/library/metadata/26351/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b67d",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Warner Bros. Records",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Paranoid",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1970,
+        "thumb": "/library/metadata/26351/thumb/1783741152",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "1d2a56",
+          "topRight": "9e2863",
+          "bottomRight": "403d84",
+          "bottomLeft": "903b63"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26297",
+        "key": "/library/metadata/26297/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b734",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Sabbath Bloody Sabbath",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1973,
+        "thumb": "/library/metadata/26297/thumb/1795836372",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1973-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26306",
+        "key": "/library/metadata/26306/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d11b",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Sabotage",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1975,
+        "thumb": "/library/metadata/26306/thumb/1783741154",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1975-01-01",
+        "UltraBlurColors": {
+          "topLeft": "501815",
+          "topRight": "9d3438",
+          "bottomRight": "6a2e27",
+          "bottomLeft": "335c9f"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26315",
+        "key": "/library/metadata/26315/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b747",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Victor",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Technical Ecstasy",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 4,
+        "year": 1976,
+        "thumb": "/library/metadata/26315/thumb/1783741155",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1976-01-01",
+        "UltraBlurColors": {
+          "topLeft": "531418",
+          "topRight": "7c392e",
+          "bottomRight": "83262e",
+          "bottomLeft": "4c1b23"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26331",
+        "key": "/library/metadata/26331/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17c403c64029084b2c4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Vol. 4",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1972,
+        "thumb": "/library/metadata/26331/thumb/1783741156",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1972-01-01",
+        "UltraBlurColors": {
+          "topLeft": "3c2b02",
+          "topRight": "60480b",
+          "bottomRight": "312a0f",
+          "bottomLeft": "80530a"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26430",
+        "key": "/library/metadata/26430/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b737",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Communications",
+        "type": "album",
+        "title": "Black Sabbath [1986, NELCD 6002]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1970,
+        "thumb": "/library/metadata/26430/thumb/1783741159",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4f1b10",
+          "topRight": "b00f05",
+          "bottomRight": "4e0c09",
+          "bottomLeft": "355e97"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25652",
+        "key": "/library/metadata/25652/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b737",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Warner Bros. Records",
+        "type": "album",
+        "title": "Black Sabbath [1987, 1871-2]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1970,
+        "thumb": "/library/metadata/25652/thumb/1783741159",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4c1c21",
+          "topRight": "924040",
+          "bottomRight": "933c52",
+          "bottomLeft": "311c4a"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25644",
+        "key": "/library/metadata/25644/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b737",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Black Sabbath [1989, 23PD-133]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1970,
+        "thumb": "/library/metadata/25644/thumb/1783741160",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "492011",
+          "topRight": "8f4434",
+          "bottomRight": "8f4436",
+          "bottomLeft": "6f3c23"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26592",
+        "key": "/library/metadata/26592/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b737",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Black Sabbath [2012, UIGY-9094]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1970,
+        "thumb": "/library/metadata/26592/thumb/1783741161",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "133046",
+          "topRight": "92403f",
+          "bottomRight": "924042",
+          "bottomLeft": "a22b41"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26016",
+        "key": "/library/metadata/26016/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1b4403c64029086a032",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "Blackest Sabbath [PPD-1083]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1989,
+        "thumb": "/library/metadata/26016/thumb/1783741162",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1989-01-01",
+        "UltraBlurColors": {
+          "topLeft": "152d53",
+          "topRight": "200715",
+          "bottomRight": "292326",
+          "bottomLeft": "9d343a"
+        }
+      },
+      {
+        "ratingKey": "25537",
+        "key": "/library/metadata/25537/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1e7403c6402908867d1",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "Born Again [1990, PHCR-2054]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 1983,
+        "thumb": "/library/metadata/25537/thumb/1783741163",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1983-01-01",
+        "UltraBlurColors": {
+          "topLeft": "1d2958",
+          "topRight": "343c96",
+          "bottomRight": "ab200f",
+          "bottomLeft": "a32f12"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26659",
+        "key": "/library/metadata/26659/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1e7403c6402908867d1",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "Born Again [2011, 2770406]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 1983,
+        "thumb": "/library/metadata/26659/thumb/1783741164",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1983-01-01",
+        "UltraBlurColors": {
+          "topLeft": "122764",
+          "topRight": "1c1b4b",
+          "bottomRight": "a42d10",
+          "bottomLeft": "1d3280"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25516",
+        "key": "/library/metadata/25516/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d135",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Cross Purposes [TOCP-8128]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 1994,
+        "thumb": "/library/metadata/25516/thumb/1783741165",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1994-01-01",
+        "UltraBlurColors": {
+          "topLeft": "560d1f",
+          "topRight": "99383f",
+          "bottomRight": "523173",
+          "bottomLeft": "a11e67"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25805",
+        "key": "/library/metadata/25805/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/64b6e50290136b0646ff071d",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Cross Purposes ~ Live [7243 8 30069 2 2]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1995,
+        "thumb": "/library/metadata/25805/thumb/1772506662",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1995-01-01",
+        "UltraBlurColors": {
+          "topLeft": "501913",
+          "topRight": "604ca1",
+          "bottomRight": "182f52",
+          "bottomLeft": "2f618f"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26600",
+        "key": "/library/metadata/26600/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d12f",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Dehumanizer [2011, EIRSCDX 1064]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 5,
+        "year": 1992,
+        "thumb": "/library/metadata/26600/thumb/1783741167",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1992-01-01",
+        "UltraBlurColors": {
+          "topLeft": "312255",
+          "topRight": "381e4d",
+          "bottomRight": "493173",
+          "bottomLeft": "39265c"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25494",
+        "key": "/library/metadata/25494/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d12f",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Reprise Records",
+        "type": "album",
+        "title": "Dehumanizer [TOCP-7255]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 5,
+        "year": 1992,
+        "thumb": "/library/metadata/25494/thumb/1783741168",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1992-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4c1c1e",
+          "topRight": "5e2723",
+          "bottomRight": "4856a3",
+          "bottomLeft": "452512"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25967",
+        "key": "/library/metadata/25967/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c273403c6402908d9103",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "BMG Direct Marketing, Inc.",
+        "type": "album",
+        "title": "The Dio Years [WPCR-12622]",
+        "titleSort": "Dio Years [WPCR-12622]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 2007,
+        "thumb": "/library/metadata/25967/thumb/1783741169",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2007-01-01",
+        "UltraBlurColors": {
+          "topLeft": "1d191d",
+          "topRight": "1a061a",
+          "bottomRight": "0b0413",
+          "bottomLeft": "483a3d"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25547",
+        "key": "/library/metadata/25547/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c189403c640290852059",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "The Eternal Idol [32PD-294]",
+        "titleSort": "Eternal Idol [32PD-294]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 1987,
+        "thumb": "/library/metadata/25547/thumb/1783741171",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1987-01-01",
+        "UltraBlurColors": {
+          "topLeft": "062f52",
+          "topRight": "874c22",
+          "bottomRight": "312e10",
+          "bottomLeft": "2f628b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26619",
+        "key": "/library/metadata/26619/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c189403c640290852059",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "The Eternal Idol [2010, 2752460]",
+        "titleSort": "Eternal Idol [2010, 2752460]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 1987,
+        "thumb": "/library/metadata/26619/thumb/1783741172",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1987-01-01",
+        "UltraBlurColors": {
+          "topLeft": "5b0603",
+          "topRight": "834f2b",
+          "bottomRight": "492414",
+          "bottomLeft": "733e25"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25482",
+        "key": "/library/metadata/25482/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1b4403c64029086a037",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Forbidden [TOCP-8586]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 1995,
+        "thumb": "/library/metadata/25482/thumb/1772506678",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1995-01-01",
+        "UltraBlurColors": {
+          "topLeft": "570e0f",
+          "topRight": "2d4a82",
+          "bottomRight": "26638a",
+          "bottomLeft": "9c382a"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25445",
+        "key": "/library/metadata/25445/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c287403c6402908e4539",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "NEMS",
+        "type": "album",
+        "title": "Greatest Hits",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1970,
+        "thumb": "/library/metadata/25445/thumb/1783741176",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "541500",
+          "topRight": "914517",
+          "bottomRight": "441c15",
+          "bottomLeft": "914233"
+        }
+      },
+      {
+        "ratingKey": "26777",
+        "key": "/library/metadata/26777/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c287403c6402908e4539",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Power Sound 2001",
+        "type": "album",
+        "title": "Greatest Hits (2016 Remaster)",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 2016,
+        "thumb": "/library/metadata/26777/thumb/1783741177",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2016-01-01",
+        "UltraBlurColors": {
+          "topLeft": "541500",
+          "topRight": "914517",
+          "bottomRight": "441c15",
+          "bottomLeft": "914233"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25528",
+        "key": "/library/metadata/25528/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d12c",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Headless Cross [VDP-1449]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 1989,
+        "thumb": "/library/metadata/25528/thumb/1783741179",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1989-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292558",
+          "topRight": "43444b",
+          "bottomRight": "874c2d",
+          "bottomLeft": "554fa3"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26680",
+        "key": "/library/metadata/26680/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d129",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Rhino/Warner Records",
+        "type": "album",
+        "title": "Heaven and Hell (Deluxe Edition)",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 2021,
+        "thumb": "/library/metadata/26680/thumb/1793161795",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2021-03-05",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25578",
+        "key": "/library/metadata/25578/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d129",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Victor",
+        "type": "album",
+        "title": "Heaven And Hell [1989, 23PD-123]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1980,
+        "thumb": "/library/metadata/25578/thumb/1783741181",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1980-01-01",
+        "UltraBlurColors": {
+          "topLeft": "112074",
+          "topRight": "953e30",
+          "bottomRight": "963e31",
+          "bottomLeft": "b20506"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25952",
+        "key": "/library/metadata/25952/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c3ae403c640290990312",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2012-01-01",
+        "UltraBlurColors": {
+          "topLeft": "461648",
+          "topRight": "883984",
+          "bottomRight": "5d2b65",
+          "bottomLeft": "642e67"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25779",
+        "key": "/library/metadata/25779/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c29a403c6402908efd77",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Rhino",
+        "type": "album",
+        "title": "Live At Hammersmith Odeon [RHM2 07735]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 2007,
+        "thumb": "/library/metadata/25779/thumb/1783741184",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2007-01-01",
+        "UltraBlurColors": {
+          "topLeft": "030310",
+          "topRight": "101014",
+          "bottomRight": "0b0b0e",
+          "bottomLeft": "0d020e"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25820",
+        "key": "/library/metadata/25820/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1ab403c640290864ae4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Midline",
+        "type": "album",
+        "title": "Live At Last [1989, 23PD-124]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 4,
+        "year": 1980,
+        "thumb": "/library/metadata/25820/thumb/1783741185",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1980-01-01",
+        "UltraBlurColors": {
+          "topLeft": "042b60",
+          "topRight": "8d4633",
+          "bottomRight": "6b2f27",
+          "bottomLeft": "af1316"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26733",
+        "key": "/library/metadata/26733/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1ab403c640290864ae4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Midline",
+        "type": "album",
+        "title": "Live At Last [2010, 2749910]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 4,
+        "year": 1980,
+        "thumb": "/library/metadata/26733/thumb/1783741185",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1980-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4a1e19",
+          "topRight": "355e98",
+          "bottomRight": "934034",
+          "bottomLeft": "953e3b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26556",
+        "key": "/library/metadata/26556/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07cc6f403c640290e7ce45",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "type": "album",
+        "title": "Live at Montreux 1970",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 2020,
+        "thumb": "/library/metadata/26556/thumb/1758018417",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2020-01-01",
+        "UltraBlurColors": {
+          "topLeft": "58071f",
+          "topRight": "8e2353",
+          "bottomRight": "521f81",
+          "bottomLeft": "6c2822"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25868",
+        "key": "/library/metadata/25868/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1cb403c6402908764b8",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "Live Evil [1989, 9 23742-2]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 4,
+        "year": 1982,
+        "thumb": "/library/metadata/25868/thumb/1772506695",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1982-01-01",
+        "UltraBlurColors": {
+          "topLeft": "2c2f2c",
+          "topRight": "261f1d",
+          "bottomRight": "904525",
+          "bottomLeft": "9d380e"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26762",
+        "key": "/library/metadata/26762/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1cb403c6402908764b8",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Live Evil [2010, 2733929]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 4,
+        "year": 1982,
+        "thumb": "/library/metadata/26762/thumb/1772506696",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1982-01-01",
+        "UltraBlurColors": {
+          "topLeft": "232a29",
+          "topRight": "2b686c",
+          "bottomRight": "393313",
+          "bottomLeft": "313b34"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26565",
+        "key": "/library/metadata/26565/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1b3403c64029086908b",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Far Out Records",
+        "type": "album",
+        "title": "Live in Brussels 1970",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 2020,
+        "thumb": "/library/metadata/26565/thumb/1758018417",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2020-01-01",
+        "UltraBlurColors": {
+          "topLeft": "58071f",
+          "topRight": "8e2353",
+          "bottomRight": "521f81",
+          "bottomLeft": "6c2822"
+        }
+      },
+      {
+        "ratingKey": "25794",
+        "key": "/library/metadata/25794/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c7fa403c640290bc25ae",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Universal",
+        "type": "album",
+        "title": "Live... Gathered In Their Masses [00602537540884]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 2013,
+        "thumb": "/library/metadata/25794/thumb/1772506698",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2013-01-01",
+        "UltraBlurColors": {
+          "topLeft": "3c1859",
+          "topRight": "9a2324",
+          "bottomRight": "031216",
+          "bottomLeft": "551468"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26420",
+        "key": "/library/metadata/26420/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b740",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Creative Sounds Ltd.",
+        "type": "album",
+        "title": "Master Of Reality [1986, NELCD 6004]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1971,
+        "thumb": "/library/metadata/26420/thumb/1793161808",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1971-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25606",
+        "key": "/library/metadata/25606/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b740",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Master Of Reality [1989, 23PD-135]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1971,
+        "thumb": "/library/metadata/25606/thumb/1783741194",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1971-01-01",
+        "UltraBlurColors": {
+          "topLeft": "09246f",
+          "topRight": "440403",
+          "bottomRight": "131416",
+          "bottomLeft": "440403"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26505",
+        "key": "/library/metadata/26505/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b740",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Master Of Reality [2011, UIGY 9503]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1971,
+        "thumb": "/library/metadata/26505/thumb/1783741194",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1971-01-01",
+        "UltraBlurColors": {
+          "topLeft": "232857",
+          "topRight": "4a236a",
+          "bottomRight": "061a21",
+          "bottomLeft": "1d4c6c"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25568",
+        "key": "/library/metadata/25568/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d123",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Rhino",
+        "type": "album",
+        "title": "Mob Rules [1989, 23PD-126]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1981-01-01",
+        "UltraBlurColors": {
+          "topLeft": "5a0907",
+          "topRight": "a81f1f",
+          "bottomRight": "8f4531",
+          "bottomLeft": "a03228"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25596",
+        "key": "/library/metadata/25596/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17c403c64029084b206",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Never Say Die! [1990, PHCR-2053]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 1978,
+        "thumb": "/library/metadata/25596/thumb/1783741197",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1978-01-01",
+        "UltraBlurColors": {
+          "topLeft": "192850",
+          "topRight": "8e4535",
+          "bottomRight": "3d5a9e",
+          "bottomLeft": "b00d0d"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26439",
+        "key": "/library/metadata/26439/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17c403c64029084b206",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Never Say Die! [2009, 2716533]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 1978,
+        "thumb": "/library/metadata/26439/thumb/1783741198",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1978-01-01",
+        "UltraBlurColors": {
+          "topLeft": "521618",
+          "topRight": "2c2d31",
+          "bottomRight": "474894",
+          "bottomLeft": "33302e"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26132",
+        "key": "/library/metadata/26132/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c2a4403c6402908f5e2a",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Communications",
+        "type": "album",
+        "title": "The Ozzy Osbourne Years [ESBCD 142]",
+        "titleSort": "Ozzy Osbourne Years [ESBCD 142]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 1991,
+        "thumb": "/library/metadata/26132/thumb/1795836423",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1991-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26583",
+        "key": "/library/metadata/26583/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b67d",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Warner Bros. Records",
+        "type": "album",
+        "title": "Paranoid (remastered)",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 2020,
+        "thumb": "/library/metadata/26583/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2020-01-01",
+        "UltraBlurColors": {
+          "topLeft": "58071f",
+          "topRight": "8e2353",
+          "bottomRight": "521f81",
+          "bottomLeft": "6c2822"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26410",
+        "key": "/library/metadata/26410/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b67d",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Communications",
+        "type": "album",
+        "title": "Paranoid [1986, NELCD 6003]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1970,
+        "thumb": "/library/metadata/26410/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "501526",
+          "topRight": "924040",
+          "bottomRight": "6e3128",
+          "bottomLeft": "8d4431"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25658",
+        "key": "/library/metadata/25658/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b67d",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Warner Bros. Records",
+        "type": "album",
+        "title": "Paranoid [1989, 23PD-134]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "162d52",
+          "topRight": "953d3d",
+          "bottomRight": "91413e",
+          "bottomLeft": "9c3826"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26743",
+        "key": "/library/metadata/26743/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c189403c640290852060",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Past Lives [2010, 2749907]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 2002,
+        "thumb": "/library/metadata/26743/thumb/1783741205",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2002-01-01",
+        "UltraBlurColors": {
+          "topLeft": "570e0c",
+          "topRight": "923f44",
+          "bottomRight": "874b2d",
+          "bottomLeft": "74342b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25830",
+        "key": "/library/metadata/25830/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c189403c640290852060",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Past Lives [06076-84561~2]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 2002,
+        "thumb": "/library/metadata/25830/thumb/1783741206",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2002-01-01",
+        "UltraBlurColors": {
+          "topLeft": "580d09",
+          "topRight": "361311",
+          "bottomRight": "a13117",
+          "bottomLeft": "4d2118"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25849",
+        "key": "/library/metadata/25849/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c190403c640290855eae",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Epic",
+        "type": "album",
+        "title": "Reunion [SRCS 8807~8]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 1998,
+        "thumb": "/library/metadata/25849/thumb/1783741208",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1998-01-01",
+        "UltraBlurColors": {
+          "topLeft": "5a0702",
+          "topRight": "904339",
+          "bottomRight": "aa210e",
+          "bottomLeft": "ad1908"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26251",
+        "key": "/library/metadata/26251/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d12f",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Reprise Records",
+        "type": "album",
+        "title": "The Rules Of Hell [R2 460156]: Dehumanizer",
+        "titleSort": "Rules Of Hell [R2 460156]: Dehumanizer",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 5,
+        "year": 1992,
+        "thumb": "/library/metadata/26251/thumb/1783741209",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1992-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4c1c20",
+          "topRight": "383270",
+          "bottomRight": "464490",
+          "bottomLeft": "3e2f6e"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26263",
+        "key": "/library/metadata/26263/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d129",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Victor",
+        "type": "album",
+        "title": "The Rules Of Hell [R2 460156]: Heaven And Hell",
+        "titleSort": "Rules Of Hell [R2 460156]: Heaven And Hell",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1980,
+        "thumb": "/library/metadata/26263/thumb/1783741210",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1980-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4a1f17",
+          "topRight": "6a2d29",
+          "bottomRight": "313033",
+          "bottomLeft": "91423a"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26272",
+        "key": "/library/metadata/26272/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1cb403c6402908764b8",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "The Rules Of Hell [R2 460156]: Live Evil",
+        "titleSort": "Rules Of Hell [R2 460156]: Live Evil",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 4,
+        "year": 1982,
+        "thumb": "/library/metadata/26272/thumb/1772506722",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1982-01-01",
+        "UltraBlurColors": {
+          "topLeft": "2b2f2b",
+          "topRight": "2d6483",
+          "bottomRight": "333531",
+          "bottomLeft": "874c2d"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26241",
+        "key": "/library/metadata/26241/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d123",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Rhino",
+        "type": "album",
+        "title": "The Rules Of Hell [R2 460156]: Mob Rules",
+        "titleSort": "Rules Of Hell [R2 460156]: Mob Rules",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 1981,
+        "thumb": "/library/metadata/26241/thumb/1783741211",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1981-01-01",
+        "UltraBlurColors": {
+          "topLeft": "452412",
+          "topRight": "6b5d27",
+          "bottomRight": "2a2e2c",
+          "bottomLeft": "93422b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26388",
+        "key": "/library/metadata/26388/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b734",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Communications",
+        "type": "album",
+        "title": "Sabbath Bloody Sabbath [1986, NELCD 6017]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1973,
+        "thumb": "/library/metadata/26388/thumb/1795836436",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1973-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25615",
+        "key": "/library/metadata/25615/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b734",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Sabbath Bloody Sabbath [1989, 23PD-125]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1973,
+        "thumb": "/library/metadata/25615/thumb/1795836437",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1973-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26496",
+        "key": "/library/metadata/26496/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b734",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "Sabbath Bloody Sabbath [2012, UIGY-9087]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1973,
+        "thumb": "/library/metadata/26496/thumb/1795836438",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1973-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25984",
+        "key": "/library/metadata/25984/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c23e403c6402908b8d3e",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "The Sabbath Stones [TOCP-8881]",
+        "titleSort": "Sabbath Stones [TOCP-8881]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 1996,
+        "thumb": "/library/metadata/25984/thumb/1795836439",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1996-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25635",
+        "key": "/library/metadata/25635/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d11b",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "BMG",
+        "type": "album",
+        "title": "Sabotage (Super Deluxe Edition)",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 2021,
+        "thumb": "/library/metadata/25635/thumb/1793161833",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2021-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26378",
+        "key": "/library/metadata/26378/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d11b",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Communications",
+        "type": "album",
+        "title": "Sabotage [1986, NELCD 6018]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1975,
+        "thumb": "/library/metadata/26378/thumb/1783741218",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1975-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4d1c0e",
+          "topRight": "8d481c",
+          "bottomRight": "6a2a19",
+          "bottomLeft": "af1107"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26458",
+        "key": "/library/metadata/26458/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d11b",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Sabotage [2009, 2716664]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1975,
+        "thumb": "/library/metadata/26458/thumb/1783741219",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1975-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4f1a12",
+          "topRight": "9a392f",
+          "bottomRight": "77362c",
+          "bottomLeft": "612923"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26363",
+        "key": "/library/metadata/26363/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c26a403c6402908d37bd",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "The Singles (1970-1978) [CMKBX002]: Evil Woman/Wicked World",
+        "titleSort": "Singles (1970-1978) [CMKBX002]: Evil Woman/Wicked World",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 2000,
+        "thumb": "/library/metadata/26363/thumb/1783741220",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2000-01-01",
+        "UltraBlurColors": {
+          "topLeft": "312f0f",
+          "topRight": "92441c",
+          "bottomRight": "785629",
+          "bottomLeft": "824f2b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26360",
+        "key": "/library/metadata/26360/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c26a403c6402908d37bd",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "The Singles (1970-1978) [CMKBX002]: Hard Road",
+        "titleSort": "Singles (1970-1978) [CMKBX002]: Hard Road",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 2000,
+        "thumb": "/library/metadata/26360/thumb/1783741220",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2000-01-01",
+        "UltraBlurColors": {
+          "topLeft": "1b2b54",
+          "topRight": "7c3e1c",
+          "bottomRight": "695927",
+          "bottomLeft": "854f1a"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26375",
+        "key": "/library/metadata/26375/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c26a403c6402908d37bd",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "The Singles (1970-1978) [CMKBX002]: Paranoid/The Wizard",
+        "titleSort": "Singles (1970-1978) [CMKBX002]: Paranoid/The Wizard",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 2000,
+        "thumb": "/library/metadata/26375/thumb/1783741222",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2000-01-01",
+        "UltraBlurColors": {
+          "topLeft": "28302b",
+          "topRight": "2d3025",
+          "bottomRight": "2b270d",
+          "bottomLeft": "1b1f1b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26372",
+        "key": "/library/metadata/26372/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c26a403c6402908d37bd",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "The Singles (1970-1978) [CMKBX002]: Sabbath Bloody Sabbath",
+        "titleSort": "Singles (1970-1978) [CMKBX002]: Sabbath Bloody Sabbath",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 2000,
+        "thumb": "/library/metadata/26372/thumb/1783741222",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2000-01-01",
+        "UltraBlurColors": {
+          "topLeft": "3d2910",
+          "topRight": "4c3617",
+          "bottomRight": "7d541d",
+          "bottomLeft": "8c491a"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26366",
+        "key": "/library/metadata/26366/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c26a403c6402908d37bd",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "The Singles (1970-1978) [CMKBX002]: Tomorrow's Dream",
+        "titleSort": "Singles (1970-1978) [CMKBX002]: Tomorrow's Dream",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 2000,
+        "thumb": "/library/metadata/26366/thumb/1783741222",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2000-01-01",
+        "UltraBlurColors": {
+          "topLeft": "402807",
+          "topRight": "6f5527",
+          "bottomRight": "7c541d",
+          "bottomLeft": "695125"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25741",
+        "key": "/library/metadata/25741/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c52f403c640290a671dc",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Bondage Music",
+        "type": "album",
+        "title": "Star Of India (Demo Archive Seventh Star Sessions - With Jeff Fenholt) (Demo)",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 1985,
+        "thumb": "/library/metadata/25741/thumb/1772506737",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1985-01-01",
+        "UltraBlurColors": {
+          "topLeft": "472310",
+          "topRight": "4e1b25",
+          "bottomRight": "9e342f",
+          "bottomLeft": "373534"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26049",
+        "key": "/library/metadata/26049/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c2a4403c6402908f635c",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Rhino",
+        "type": "album",
+        "title": "Symptom Of The Universe: The Original Black Sabbath 1970-1978 [R2 73772]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 2002,
+        "thumb": "/library/metadata/26049/thumb/1795836450",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2002-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25587",
+        "key": "/library/metadata/25587/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b747",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Victor",
+        "type": "album",
+        "title": "Technical Ecstasy [1989, 23PD-137]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 4,
+        "year": 1976,
+        "thumb": "/library/metadata/25587/thumb/1783741226",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1976-01-01",
+        "UltraBlurColors": {
+          "topLeft": "570e06",
+          "topRight": "954026",
+          "bottomRight": "a2301a",
+          "bottomLeft": "a23019"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26449",
+        "key": "/library/metadata/26449/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b747",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Victor",
+        "type": "album",
+        "title": "Technical Ecstasy [2009, 2716550]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 4,
+        "year": 1976,
+        "thumb": "/library/metadata/26449/thumb/1783741227",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1976-01-01",
+        "UltraBlurColors": {
+          "topLeft": "53131b",
+          "topRight": "863a3a",
+          "bottomRight": "963431",
+          "bottomLeft": "952e33"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26174",
+        "key": "/library/metadata/26174/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07cbce403c640290e217f4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Sanctuary Records",
+        "type": "album",
+        "title": "The Ten Year War",
+        "titleSort": "Ten Year War",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 2017,
+        "thumb": "/library/metadata/26174/thumb/1783741228",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2017-01-01",
+        "UltraBlurColors": {
+          "topLeft": "332b2b",
+          "topRight": "4c4843",
+          "bottomRight": "30265c",
+          "bottomLeft": "46403b"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25506",
+        "key": "/library/metadata/25506/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c180403c64029084d115",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Metal",
+        "type": "album",
+        "title": "Tyr [VICP-67]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 6,
+        "year": 1990,
+        "thumb": "/library/metadata/25506/thumb/1783741232",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1990-01-01",
+        "UltraBlurColors": {
+          "topLeft": "283213",
+          "topRight": "8b4a0a",
+          "bottomRight": "ad1a18",
+          "bottomLeft": "253c6d"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26079",
+        "key": "/library/metadata/26079/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c3ed403c6402909b23ac",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Essential! Records",
+        "type": "album",
+        "title": "Under Wheels Of Confusion [ESF CD 419]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 1996,
+        "thumb": "/library/metadata/26079/thumb/1783741234",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1996-01-01",
+        "UltraBlurColors": {
+          "topLeft": "232624",
+          "topRight": "282f31",
+          "bottomRight": "11030c",
+          "bottomLeft": "1a2225"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26398",
+        "key": "/library/metadata/26398/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17c403c64029084b2c4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "Vol. 4 [1986, NELCD 6005]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1972,
+        "thumb": "/library/metadata/26398/thumb/1783741235",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1972-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4d1e01",
+          "topRight": "964007",
+          "bottomRight": "5d2c04",
+          "bottomLeft": "8b340c"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25624",
+        "key": "/library/metadata/25624/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17c403c64029084b2c4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Music",
+        "type": "album",
+        "title": "Vol. 4 [1989, 23PD-136]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1972,
+        "thumb": "/library/metadata/25624/thumb/1783741238",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1972-01-01",
+        "UltraBlurColors": {
+          "topLeft": "0d2173",
+          "topRight": "030310",
+          "bottomRight": "030310",
+          "bottomLeft": "b10707"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25718",
+        "key": "/library/metadata/25718/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c3fd403c6402909bba7e",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "[no label]",
+        "type": "album",
+        "title": "Walpurgis (The Peel Session)",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1970,
+        "thumb": "/library/metadata/25718/thumb/1772506757",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4a1a34",
+          "topRight": "8f3b67",
+          "bottomRight": "74451f",
+          "bottomLeft": "7f5319"
+        }
+      },
+      {
+        "ratingKey": "26032",
+        "key": "/library/metadata/26032/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b743",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Communications",
+        "type": "album",
+        "title": "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1975,
+        "thumb": "/library/metadata/26032/thumb/1783741240",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1975-01-01",
+        "UltraBlurColors": {
+          "topLeft": "551211",
+          "topRight": "061c1f",
+          "bottomRight": "051b1c",
+          "bottomLeft": "123432"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25465",
+        "key": "/library/metadata/25465/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c754403c640290b7750e",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "XIII Unloaded",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 2017,
+        "thumb": "/library/metadata/25465/thumb/1758018097",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2017-01-01",
+        "UltraBlurColors": {
+          "topLeft": "35116c",
+          "topRight": "60389d",
+          "bottomRight": "290d54",
+          "bottomLeft": "281842"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      }
+    ]
+  }
 }

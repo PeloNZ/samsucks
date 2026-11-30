@@ -1,292 +1,292 @@
 {
- "MediaContainer": {
-  "size": 1,
-  "allowSync": true,
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "Metadata": [
-   {
-    "ratingKey": "26788",
-    "key": "/library/metadata/26788/children",
-    "guid": "plex://artist/5d07bd4b403c6402905c68f3",
-    "type": "artist",
-    "title": "Chelsea Wolfe",
-    "librarySectionTitle": "Music",
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
     "librarySectionID": 5,
-    "librarySectionKey": "/library/sections/5",
-    "summary": "With her striking soprano voice and compelling flair for imagery, Chelsea Wolfe uncovers different shades of darkness on each of her projects. On early albums such as 2011's Apokalypsis, she crafted haunting electric folk songs, but she soon brought other dimensions to her style. She stripped her music to its acoustic bones on 2012's Unknown Rooms: A Collection of Acoustic Songs, then fleshed it out with electronics on the following year's Pain Is Beauty. Wolfe's fierce ethereality was a perfect fit for the heavier sounds she explored on later albums like 2017's Hiss Spun, which featured members of Converge and Old Man Gloom. When she returned to eldritch folk on 2019's Birth of Violence, explored hypnotic trip-hop atmospheres on 2024's She Reaches Out to She Reaches Out to She, or took a lighter yet still cathartic approach on 2026's The Dark, Wolfe reaffirmed her music’s gorgeous ache could go in any direction with gripping results.\r\nChelsea Wolfe grew up in Northern California with a father who had a country band and his own home studio, so she was immersed in music at an early age. She began recording herself at age nine on an eight-track recorder given to her by her dad; by the time she was in fourth grade, she knew she wanted to be a singer. During her early years, Wolfe was inspired by artists as diverse as Aaliyah and Fleetwood Mac. As time went on, her influences grew to include Nick Cave, Hank Williams and Townes Van Zandt. In 2006, when she was 21, Wolfe recorded Mistake in Parting, a self-released album of singer/songwriter pop. Disappointed with the results, she took some time to rethink her music.\r\nWriting songs on her mother's classical guitar -- which had to be tuned down to compensate for a missing tuning peg -- she developed a distinctively haunted, folky sound. In 2009, when she returned from a three-month tour with a performance artist friend in spaces including old nuclear factories, Wolfe recorded her music with her friends on a portable eight-track. After issuing the limited-edition albums Soundtrack VHS/Gold and Soundtrack VHS II, Pendu Sound Recordings released her official debut album, The Grime and the Glow, in December 2010. Around this time, Wolfe contributed a radically different version of the Strokes' \"The Modern Age\" to a tribute to the band curated by the website Stereogum, and her song \"Moses\" was used as the soundtrack to artist/director Richard Phillips' short film Sasha Grey.\r\nAfter moving to L.A., Wolfe recorded her second album, Apokalypsis, in a proper studio, working with musicians including Ben Chisholm, who became her closest collaborator; it was released by Pendu Sound Recordings in August 2011. Her performance at the Roadburn Festival in the Netherlands was captured on September 2012's Live at Roadburn. Wolfe took Chisholm and a few other musicians into the Northern California woods to record Unknown Rooms: A Collection of Acoustic Songs, which was released in October 2012 by Sargent House. That year, she recorded several covers of Rudimentary Peni songs as a free download. She later rerecorded these songs with her band at London’s Southern Studios; these sessions became January 2013's Prayer for the Unborn, her contribution to Southern Records' Latitudes EP series.\r\nIn September 2013, Wolfe returned with the more electronic-leaning Pain Is Beauty, which featured Chisholm as a co-producer as well as the work of longtime bandmembers Kevin Dockter and Dylan Fujioka. It was her first charting album, reaching 22 on the Billboard Heatseeker Albums chart and 25 on the Billboard Folk Albums chart. She then collaborated with King Dude on a pair of split singles and appeared on Russian Circles' fifth album, Memorial. Lone, an hour-long movie directed by Mark Pellington and featuring music from Pain Is Beauty, was released in 2014.\r\nFor her fourth full-length, August 2015’s Abyss, Wolfe shifted gears again, focusing on the doomiest metal-inspired aspects of her music. Along with Chisholm and Fujioka, her collaborators included producer John Congleton and Russian Circles' Mike Sullivan. Topping the Heatseekers Albums chart in the U.S., the album reached 14 on the U.K. Independent Albums chart. The following year, Wolfe released the single \"Hypnos,\" and she and Chisholm were among the performers at Blood Moon, a series of European collaborative live shows with Converge. That group's Kurt Ballou recorded Wolfe's fifth album, Hiss Spun, in Salem, Massachusetts. Featuring drummer Jess Gowrie -- with whom Wolfe had been in a band years before -- as well as Chisholm, Old Man Gloom's Aaron Turner, and Queens of the Stone Age's Troy Van Leeuwen, the 2017 album was even heavier than its predecessor. Another acclaimed work, the album cracked the Top Ten of Billboard’s Top Hard Rock Albums chart and charted in New Zealand and several European countries. Wolfe then appeared on Myrkur’s 2017 album Mareridt and Deafheaven’s 2018 album Ordinary Corrupt Human Love. After touring in support of Hiss Spun, Wolfe took some time to recharge and write. Revisiting the acoustic sounds of her earliest releases, she teamed with Chisholm and Gowrie to record Birth of Violence, which appeared in September 2019 and reached number five on the Top Independent Albums chart in the U.S.\r\nWolfe spent the next few years working on other projects. These included Mrs. Piss, a hard-hitting duo with Gowrie that released its debut album Self-Surgery in May 2020, and \"Anhedonia,\" a collaboration with Emma Ruth Rundle that arrived in January 2021. A few months later, Wolfe appeared on Xiu Xiu's duets album Oh No and contributed the track \"Diana\" to the soundtrack to the comic book series Dark Nights: Death Metal. That September, a documentary about the Birth of Violence tour appeared along with \"Green Altar\" and a cover Joni Mitchell's \"Woodstock,\" both of which were recorded during the album's sessions. Wolfe also performed on Converge's November 2021 album Bloodmoon: I. She collaborated with composer Tyler Bates on the soundtrack to the 2022 slasher film X, which paired her vocals with vintage synthesizers and other 1970s influences.\r\nAfter signing to Loma Vista Recordings, Wolfe issued the September 2023 single \"Dusk.\" Produced by Dave Sitek, the song paired crushing guitars with slow-burning trip-hop beats. It was the first taste of her seventh album, February 2024’s She Reaches Out to She Reaches Out to She. Working with Chisholm, Gowrie, and Bryan Tulao as well as Sitek, Wolfe traced the inner journey of growth and change with a haunting blend of electronics and heavy riffs. The album was accompanied by sets of remixes (Undone EP) and acoustic versions (Unbound EP) before the end of the year.\r\nIn May 2025, Wolfe was featured on the HEALTH single \"MEAN,\" and she was back with new solo material in mid-2026, when she released singles including the title track to her August 2026 LP The Dark. Produced and written by Wolfe, Chisholm, and Jennifer Decilveo (Hozier, Bat for Lashes), it was guided by the concept of having to move through darkness in order to heal or change, an idea illustrated by her heaviest sound to date. Guests included Queens of Stone Age guitarist Troy Van Leeuwen, Warpaint drummer Stella Mozgawa, and Nine Inch Nails touring members Robin Finck and Justin Meldal-Johnsen, among others. to grow. Working with Queens of Stone Age guitarist Troy Van Leeuwen, Warpaint drummer Stella Mozgawa, and Nine Inch Nails touring members Robin Finck and Justin Meldal-Johnsen, among others, Wolfe paired some of her most direct songwriting with delicate, often acoustic-based songs that occasionally cranked up the distortion. ~ Heather Phares",
-    "index": 1,
-    "thumb": "/library/metadata/26788/thumb/1795836469",
-    "art": "/library/metadata/26788/art/1795836469",
-    "addedAt": 1758018477,
-    "updatedAt": 1795836469,
-    "Image": [
-     {
-      "alt": "Chelsea Wolfe",
-      "type": "coverPoster",
-      "url": "/library/metadata/26788/thumb/1795836469"
-     },
-     {
-      "alt": "Chelsea Wolfe",
-      "type": "background",
-      "url": "/library/metadata/26788/art/1795836469"
-     }
-    ],
-    "UltraBlurColors": {
-     "topLeft": "191c1a",
-     "topRight": "232321",
-     "bottomRight": "030310",
-     "bottomLeft": "040605"
-    },
-    "Genre": [
-     {
-      "id": 48461,
-      "filter": "genre=48461",
-      "tag": "Pop/Rock"
-     }
-    ],
-    "Country": [
-     {
-      "id": 79,
-      "filter": "country=79",
-      "tag": "United States of America"
-     }
-    ],
-    "Style": [
-     {
-      "id": 48476,
-      "filter": "style=48476",
-      "tag": "Alternative/Indie Rock"
-     },
-     {
-      "id": 48684,
-      "filter": "style=48684",
-      "tag": "Indie Rock"
-     },
-     {
-      "id": 49094,
-      "filter": "style=49094",
-      "tag": "Indie Electronic"
-     },
-     {
-      "id": 48475,
-      "filter": "style=48475",
-      "tag": "Experimental Rock"
-     }
-    ],
-    "Guid": [
-     {
-      "id": "mbid://60e8e938-365e-4429-a141-4c79eb49588d"
-     }
-    ],
-    "Similar": [
-     {
-      "id": 63681,
-      "filter": "similar=63681",
-      "tag": "Emma Ruth Rundle"
-     },
-     {
-      "id": 63682,
-      "filter": "similar=63682",
-      "tag": "Darkher"
-     },
-     {
-      "id": 63684,
-      "filter": "similar=63684",
-      "tag": "Esben and the Witch"
-     },
-     {
-      "id": 63687,
-      "filter": "similar=63687",
-      "tag": "A.A. Williams"
-     },
-     {
-      "id": 63683,
-      "filter": "similar=63683",
-      "tag": "Anna von Hausswolff"
-     },
-     {
-      "id": 63685,
-      "filter": "similar=63685",
-      "tag": "Marissa Nadler"
-     },
-     {
-      "id": 63686,
-      "filter": "similar=63686",
-      "tag": "King Dude"
-     },
-     {
-      "id": 97507,
-      "filter": "similar=97507",
-      "tag": "Nicole Dollanganger"
-     },
-     {
-      "id": 97508,
-      "filter": "similar=97508",
-      "tag": "Emily Jane White"
-     },
-     {
-      "id": 97510,
-      "filter": "similar=97510",
-      "tag": "Public Memory"
-     },
-     {
-      "id": 97509,
-      "filter": "similar=97509",
-      "tag": "Dead Can Dance"
-     },
-     {
-      "id": 97515,
-      "filter": "similar=97515",
-      "tag": "Eivør Pálsdóttir"
-     },
-     {
-      "id": 97514,
-      "filter": "similar=97514",
-      "tag": "Agnes Obel"
-     },
-     {
-      "id": 97512,
-      "filter": "similar=97512",
-      "tag": "Reverend Kristin Michael Hayter"
-     },
-     {
-      "id": 100176,
-      "filter": "similar=100176",
-      "tag": "Julia Holter"
-     },
-     {
-      "id": 97511,
-      "filter": "similar=97511",
-      "tag": "Eartheater"
-     },
-     {
-      "id": 63693,
-      "filter": "similar=63693",
-      "tag": "Ulver"
-     },
-     {
-      "id": 97517,
-      "filter": "similar=97517",
-      "tag": "Susanne Sundfør"
-     },
-     {
-      "id": 99023,
-      "filter": "similar=99023",
-      "tag": "Cinder Well"
-     },
-     {
-      "id": 97513,
-      "filter": "similar=97513",
-      "tag": "Soap&Skin"
-     },
-     {
-      "id": 97518,
-      "filter": "similar=97518",
-      "tag": "Emma Ruth Rundle, Thou"
-     },
-     {
-      "id": 88378,
-      "filter": "similar=88378",
-      "tag": "Crippling Alcoholism"
-     },
-     {
-      "id": 98714,
-      "filter": "similar=98714",
-      "tag": "Jaye Jayle"
-     },
-     {
-      "id": 97516,
-      "filter": "similar=97516",
-      "tag": "Woven Hand"
-     },
-     {
-      "id": 97524,
-      "filter": "similar=97524",
-      "tag": "Lycia"
-     },
-     {
-      "id": 63698,
-      "filter": "similar=63698",
-      "tag": "PJ Harvey"
-     },
-     {
-      "id": 99022,
-      "filter": "similar=99022",
-      "tag": "Clan of Xymox"
-     },
-     {
-      "id": 91247,
-      "filter": "similar=91247",
-      "tag": "Bat for Lashes"
-     },
-     {
-      "id": 100177,
-      "filter": "similar=100177",
-      "tag": "Ora Cogan"
-     },
-     {
-      "id": 101058,
-      "filter": "similar=101058",
-      "tag": "Diamanda Galás"
-     }
-    ],
-    "Mood": [
-     {
-      "id": 48490,
-      "filter": "mood=48490",
-      "tag": "Brooding"
-     },
-     {
-      "id": 48464,
-      "filter": "mood=48464",
-      "tag": "Dark"
-     },
-     {
-      "id": 48532,
-      "filter": "mood=48532",
-      "tag": "Bleak"
-     },
-     {
-      "id": 48488,
-      "filter": "mood=48488",
-      "tag": "Nocturnal"
-     },
-     {
-      "id": 48566,
-      "filter": "mood=48566",
-      "tag": "Atmospheric"
-     },
-     {
-      "id": 48503,
-      "filter": "mood=48503",
-      "tag": "Intense"
-     },
-     {
-      "id": 48507,
-      "filter": "mood=48507",
-      "tag": "Eerie"
-     },
-     {
-      "id": 48553,
-      "filter": "mood=48553",
-      "tag": "Somber"
-     },
-     {
-      "id": 48557,
-      "filter": "mood=48557",
-      "tag": "Dramatic"
-     },
-     {
-      "id": 48508,
-      "filter": "mood=48508",
-      "tag": "Tense/Anxious"
-     }
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "26788",
+        "key": "/library/metadata/26788/children",
+        "guid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "type": "artist",
+        "title": "Chelsea Wolfe",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "summary": "With her striking soprano voice and compelling flair for imagery, Chelsea Wolfe uncovers different shades of darkness on each of her projects. On early albums such as 2011's Apokalypsis, she crafted haunting electric folk songs, but she soon brought other dimensions to her style. She stripped her music to its acoustic bones on 2012's Unknown Rooms: A Collection of Acoustic Songs, then fleshed it out with electronics on the following year's Pain Is Beauty. Wolfe's fierce ethereality was a perfect fit for the heavier sounds she explored on later albums like 2017's Hiss Spun, which featured members of Converge and Old Man Gloom. When she returned to eldritch folk on 2019's Birth of Violence, explored hypnotic trip-hop atmospheres on 2024's She Reaches Out to She Reaches Out to She, or took a lighter yet still cathartic approach on 2026's The Dark, Wolfe reaffirmed her music’s gorgeous ache could go in any direction with gripping results.\r\nChelsea Wolfe grew up in Northern California with a father who had a country band and his own home studio, so she was immersed in music at an early age. She began recording herself at age nine on an eight-track recorder given to her by her dad; by the time she was in fourth grade, she knew she wanted to be a singer. During her early years, Wolfe was inspired by artists as diverse as Aaliyah and Fleetwood Mac. As time went on, her influences grew to include Nick Cave, Hank Williams and Townes Van Zandt. In 2006, when she was 21, Wolfe recorded Mistake in Parting, a self-released album of singer/songwriter pop. Disappointed with the results, she took some time to rethink her music.\r\nWriting songs on her mother's classical guitar -- which had to be tuned down to compensate for a missing tuning peg -- she developed a distinctively haunted, folky sound. In 2009, when she returned from a three-month tour with a performance artist friend in spaces including old nuclear factories, Wolfe recorded her music with her friends on a portable eight-track. After issuing the limited-edition albums Soundtrack VHS/Gold and Soundtrack VHS II, Pendu Sound Recordings released her official debut album, The Grime and the Glow, in December 2010. Around this time, Wolfe contributed a radically different version of the Strokes' \"The Modern Age\" to a tribute to the band curated by the website Stereogum, and her song \"Moses\" was used as the soundtrack to artist/director Richard Phillips' short film Sasha Grey.\r\nAfter moving to L.A., Wolfe recorded her second album, Apokalypsis, in a proper studio, working with musicians including Ben Chisholm, who became her closest collaborator; it was released by Pendu Sound Recordings in August 2011. Her performance at the Roadburn Festival in the Netherlands was captured on September 2012's Live at Roadburn. Wolfe took Chisholm and a few other musicians into the Northern California woods to record Unknown Rooms: A Collection of Acoustic Songs, which was released in October 2012 by Sargent House. That year, she recorded several covers of Rudimentary Peni songs as a free download. She later rerecorded these songs with her band at London’s Southern Studios; these sessions became January 2013's Prayer for the Unborn, her contribution to Southern Records' Latitudes EP series.\r\nIn September 2013, Wolfe returned with the more electronic-leaning Pain Is Beauty, which featured Chisholm as a co-producer as well as the work of longtime bandmembers Kevin Dockter and Dylan Fujioka. It was her first charting album, reaching 22 on the Billboard Heatseeker Albums chart and 25 on the Billboard Folk Albums chart. She then collaborated with King Dude on a pair of split singles and appeared on Russian Circles' fifth album, Memorial. Lone, an hour-long movie directed by Mark Pellington and featuring music from Pain Is Beauty, was released in 2014.\r\nFor her fourth full-length, August 2015’s Abyss, Wolfe shifted gears again, focusing on the doomiest metal-inspired aspects of her music. Along with Chisholm and Fujioka, her collaborators included producer John Congleton and Russian Circles' Mike Sullivan. Topping the Heatseekers Albums chart in the U.S., the album reached 14 on the U.K. Independent Albums chart. The following year, Wolfe released the single \"Hypnos,\" and she and Chisholm were among the performers at Blood Moon, a series of European collaborative live shows with Converge. That group's Kurt Ballou recorded Wolfe's fifth album, Hiss Spun, in Salem, Massachusetts. Featuring drummer Jess Gowrie -- with whom Wolfe had been in a band years before -- as well as Chisholm, Old Man Gloom's Aaron Turner, and Queens of the Stone Age's Troy Van Leeuwen, the 2017 album was even heavier than its predecessor. Another acclaimed work, the album cracked the Top Ten of Billboard’s Top Hard Rock Albums chart and charted in New Zealand and several European countries. Wolfe then appeared on Myrkur’s 2017 album Mareridt and Deafheaven’s 2018 album Ordinary Corrupt Human Love. After touring in support of Hiss Spun, Wolfe took some time to recharge and write. Revisiting the acoustic sounds of her earliest releases, she teamed with Chisholm and Gowrie to record Birth of Violence, which appeared in September 2019 and reached number five on the Top Independent Albums chart in the U.S.\r\nWolfe spent the next few years working on other projects. These included Mrs. Piss, a hard-hitting duo with Gowrie that released its debut album Self-Surgery in May 2020, and \"Anhedonia,\" a collaboration with Emma Ruth Rundle that arrived in January 2021. A few months later, Wolfe appeared on Xiu Xiu's duets album Oh No and contributed the track \"Diana\" to the soundtrack to the comic book series Dark Nights: Death Metal. That September, a documentary about the Birth of Violence tour appeared along with \"Green Altar\" and a cover Joni Mitchell's \"Woodstock,\" both of which were recorded during the album's sessions. Wolfe also performed on Converge's November 2021 album Bloodmoon: I. She collaborated with composer Tyler Bates on the soundtrack to the 2022 slasher film X, which paired her vocals with vintage synthesizers and other 1970s influences.\r\nAfter signing to Loma Vista Recordings, Wolfe issued the September 2023 single \"Dusk.\" Produced by Dave Sitek, the song paired crushing guitars with slow-burning trip-hop beats. It was the first taste of her seventh album, February 2024’s She Reaches Out to She Reaches Out to She. Working with Chisholm, Gowrie, and Bryan Tulao as well as Sitek, Wolfe traced the inner journey of growth and change with a haunting blend of electronics and heavy riffs. The album was accompanied by sets of remixes (Undone EP) and acoustic versions (Unbound EP) before the end of the year.\r\nIn May 2025, Wolfe was featured on the HEALTH single \"MEAN,\" and she was back with new solo material in mid-2026, when she released singles including the title track to her August 2026 LP The Dark. Produced and written by Wolfe, Chisholm, and Jennifer Decilveo (Hozier, Bat for Lashes), it was guided by the concept of having to move through darkness in order to heal or change, an idea illustrated by her heaviest sound to date. Guests included Queens of Stone Age guitarist Troy Van Leeuwen, Warpaint drummer Stella Mozgawa, and Nine Inch Nails touring members Robin Finck and Justin Meldal-Johnsen, among others. to grow. Working with Queens of Stone Age guitarist Troy Van Leeuwen, Warpaint drummer Stella Mozgawa, and Nine Inch Nails touring members Robin Finck and Justin Meldal-Johnsen, among others, Wolfe paired some of her most direct songwriting with delicate, often acoustic-based songs that occasionally cranked up the distortion. ~ Heather Phares",
+        "index": 1,
+        "thumb": "/library/metadata/26788/thumb/1795836469",
+        "art": "/library/metadata/26788/art/1795836469",
+        "addedAt": 1758018477,
+        "updatedAt": 1795836469,
+        "Image": [
+          {
+            "alt": "Chelsea Wolfe",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Chelsea Wolfe",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "191c1a",
+          "topRight": "232321",
+          "bottomRight": "030310",
+          "bottomLeft": "040605"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "id": 79,
+            "filter": "country=79",
+            "tag": "United States of America"
+          }
+        ],
+        "Style": [
+          {
+            "id": 48476,
+            "filter": "style=48476",
+            "tag": "Alternative/Indie Rock"
+          },
+          {
+            "id": 48684,
+            "filter": "style=48684",
+            "tag": "Indie Rock"
+          },
+          {
+            "id": 49094,
+            "filter": "style=49094",
+            "tag": "Indie Electronic"
+          },
+          {
+            "id": 48475,
+            "filter": "style=48475",
+            "tag": "Experimental Rock"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://60e8e938-365e-4429-a141-4c79eb49588d"
+          }
+        ],
+        "Similar": [
+          {
+            "id": 63681,
+            "filter": "similar=63681",
+            "tag": "Emma Ruth Rundle"
+          },
+          {
+            "id": 63682,
+            "filter": "similar=63682",
+            "tag": "Darkher"
+          },
+          {
+            "id": 63684,
+            "filter": "similar=63684",
+            "tag": "Esben and the Witch"
+          },
+          {
+            "id": 63687,
+            "filter": "similar=63687",
+            "tag": "A.A. Williams"
+          },
+          {
+            "id": 63683,
+            "filter": "similar=63683",
+            "tag": "Anna von Hausswolff"
+          },
+          {
+            "id": 63685,
+            "filter": "similar=63685",
+            "tag": "Marissa Nadler"
+          },
+          {
+            "id": 63686,
+            "filter": "similar=63686",
+            "tag": "King Dude"
+          },
+          {
+            "id": 97507,
+            "filter": "similar=97507",
+            "tag": "Nicole Dollanganger"
+          },
+          {
+            "id": 97508,
+            "filter": "similar=97508",
+            "tag": "Emily Jane White"
+          },
+          {
+            "id": 97510,
+            "filter": "similar=97510",
+            "tag": "Public Memory"
+          },
+          {
+            "id": 97509,
+            "filter": "similar=97509",
+            "tag": "Dead Can Dance"
+          },
+          {
+            "id": 97515,
+            "filter": "similar=97515",
+            "tag": "Eivør Pálsdóttir"
+          },
+          {
+            "id": 97514,
+            "filter": "similar=97514",
+            "tag": "Agnes Obel"
+          },
+          {
+            "id": 97512,
+            "filter": "similar=97512",
+            "tag": "Reverend Kristin Michael Hayter"
+          },
+          {
+            "id": 100176,
+            "filter": "similar=100176",
+            "tag": "Julia Holter"
+          },
+          {
+            "id": 97511,
+            "filter": "similar=97511",
+            "tag": "Eartheater"
+          },
+          {
+            "id": 63693,
+            "filter": "similar=63693",
+            "tag": "Ulver"
+          },
+          {
+            "id": 97517,
+            "filter": "similar=97517",
+            "tag": "Susanne Sundfør"
+          },
+          {
+            "id": 99023,
+            "filter": "similar=99023",
+            "tag": "Cinder Well"
+          },
+          {
+            "id": 97513,
+            "filter": "similar=97513",
+            "tag": "Soap&Skin"
+          },
+          {
+            "id": 97518,
+            "filter": "similar=97518",
+            "tag": "Emma Ruth Rundle, Thou"
+          },
+          {
+            "id": 88378,
+            "filter": "similar=88378",
+            "tag": "Crippling Alcoholism"
+          },
+          {
+            "id": 98714,
+            "filter": "similar=98714",
+            "tag": "Jaye Jayle"
+          },
+          {
+            "id": 97516,
+            "filter": "similar=97516",
+            "tag": "Woven Hand"
+          },
+          {
+            "id": 97524,
+            "filter": "similar=97524",
+            "tag": "Lycia"
+          },
+          {
+            "id": 63698,
+            "filter": "similar=63698",
+            "tag": "PJ Harvey"
+          },
+          {
+            "id": 99022,
+            "filter": "similar=99022",
+            "tag": "Clan of Xymox"
+          },
+          {
+            "id": 91247,
+            "filter": "similar=91247",
+            "tag": "Bat for Lashes"
+          },
+          {
+            "id": 100177,
+            "filter": "similar=100177",
+            "tag": "Ora Cogan"
+          },
+          {
+            "id": 101058,
+            "filter": "similar=101058",
+            "tag": "Diamanda Galás"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48490,
+            "filter": "mood=48490",
+            "tag": "Brooding"
+          },
+          {
+            "id": 48464,
+            "filter": "mood=48464",
+            "tag": "Dark"
+          },
+          {
+            "id": 48532,
+            "filter": "mood=48532",
+            "tag": "Bleak"
+          },
+          {
+            "id": 48488,
+            "filter": "mood=48488",
+            "tag": "Nocturnal"
+          },
+          {
+            "id": 48566,
+            "filter": "mood=48566",
+            "tag": "Atmospheric"
+          },
+          {
+            "id": 48503,
+            "filter": "mood=48503",
+            "tag": "Intense"
+          },
+          {
+            "id": 48507,
+            "filter": "mood=48507",
+            "tag": "Eerie"
+          },
+          {
+            "id": 48553,
+            "filter": "mood=48553",
+            "tag": "Somber"
+          },
+          {
+            "id": 48557,
+            "filter": "mood=48557",
+            "tag": "Dramatic"
+          },
+          {
+            "id": 48508,
+            "filter": "mood=48508",
+            "tag": "Tense/Anxious"
+          }
+        ]
+      }
     ]
-   }
-  ]
- }
+  }
 }

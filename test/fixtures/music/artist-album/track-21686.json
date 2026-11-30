@@ -1,62 +1,62 @@
 {
- "MediaContainer": {
-  "size": 1,
-  "allowSync": true,
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "Metadata": [
-   {
-    "ratingKey": "21686",
-    "key": "/library/metadata/21686",
-    "parentRatingKey": "21673",
-    "grandparentRatingKey": "21646",
-    "guid": "plex://track/6710e3cf7bd04da5beecfa63",
-    "parentGuid": "plex://album/651f6df80d5a0c411845cbcf",
-    "grandparentGuid": "plex://artist/5d07bcc4403c64029054b158",
-    "parentStudio": "Loma Vista Recordings",
-    "type": "track",
-    "title": "Free To Die (Feat. Filter)",
-    "grandparentKey": "/library/metadata/21646",
-    "parentKey": "/library/metadata/21673",
-    "librarySectionTitle": "Music",
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
     "librarySectionID": 5,
-    "librarySectionKey": "/library/sections/5",
-    "grandparentTitle": "Health",
-    "parentTitle": "Rat Wars Ultra Edition",
-    "summary": "",
-    "index": 13,
-    "parentIndex": 1,
-    "ratingCount": 20670,
-    "parentYear": 2024,
-    "thumb": "/library/metadata/21673/thumb/1772506274",
-    "art": "/library/metadata/21646/art/1795837210",
-    "parentThumb": "/library/metadata/21673/thumb/1772506274",
-    "grandparentThumb": "/library/metadata/21646/thumb/1795837210",
-    "grandparentArt": "/library/metadata/21646/art/1795837210",
-    "duration": 221290,
-    "addedAt": 1741247549,
-    "updatedAt": 1794546003,
-    "Image": [
-     {
-      "alt": "Free To Die (Feat. Filter)",
-      "type": "coverPoster",
-      "url": "/library/metadata/21646/thumb/1795837210"
-     },
-     {
-      "alt": "Free To Die (Feat. Filter)",
-      "type": "background",
-      "url": "/library/metadata/21646/art/1795837210"
-     }
-    ],
-    "Guid": [
-     {
-      "id": "mbid://ff2d5bad-fb58-447f-a05e-006cc7bdd9f2"
-     }
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "21686",
+        "key": "/library/metadata/21686",
+        "parentRatingKey": "21673",
+        "grandparentRatingKey": "21646",
+        "guid": "plex://track/6710e3cf7bd04da5beecfa63",
+        "parentGuid": "plex://album/651f6df80d5a0c411845cbcf",
+        "grandparentGuid": "plex://artist/5d07bcc4403c64029054b158",
+        "parentStudio": "Loma Vista Recordings",
+        "type": "track",
+        "title": "Free To Die (Feat. Filter)",
+        "grandparentKey": "/library/metadata/21646",
+        "parentKey": "/library/metadata/21673",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "grandparentTitle": "Health",
+        "parentTitle": "Rat Wars Ultra Edition",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "ratingCount": 20670,
+        "parentYear": 2024,
+        "thumb": "/library/metadata/21673/thumb/1772506274",
+        "art": "/library/metadata/21646/art/1795837210",
+        "parentThumb": "/library/metadata/21673/thumb/1772506274",
+        "grandparentThumb": "/library/metadata/21646/thumb/1795837210",
+        "grandparentArt": "/library/metadata/21646/art/1795837210",
+        "duration": 221290,
+        "addedAt": 1741247549,
+        "updatedAt": 1794546003,
+        "Image": [
+          {
+            "alt": "Free To Die (Feat. Filter)",
+            "type": "coverPoster",
+            "url": "/library/metadata/21646/thumb/1795837210"
+          },
+          {
+            "alt": "Free To Die (Feat. Filter)",
+            "type": "background",
+            "url": "/library/metadata/21646/art/1795837210"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://ff2d5bad-fb58-447f-a05e-006cc7bdd9f2"
+          }
+        ]
+      }
     ]
-   }
-  ]
- }
+  }
 }

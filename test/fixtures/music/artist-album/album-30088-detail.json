@@ -1,63 +1,63 @@
 {
- "MediaContainer": {
-  "size": 1,
-  "allowSync": true,
-  "identifier": "com.plexapp.plugins.library",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "Metadata": [
-   {
-    "ratingKey": "30088",
-    "key": "/library/metadata/30088/children",
-    "parentRatingKey": "30087",
-    "guid": "local://30088",
-    "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "album",
-    "title": "Zeitgeist",
-    "parentKey": "/library/metadata/30087",
-    "librarySectionTitle": "Music",
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
     "librarySectionID": 5,
-    "librarySectionKey": "/library/sections/5",
-    "parentTitle": "Smashing Pumpkins",
-    "summary": "",
-    "index": 1,
-    "year": 2007,
-    "thumb": "/library/metadata/30088/thumb/1772680083",
-    "art": "/library/metadata/30087/art/1795836640",
-    "parentThumb": "/library/metadata/30087/thumb/1795836640",
-    "originallyAvailableAt": "2007-01-01",
-    "leafCount": 10,
-    "addedAt": 1758019263,
-    "updatedAt": 1772680083,
-    "loudnessAnalysisVersion": "2",
-    "Image": [
-     {
-      "alt": "Zeitgeist",
-      "type": "coverPoster",
-      "url": "/library/metadata/30088/thumb/1772680083"
-     },
-     {
-      "alt": "Zeitgeist",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ],
-    "UltraBlurColors": {
-     "topLeft": "063246",
-     "topRight": "0e6783",
-     "bottomRight": "155a71",
-     "bottomLeft": "116880"
-    },
-    "Genre": [
-     {
-      "id": 49091,
-      "filter": "genre=49091",
-      "tag": "Alternative"
-     }
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "30088",
+        "key": "/library/metadata/30088/children",
+        "parentRatingKey": "30087",
+        "guid": "local://30088",
+        "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "album",
+        "title": "Zeitgeist",
+        "parentKey": "/library/metadata/30087",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Smashing Pumpkins",
+        "summary": "",
+        "index": 1,
+        "year": 2007,
+        "thumb": "/library/metadata/30088/thumb/1772680083",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30087/thumb/1795836640",
+        "originallyAvailableAt": "2007-01-01",
+        "leafCount": 10,
+        "addedAt": 1758019263,
+        "updatedAt": 1772680083,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "Zeitgeist",
+            "type": "coverPoster",
+            "url": "/library/metadata/30088/thumb/1772680083"
+          },
+          {
+            "alt": "Zeitgeist",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "063246",
+          "topRight": "0e6783",
+          "bottomRight": "155a71",
+          "bottomLeft": "116880"
+        },
+        "Genre": [
+          {
+            "id": 49091,
+            "filter": "genre=49091",
+            "tag": "Alternative"
+          }
+        ]
+      }
     ]
-   }
-  ]
- }
+  }
 }

@@ -1,544 +1,544 @@
 {
- "MediaContainer": {
-  "size": 14,
-  "allowSync": true,
-  "art": "/library/metadata/30087/art/1795836640",
-  "grandparentRatingKey": 30087,
-  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-  "grandparentTitle": "Smashing Pumpkins",
-  "identifier": "com.plexapp.plugins.library",
-  "key": "30281",
-  "librarySectionID": 5,
-  "librarySectionTitle": "Music",
-  "mediaTagPrefix": "/system/bundle/media/flags/",
-  "mediaTagVersion": 1792751798,
-  "nocache": true,
-  "parentIndex": 1,
-  "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-  "parentYear": 1995,
-  "title1": "Smashing Pumpkins",
-  "title2": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-  "viewGroup": "track",
-  "viewMode": 65593,
-  "Metadata": [
-   {
-    "ratingKey": "30282",
-    "key": "/library/metadata/30282",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30282",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Where Boys Fear To Tread",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 1,
-    "parentIndex": 1,
-    "parentYear": 1995,
+  "MediaContainer": {
+    "size": 14,
+    "allowSync": true,
     "art": "/library/metadata/30087/art/1795836640",
+    "grandparentRatingKey": 30087,
     "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 262733,
-    "addedAt": 1741970354,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Where Boys Fear To Tread",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Where Boys Fear To Tread",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30283",
-    "key": "/library/metadata/30283",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30283",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Bodies",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
     "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 2,
+    "identifier": "com.plexapp.plugins.library",
+    "key": "30281",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
     "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 252093,
-    "addedAt": 1741970318,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Bodies",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Bodies",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30284",
-    "key": "/library/metadata/30284",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30284",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Thirty-three",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
     "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 3,
-    "parentIndex": 1,
     "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 250733,
-    "addedAt": 1741970416,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Thirty-three",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Thirty-three",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
+    "title1": "Smashing Pumpkins",
+    "title2": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "30282",
+        "key": "/library/metadata/30282",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30282",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Where Boys Fear To Tread",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 262733,
+        "addedAt": 1741970354,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Where Boys Fear To Tread",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Where Boys Fear To Tread",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30283",
+        "key": "/library/metadata/30283",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30283",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Bodies",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 252093,
+        "addedAt": 1741970318,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Bodies",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Bodies",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30284",
+        "key": "/library/metadata/30284",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30284",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Thirty-three",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 250733,
+        "addedAt": 1741970416,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Thirty-three",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Thirty-three",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30285",
+        "key": "/library/metadata/30285",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30285",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "In The Arms Of Sleep",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 252373,
+        "addedAt": 1741970416,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "In The Arms Of Sleep",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "In The Arms Of Sleep",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30286",
+        "key": "/library/metadata/30286",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30286",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "1979",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 265893,
+        "addedAt": 1741970392,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "1979",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "1979",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30287",
+        "key": "/library/metadata/30287",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30287",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Tales Of A Scorched Earth",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 226000,
+        "addedAt": 1741970386,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Tales Of A Scorched Earth",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Tales Of A Scorched Earth",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30288",
+        "key": "/library/metadata/30288",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30288",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Thru The Eyes Of Ruby",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 458240,
+        "addedAt": 1741970290,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Thru The Eyes Of Ruby",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Thru The Eyes Of Ruby",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30289",
+        "key": "/library/metadata/30289",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30289",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Stumbleine",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 174466,
+        "addedAt": 1741970371,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Stumbleine",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Stumbleine",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30290",
+        "key": "/library/metadata/30290",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30290",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "X.Y.U.",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 427133,
+        "addedAt": 1741970421,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "X.Y.U.",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "X.Y.U.",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30291",
+        "key": "/library/metadata/30291",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30291",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "We Only Come Out At Night",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 245360,
+        "addedAt": 1741970341,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "We Only Come Out At Night",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "We Only Come Out At Night",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30292",
+        "key": "/library/metadata/30292",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30292",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Beautiful",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 258440,
+        "addedAt": 1741970342,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Beautiful",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Beautiful",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30293",
+        "key": "/library/metadata/30293",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30293",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Lily (My One And Only)",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 211893,
+        "addedAt": 1741969889,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Lily (My One And Only)",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Lily (My One And Only)",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30294",
+        "key": "/library/metadata/30294",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30294",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "By Starlight",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 288200,
+        "addedAt": 1741970314,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "By Starlight",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "By Starlight",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30295",
+        "key": "/library/metadata/30295",
+        "parentRatingKey": "30281",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30295",
+        "parentGuid": "local://30281",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Farewell And Goodnight",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30281",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 1,
+        "parentYear": 1995,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 263000,
+        "addedAt": 1741970321,
+        "updatedAt": 1772680079,
+        "Image": [
+          {
+            "alt": "Farewell And Goodnight",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Farewell And Goodnight",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "ratingKey": "30285",
-    "key": "/library/metadata/30285",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30285",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "In The Arms Of Sleep",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 4,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 252373,
-    "addedAt": 1741970416,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "In The Arms Of Sleep",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "In The Arms Of Sleep",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30286",
-    "key": "/library/metadata/30286",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30286",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "1979",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 5,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 265893,
-    "addedAt": 1741970392,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "1979",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "1979",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30287",
-    "key": "/library/metadata/30287",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30287",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Tales Of A Scorched Earth",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 6,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 226000,
-    "addedAt": 1741970386,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Tales Of A Scorched Earth",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Tales Of A Scorched Earth",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30288",
-    "key": "/library/metadata/30288",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30288",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Thru The Eyes Of Ruby",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 7,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 458240,
-    "addedAt": 1741970290,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Thru The Eyes Of Ruby",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Thru The Eyes Of Ruby",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30289",
-    "key": "/library/metadata/30289",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30289",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Stumbleine",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 8,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 174466,
-    "addedAt": 1741970371,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Stumbleine",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Stumbleine",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30290",
-    "key": "/library/metadata/30290",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30290",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "X.Y.U.",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 9,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 427133,
-    "addedAt": 1741970421,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "X.Y.U.",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "X.Y.U.",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30291",
-    "key": "/library/metadata/30291",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30291",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "We Only Come Out At Night",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 10,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 245360,
-    "addedAt": 1741970341,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "We Only Come Out At Night",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "We Only Come Out At Night",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30292",
-    "key": "/library/metadata/30292",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30292",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Beautiful",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 11,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 258440,
-    "addedAt": 1741970342,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Beautiful",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Beautiful",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30293",
-    "key": "/library/metadata/30293",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30293",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Lily (My One And Only)",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 12,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 211893,
-    "addedAt": 1741969889,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Lily (My One And Only)",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Lily (My One And Only)",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30294",
-    "key": "/library/metadata/30294",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30294",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "By Starlight",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 13,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 288200,
-    "addedAt": 1741970314,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "By Starlight",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "By Starlight",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   },
-   {
-    "ratingKey": "30295",
-    "key": "/library/metadata/30295",
-    "parentRatingKey": "30281",
-    "grandparentRatingKey": "30087",
-    "guid": "local://30295",
-    "parentGuid": "local://30281",
-    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
-    "type": "track",
-    "title": "Farewell And Goodnight",
-    "grandparentKey": "/library/metadata/30087",
-    "parentKey": "/library/metadata/30281",
-    "grandparentTitle": "Smashing Pumpkins",
-    "parentTitle": "Mellon Collie & The Infinite Sadness (Disc Two - Twilight To Starlight)",
-    "summary": "",
-    "index": 14,
-    "parentIndex": 1,
-    "parentYear": 1995,
-    "art": "/library/metadata/30087/art/1795836640",
-    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
-    "grandparentArt": "/library/metadata/30087/art/1795836640",
-    "duration": 263000,
-    "addedAt": 1741970321,
-    "updatedAt": 1772680079,
-    "Image": [
-     {
-      "alt": "Farewell And Goodnight",
-      "type": "coverPoster",
-      "url": "/library/metadata/30087/thumb/1795836640"
-     },
-     {
-      "alt": "Farewell And Goodnight",
-      "type": "background",
-      "url": "/library/metadata/30087/art/1795836640"
-     }
-    ]
-   }
-  ]
- }
+  }
 }
