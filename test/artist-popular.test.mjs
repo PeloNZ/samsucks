@@ -174,7 +174,7 @@ test('a long album name stays whole in the row, for the CSS to cut', async () =>
 
 test('Most played follows Popular, each with a small label; its rows show the play count and Popular rows show none', async () => {
   const { screen } = await open(SP);
-  assert.deepEqual(labels(screen), ['Popular', 'Most played']);
+  assert.deepEqual(labels(screen).slice(0, 2), ['Popular', 'Most played']);
   toContent();
   const all = readList(screen);
   assert.equal(all.length, 20 + 98); // 20 popular tracks, then 98 titles of the 100 most played rows

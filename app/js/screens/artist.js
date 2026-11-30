@@ -11,7 +11,7 @@ import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { Grid } from '../ui/grid.js';
 import { createPopularList } from '../ui/popular-list.js';
-import { mostPlayedRows } from '../music/artist-popular.js';
+import { latestRelease, mostPlayedRows } from '../music/artist-popular.js';
 import { registry } from '../features/index.js';
 import { openItem, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
@@ -64,6 +64,7 @@ export function ArtistScreen(artist, { timers } = {}) {
     top: GRID_TOP,
     height: 1080 - GRID_TOP - 54,
     onPlay: t => playMusic({ kind: 'artist', item: artist, track: { key: t.key } }),
+    onOpen: album => openItem(album),
   });
   el.appendChild(popular.el);
   show(popular.el, false);
@@ -96,6 +97,7 @@ export function ArtistScreen(artist, { timers } = {}) {
       toggleClass(t.el, 'focus', zone === 'tabs' && i === current);
     });
     toggleClass(el, 'in-content', zone === 'content');
+    popular.setActive(zone === 'content' && onPopular());
   }
   render();
 
@@ -150,6 +152,20 @@ export function ArtistScreen(artist, { timers } = {}) {
     else render();
   }
 
+  let popularTracks = [];
+  let mostPlayed = [];
+  let allAlbums = [];
+  /** Draws the Popular tab from what has landed so far. */
+  function renderPopular() {
+    const latest = latestRelease(allAlbums);
+    popular.setSections([
+      { label: 'Popular', rows: popularTracks.map(track => ({ track })) },
+      { label: 'Most played', rows: mostPlayedRows(mostPlayed) },
+      { label: 'Latest release', album: latest },
+    ]);
+    refreshTabs();
+  }
+
   /** Loads the popular and most played tracks; a call that fails leaves its list out. */
   async function loadPopular(detailLoaded) {
     try {
@@ -160,15 +176,11 @@ export function ArtistScreen(artist, { timers } = {}) {
           error('artist ' + what + ' failed', artist.title, e);
           return [];
         });
-      const [popularTracks, mostPlayed] = await Promise.all([
+      [popularTracks, mostPlayed] = await Promise.all([
         part(session.server.popularTracks(section, artist.ratingKey), 'popular tracks'),
         part(session.server.mostPlayedTracks(section, artist.ratingKey), 'most played'),
       ]);
-      popular.setSections([
-        { label: 'Popular', rows: popularTracks.map(track => ({ track })) },
-        { label: 'Most played', rows: mostPlayedRows(mostPlayed) },
-      ]);
-      refreshTabs();
+      renderPopular();
     } catch (e) {
       error('artist popular tab failed', artist.title, e);
     }
@@ -186,7 +198,8 @@ export function ArtistScreen(artist, { timers } = {}) {
         el.setAttribute('aria-label', t.label);
         return { ...t, el };
       });
-      refreshTabs();
+      allAlbums = typed.albums;
+      renderPopular();
       await detailLoaded; // the artist's own colours win over the first album's
       const first = typed.albums.find(a => a.UltraBlurColors);
       if (!ownColors && first) paint(first.UltraBlurColors);
@@ -227,7 +240,7 @@ export function ArtistScreen(artist, { timers } = {}) {
         case 'down':
           if (zone === 'hero') zone = tabList.length ? 'tabs' : 'hero';
           else if (zone === 'tabs' && contentCount()) zone = 'content';
-          else if (zone === 'content') (onPopular() ? popular : grid).move(0, 1);
+          else if (zone === 'content') (onPopular() ? popular.move(1) : grid.move(0, 1));
           break;
         case 'left':
           if (zone === 'hero') hero = Math.max(0, hero - 1);

@@ -198,10 +198,12 @@ function onRouter(screen) {
   return base;
 }
 
-test('Down from Play reaches the Albums tab, Down again reaches the content, Up walks back; the last Up is left to the chip', async () => {
+test('Down from Play reaches the first tab, Right the Albums tab, Down again reaches the content, Up walks back; the last Up is left to the chip', async () => {
   const { screen } = await open();
   onRouter(screen);
   inject('down');
+  assert.equal(focused(screen), 'Popular');
+  inject('right');
   assert.equal(focused(screen), 'Albums');
   assert.equal(screen.el.classList.contains('in-content'), false);
   inject('down');
@@ -229,13 +231,15 @@ const BS = { ratingKey: '25444', type: 'artist', title: 'Black Sabbath', thumb: 
 test('the Albums tab lists every album as a tile; OK on the second opens its album page', async () => {
   const { screen } = await open(SP);
   const albums = fixture(FX + 'smashing-pumpkins-albums.json').MediaContainer.Metadata;
-  const tiles = screen.el.all('tile').filter(t => t.find('tile-cap').textContent);
-  assert.deepEqual(
-    tiles.slice(0, 2).map(t => t.find('tile-cap').textContent),
-    [albums[0].title, albums[2].title], // Adore Demos II (a demo) is under Other
-  );
   onRouter(screen);
   inject('down');
+  inject('right');
+  assert.deepEqual(
+    shownTiles(screen)
+      .slice(0, 2)
+      .map(t => t.find('tile-cap').textContent),
+    [albums[0].title, albums[2].title], // Adore Demos II (a demo) is under Other
+  );
   inject('down');
   inject('right');
   inject('enter');
@@ -247,6 +251,7 @@ test('Down through 100 albums moves the grid by transform and creates no DOM nod
   const { screen } = await open(BS);
   onRouter(screen);
   inject('down');
+  inject('right');
   inject('down');
   const track = screen.el.find('grid-track');
   const before = track.style.transform;
@@ -302,13 +307,13 @@ const keysOf = file => fixture(FX + file).MediaContainer.Metadata.map(a => Numbe
 
 test('Black Sabbath albums split into five tabs, in order, no tab with the whole 100', async () => {
   const { screen } = await open(BS);
-  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Compilations', 'Other']);
-  assert.equal(currentTab(screen), 'Albums');
+  assert.deepEqual(tabLabels(screen), ['Popular', 'Albums', 'Singles and EPs', 'Live', 'Compilations', 'Other']);
+  assert.equal(currentTab(screen), 'Popular');
 });
 
 test('every Black Sabbath album sits in exactly one tab: 50, 15, 16, 17 and 2', async () => {
   const { screen } = await open(BS);
-  screen.onKey('down');
+  key(screen, 'down', 'right');
   const sizes = [];
   for (let i = 0; i < 5; i++) {
     sizes.push(readTab(screen).length);
@@ -319,7 +324,7 @@ test('every Black Sabbath album sits in exactly one tab: 50, 15, 16, 17 and 2', 
 
 test('an album with no format is under Albums; a subformat Live album is only under Live', async () => {
   const { screen } = await open(BS);
-  screen.onKey('down');
+  key(screen, 'down', 'right');
   const albums = readTab(screen);
   assert.equal(albums.includes('Essentials'), true); // no format and no subformat
   assert.equal(albums.includes('Live At Hammersmith Odeon [RHM2 07735]'), false);
@@ -333,8 +338,7 @@ test('an album with no format is under Albums; a subformat Live album is only un
 
 test('a Demo or Soundtrack album is only under Other; a Single with no subformat is under Singles and EPs', async () => {
   const { screen } = await open(BS);
-  screen.onKey('down');
-  key(screen, 'right');
+  key(screen, 'down', 'right', 'right');
   const singles = readTab(screen);
   assert.equal(singles.includes('Black Moon (CDS) [IRSD-002]'), true);
   assert.equal(singles.includes('Time Machine (CDS) [PRO-CD-5311]'), false); // a Single that is also a Soundtrack
@@ -348,12 +352,12 @@ test('a Demo or Soundtrack album is only under Other; a Single with no subformat
 
 test('a tab with no albums is hidden and Left and Right skip it, with no wrap at either end', async () => {
   const { screen } = await open(CW);
-  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Other']); // no Compilations
+  assert.deepEqual(tabLabels(screen), ['Popular', 'Albums', 'Singles and EPs', 'Live', 'Other']); // no Compilations
   key(screen, 'down');
-  assert.equal(focused(screen), 'Albums');
+  assert.equal(focused(screen), 'Popular');
   screen.onKey('left'); // first Left does nothing
-  assert.equal(focused(screen), 'Albums');
-  for (const expect of ['Singles and EPs', 'Live', 'Other', 'Other']) {
+  assert.equal(focused(screen), 'Popular');
+  for (const expect of ['Albums', 'Singles and EPs', 'Live', 'Other', 'Other']) {
     assert.equal(screen.onKey('right'), true);
     assert.equal(focused(screen), expect);
     assert.equal(currentTab(screen), expect);
@@ -368,6 +372,7 @@ test('the tab changes at once: the grid shows the new tab and OK on a tile opens
   inject('down');
   inject('right');
   inject('right');
+  inject('right');
   assert.deepEqual(
     shownTiles(screen).map(t => t.find('tile-cap').textContent),
     ['Live at Roadburn 2012'],
@@ -378,10 +383,12 @@ test('the tab changes at once: the grid shows the new tab and OK on a tile opens
   assert.equal(router.top().el.find('album-title').textContent, 'Live at Roadburn 2012');
 });
 
-test('an artist with one album and no format (AGONICA) shows only the Albums tab', async () => {
+test('an artist with one album and no format (AGONICA) shows only the Popular and Albums tabs', async () => {
   const { screen } = await open(AG);
-  assert.deepEqual(tabLabels(screen), ['Albums']);
+  assert.deepEqual(tabLabels(screen), ['Popular', 'Albums']);
   screen.onKey('down');
+  screen.onKey('right');
+  assert.equal(focused(screen), 'Albums');
   screen.onKey('right');
   assert.equal(focused(screen), 'Albums');
 });
@@ -389,13 +396,14 @@ test('an artist with one album and no format (AGONICA) shows only the Albums tab
 test('only the visible tab requests its images', async () => {
   const { screen } = await open(BS);
   const live = keysOf('black-sabbath-albums-subformat-live.json');
+  key(screen, 'down', 'right');
   const albums = wanted(screen);
   assert.equal(albums.length > 0, true);
   assert.equal(
     albums.some(k => live.includes(k)),
     false,
   );
-  key(screen, 'down', 'right', 'right');
+  key(screen, 'right', 'right');
   const shown = wanted(screen);
   assert.equal(shown.length, 16);
   assert.equal(
