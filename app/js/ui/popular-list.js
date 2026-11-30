@@ -35,6 +35,8 @@ export function createPopularList({ top, height, onPlay }) {
         const row = h('div', 'pop-row', track);
         setTransform(row, 'translateY(' + i * ROW_H + 'px)');
         setText(h('span', 'pop-title', row), t.title);
+        setText(h('span', 'pop-album', row), t.parentTitle);
+        setText(h('span', 'pop-year', row), t.parentYear);
         return row;
       });
       index = 0;
