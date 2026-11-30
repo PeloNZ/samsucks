@@ -19,6 +19,7 @@ import { loadSimilarArtists } from '../music/similar.js';
 import { createAbout, hasAbout } from '../ui/about.js';
 import { createTextPanel } from '../ui/text-panel.js';
 import { error } from '../util/log.js';
+import { music } from '../music/session.js';
 
 const PHOTO = 360;
 const GRID_TOP = 560;
@@ -288,6 +289,12 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   addAboutTab(detailLoaded);
   loadPopular(detailLoaded);
 
+  // The page listens until it is destroyed, also while hidden under another screen, so the album marks are right on return.
+  const off = music.onChange(() => {
+    grid.markPlaying();
+    popular.markPlaying();
+  });
+
   function activate() {
     const b = heroButtons()[hero];
     if (b === shuffle) playMusic({ kind: 'artist', item: artist, shuffle: true });
@@ -299,6 +306,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
     el,
     ambience,
     name: 'artist',
+    destroy: off,
     onShow() {
       shown = true;
       if (colors) ambience.set(colors);

@@ -105,7 +105,7 @@ async function open(artist = SP, { gates, timers, fail } = {}) {
     getServer: () => server,
     getUserId: () => 7,
     store: { get: (_k, fallback) => fallback, set() {} },
-    createAudio: () => ({ open: url => opened.push(url), stop() {}, time: () => 0 }),
+    createAudio: () => ({ open: url => opened.push(url), stop() {}, pause() {}, resume() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
   const screen = ArtistScreen(artist, { timers });
@@ -728,9 +728,9 @@ test('the playing album shows the note mark in the Albums tab: a tile that binds
   inject('right');
   assert.deepEqual(markedTiles(screen), ['Adore']);
   await playAlbum(music, '30163'); // Oceania
-  assert.deepEqual(markedTiles(screen), []); // Adore no longer plays; Oceania is below the first rows
-  await playAlbum(music, '30246');
-  assert.deepEqual(markedTiles(screen), ['Adore']);
+  assert.deepEqual(markedTiles(screen), ['Oceania']);
+  music.pause();
+  assert.deepEqual(markedTiles(screen), ['Oceania']);
   music.stop();
   assert.deepEqual(markedTiles(screen), []);
 });

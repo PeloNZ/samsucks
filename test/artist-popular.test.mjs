@@ -103,7 +103,7 @@ async function open(artist = SP, plex = {}) {
     getServer: () => server,
     getUserId: () => 7,
     store: { get: (_k, fallback) => fallback, set() {} },
-    createAudio: () => ({ open() {}, stop() {}, time: () => 0 }),
+    createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
   const screen = ArtistScreen(artist);
