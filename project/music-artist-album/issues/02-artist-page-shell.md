@@ -1,0 +1,31 @@
+# 02: Artist page shell: hero, Play, Shuffle, Radio, tab row
+
+Status: ready-for-agent
+Blocked by: 01
+Spec: `project/music-artist-album/spec.md`
+User stories: 1–11, 13 (hero to tabs), 15, 41 (shell), 43
+
+## What to build
+
+Replace the artist page. The hero shows the photo, name, genre and country (when the server has them), Play, Shuffle and Radio. The page background uses `UltraBlurColors` through `useAmbience`. Focus opens on Play. A tab row sits under the hero with one plain "Albums" tab that shows every album in a pooled, scrolling grid, so the page stays usable until ticket 03 types the albums.
+
+The shell draws at once from the item passed in. Each part loads on its own, shows a loader when it takes 100 ms or more, and fades in. Radio shows only when the detail has a station; it plays the station key with `POST /playQueues` as a station through the music session.
+
+Focus zones: hero buttons, tabs, content. Arrows move to the nearest item; no wrap. Up from the hero returns false so the router gives the chip focus. Back leaves the screen from any zone and does not scroll to the top first; record this product choice in this ticket's comments. Add **Artist page** to `GLOSSARY.md`.
+
+## Acceptance criteria
+
+- [ ] Focus opens on Play; OK plays the artist through `playMusic` (keep the play queue URI assertion).
+- [ ] Shuffle plays the artist shuffled.
+- [ ] Radio shows when the detail has a station and plays it as a station; with no station there is no Radio button and the focus order has no gap.
+- [ ] Name and photo (at the exact on-screen size) show before any call returns; genre and country show when the detail returns them.
+- [ ] The page background takes its colours from `UltraBlurColors`.
+- [ ] Down from the hero buttons reaches the tab row; Down from the tab reaches the content; Up from the hero returns false (chip).
+- [ ] Back leaves the screen from the hero, the tabs and the content. The no-scroll-to-top choice is recorded in the ticket comments.
+- [ ] A part that takes 100 ms or more shows a loader; each part fades in with `opacity` only.
+- [ ] The Albums grid is pooled, scrolls with `transform`, creates no DOM while scrolling, and OK on a tile opens the album page.
+- [ ] `test/artist-screen.test.mjs` asserts the new page. It drops the "Play all" label, the single `/children` call and the albums row, and keeps the photo size, Up to the chip and the play queue URI.
+- [ ] `GLOSSARY.md` has **Artist page**.
+- [ ] Tests drive the screen through `onKey` or `inject`, with Plex faked at `fetch` and the fake DOM. Expected values come from the brief and the fixtures, not from the code.
+- [ ] Performance rules hold: animate only `transform` and `opacity`; pooled tiles; exact image sizes; flex with margins, no CSS grid, no `gap`; nothing in the outer 5%; body text at least 28 px.
+- [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
