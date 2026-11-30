@@ -11,6 +11,7 @@ import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { Grid } from '../ui/grid.js';
 import { createPopularList } from '../ui/popular-list.js';
+import { mostPlayedRows } from '../music/artist-popular.js';
 import { registry } from '../features/index.js';
 import { openItem, playMusic } from '../nav.js';
 import { loadAlbumTabs } from '../music/album-types.js';
@@ -140,7 +141,7 @@ export function ArtistScreen(artist, { timers } = {}) {
   /** Rebuilds the tab order after a part lands. The open tab stays open, except while focus is still on the hero buttons. */
   function refreshTabs() {
     const keep = zone === 'hero' ? null : tabList[current];
-    tabList = (popularTracks.length ? [popularTab] : []).concat(albumTabs);
+    tabList = (popular.count ? [popularTab] : []).concat(albumTabs);
     // A tab joins the row only while it is shown, so the row holds exactly the visible tabs, in order.
     for (const t of [popularTab].concat(albumTabs)) if (t.el.parentNode === tabs) tabs.removeChild(t.el);
     for (const t of tabList) tabs.appendChild(t.el);
@@ -149,17 +150,27 @@ export function ArtistScreen(artist, { timers } = {}) {
     else render();
   }
 
-  /** @type {any[]} */
-  let popularTracks = [];
+  /** Loads the popular and most played tracks; a call that fails leaves its list out. */
   async function loadPopular(detailLoaded) {
     try {
       const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
       if (!section) throw new Error('no library section for the artist');
-      popularTracks = await session.server.popularTracks(section, artist.ratingKey);
-      popular.setTracks(popularTracks);
+      const part = (call, what) =>
+        call.catch(e => {
+          error('artist ' + what + ' failed', artist.title, e);
+          return [];
+        });
+      const [popularTracks, mostPlayed] = await Promise.all([
+        part(session.server.popularTracks(section, artist.ratingKey), 'popular tracks'),
+        part(session.server.mostPlayedTracks(section, artist.ratingKey), 'most played'),
+      ]);
+      popular.setSections([
+        { label: 'Popular', rows: popularTracks.map(track => ({ track })) },
+        { label: 'Most played', rows: mostPlayedRows(mostPlayed) },
+      ]);
       refreshTabs();
     } catch (e) {
-      error('artist popular tracks failed', artist.title, e);
+      error('artist popular tab failed', artist.title, e);
     }
   }
 

@@ -845,6 +845,20 @@ html.fast .nav-track {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.pop-label {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  height: 60px;
+  font: 600 28px / 60px var(--body);
+  color: var(--dim);
+  will-change: transform;
+}
+.pop-count {
+  flex: 0 0 auto;
+  margin-right: 32px;
+  color: var(--dim);
+}
 .pop-album {
   flex: 0 1 auto;
   min-width: 0;
