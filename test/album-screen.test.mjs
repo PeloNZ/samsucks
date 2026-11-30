@@ -229,28 +229,34 @@ test('Back is not handled, so the router returns to the previous screen and musi
   assert.equal(music.current().title, 'Track 1');
 });
 
-test('Play opens now-playing once the queue plays', async () => {
+test('Play keeps the album page on top, before and after the queue plays', async () => {
   const { screen } = await open();
+  router.reset(screen);
   screen.onKey('enter');
-  assert.notEqual(router.top().name, 'nowplaying'); // the queue is not made yet
+  assert.equal(router.top(), screen);
   await flush();
-  assert.equal(router.top().name, 'nowplaying');
+  assert.equal(router.top(), screen);
+  assert.equal(music.state(), 'playing');
 });
 
-test('Shuffle and Enter on a track open now-playing too', async () => {
+test('Shuffle and Enter on a track keep the album page on top too', async () => {
   const shuffled = await open();
+  router.reset(shuffled.screen);
   shuffled.screen.onKey('up');
   shuffled.screen.onKey('right');
   shuffled.screen.onKey('enter');
   await flush();
-  assert.equal(router.top().name, 'nowplaying');
+  assert.equal(router.top(), shuffled.screen);
+  assert.equal(music.state(), 'playing');
 
   reset();
   const from = await open();
+  router.reset(from.screen);
   from.screen.onKey('down');
   from.screen.onKey('enter');
   await flush();
-  assert.equal(router.top().name, 'nowplaying');
+  assert.equal(router.top(), from.screen);
+  assert.equal(music.state(), 'playing');
 });
 
 test('a play that fails opens nothing', async t => {
