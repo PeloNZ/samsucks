@@ -274,3 +274,29 @@ test('Up on the buttons is left to the app, so the chip can take focus', async (
   const { screen } = await open();
   assert.equal(screen.onKey('up'), false);
 });
+
+const focusedTitles = screen => screen.el.all('focus').map(e => (e.find('track-title') ? e.find('track-title').textContent : e.getAttribute('aria-label')));
+
+test('the album page opens with focus on track 1, and Enter plays the album from it', async () => {
+  const { screen, calls } = await open();
+  assert.deepEqual(focusedTitles(screen), ['Track 1']);
+  screen.onKey('enter');
+  await flush();
+  assert.equal(calls.find(c => c.method === 'POST').params.key, '/library/metadata/501');
+});
+
+test('Up from track 1 reaches Play, Right reaches Shuffle, and Down returns to track 1', async () => {
+  const { screen } = await open();
+  assert.equal(screen.onKey('up'), true);
+  assert.deepEqual(focusedTitles(screen), ['Play']);
+  screen.onKey('right');
+  assert.deepEqual(focusedTitles(screen), ['Shuffle']);
+  assert.equal(screen.onKey('down'), true);
+  assert.deepEqual(focusedTitles(screen), ['Track 1']);
+});
+
+test('Up from Play is left to the app, so the chip can take focus', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
+  assert.equal(screen.onKey('up'), false);
+});
