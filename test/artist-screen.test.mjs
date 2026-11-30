@@ -63,6 +63,8 @@ function fakePlex(gates = {}) {
         if (tag) body = fixture(FX + SLUG[params['artist.id']] + '-albums-' + kind + '-' + tag.title.toLowerCase() + '.json');
       }
     }
+    const similar = u.pathname.match(/^\/library\/metadata\/(\d+)\/similar$/);
+    if (similar && SLUG[similar[1]]) body = fixture(FX + SLUG[similar[1]] + '-similar.json');
     if (!body) return { ok: false, status: 404, text: async () => '' };
     if (gates[u.pathname]) await gates[u.pathname];
     return reply(body.MediaContainer);
@@ -490,4 +492,31 @@ test('with the section id on the item, the albums load without waiting for the d
   assert.equal(titles.length > 0, true);
   release();
   await flush();
+});
+
+// Similar tab (ticket 05)
+const libraryTitles = slug => fixture(FX + slug + '-similar.json').MediaContainer.Metadata.map(a => a.title);
+const similarNames = el => el.find('artist-similar-names').textContent;
+
+test('Smashing Pumpkins has a Similar tab after the album tabs; its tiles are the ten library similar artists', async () => {
+  const { screen } = await open(SP);
+  assert.equal(tabLabels(screen).at(-1), 'Similar');
+  key(screen, 'down');
+  for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
+  assert.deepEqual(
+    shownTiles(screen).map(t => t.find('tile-cap').textContent),
+    libraryTitles('smashing-pumpkins'),
+  );
+});
+
+test('OK on a Similar tile opens that artist page', async () => {
+  const { screen } = await open(SP);
+  onRouter(screen);
+  inject('down');
+  for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) inject('right');
+  inject('down');
+  inject('right'); // Pearl Jam
+  inject('enter');
+  assert.equal(router.top().name, 'artist');
+  assert.equal(router.top().el.find('artist-name').textContent, 'Pearl Jam');
 });
