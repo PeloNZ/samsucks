@@ -11,7 +11,7 @@ import { useAmbience } from '../ui/backdrop.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
-import { openTagLibrary, playMusic } from '../nav.js';
+import { openItem, openTagLibrary, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
@@ -198,6 +198,7 @@ function TrackPage(src) {
   /** @type {any[]} */
   let tracks = [];
   let zone = src.album ? 'list' : 'buttons'; // 'strip', 'buttons', 'list' or 'side' (the right column)
+  let sidePart = 'about'; // the block of the right column with focus: 'about' or 'similar'
   let stripIndex = -1; // the strip tile of the album shown
   let button = 0; // 0 Play, 1 Shuffle
   let focus = 0; // focused track
@@ -247,7 +248,8 @@ function TrackPage(src) {
     toggleClass(play, 'focus', zone === 'buttons' && button === 0);
     toggleClass(shuffle, 'focus', zone === 'buttons' && button === 1);
     for (const row of rows) toggleClass(row.el, 'focus', zone === 'list' && row.index === focus);
-    if (about) about.setFocus(zone === 'side');
+    if (about) about.setFocus(zone === 'side' && sidePart === 'about');
+    if (similar) similar.setFocus(zone === 'side' && sidePart === 'similar');
   }
 
   async function loadStrip() {
@@ -314,7 +316,7 @@ function TrackPage(src) {
       const lists = await Promise.all(styles.map(s => session.server.albumsWithStyle(detail.librarySectionID, s.id)));
       if (mine !== aboutGeneration) return;
       const albums = rankSimilar(lists, detail.parentRatingKey);
-      if (albums.length) similar = createSimilar(side, albums, session.server);
+      if (albums.length) similar = createSimilar(side, albums, session.server, openItem);
     } catch (e) {
       error('similar albums failed', src.title, e);
     }
@@ -360,7 +362,22 @@ function TrackPage(src) {
     onKey(action) {
       if (panel && panel.isOpen) return panel.onKey(action);
       if (zone === 'side') {
-        if (about.onKey(action)) return true;
+        if (sidePart === 'about') {
+          if (action === 'down' && similar && about.atEnd()) {
+            sidePart = 'similar';
+            render();
+            return true;
+          }
+          if (about.onKey(action)) return true;
+        } else {
+          if (similar.onKey(action)) return true;
+          if (action === 'up' && about) {
+            sidePart = 'about';
+            about.setFocus(true, true);
+            render();
+            return true;
+          }
+        }
         if (action === 'left') {
           zone = 'list';
           render();
@@ -416,7 +433,10 @@ function TrackPage(src) {
         case 'left':
           break;
         case 'right':
-          if (about) zone = 'side';
+          if (about || similar) {
+            zone = 'side';
+            sidePart = about ? 'about' : 'similar';
+          }
           break;
         case 'enter':
           start({ track: tracks[focus] });
