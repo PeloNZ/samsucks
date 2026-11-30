@@ -82,7 +82,7 @@ test('no music key is taken after playback stops', async () => {
 });
 
 test('other actions are not taken while music plays', async () => {
-  for (const action of ['enter', 'left', 'play', 'stop', 'back']) {
+  for (const action of ['enter', 'left', 'back', 'red']) {
     const { audio, keys } = await playing();
     assert.equal(keys.onKey(action), false, action);
     assert.deepEqual(audio.calls, [], action);

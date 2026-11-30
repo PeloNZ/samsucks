@@ -1,5 +1,6 @@
 // The About content of an artist or an album: the bio or review in one box, cut to fit, and the style and mood chips.
 import { h, setText, toggleClass } from '../util/dom.js';
+import { setParagraphs } from './paragraphs.js';
 
 const ROWS = ['Style', 'Mood']; // chips: styles, then moods
 
@@ -66,7 +67,7 @@ export function createAbout(parent, panel, onTag, { chars, className = '', leftE
       rows = [];
       sources = [];
       if (detail.summary) {
-        setText(bio, cutText(detail.summary, chars));
+        setParagraphs(bio, cutText(detail.summary, chars));
         el.appendChild(bio);
         rows.push([bio]);
         sources.push(null);

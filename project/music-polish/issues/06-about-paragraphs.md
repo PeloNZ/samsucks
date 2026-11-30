@@ -1,6 +1,6 @@
 # 06: About text keeps its paragraphs
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: None (can start immediately)
 Spec: `project/music-polish/spec.md`
 User stories: 44–47
