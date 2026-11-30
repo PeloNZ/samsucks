@@ -38,7 +38,10 @@ export class FakeEl {
   removeAttribute(k) {
     delete this.attrs[k];
   }
-  addEventListener() {}
+  addEventListener(type, fn) {
+    this.listeners = this.listeners || {};
+    this.listeners[type] = fn;
+  }
   focus() {}
   blur() {}
   appendChild(c) {
