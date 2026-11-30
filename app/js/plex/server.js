@@ -1,6 +1,7 @@
 // Plex Media Server API, scoped to the features this client uses.
 import { registry } from '../features/index.js';
 import { request, withQuery, identity } from './client.js';
+import { sameName } from '../util/names.js';
 
 // Keep the hubs some feature declares (`accepts`, from the registry). A mixed hub loses items whose type is no declared
 // hub type; a hub left empty is dropped.
@@ -163,6 +164,17 @@ export class Server {
   async filterValues(sectionId, filterId, type) {
     const mc = await this.get('/library/sections/' + sectionId + '/' + filterId, type ? { type } : undefined);
     return (mc.Directory || []).map(d => ({ key: String(d.key), title: d.title }));
+  }
+
+  /**
+   * The library artist with this name in a music section, or null. `title` matches a substring, so the name compare picks
+   * from the answers. A leading "The " is dropped from the search: the library name often lacks it.
+   * @param {string|number} sectionId
+   * @param {string} name
+   */
+  async artistByName(sectionId, name) {
+    const { items } = await this.items(sectionId, 0, 50, { type: 8, title: name.replace(/^the /i, '') });
+    return items.find(a => sameName(a.title, name)) || null;
   }
 
   /**
