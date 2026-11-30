@@ -281,16 +281,14 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
           else if (zone === 'tabs') {
             touched = true;
             showTab(Math.max(0, current - 1));
-          }
-          else shownGrid.move(-1, 0);
+          } else shownGrid.move(-1, 0);
           break;
         case 'right':
           if (zone === 'hero') hero = Math.min(heroButtons().length - 1, hero + 1);
           else if (zone === 'tabs') {
             touched = true;
             showTab(Math.min(tabList.length - 1, current + 1));
-          }
-          else shownGrid.move(1, 0);
+          } else shownGrid.move(1, 0);
           break;
         case 'enter':
           if (zone === 'hero') activate();

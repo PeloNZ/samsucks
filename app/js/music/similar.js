@@ -1,12 +1,7 @@
 // The artist page's Similar tab: similar artists the library holds, and the names of those it does not.
 
 /** Compares names: lower case, one space between words, no leading "the ". */
-const nameKey = name =>
-  name
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/^the /, '');
+const nameKey = name => name.toLowerCase().replace(/\s+/g, ' ').trim().replace(/^the /, '');
 
 /**
  * @param {import('../plex/server.js').Server} server

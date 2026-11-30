@@ -529,10 +529,7 @@ test('names in Similar[] that the library has are not repeated: Smashing Pumpkin
   assert.equal(names, '');
   key(screen, 'down');
   for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
-  assert.equal(
-    similarNames(screen),
-    tags.filter(t => !inLibrary.includes(t)).join(', '),
-  );
+  assert.equal(similarNames(screen), tags.filter(t => !inLibrary.includes(t)).join(', '));
   assert.equal(similarNames(screen).split(', ').length, 20);
   assert.equal(screen.el.find('artist-similar-names').classList.contains('hidden'), false);
 });
@@ -584,10 +581,7 @@ test('the names under the tiles take no focus: Down on the tiles stops at the la
 
 test('the Similar tiles request no image until the tab is shown, then at 240 by 240', async () => {
   const { screen } = await open(SP);
-  assert.equal(
-    screen.el.all('tile-img').filter(i => /\/(23958|28726)\//.test(decodeURIComponent(i._want || ''))).length,
-    0,
-  );
+  assert.equal(screen.el.all('tile-img').filter(i => /\/(23958|28726)\//.test(decodeURIComponent(i._want || ''))).length, 0);
   key(screen, 'down');
   for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
   const urls = shownTiles(screen).map(t => decodeURIComponent(t.find('tile-img')._want));
