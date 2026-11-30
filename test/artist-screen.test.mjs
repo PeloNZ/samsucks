@@ -280,13 +280,13 @@ test('colours that arrive after the user left the page do not repaint the backgr
   let release;
   const gate = new Promise(resolve => (release = resolve));
   const { screen } = await open(BS, { gates: { '/library/metadata/25444': gate } });
-  const before = currentColors();
   onRouter(screen);
+  const before = currentColors();
   inject('back');
   release();
   await flush();
   assert.deepEqual(currentColors(), before);
-  assert.notEqual(currentColors().topLeft, '292828'); // Black Sabbath's colour
+  assert.equal(before, null); // the page has no colours of its own yet
 });
 
 test('with the section id on the item, the albums load without waiting for the detail', async () => {

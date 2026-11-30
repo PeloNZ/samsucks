@@ -14,7 +14,7 @@ import { error } from '../util/log.js';
 
 const PHOTO = 360;
 const GRID_TOP = 560;
-const GAP_X = 64; // six 240 px tiles fill the grid width
+const GAP_X = 56; // six 240 px tiles end inside the right 5% margin
 
 /**
  * @param {any} artist
@@ -75,33 +75,49 @@ export function ArtistScreen(artist, { timers } = {}) {
   }
   render();
 
+  let colors = null;
+  let shown = true;
+  // The router calls onHide when another screen covers this one and onShow when it comes back.
+  const paint = c => {
+    colors = c;
+    if (shown) ambience.set(c);
+  };
 
-  async function load() {
+  /** Fills the hero from the detail. Resolves the detail, or undefined when the call fails. */
+  async function loadDetail() {
     let detail;
     try {
       detail = await session.server.artist(artist.ratingKey);
-      station = (detail && detail.Stations && detail.Stations.Metadata && detail.Stations.Metadata[0]) || null;
+      if (!detail) throw new Error('the server has no such artist');
+      station = (detail.Stations && detail.Stations.Metadata && detail.Stations.Metadata[0]) || null;
       toggleClass(radio, 'hidden', !station);
       const tags = list => (list || []).map(t => t.tag).join(', ');
       setText(facts, [tags(detail.Genre), tags(detail.Country)].filter(Boolean).join(' · '));
       ownColors = detail.UltraBlurColors || null;
-      if (ownColors) ambience.set(ownColors);
+      if (ownColors) paint(ownColors);
     } catch (e) {
+      detail = undefined;
       error('artist detail failed', artist.title, e);
     }
     factsPart.done();
+    return detail;
+  }
+
+  async function loadAlbums(detailLoaded) {
     try {
-      const section = artist.librarySectionID || (detail && detail.librarySectionID);
+      const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
+      if (!section) throw new Error('no library section for the artist');
       albums = await session.server.artistAlbums(section, artist.ratingKey);
       grid.setTotal(albums.length);
+      await detailLoaded; // the artist's own colours win over the first album's
       const first = albums.find(a => a.UltraBlurColors);
-      if (!ownColors && first) ambience.set(first.UltraBlurColors);
+      if (!ownColors && first) paint(first.UltraBlurColors);
     } catch (e) {
       error('artist albums failed', artist.title, e);
     }
     gridPart.done();
   }
-  load();
+  loadAlbums(loadDetail());
 
   function activate() {
     const b = heroButtons()[hero];
@@ -114,6 +130,13 @@ export function ArtistScreen(artist, { timers } = {}) {
     el,
     ambience,
     name: 'artist',
+    onShow() {
+      shown = true;
+      if (colors) ambience.set(colors);
+    },
+    onHide() {
+      shown = false;
+    },
     onKey(action) {
       switch (action) {
         case 'up':
