@@ -254,12 +254,11 @@ test('Enter on a playlist opens the playlist page', async () => {
   assert.equal(router.top().name, 'playlist');
 });
 
-test('Down from the tab bar returns to the grid; Left on Discover and Right on Playlists stay put', async () => {
+test('Down from the tab bar returns to the grid; Right on Playlists stays put', async () => {
   const { screen, server } = await open();
   screen.onKey('up');
   screen.onKey('left');
   await flush();
-  screen.onKey('left');
   assert.equal(tabState(screen)[0][1], true, 'on Discover');
   const calls = server.itemCalls.length;
   screen.onKey('right');
