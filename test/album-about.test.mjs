@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { after, beforeEach, test } from 'node:test';
+import { FakeEl, installFakeDom } from './fake-dom.mjs';
+
+installFakeDom();
+
+const { Server } = await import('../app/js/plex/server.js');
+const { initClient } = await import('../app/js/plex/client.js');
+const { initMusic } = await import('../app/js/music/session.js');
+const { AlbumScreen } = await import('../app/js/screens/album.js');
+const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
+
+initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+
+const reset = () => {
+  router.init(new FakeEl('div'));
+  router.reset({ el: new FakeEl('div') });
+};
+beforeEach(reset);
+after(reset);
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const DIR = new URL('./fixtures/music/artist-album/', import.meta.url);
+const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8'));
+const detailOf = id => fixture('album-' + id + '-detail.json').MediaContainer.Metadata[0];
+
+// Plex behind fetch, answering with the ticket 01 probe responses. `hold` keeps the detail answers of the albums it names until `release` runs.
+function fakePlex({ hold = [] } = {}) {
+  const calls = [];
+  const held = {};
+  const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
+  globalThis.fetch = async url => {
+    const u = new URL(String(url));
+    calls.push(u.pathname);
+    if (u.pathname === '/library/metadata/30087/children') return reply(fixture('smashing-pumpkins-albums.json').MediaContainer);
+    const m = u.pathname.match(/^\/library\/metadata\/(\d+)(\/children)?$/);
+    const file = m && 'album-' + m[1] + (m[2] ? '-tracks' : '-detail') + '.json';
+    if (file && existsSync(new URL(file, DIR))) {
+      const answer = reply(fixture(file).MediaContainer);
+      if (m[2] || !hold.includes(m[1])) return answer;
+      return new Promise(resolve => {
+        held[m[1]] = () => resolve(answer);
+      });
+    }
+    return { ok: false, status: 404, text: async () => '' };
+  };
+  return { calls, release: key => held[key]() };
+}
+
+async function open(id, options) {
+  const plex = fakePlex(options);
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  session.userId = 7;
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (_k, fallback) => fallback, set() {} },
+    createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 }),
+    doc: { hidden: false, addEventListener() {} },
+  });
+  const screen = AlbumScreen(detailOf(id));
+  router.push(screen);
+  await flush();
+  return { screen, ...plex };
+}
+
+const side = screen => screen.el.find('album-side');
+const fact = (screen, label) => {
+  const row = screen.el.all('about-fact').find(r => r.find('about-fact-label').textContent === label);
+  return row && row.find('about-fact-value').textContent;
+};
+
+// 13 by Black Sabbath (25667): matched, with review, rating 9, label Vertigo and a date.
+test('a matched album shows the review cut with an ellipsis, rating, label and date beside the tracks', async () => {
+  const { screen } = await open('25667');
+  const review = screen.el.find('about-bio').textContent;
+  const full = detailOf('25667').summary;
+  assert.ok(review.endsWith('…'));
+  assert.ok(review.length < full.length);
+  assert.ok(full.startsWith(review.slice(0, -1)));
+  assert.equal(fact(screen, 'Critic rating'), '9');
+  assert.equal(fact(screen, 'Label'), 'Vertigo');
+  assert.equal(fact(screen, 'Released'), '2013-01-01');
+  assert.equal(screen.el.find('album-about').parentNode, side(screen));
+});
