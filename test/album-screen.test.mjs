@@ -500,3 +500,69 @@ test('the strip scrolls by transform, reuses its tiles and creates no DOM node w
   assert.ok(stripTitles(screen).length <= tiles);
   assert.equal(focusedTile(screen).length, 1);
 });
+
+const playButton = screen => {
+  const b = screen.el.all('album-button')[0];
+  return [b.getAttribute('aria-label'), b.innerHTML];
+};
+const PLAY = ['Play', icons.playArrow];
+const PAUSE = ['Pause', icons.pauseBars];
+
+test('Play shows Pause on the press, before the queue is ready, and stays Pause once it plays', async () => {
+  const { screen } = await open();
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('up');
+  screen.onKey('enter');
+  assert.equal(music.state(), 'loading');
+  assert.deepEqual(playButton(screen), PAUSE);
+  await flush();
+  assert.equal(music.state(), 'playing');
+  assert.deepEqual(playButton(screen), PAUSE);
+});
+
+test('a press on Pause while the queue loads cancels the play', async () => {
+  const { screen, audio } = await open();
+  screen.onKey('up');
+  screen.onKey('enter');
+  screen.onKey('enter');
+  assert.equal(music.state(), 'stopped');
+  assert.deepEqual(playButton(screen), PLAY);
+  await flush();
+  assert.equal(music.state(), 'stopped');
+  assert.deepEqual(audio.opened, []);
+});
+
+test('the Play button toggles: Pause pauses, then Play resumes', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
+  screen.onKey('enter');
+  await flush();
+  screen.onKey('enter');
+  assert.equal(music.state(), 'paused');
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'playing');
+  assert.deepEqual(playButton(screen), PAUSE);
+});
+
+test('the Play button shows Play while another source plays, and a press starts this album', async () => {
+  const { screen, calls } = await open();
+  await music.play({ kind: 'album', item: { ratingKey: '999', title: 'Other' } });
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('up');
+  screen.onKey('enter');
+  assert.equal(calls.filter(c => c.method === 'POST').pop().params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32270');
+  await flush();
+  assert.deepEqual(playButton(screen), PAUSE);
+});
+
+test('the Play button follows a state change made elsewhere', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
+  screen.onKey('enter');
+  await flush();
+  music.pause();
+  assert.deepEqual(playButton(screen), PLAY);
+  music.stop();
+  assert.deepEqual(playButton(screen), PLAY);
+});
