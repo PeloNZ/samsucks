@@ -22,9 +22,14 @@ export HOST_IP
 # compose.yaml reads only HOST_IP. --env-file /dev/null stops compose reading the repo's env
 # file on the host; the scripts read it inside the container.
 COMPOSE=(docker compose -f "$ROOT/compose.yaml" --env-file /dev/null)
+# Rebuild only when the Dockerfile changes: the image carries the Dockerfile hash as a label.
+# A build checks the registry, which fails TLS checks in the Claude Code sandbox.
 # The Dockerfile copies nothing, so build it from stdin with no context. A context build
 # reads every repo file, and the Claude Code sandbox blocks the env file.
-docker build -q --platform linux/amd64 -t samsucks-dev - <"$ROOT/Dockerfile" >/dev/null
+HASH=$(shasum "$ROOT/Dockerfile" | cut -c1-12)
+if [ "$(docker image inspect -f '{{index .Config.Labels "dockerfile"}}' samsucks-dev 2>/dev/null)" != "$HASH" ]; then
+  docker build -q --platform linux/amd64 --label "dockerfile=$HASH" -t samsucks-dev - <"$ROOT/Dockerfile" >/dev/null
+fi
 TTY=()
 [ -t 0 ] || TTY=(-T)
 # ${TTY[@]+...}: macOS bash 3.2 treats an empty array as unset under set -u.
