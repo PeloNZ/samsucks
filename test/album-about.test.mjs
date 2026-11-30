@@ -212,7 +212,7 @@ const toStrip = screen => {
   screen.onKey('up'); // buttons to strip
 };
 
-test('a strip move shows the new album\'s About this album', async () => {
+test("a strip move shows the new album's About this album", async () => {
   const { screen } = await open('30263');
   toStrip(screen);
   screen.onKey('right');
