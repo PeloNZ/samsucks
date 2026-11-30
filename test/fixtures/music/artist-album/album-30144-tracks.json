@@ -1,0 +1,842 @@
+{
+ "MediaContainer": {
+  "size": 18,
+  "allowSync": true,
+  "art": "/library/metadata/30087/art/1795836640",
+  "grandparentRatingKey": 30087,
+  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+  "grandparentTitle": "Smashing Pumpkins",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "30144",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Rotten Apples: Greatest Hits",
+  "parentYear": 2001,
+  "summary": "Like many alt-rock bands, the Smashing Pumpkins sound better than expected as a singles band -- probably because their high points were singles, no matter how carefully created their albums were. The Smashing Pumpkins fit this bill particularly well for two reasons. For one, they rose up through the ranks in indie rock circles, where limited-edition singles on Sub Pop meant as much as a full-lengths on Caroline. Then, after they made it through the indie jungle, they had to fight their way onto MTV airwaves with songs and videos that sold their intricate albums. This was a good, even prosperous, situation when the Pumpkins (OK, when their leader, Billy Corgan) could balance their knack for great singles with their desire to make sweeping neo-concept albums like Siamese Dream and Mellon Collie and the Infinite Sadness. They did for a few years, conquering the alt-rock pack after Nirvana imploded, but the group itself eventually turned in on itself -- either because of Corgan's own hubris or the group's complacency. They had more than enough great material for a good compilation, and Greatest Hits almost fits the bill. Its main problem is that, like most even-handed compilations, it gives too much credence to the music made after the group's peak, at the expense of some of the group's better material. Essentially, anything that most listeners will want to hear wraps up 11 tracks into the 18-track album, when the collection dives into material from Adore and MACHINA -- two albums that aren't embarrassments, but really only of interest to the hardcore, particularly in how they desperately attempt to embrace the fleeting electronica fad of the '90s (something almost all alt-rock bands did, almost always to no avail). So, this collection bogs down more than it should, and because its final eight tracks are taken from the Pumpkins past their peak; consequently, it's hard to recommend this to anyone who just wants an album with all the hits. Yes, it does have many of the cuts that they'll want on one disc, including the non-LP \"Drown\" and \"Landslide,\" but the desire to justify two albums nobody bought -- especially at the expense of \"I Am One,\" \"Rocket,\" \"Geek USA,\" and \"Here Is No Why,\" among others -- hurts a collection that should have showcased the Pumpkins at their peak. ~ Stephen Thomas Erlewine",
+  "thumb": "/library/metadata/30144/thumb/1772680082",
+  "title1": "Smashing Pumpkins",
+  "title2": "Rotten Apples: Greatest Hits",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "30145",
+    "key": "/library/metadata/30145",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb0403c640290f481e0",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Siva",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "ratingCount": 261193,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 261093,
+    "addedAt": 1741970410,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Siva",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Siva",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30146",
+    "key": "/library/metadata/30146",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cde1403c640290f912fc",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Rhinoceros",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "ratingCount": 602,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 353373,
+    "addedAt": 1741970313,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Rhinoceros",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Rhinoceros",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30147",
+    "key": "/library/metadata/30147",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce2b403c6402900027b8",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Drown",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "ratingCount": 5127,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 270400,
+    "addedAt": 1741970405,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Drown",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Drown",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30148",
+    "key": "/library/metadata/30148",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb6403c640290f512f2",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Cherub Rock",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "ratingCount": 633493,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 299293,
+    "addedAt": 1741970414,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Cherub Rock",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Cherub Rock",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30149",
+    "key": "/library/metadata/30149",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb6403c640290f512f4",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Today",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "ratingCount": 1096943,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 202133,
+    "addedAt": 1741970402,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Today",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Today",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30150",
+    "key": "/library/metadata/30150",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb6403c640290f5112e",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Disarm",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "ratingCount": 709214,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 198466,
+    "addedAt": 1741970419,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Disarm",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Disarm",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30151",
+    "key": "/library/metadata/30151",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb1403c640290f492d8",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Landslide",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 7,
+    "parentIndex": 1,
+    "ratingCount": 274260,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 190173,
+    "addedAt": 1741970421,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Landslide",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Landslide",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30152",
+    "key": "/library/metadata/30152",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb9403c640290f55e11",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Bullet With Butterfly Wings",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 8,
+    "parentIndex": 1,
+    "ratingCount": 832872,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 257226,
+    "addedAt": 1741970411,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Bullet With Butterfly Wings",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Bullet With Butterfly Wings",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30153",
+    "key": "/library/metadata/30153",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb6403c640290f51444",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "1979",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 9,
+    "parentIndex": 1,
+    "ratingCount": 1133199,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 263573,
+    "addedAt": 1741970098,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "1979",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "1979",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30154",
+    "key": "/library/metadata/30154",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cd92403c640290f1bad4",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Zero",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 10,
+    "parentIndex": 1,
+    "ratingCount": 671509,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 161026,
+    "addedAt": 1741970420,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Zero",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Zero",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30155",
+    "key": "/library/metadata/30155",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb9403c640290f55e05",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Tonight, Tonight",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 11,
+    "parentIndex": 1,
+    "ratingCount": 767997,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 255600,
+    "addedAt": 1741970402,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Tonight, Tonight",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Tonight, Tonight",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30156",
+    "key": "/library/metadata/30156",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdbd403c640290f5b856",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Eye",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 12,
+    "parentIndex": 1,
+    "ratingCount": 305787,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 294440,
+    "addedAt": 1741970403,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Eye",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Eye",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30157",
+    "key": "/library/metadata/30157",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb3403c640290f4d5b6",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Ava Adore",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 13,
+    "parentIndex": 1,
+    "ratingCount": 601201,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 261333,
+    "addedAt": 1741970420,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Ava Adore",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Ava Adore",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30158",
+    "key": "/library/metadata/30158",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cdb3403c640290f4d5b9",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Perfect",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 14,
+    "parentIndex": 1,
+    "ratingCount": 810446,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 202933,
+    "addedAt": 1741970201,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Perfect",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Perfect",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30159",
+    "key": "/library/metadata/30159",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce2b403c6402900029ae",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "The Everlasting Gaze",
+    "titleSort": "Everlasting Gaze",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 15,
+    "parentIndex": 1,
+    "ratingCount": 355291,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 242066,
+    "addedAt": 1741970236,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "The Everlasting Gaze",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "The Everlasting Gaze",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30160",
+    "key": "/library/metadata/30160",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cde4403c640290f96b7a",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Stand Inside Your Love",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 16,
+    "parentIndex": 1,
+    "ratingCount": 397078,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 253666,
+    "addedAt": 1741970220,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Stand Inside Your Love",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Stand Inside Your Love",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30161",
+    "key": "/library/metadata/30161",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cde8403c640290f9bd85",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Real Love (Bonus Track)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 17,
+    "parentIndex": 1,
+    "ratingCount": 110143,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 250600,
+    "addedAt": 1741970379,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Real Love (Bonus Track)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Real Love (Bonus Track)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30162",
+    "key": "/library/metadata/30162",
+    "parentRatingKey": "30144",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce2b403c6402900029b6",
+    "parentGuid": "plex://album/5d07c18d403c640290854730",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Virgin",
+    "type": "track",
+    "title": "Untitled (Bonus Track)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30144",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Rotten Apples: Greatest Hits",
+    "summary": "",
+    "index": 18,
+    "parentIndex": 1,
+    "ratingCount": 81080,
+    "parentYear": 2001,
+    "thumb": "/library/metadata/30144/thumb/1772680082",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30144/thumb/1772680082",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 231693,
+    "addedAt": 1741970418,
+    "updatedAt": 1795836648,
+    "Image": [
+     {
+      "alt": "Untitled (Bonus Track)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Untitled (Bonus Track)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   }
+  ]
+ }
+}

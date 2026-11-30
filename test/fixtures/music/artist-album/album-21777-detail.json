@@ -1,0 +1,57 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "Metadata": [
+   {
+    "ratingKey": "21777",
+    "key": "/library/metadata/21777/children",
+    "parentRatingKey": "21776",
+    "guid": "local://21777",
+    "parentGuid": "local://21776",
+    "type": "album",
+    "title": "The Final Resistance ( A Tribute To Dark Tranquillity )",
+    "titleSort": "Final Resistance ( A Tribute To Dark Tranquillity )",
+    "parentKey": "/library/metadata/21776",
+    "librarySectionTitle": "Music",
+    "librarySectionID": 5,
+    "librarySectionKey": "/library/sections/5",
+    "parentTitle": "AGONICA",
+    "summary": "",
+    "index": 1,
+    "year": 2013,
+    "thumb": "/library/metadata/21777/thumb/1772163319",
+    "originallyAvailableAt": "2013-01-01",
+    "leafCount": 1,
+    "addedAt": 1758017232,
+    "updatedAt": 1772163319,
+    "loudnessAnalysisVersion": "2",
+    "Image": [
+     {
+      "alt": "The Final Resistance ( A Tribute To Dark Tranquillity )",
+      "type": "coverPoster",
+      "url": "/library/metadata/21777/thumb/1772163319"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "1f1e1e",
+     "topRight": "973b3e",
+     "bottomRight": "923f45",
+     "bottomLeft": "4c4b50"
+    },
+    "Genre": [
+     {
+      "id": 49183,
+      "filter": "genre=49183",
+      "tag": "Melodic Death Metal"
+     }
+    ]
+   }
+  ]
+ }
+}

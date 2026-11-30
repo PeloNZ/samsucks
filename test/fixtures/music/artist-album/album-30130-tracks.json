@@ -1,0 +1,507 @@
+{
+ "MediaContainer": {
+  "size": 13,
+  "allowSync": true,
+  "art": "/library/metadata/30087/art/1795836640",
+  "grandparentRatingKey": 30087,
+  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+  "grandparentTitle": "Smashing Pumpkins",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "30130",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Siamese Dream",
+  "parentYear": 1993,
+  "title1": "Smashing Pumpkins",
+  "title2": "Siamese Dream",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "30131",
+    "key": "/library/metadata/30131",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30131",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "cherub rock",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 297973,
+    "addedAt": 1741970087,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "cherub rock",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "cherub rock",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30132",
+    "key": "/library/metadata/30132",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30132",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "quiet",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 222160,
+    "addedAt": 1741970054,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "quiet",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "quiet",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30133",
+    "key": "/library/metadata/30133",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30133",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "today",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 199933,
+    "addedAt": 1741970051,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "today",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "today",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30134",
+    "key": "/library/metadata/30134",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30134",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "hummer",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 416906,
+    "addedAt": 1741970095,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "hummer",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "hummer",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30135",
+    "key": "/library/metadata/30135",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30135",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "rocket",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 246800,
+    "addedAt": 1741970075,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "rocket",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "rocket",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30136",
+    "key": "/library/metadata/30136",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30136",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "disarm",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 197000,
+    "addedAt": 1741970098,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "disarm",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "disarm",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30137",
+    "key": "/library/metadata/30137",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30137",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "soma",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 7,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 400560,
+    "addedAt": 1741970064,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "soma",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "soma",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30138",
+    "key": "/library/metadata/30138",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30138",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "geek u.s.a.",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 8,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 313306,
+    "addedAt": 1741970068,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "geek u.s.a.",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "geek u.s.a.",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30139",
+    "key": "/library/metadata/30139",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30139",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "mayonaise",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 9,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 349893,
+    "addedAt": 1741970048,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "mayonaise",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "mayonaise",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30140",
+    "key": "/library/metadata/30140",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30140",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "spaceboy",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 10,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 239266,
+    "addedAt": 1741970020,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "spaceboy",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "spaceboy",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30141",
+    "key": "/library/metadata/30141",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30141",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "silverfuck",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 11,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 552533,
+    "addedAt": 1741970032,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "silverfuck",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "silverfuck",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30142",
+    "key": "/library/metadata/30142",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30142",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "sweet sweet",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 12,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 98333,
+    "addedAt": 1741969746,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "sweet sweet",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "sweet sweet",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30143",
+    "key": "/library/metadata/30143",
+    "parentRatingKey": "30130",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30143",
+    "parentGuid": "local://30130",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "luna",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30130",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Siamese Dream",
+    "summary": "",
+    "index": 13,
+    "parentIndex": 1,
+    "parentYear": 1993,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 199973,
+    "addedAt": 1741970009,
+    "updatedAt": 1772680082,
+    "Image": [
+     {
+      "alt": "luna",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "luna",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   }
+  ]
+ }
+}

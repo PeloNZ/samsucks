@@ -1,0 +1,299 @@
+{
+ "MediaContainer": {
+  "size": 6,
+  "allowSync": true,
+  "art": "/library/metadata/25444/art/1795836365",
+  "grandparentRatingKey": 25444,
+  "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+  "grandparentTitle": "Black Sabbath",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "26324",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+  "parentYear": 1970,
+  "summary": "Black Sabbath's debut album is the birth of heavy metal as we now know it. Compatriots like Blue Cheer, Led Zeppelin, and Deep Purple were already setting new standards for volume and heaviness in the realms of psychedelia, blues-rock, and prog rock. Yet of these metal pioneers, Sabbath are the only one whose sound today remains instantly recognizable as heavy metal, even after decades of evolution in the genre. Circumstance certainly played some role in the birth of this musical revolution -- the sonic ugliness reflecting the bleak industrial nightmare of Birmingham; guitarist Tony Iommi's loss of two fingertips, which required him to play slower and to slacken the strings by tuning his guitar down, thus creating Sabbath's signature style. These qualities set the band apart, but they weren't wholly why this debut album transcends its clear roots in blues-rock and psychedelia to become something more. Sabbath's genius was finding the hidden malevolence in the blues, and then bludgeoning the listener over the head with it. Take the legendary album-opening title cut. The standard pentatonic blues scale always added the tritone, or flatted fifth, as the so-called \"blues note\"; Sabbath simply extracted it and came up with one of the simplest yet most definitive heavy metal riffs of all time. Thematically, most of heavy metal's great lyrical obsessions are not only here, they're all crammed onto side one. \"Black Sabbath,\" \"The Wizard,\" \"Behind the Wall of Sleep,\" and \"N.I.B.\" evoke visions of evil, paganism, and the occult as filtered through horror films and the writings of J.R.R. Tolkien, H.P. Lovecraft, and Dennis Wheatley. Even if the album ended here, it would still be essential listening. Unfortunately, much of side two is given over to loose blues-rock jamming learned through Cream, which plays squarely into the band's limitations. For all his stylistic innovations and strengths as a composer, Iommi isn't a hugely accomplished soloist. By the end of the murky, meandering, ten-minute cover of the Aynsley Dunbar Retaliation's \"Warning,\" you can already hear him recycling some of the same simple blues licks he used on side one (plus, the word \"warn\" never even appears in the song, because Ozzy Osbourne misheard the original lyrics). (The British release included another cover, a version of Crow's \"Evil Woman\" that doesn't quite pack the muscle of the band's originals; the American version substituted \"Wicked World,\" which is much preferred by fans.) But even if the seams are still showing on this quickly recorded document, Black Sabbath is nonetheless a revolutionary debut whose distinctive ideas merely await a bit more focus and development. Henceforth Black Sabbath would forge ahead with a vision that was wholly theirs. ~ Steve Huey",
+  "thumb": "/library/metadata/26324/thumb/1783741149",
+  "title1": "Black Sabbath",
+  "title2": "Black Box... [R2 73923]: Black Sabbath",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "26325",
+    "key": "/library/metadata/26325",
+    "parentRatingKey": "26324",
+    "grandparentRatingKey": "25444",
+    "guid": "plex://track/5d07cdb2403c640290f4ba52",
+    "parentGuid": "plex://album/5d07c17d403c64029084b737",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+    "parentStudio": "Rhino",
+    "type": "track",
+    "title": "Black Sabbath",
+    "grandparentKey": "/library/metadata/25444",
+    "parentKey": "/library/metadata/26324",
+    "grandparentTitle": "Black Sabbath",
+    "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "ratingCount": 567463,
+    "parentYear": 1970,
+    "thumb": "/library/metadata/26324/thumb/1783741149",
+    "art": "/library/metadata/25444/art/1795836365",
+    "parentThumb": "/library/metadata/26324/thumb/1783741149",
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentArt": "/library/metadata/25444/art/1795836365",
+    "duration": 378984,
+    "addedAt": 1755424401,
+    "updatedAt": 1795836368,
+    "Image": [
+     {
+      "alt": "Black Sabbath",
+      "type": "coverPoster",
+      "url": "/library/metadata/25444/thumb/1795836365"
+     },
+     {
+      "alt": "Black Sabbath",
+      "type": "background",
+      "url": "/library/metadata/25444/art/1795836365"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26326",
+    "key": "/library/metadata/26326",
+    "parentRatingKey": "26324",
+    "grandparentRatingKey": "25444",
+    "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+    "parentGuid": "plex://album/5d07c17d403c64029084b737",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+    "parentStudio": "Rhino",
+    "type": "track",
+    "title": "The Wizard",
+    "titleSort": "Wizard",
+    "grandparentKey": "/library/metadata/25444",
+    "parentKey": "/library/metadata/26324",
+    "grandparentTitle": "Black Sabbath",
+    "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "ratingCount": 561830,
+    "parentYear": 1970,
+    "thumb": "/library/metadata/26324/thumb/1783741149",
+    "art": "/library/metadata/25444/art/1795836365",
+    "parentThumb": "/library/metadata/26324/thumb/1783741149",
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentArt": "/library/metadata/25444/art/1795836365",
+    "duration": 263601,
+    "addedAt": 1755424403,
+    "updatedAt": 1795836368,
+    "Image": [
+     {
+      "alt": "The Wizard",
+      "type": "coverPoster",
+      "url": "/library/metadata/25444/thumb/1795836365"
+     },
+     {
+      "alt": "The Wizard",
+      "type": "background",
+      "url": "/library/metadata/25444/art/1795836365"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26327",
+    "key": "/library/metadata/26327",
+    "parentRatingKey": "26324",
+    "grandparentRatingKey": "25444",
+    "guid": "plex://track/5d07d5ed403c640290971e00",
+    "parentGuid": "plex://album/5d07c17d403c64029084b737",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+    "parentStudio": "Rhino",
+    "type": "track",
+    "title": "Wasp/Behind The Wall Of Sleep/Bassically/N.I.B.",
+    "grandparentKey": "/library/metadata/25444",
+    "parentKey": "/library/metadata/26324",
+    "grandparentTitle": "Black Sabbath",
+    "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "ratingCount": 16022,
+    "parentYear": 1970,
+    "thumb": "/library/metadata/26324/thumb/1783741149",
+    "art": "/library/metadata/25444/art/1795836365",
+    "parentThumb": "/library/metadata/26324/thumb/1783741149",
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentArt": "/library/metadata/25444/art/1795836365",
+    "duration": 584594,
+    "addedAt": 1755424347,
+    "updatedAt": 1795836368,
+    "Image": [
+     {
+      "alt": "Wasp/Behind The Wall Of Sleep/Bassically/N.I.B.",
+      "type": "coverPoster",
+      "url": "/library/metadata/25444/thumb/1795836365"
+     },
+     {
+      "alt": "Wasp/Behind The Wall Of Sleep/Bassically/N.I.B.",
+      "type": "background",
+      "url": "/library/metadata/25444/art/1795836365"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26328",
+    "key": "/library/metadata/26328",
+    "parentRatingKey": "26324",
+    "grandparentRatingKey": "25444",
+    "guid": "plex://track/5d07cdbf403c640290f5e5d4",
+    "parentGuid": "plex://album/5d07c17d403c64029084b737",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+    "parentStudio": "Rhino",
+    "type": "track",
+    "title": "Wicked World",
+    "grandparentKey": "/library/metadata/25444",
+    "parentKey": "/library/metadata/26324",
+    "grandparentTitle": "Black Sabbath",
+    "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "ratingCount": 285112,
+    "parentYear": 1970,
+    "thumb": "/library/metadata/26324/thumb/1783741149",
+    "art": "/library/metadata/25444/art/1795836365",
+    "parentThumb": "/library/metadata/26324/thumb/1783741149",
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentArt": "/library/metadata/25444/art/1795836365",
+    "duration": 286902,
+    "addedAt": 1755424348,
+    "updatedAt": 1795836368,
+    "Image": [
+     {
+      "alt": "Wicked World",
+      "type": "coverPoster",
+      "url": "/library/metadata/25444/thumb/1795836365"
+     },
+     {
+      "alt": "Wicked World",
+      "type": "background",
+      "url": "/library/metadata/25444/art/1795836365"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26329",
+    "key": "/library/metadata/26329",
+    "parentRatingKey": "26324",
+    "grandparentRatingKey": "25444",
+    "guid": "plex://track/5d07cdc9403c640290f6d062",
+    "parentGuid": "plex://album/5d07c17d403c64029084b737",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+    "parentStudio": "Rhino",
+    "type": "track",
+    "title": "A Bit Of Finger/Sleeping Village/Warning",
+    "titleSort": "Bit Of Finger/Sleeping Village/Warning",
+    "grandparentKey": "/library/metadata/25444",
+    "parentKey": "/library/metadata/26324",
+    "grandparentTitle": "Black Sabbath",
+    "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "ratingCount": 21670,
+    "parentYear": 1970,
+    "thumb": "/library/metadata/26324/thumb/1783741149",
+    "art": "/library/metadata/25444/art/1795836365",
+    "parentThumb": "/library/metadata/26324/thumb/1783741149",
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentArt": "/library/metadata/25444/art/1795836365",
+    "duration": 856084,
+    "addedAt": 1755424406,
+    "updatedAt": 1795836368,
+    "Image": [
+     {
+      "alt": "A Bit Of Finger/Sleeping Village/Warning",
+      "type": "coverPoster",
+      "url": "/library/metadata/25444/thumb/1795836365"
+     },
+     {
+      "alt": "A Bit Of Finger/Sleeping Village/Warning",
+      "type": "background",
+      "url": "/library/metadata/25444/art/1795836365"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26330",
+    "key": "/library/metadata/26330",
+    "parentRatingKey": "26324",
+    "grandparentRatingKey": "25444",
+    "guid": "local://26330",
+    "parentGuid": "plex://album/5d07c17d403c64029084b737",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+    "parentStudio": "Rhino",
+    "type": "track",
+    "title": "Evil Woman",
+    "grandparentKey": "/library/metadata/25444",
+    "parentKey": "/library/metadata/26324",
+    "grandparentTitle": "Black Sabbath",
+    "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "parentYear": 1970,
+    "thumb": "/library/metadata/26324/thumb/1783741149",
+    "art": "/library/metadata/25444/art/1795836365",
+    "parentThumb": "/library/metadata/26324/thumb/1783741149",
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentArt": "/library/metadata/25444/art/1795836365",
+    "duration": 203154,
+    "addedAt": 1755424343,
+    "Image": [
+     {
+      "alt": "Evil Woman",
+      "type": "coverPoster",
+      "url": "/library/metadata/25444/thumb/1795836365"
+     },
+     {
+      "alt": "Evil Woman",
+      "type": "background",
+      "url": "/library/metadata/25444/art/1795836365"
+     }
+    ]
+   }
+  ]
+ }
+}

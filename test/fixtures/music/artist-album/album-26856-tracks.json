@@ -1,0 +1,522 @@
+{
+ "MediaContainer": {
+  "size": 12,
+  "allowSync": true,
+  "art": "/library/metadata/26788/art/1795836469",
+  "grandparentRatingKey": 26788,
+  "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+  "grandparentTitle": "Chelsea Wolfe",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "26856",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Birth of Violence",
+  "parentYear": 2019,
+  "summary": "While Chelsea Wolfe's forays into electronic music and metal have frequently been thrilling, the aching beauty of her acoustic-based music remains special. After reaching a peak of heaviness with 2017's Hiss Spun, she swings the pendulum back with Birth of Violence, an album that evokes, and embellishes on, the doomy folk of her earliest albums. As she proved on the excellent Unknown Rooms, the gentler side of Wolfe's music isn't any less powerful. With its drifting, smoky acoustic guitars and whispers, \"American Darkness\" evokes the shell-shocked aftermath of a battlefield (as well as Wolfe's own weariness after lengthy tours in support of her previous album). Here and throughout Birth of Violence, Wolfe's misty greys are just as haunted and intense as the pitch blacks of Hiss Spun. On the title track, she brings her listeners in close with a beguiling melody that's all the better to make their hair stand on end when she ratchets up the tension and her voice climbs into its shivery upper register. Turning the volume down allows Wolfe's stunning vocals to be the focus of Birth of Violence in a way that they haven't been in some time. She's never sounded more commanding than on \"The Mother Road\"'s journey of challenge and change, while her gorgeous lilt on the chorus of \"Be All Things\" heightens the song's mournful grace. The album's relative starkness also showcases Wolfe's gripping storytelling and turns of phrase, whether it's the empathy that resonates from \"When Anger Turns to Honey\" or the witchy surrealism (\"clock hands begin to melt away\") she uses to summon times and people long gone on \"Preface to a Dream Play.\" Birth of Violence is also another testament to her inspired collaboration with Ben Chisholm. Together, they use the album's acoustic palette in evocative and surprising ways. It's fittingly twisted that one of Wolfe's quietest albums features a love song to rock music, yet on \"Deranged for Rock & Roll,\" her swooping vocals, combined with wisps of feedback and far-off drums, conjure echoes of rock that are both ghostly and distinct. Similarly, the way \"Erde\" trades strings for blackened guitars hints at just how punishing this song could have been had it appeared on Hiss Spun. While Birth of Violence creates a more sustained mood than that album or Abyss, unusual touches pop up on nearly every track, ranging from \"Dirt Universe\"'s skittering drums and synths to the alternating bass line on \"Little Grave,\" which only adds to the feeling that it's a long-lost folk classic that Wolfe unearthed. Another triumph, Birth of Violence is a potent -- if hushed -- reminder that Wolfe's intensity never wavers, no matter how she expresses it. ~ Heather Phares",
+  "thumb": "/library/metadata/26856/thumb/1772506768",
+  "title1": "Chelsea Wolfe",
+  "title2": "Birth of Violence",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "26857",
+    "key": "/library/metadata/26857",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bddfc",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "The Mother Road",
+    "titleSort": "Mother Road",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "ratingCount": 49293,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 260362,
+    "addedAt": 1755425354,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "The Mother Road",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "The Mother Road",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26858",
+    "key": "/library/metadata/26858",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bddfe",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "American Darkness",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "ratingCount": 40601,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 288600,
+    "addedAt": 1755425375,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "American Darkness",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "American Darkness",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26859",
+    "key": "/library/metadata/26859",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde00",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "Birth of Violence",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "ratingCount": 33006,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 260388,
+    "addedAt": 1755425381,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "Birth of Violence",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "Birth of Violence",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26860",
+    "key": "/library/metadata/26860",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde01",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "Deranged for Rock & Roll",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "ratingCount": 56473,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 211565,
+    "addedAt": 1755425381,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "Deranged for Rock & Roll",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "Deranged for Rock & Roll",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26861",
+    "key": "/library/metadata/26861",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde02",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "Be All Things",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "ratingCount": 45901,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 260101,
+    "addedAt": 1755425381,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "Be All Things",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "Be All Things",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26862",
+    "key": "/library/metadata/26862",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde04",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "Erde",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "ratingCount": 28895,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 211931,
+    "addedAt": 1755425372,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "Erde",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "Erde",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26863",
+    "key": "/library/metadata/26863",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde05",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "When Anger Turns to Honey",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 7,
+    "parentIndex": 1,
+    "ratingCount": 27153,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 189962,
+    "addedAt": 1755425374,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "When Anger Turns to Honey",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "When Anger Turns to Honey",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26864",
+    "key": "/library/metadata/26864",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde0a",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "Dirt Universe",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 8,
+    "parentIndex": 1,
+    "ratingCount": 25799,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 276062,
+    "addedAt": 1755425371,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "Dirt Universe",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "Dirt Universe",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26865",
+    "key": "/library/metadata/26865",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde0b",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "Little Grave",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 9,
+    "parentIndex": 1,
+    "ratingCount": 26733,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 202605,
+    "addedAt": 1755425343,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "Little Grave",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "Little Grave",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26866",
+    "key": "/library/metadata/26866",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde0c",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "Preface to a Dream Play",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 10,
+    "parentIndex": 1,
+    "ratingCount": 24234,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 232045,
+    "addedAt": 1755425364,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "Preface to a Dream Play",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "Preface to a Dream Play",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26867",
+    "key": "/library/metadata/26867",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde0d",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "Highway",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 11,
+    "parentIndex": 1,
+    "ratingCount": 27794,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 170292,
+    "addedAt": 1755425378,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "Highway",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "Highway",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26868",
+    "key": "/library/metadata/26868",
+    "parentRatingKey": "26856",
+    "grandparentRatingKey": "26788",
+    "guid": "plex://track/5d0c81f6403c6402902bde0e",
+    "parentGuid": "plex://album/5d0bd030403c640290be529c",
+    "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "parentStudio": "Sargent House",
+    "type": "track",
+    "title": "The Storm",
+    "titleSort": "Storm",
+    "grandparentKey": "/library/metadata/26788",
+    "parentKey": "/library/metadata/26856",
+    "grandparentTitle": "Chelsea Wolfe",
+    "parentTitle": "Birth of Violence",
+    "summary": "",
+    "index": 12,
+    "parentIndex": 1,
+    "ratingCount": 22328,
+    "parentYear": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26856/thumb/1772506768",
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentArt": "/library/metadata/26788/art/1795836469",
+    "duration": 68022,
+    "addedAt": 1755425372,
+    "updatedAt": 1795836474,
+    "Image": [
+     {
+      "alt": "The Storm",
+      "type": "coverPoster",
+      "url": "/library/metadata/26788/thumb/1795836469"
+     },
+     {
+      "alt": "The Storm",
+      "type": "background",
+      "url": "/library/metadata/26788/art/1795836469"
+     }
+    ]
+   }
+  ]
+ }
+}

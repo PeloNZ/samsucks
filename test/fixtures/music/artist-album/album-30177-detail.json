@@ -1,0 +1,171 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "Metadata": [
+   {
+    "ratingKey": "30177",
+    "key": "/library/metadata/30177/children",
+    "parentRatingKey": "30087",
+    "guid": "plex://album/5d07c194403c640290857fd8",
+    "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "studio": "Q101",
+    "type": "album",
+    "title": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+    "parentKey": "/library/metadata/30087",
+    "librarySectionTitle": "Music",
+    "librarySectionID": 5,
+    "librarySectionKey": "/library/sections/5",
+    "parentTitle": "Smashing Pumpkins",
+    "summary": "Having decided that the earlier Friends and Enemies effort at getting rare songs out to the Pumpkins' fan base surreptitiously was successful, Billy Corgan organized a more formal effort with Machina II, borrowing the original tape title while revamping the contents. Twenty-five copies were made on three 10\" and two 12\" vinyl discs. Instructions were given to distribute the material on the Web; artwork was also made available online, making this possibly the first full release of an album strictly as a free Web effort. The first 10\" disc includes the heavy-yet-dreamy \"Slow Down\" and a \"spacy\" version of \"Glass' Theme\"; the second features one of the Pumpkins' most surprising covers, James Brown's \"Soul Power,\" which turns out to be a great Pumpkins bash-and-thrash fest. It also includes the Adore outtake \"Cash Car Star,\" a fantastic hyper-thrash assault with some insane guitar work, and a fantastic version of the \"Stand Inside Your Love\" B-side \"Speed Kills.\" The final 10\" contains a piano/vocals version of \"If There Is a God,\" and a lighter take on \"Try, Try, Try.\" The two 12\" disc releases -- the \"official\" Friends and Enemies release -- features alternate takes of the original cassette's tracks, including \"Dross,\" and a heavy rip through \"Blue Skies Bring Tears,\" while \"Le Deux Machina\" and the loud, sparkling soar of \"Real Love\" remain unchanged. New songs include a fine James Iha number, \"Go,\" the haunting \"Innosense,\" and the official release of \"Let Me Give the World to You,\" here given a triumphant total-band take. As a high-class artifact and a gift to a loyal fan base, Machina II is a winner. ~ Ned Raggett",
+    "index": 1,
+    "rating": 6,
+    "year": 2000,
+    "thumb": "/library/metadata/30177/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30087/thumb/1795836640",
+    "originallyAvailableAt": "2000-01-01",
+    "leafCount": 25,
+    "addedAt": 1758019274,
+    "updatedAt": 1772680078,
+    "loudnessAnalysisVersion": "2",
+    "Image": [
+     {
+      "alt": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30177/thumb/1772680078"
+     },
+     {
+      "alt": "Machina II / The Friends and Enemies of Modern Music (Q101)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "UltraBlurColors": {
+     "topLeft": "372d02",
+     "topRight": "033b03",
+     "bottomRight": "033b03",
+     "bottomLeft": "232423"
+    },
+    "Genre": [
+     {
+      "id": 48461,
+      "filter": "genre=48461",
+      "tag": "Pop/Rock"
+     }
+    ],
+    "Style": [
+     {
+      "id": 48710,
+      "filter": "style=48710",
+      "tag": "Alternative Pop/Rock"
+     },
+     {
+      "id": 48476,
+      "filter": "style=48476",
+      "tag": "Alternative/Indie Rock"
+     },
+     {
+      "id": 49578,
+      "filter": "style=49578",
+      "tag": "Post-Grunge"
+     },
+     {
+      "id": 48684,
+      "filter": "style=48684",
+      "tag": "Indie Rock"
+     }
+    ],
+    "Format": [
+     {
+      "id": 48478,
+      "filter": "format=48478",
+      "tag": "Album"
+     }
+    ],
+    "Guid": [
+     {
+      "id": "mbid://063e29a2-1c82-3adc-b34e-942e44d98ad2"
+     }
+    ],
+    "Mood": [
+     {
+      "id": 48853,
+      "filter": "mood=48853",
+      "tag": "Sprawling"
+     },
+     {
+      "id": 48553,
+      "filter": "mood=48553",
+      "tag": "Somber"
+     },
+     {
+      "id": 48918,
+      "filter": "mood=48918",
+      "tag": "Melancholy"
+     },
+     {
+      "id": 49904,
+      "filter": "mood=49904",
+      "tag": "Plaintive"
+     },
+     {
+      "id": 48504,
+      "filter": "mood=48504",
+      "tag": "Gloomy"
+     },
+     {
+      "id": 50441,
+      "filter": "mood=50441",
+      "tag": "Precious"
+     },
+     {
+      "id": 49859,
+      "filter": "mood=49859",
+      "tag": "Wry"
+     },
+     {
+      "id": 48502,
+      "filter": "mood=48502",
+      "tag": "Detached"
+     },
+     {
+      "id": 48830,
+      "filter": "mood=48830",
+      "tag": "Stylish"
+     },
+     {
+      "id": 48925,
+      "filter": "mood=48925",
+      "tag": "Yearning"
+     },
+     {
+      "id": 49667,
+      "filter": "mood=49667",
+      "tag": "Laid-Back/Mellow"
+     },
+     {
+      "id": 48569,
+      "filter": "mood=48569",
+      "tag": "Aggressive"
+     },
+     {
+      "id": 48490,
+      "filter": "mood=48490",
+      "tag": "Brooding"
+     },
+     {
+      "id": 48677,
+      "filter": "mood=48677",
+      "tag": "Rousing"
+     }
+    ]
+   }
+  ]
+ }
+}

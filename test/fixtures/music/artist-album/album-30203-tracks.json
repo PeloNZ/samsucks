@@ -1,0 +1,722 @@
+{
+ "MediaContainer": {
+  "size": 15,
+  "allowSync": true,
+  "art": "/library/metadata/30087/art/1795836640",
+  "grandparentRatingKey": 30087,
+  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+  "grandparentTitle": "Smashing Pumpkins",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "30203",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "MACHINA/the machines of God",
+  "parentYear": 2000,
+  "summary": "Any record called MACHINA/The Machines of God couldn't be a pure rock album. The title suggests this is a concept album, which are at least a little progressive. As it happens, MACHINA is a lot progressive. Though it's damn near impossible to figure out the story line, the album plays like a concept album, with each track floating into the next, winding up with an album artier than Adore. That's not a liability, since the Smashing Pumpkins were always arty, yet Billy Corgan was very clever in camouflaging his artiness. \"The Everlasting Gaze\" rocks more overtly than anything on Adore, and the storybook-styled artwork deliberately evokes memories of Mellon Collie. Enthusiasts will find moments to admire throughout MACHINA, but ultimately, they might be disappointed with a record that crosses Mellon Collie with Adore without relying on the strengths of either. MACHINA appears to be ornately straightforward, yet as it progresses, it becomes increasingly insular. By the time it gets to \"Heavy Metal Machine,\" designed as the record's crushing centerpiece, its weaknesses become apparent. \"Heavy Metal Machine\" should be a brutal, bruising experience, yet it's toothless, processed within an inch of its life. It becomes clear that the chief strength of the album is production. Not once does MACHINA ever feel like the work of a band; it feels as if it was painstakingly assembled by Corgan and Flood. The Smashing Pumpkins have always been Corgan's band, but they've never sounded like a solo vehicle the way that they do here. ~ Stephen Thomas Erlewine",
+  "thumb": "/library/metadata/30203/thumb/1772680078",
+  "title1": "Smashing Pumpkins",
+  "title2": "MACHINA/the machines of God",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "30204",
+    "key": "/library/metadata/30204",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce2b403c6402900029af",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "The Everlasting Gaze",
+    "titleSort": "Everlasting Gaze",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "ratingCount": 355164,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 240733,
+    "addedAt": 1741970496,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "The Everlasting Gaze",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "The Everlasting Gaze",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30205",
+    "key": "/library/metadata/30205",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056d25",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "Raindrops + Sunshowers",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "ratingCount": 619,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 279533,
+    "addedAt": 1741970493,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "Raindrops + Sunshowers",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Raindrops + Sunshowers",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30206",
+    "key": "/library/metadata/30206",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cde4403c640290f96b7a",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "Stand Inside Your Love",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "ratingCount": 396970,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 254493,
+    "addedAt": 1741970497,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "Stand Inside Your Love",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Stand Inside Your Love",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30207",
+    "key": "/library/metadata/30207",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056c96",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "I of the Mourning",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "ratingCount": 120552,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 277400,
+    "addedAt": 1741970483,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "I of the Mourning",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "I of the Mourning",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30208",
+    "key": "/library/metadata/30208",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056f53",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "The Sacred and Profane",
+    "titleSort": "Sacred and Profane",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "ratingCount": 98147,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 262040,
+    "addedAt": 1741970459,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "The Sacred and Profane",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "The Sacred and Profane",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30209",
+    "key": "/library/metadata/30209",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07cde4403c640290f96b84",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "Try, Try, Try",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "ratingCount": 202507,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 309026,
+    "addedAt": 1741970497,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "Try, Try, Try",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Try, Try, Try",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30210",
+    "key": "/library/metadata/30210",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290057cd6",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "Heavy Metal Machine",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 7,
+    "parentIndex": 1,
+    "ratingCount": 101355,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 352800,
+    "addedAt": 1741970503,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "Heavy Metal Machine",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Heavy Metal Machine",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30211",
+    "key": "/library/metadata/30211",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056d28",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "This Time",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 8,
+    "parentIndex": 1,
+    "ratingCount": 116135,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 283906,
+    "addedAt": 1741970459,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "This Time",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "This Time",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30212",
+    "key": "/library/metadata/30212",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056f55",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "The Imploding Voice",
+    "titleSort": "Imploding Voice",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 9,
+    "parentIndex": 1,
+    "ratingCount": 84300,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 264866,
+    "addedAt": 1741970498,
+    "updatedAt": 1795836644,
+    "Image": [
+     {
+      "alt": "The Imploding Voice",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "The Imploding Voice",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30213",
+    "key": "/library/metadata/30213",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056a47",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "Glass and the Ghost Children",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 10,
+    "parentIndex": 1,
+    "ratingCount": 81647,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 596266,
+    "addedAt": 1741970501,
+    "updatedAt": 1795836645,
+    "Image": [
+     {
+      "alt": "Glass and the Ghost Children",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Glass and the Ghost Children",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30214",
+    "key": "/library/metadata/30214",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056a49",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "Wound",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 11,
+    "parentIndex": 1,
+    "ratingCount": 87473,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 238893,
+    "addedAt": 1741970478,
+    "updatedAt": 1795836645,
+    "Image": [
+     {
+      "alt": "Wound",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Wound",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30215",
+    "key": "/library/metadata/30215",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056af2",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "The Crying Tree of Mercury",
+    "titleSort": "Crying Tree of Mercury",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 12,
+    "parentIndex": 1,
+    "ratingCount": 77254,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 223906,
+    "addedAt": 1741970476,
+    "updatedAt": 1795836645,
+    "Image": [
+     {
+      "alt": "The Crying Tree of Mercury",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "The Crying Tree of Mercury",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30216",
+    "key": "/library/metadata/30216",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056bbb",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "With Every Light",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 13,
+    "parentIndex": 1,
+    "ratingCount": 80216,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 236493,
+    "addedAt": 1741970493,
+    "updatedAt": 1795836645,
+    "Image": [
+     {
+      "alt": "With Every Light",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "With Every Light",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30217",
+    "key": "/library/metadata/30217",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290057cda",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "Blue Skies Bring Tears",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 14,
+    "parentIndex": 1,
+    "ratingCount": 78332,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 345706,
+    "addedAt": 1741970502,
+    "updatedAt": 1795836645,
+    "Image": [
+     {
+      "alt": "Blue Skies Bring Tears",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Blue Skies Bring Tears",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30218",
+    "key": "/library/metadata/30218",
+    "parentRatingKey": "30203",
+    "grandparentRatingKey": "30087",
+    "guid": "plex://track/5d07ce65403c640290056d57",
+    "parentGuid": "plex://album/5d07c170403c640290845463",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "parentStudio": "Hut Recordings",
+    "type": "track",
+    "title": "Age of Innocence",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30203",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "MACHINA/the machines of God",
+    "summary": "",
+    "index": 15,
+    "parentIndex": 1,
+    "ratingCount": 95742,
+    "parentYear": 2000,
+    "thumb": "/library/metadata/30203/thumb/1772680078",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30203/thumb/1772680078",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 235066,
+    "addedAt": 1741970483,
+    "updatedAt": 1795836645,
+    "Image": [
+     {
+      "alt": "Age of Innocence",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Age of Innocence",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   }
+  ]
+ }
+}

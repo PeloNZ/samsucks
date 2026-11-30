@@ -1,0 +1,101 @@
+{
+ "MediaContainer": {
+  "size": 2,
+  "allowSync": true,
+  "art": "/library/metadata/30087/art/1795836640",
+  "grandparentRatingKey": 30087,
+  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+  "grandparentTitle": "Smashing Pumpkins",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "30099",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Mellon Collie and the Infinite Sadness",
+  "parentYear": 1995,
+  "title1": "Smashing Pumpkins",
+  "title2": "Mellon Collie and the Infinite Sadness",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "30100",
+    "key": "/library/metadata/30100",
+    "parentRatingKey": "30099",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30100",
+    "parentGuid": "local://30099",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Tales of a Scorched Earth",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30099",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Mellon Collie and the Infinite Sadness",
+    "originalTitle": "The Smashing Pumpkins",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 2,
+    "parentYear": 1995,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 225880,
+    "addedAt": 1622414764,
+    "updatedAt": 1772680079,
+    "Image": [
+     {
+      "alt": "Tales of a Scorched Earth",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Tales of a Scorched Earth",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30101",
+    "key": "/library/metadata/30101",
+    "parentRatingKey": "30099",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30101",
+    "parentGuid": "local://30099",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "X.Y.U.",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30099",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Mellon Collie and the Infinite Sadness",
+    "summary": "",
+    "index": 9,
+    "parentIndex": 2,
+    "parentYear": 1995,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 427180,
+    "addedAt": 1622413315,
+    "updatedAt": 1772680079,
+    "Image": [
+     {
+      "alt": "X.Y.U.",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "X.Y.U.",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "MediaContainer": {
+  "size": 3,
+  "allowSync": true,
+  "art": "/library/metadata/21170/art/1622413259",
+  "grandparentRatingKey": 21170,
+  "grandparentThumb": "/library/metadata/21170/thumb/1622413259",
+  "grandparentTitle": "Various Artists",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "23316",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Underworld Soundtrack",
+  "parentYear": 2003,
+  "title1": "Various Artists",
+  "title2": "Underworld Soundtrack",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "23318",
+    "key": "/library/metadata/23318",
+    "parentRatingKey": "23316",
+    "grandparentRatingKey": "21170",
+    "guid": "local://23318",
+    "parentGuid": "local://23316",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+    "type": "track",
+    "title": "Optimised",
+    "grandparentKey": "/library/metadata/21170",
+    "parentKey": "/library/metadata/23316",
+    "grandparentTitle": "Various Artists",
+    "parentTitle": "Underworld Soundtrack",
+    "originalTitle": "Skinny Puppy",
+    "summary": "",
+    "parentIndex": 1,
+    "parentYear": 2003,
+    "art": "/library/metadata/21170/art/1622413259",
+    "grandparentThumb": "/library/metadata/21170/thumb/1622413259",
+    "grandparentArt": "/library/metadata/21170/art/1622413259",
+    "duration": 229720,
+    "addedAt": 1622413315,
+    "Image": [
+     {
+      "alt": "Optimised",
+      "type": "coverPoster",
+      "url": "/library/metadata/21170/thumb/1622413259"
+     },
+     {
+      "alt": "Optimised",
+      "type": "background",
+      "url": "/library/metadata/21170/art/1622413259"
+     }
+    ]
+   },
+   {
+    "ratingKey": "23319",
+    "key": "/library/metadata/23319",
+    "parentRatingKey": "23316",
+    "grandparentRatingKey": "21170",
+    "guid": "local://23319",
+    "parentGuid": "local://23316",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+    "type": "track",
+    "title": "Rev 22-20",
+    "grandparentKey": "/library/metadata/21170",
+    "parentKey": "/library/metadata/23316",
+    "grandparentTitle": "Various Artists",
+    "parentTitle": "Underworld Soundtrack",
+    "originalTitle": "Puscifier Feat. Maynard James, Keenan & Danny Lohner",
+    "summary": "",
+    "parentIndex": 1,
+    "parentYear": 2003,
+    "art": "/library/metadata/21170/art/1622413259",
+    "grandparentThumb": "/library/metadata/21170/thumb/1622413259",
+    "grandparentArt": "/library/metadata/21170/art/1622413259",
+    "duration": 279066,
+    "addedAt": 1622413275,
+    "Image": [
+     {
+      "alt": "Rev 22-20",
+      "type": "coverPoster",
+      "url": "/library/metadata/21170/thumb/1622413259"
+     },
+     {
+      "alt": "Rev 22-20",
+      "type": "background",
+      "url": "/library/metadata/21170/art/1622413259"
+     }
+    ]
+   },
+   {
+    "ratingKey": "23317",
+    "key": "/library/metadata/23317",
+    "parentRatingKey": "23316",
+    "grandparentRatingKey": "21170",
+    "guid": "local://23317",
+    "parentGuid": "local://23316",
+    "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+    "type": "track",
+    "title": "Now I Know",
+    "grandparentKey": "/library/metadata/21170",
+    "parentKey": "/library/metadata/23316",
+    "grandparentTitle": "Various Artists",
+    "parentTitle": "Underworld Soundtrack",
+    "originalTitle": "Renholder",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "parentYear": 2003,
+    "art": "/library/metadata/21170/art/1622413259",
+    "grandparentThumb": "/library/metadata/21170/thumb/1622413259",
+    "grandparentArt": "/library/metadata/21170/art/1622413259",
+    "duration": 57782,
+    "addedAt": 1622413280,
+    "Image": [
+     {
+      "alt": "Now I Know",
+      "type": "coverPoster",
+      "url": "/library/metadata/21170/thumb/1622413259"
+     },
+     {
+      "alt": "Now I Know",
+      "type": "background",
+      "url": "/library/metadata/21170/art/1622413259"
+     }
+    ]
+   }
+  ]
+ }
+}

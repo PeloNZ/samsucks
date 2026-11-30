@@ -1,0 +1,619 @@
+{
+ "MediaContainer": {
+  "size": 16,
+  "allowSync": true,
+  "art": "/library/metadata/30087/art/1795836640",
+  "grandparentRatingKey": 30087,
+  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+  "grandparentTitle": "Smashing Pumpkins",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "30246",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Adore",
+  "parentYear": 1998,
+  "title1": "Smashing Pumpkins",
+  "title2": "Adore",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "30247",
+    "key": "/library/metadata/30247",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30247",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "To Sheila",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 286360,
+    "addedAt": 1741970375,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "To Sheila",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "To Sheila",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30248",
+    "key": "/library/metadata/30248",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30248",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Ava Adore",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 260906,
+    "addedAt": 1741970389,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Ava Adore",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Ava Adore",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30249",
+    "key": "/library/metadata/30249",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30249",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Perfect",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 203533,
+    "addedAt": 1741970352,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Perfect",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Perfect",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30250",
+    "key": "/library/metadata/30250",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30250",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Daphne Descends",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 279733,
+    "addedAt": 1741970387,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Daphne Descends",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Daphne Descends",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30251",
+    "key": "/library/metadata/30251",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30251",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Once Upon A Time",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 245893,
+    "addedAt": 1741970359,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Once Upon A Time",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Once Upon A Time",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30252",
+    "key": "/library/metadata/30252",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30252",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Tear",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 353640,
+    "addedAt": 1741970400,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Tear",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Tear",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30253",
+    "key": "/library/metadata/30253",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30253",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Crestfallen",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 7,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 249226,
+    "addedAt": 1741970391,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Crestfallen",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Crestfallen",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30254",
+    "key": "/library/metadata/30254",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30254",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Appels + Oranjes",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 8,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 215533,
+    "addedAt": 1741970380,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Appels + Oranjes",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Appels + Oranjes",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30255",
+    "key": "/library/metadata/30255",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30255",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Pug",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 9,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 287533,
+    "addedAt": 1741970407,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Pug",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Pug",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30256",
+    "key": "/library/metadata/30256",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30256",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "The Tale Of Dusty And Pistol Pete",
+    "titleSort": "Tale Of Dusty And Pistol Pete",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 10,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 275306,
+    "addedAt": 1741970401,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "The Tale Of Dusty And Pistol Pete",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "The Tale Of Dusty And Pistol Pete",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30257",
+    "key": "/library/metadata/30257",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30257",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Annie-Dog",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 11,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 218400,
+    "addedAt": 1741970306,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Annie-Dog",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Annie-Dog",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30258",
+    "key": "/library/metadata/30258",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30258",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Shame",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 12,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 400093,
+    "addedAt": 1741970359,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Shame",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Shame",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30259",
+    "key": "/library/metadata/30259",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30259",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Behold! The Night Mare",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 13,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 313933,
+    "addedAt": 1741970229,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Behold! The Night Mare",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Behold! The Night Mare",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30260",
+    "key": "/library/metadata/30260",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30260",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "For Martha",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 14,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 497933,
+    "addedAt": 1741970425,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "For Martha",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "For Martha",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30261",
+    "key": "/library/metadata/30261",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30261",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Blank Page",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 15,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 298133,
+    "addedAt": 1741970380,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "Blank Page",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Blank Page",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30262",
+    "key": "/library/metadata/30262",
+    "parentRatingKey": "30246",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30262",
+    "parentGuid": "local://30246",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "17",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30246",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Adore",
+    "summary": "",
+    "index": 16,
+    "parentIndex": 1,
+    "parentYear": 1998,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 17573,
+    "addedAt": 1741970381,
+    "updatedAt": 1772680075,
+    "Image": [
+     {
+      "alt": "17",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "17",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   }
+  ]
+ }
+}

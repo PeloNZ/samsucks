@@ -1,0 +1,34 @@
+{
+ "MediaContainer": {
+  "size": 3,
+  "allowSync": false,
+  "art": "/:/resources/artist-fanart.jpg",
+  "content": "secondary",
+  "identifier": "com.plexapp.plugins.library",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "thumb": "/:/resources/artist.png",
+  "title1": "Music",
+  "title2": "By Format",
+  "viewGroup": "secondary",
+  "viewMode": 65592,
+  "Directory": [
+   {
+    "fastKey": "/library/sections/5/all?format=48478",
+    "key": "48478",
+    "title": "Album"
+   },
+   {
+    "fastKey": "/library/sections/5/all?format=48641",
+    "key": "48641",
+    "title": "EP"
+   },
+   {
+    "fastKey": "/library/sections/5/all?format=48596",
+    "key": "48596",
+    "title": "Single"
+   }
+  ]
+ }
+}

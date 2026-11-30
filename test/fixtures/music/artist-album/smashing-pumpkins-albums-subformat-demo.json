@@ -1,0 +1,46 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/artist-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "thumb": "/:/resources/artist.png",
+  "title1": "Music",
+  "title2": "All Artists",
+  "viewGroup": "artist",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "30263",
+    "key": "/library/metadata/30263/children",
+    "parentRatingKey": "30087",
+    "guid": "plex://album/5d07c670403c640290b1139d",
+    "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "studio": "[no label]",
+    "type": "album",
+    "title": "Adore Demos II",
+    "parentKey": "/library/metadata/30087",
+    "parentTitle": "Smashing Pumpkins",
+    "index": 1,
+    "year": 1999,
+    "thumb": "/library/metadata/30263/thumb/1772680076",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30087/thumb/1795836640",
+    "originallyAvailableAt": "1999-01-01",
+    "UltraBlurColors": {
+     "topLeft": "2a2f2a",
+     "topRight": "32332c",
+     "bottomRight": "444c44",
+     "bottomLeft": "15160f"
+    }
+   }
+  ]
+ }
+}

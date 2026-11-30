@@ -1,0 +1,57 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "Metadata": [
+   {
+    "ratingKey": "30230",
+    "key": "/library/metadata/30230/children",
+    "parentRatingKey": "30087",
+    "guid": "local://30230",
+    "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "album",
+    "title": "Earphoria",
+    "parentKey": "/library/metadata/30087",
+    "librarySectionTitle": "Music",
+    "librarySectionID": 5,
+    "librarySectionKey": "/library/sections/5",
+    "parentTitle": "Smashing Pumpkins",
+    "summary": "",
+    "index": 1,
+    "year": 2002,
+    "thumb": "/library/metadata/30087/thumb/1795836640",
+    "art": "/library/metadata/30087/art/1795836640",
+    "parentThumb": "/library/metadata/30087/thumb/1795836640",
+    "originallyAvailableAt": "2002-01-01",
+    "leafCount": 15,
+    "addedAt": 1758019277,
+    "updatedAt": 1772680076,
+    "loudnessAnalysisVersion": "2",
+    "Image": [
+     {
+      "alt": "Earphoria",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Earphoria",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ],
+    "Genre": [
+     {
+      "id": 49898,
+      "filter": "genre=49898",
+      "tag": "Alternative Rock"
+     }
+    ]
+   }
+  ]
+ }
+}

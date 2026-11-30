@@ -1,0 +1,368 @@
+{
+ "MediaContainer": {
+  "size": 12,
+  "totalSize": 12,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/artist-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "thumb": "/:/resources/artist.png",
+  "title1": "Music",
+  "title2": "All Artists",
+  "viewGroup": "artist",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "26869",
+    "key": "/library/metadata/26869/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c948403c640290c74b39",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Sargent House",
+    "type": "album",
+    "title": "Abyss (Deluxe Edition)",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "rating": 8,
+    "year": 2016,
+    "thumb": "/library/metadata/26869/thumb/1772506763",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2016-01-01",
+    "UltraBlurColors": {
+     "topLeft": "2a2e33",
+     "topRight": "28292e",
+     "bottomRight": "3f434d",
+     "bottomLeft": "316091"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26886",
+    "key": "/library/metadata/26886/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c5f8403c640290ad073f",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Sargent House",
+    "type": "album",
+    "title": "Apokalypsis",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "rating": 7,
+    "year": 2011,
+    "thumb": "/library/metadata/26886/thumb/1772506766",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2011-01-01",
+    "UltraBlurColors": {
+     "topLeft": "241e1d",
+     "topRight": "894730",
+     "bottomRight": "723528",
+     "bottomLeft": "5c2721"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26856",
+    "key": "/library/metadata/26856/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d0bd030403c640290be529c",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Sargent House",
+    "type": "album",
+    "title": "Birth of Violence",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "rating": 8,
+    "year": 2019,
+    "thumb": "/library/metadata/26856/thumb/1772506768",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2019-01-01",
+    "UltraBlurColors": {
+     "topLeft": "272430",
+     "topRight": "0b0b24",
+     "bottomRight": "090b24",
+     "bottomLeft": "0a132b"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26933",
+    "key": "/library/metadata/26933/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c4c8403c640290a2c179",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Sargent House",
+    "type": "album",
+    "title": "The Grime And The Glow",
+    "titleSort": "Grime And The Glow",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "rating": 7,
+    "year": 2010,
+    "thumb": "/library/metadata/26933/thumb/1772506774",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2010-01-01",
+    "UltraBlurColors": {
+     "topLeft": "27302c",
+     "topRight": "092229",
+     "bottomRight": "1f2c2d",
+     "bottomLeft": "091c2e"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26843",
+    "key": "/library/metadata/26843/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07cb1e403c640290da8fc0",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Sargent House",
+    "type": "album",
+    "title": "Hiss Spun",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "rating": 8,
+    "year": 2017,
+    "thumb": "/library/metadata/26843/thumb/1772506775",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2017-01-01",
+    "UltraBlurColors": {
+     "topLeft": "1e211e",
+     "topRight": "56605d",
+     "bottomRight": "20211d",
+     "bottomLeft": "0b0b0b"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26947",
+    "key": "/library/metadata/26947/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c69d403c640290b281be",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Roadburn Records",
+    "type": "album",
+    "title": "Live at Roadburn 2012",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "year": 2012,
+    "thumb": "/library/metadata/26947/thumb/1772506777",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2012-01-01",
+    "UltraBlurColors": {
+     "topLeft": "141314",
+     "topRight": "171414",
+     "bottomRight": "4b1413",
+     "bottomLeft": "441477"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26910",
+    "key": "/library/metadata/26910/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c6a4403c640290b2c07d",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "[no label]",
+    "type": "album",
+    "title": "Mistake In Parting",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "year": 2006,
+    "thumb": "/library/metadata/26910/thumb/1772506777",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2006-01-01",
+    "UltraBlurColors": {
+     "topLeft": "1f1003",
+     "topRight": "331e0b",
+     "bottomRight": "1d1004",
+     "bottomLeft": "2b2523"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26897",
+    "key": "/library/metadata/26897/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c7ac403c640290b9e120",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Daymare Recordings",
+    "type": "album",
+    "title": "Pain Is Beauty",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "rating": 8,
+    "year": 2013,
+    "thumb": "/library/metadata/26897/thumb/1772506779",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2013-01-01",
+    "UltraBlurColors": {
+     "topLeft": "56100d",
+     "topRight": "45193b",
+     "bottomRight": "9e323d",
+     "bottomLeft": "963b42"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26789",
+    "key": "/library/metadata/26789/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/653f6ae3472b8ab03e8564b5",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "PMEDIA",
+    "type": "album",
+    "title": "She Reaches Out To She Reaches Out To She",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "rating": 9,
+    "year": 2024,
+    "thumb": "/library/metadata/26789/thumb/1783741264",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2024-02-09",
+    "UltraBlurColors": {
+     "topLeft": "120e2b",
+     "topRight": "141536",
+     "bottomRight": "060318",
+     "bottomLeft": "151436"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   },
+   {
+    "ratingKey": "26921",
+    "key": "/library/metadata/26921/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c6a4403c640290b2c078",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Jeune Été Records",
+    "type": "album",
+    "title": "Soundtrack VHS / Gold",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "year": 2010,
+    "thumb": "/library/metadata/26921/thumb/1772506786",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2010-01-01",
+    "UltraBlurColors": {
+     "topLeft": "382c0c",
+     "topRight": "432c06",
+     "bottomRight": "4a390b",
+     "bottomLeft": "634417"
+    }
+   },
+   {
+    "ratingKey": "26956",
+    "key": "/library/metadata/26956/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07caa1403c640290d53002",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "type": "album",
+    "title": "Soundtrack VHS II",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "year": 2007,
+    "thumb": "/library/metadata/26956/thumb/1772506787",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2007-01-01",
+    "UltraBlurColors": {
+     "topLeft": "1d3512",
+     "topRight": "3b4c22",
+     "bottomRight": "102f09",
+     "bottomLeft": "354b23"
+    }
+   },
+   {
+    "ratingKey": "26968",
+    "key": "/library/metadata/26968/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c6a4403c640290b2c077",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Sargent House",
+    "type": "album",
+    "title": "Unknown Rooms: A Collection of Acoustic Songs",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "rating": 8,
+    "year": 2012,
+    "thumb": "/library/metadata/26968/thumb/1772506790",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2012-01-01",
+    "UltraBlurColors": {
+     "topLeft": "4c1c1e",
+     "topRight": "4d418e",
+     "bottomRight": "412f6d",
+     "bottomLeft": "452009"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   }
+  ]
+ }
+}

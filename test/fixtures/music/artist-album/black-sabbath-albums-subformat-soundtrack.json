@@ -1,0 +1,46 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/artist-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "thumb": "/:/resources/artist.png",
+  "title1": "Music",
+  "title2": "All Artists",
+  "viewGroup": "artist",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "25887",
+    "key": "/library/metadata/25887/children",
+    "parentRatingKey": "25444",
+    "guid": "plex://album/5d07ca80403c640290d3c290",
+    "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+    "studio": "Reprise Records",
+    "type": "album",
+    "title": "Time Machine (CDS) [PRO-CD-5311]",
+    "parentKey": "/library/metadata/25444",
+    "parentTitle": "Black Sabbath",
+    "index": 1,
+    "year": 1990,
+    "thumb": "/library/metadata/25887/thumb/1783741230",
+    "art": "/library/metadata/25444/art/1795836365",
+    "parentThumb": "/library/metadata/25444/thumb/1795836365",
+    "originallyAvailableAt": "1990-01-01",
+    "UltraBlurColors": {
+     "topLeft": "501a10",
+     "topRight": "11687f",
+     "bottomRight": "00721f",
+     "bottomLeft": "00712d"
+    }
+   }
+  ]
+ }
+}

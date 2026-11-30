@@ -218,8 +218,9 @@ Add to `GLOSSARY.md`: **Artist page**, **Album strip**, **Credit** (the track's 
 
 ## Further Notes
 
-- Not verified: the call that finds a library artist by exact name for Go to artist. Test `/library/sections/{id}/all?type=8&title={name}` read-only first; `title` may match a substring, so the client must still apply the name compare to the results.
+- Go to artist finds a library artist with `/library/sections/{id}/all?type=8&title={name}` (ticket 01). `title` matches a substring without case ("Sabbath" gives 5 artists), so the client applies the name compare to the results. Send the name with a leading "The " removed: "The Smashing Pumpkins" finds nothing, because the library name is "Smashing Pumpkins".
 - Album typing needs every format and subformat call before the album tabs draw. Run them in parallel after the tag-id calls. The tab row shows Popular, Similar and About first and adds the album tabs when typing completes. Not measured on the TV.
-- Not verified: that an artist's style id filters the Artists library, and that tag ids are shared between the artist and album item types. Test both read-only first.
+- An artist's style id filters the Artists library (`type=8&style=48476` gives 98 artists), and tag ids are shared between the artist and album item types: all 125 style names in both lists have the same id (ticket 01).
+- Chelsea Wolfe has no library similar artists but 30 `Similar[]` names, so her Similar tab shows names only. AGONICA has no `UltraBlurColors`; its page uses the default background (ticket 01, `project/music/probe.md`).
 - "Most played" stays the section name when it comes first for an unmatched artist.
 - Plexamp 4.7 and 4.8 show the same credit line and Go To Artist menu (`collab-artists-research.md`).

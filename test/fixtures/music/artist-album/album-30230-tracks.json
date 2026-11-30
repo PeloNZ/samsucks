@@ -1,0 +1,581 @@
+{
+ "MediaContainer": {
+  "size": 15,
+  "allowSync": true,
+  "art": "/library/metadata/30087/art/1795836640",
+  "grandparentRatingKey": 30087,
+  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+  "grandparentTitle": "Smashing Pumpkins",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "30230",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Earphoria",
+  "parentYear": 2002,
+  "title1": "Smashing Pumpkins",
+  "title2": "Earphoria",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "30231",
+    "key": "/library/metadata/30231",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30231",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Sinfony",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 55826,
+    "addedAt": 1741970353,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Sinfony",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Sinfony",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30232",
+    "key": "/library/metadata/30232",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30232",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Quiet (Live In Atlanta, 1993)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 224040,
+    "addedAt": 1741970380,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Quiet (Live In Atlanta, 1993)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Quiet (Live In Atlanta, 1993)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30233",
+    "key": "/library/metadata/30233",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30233",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Disarm (Live On English TV, 1993)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 176653,
+    "addedAt": 1741970352,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Disarm (Live On English TV, 1993)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Disarm (Live On English TV, 1993)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30234",
+    "key": "/library/metadata/30234",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30234",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Cherub Rock (Acoustic) (Live On MTV Europe, 1993)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 264733,
+    "addedAt": 1741969958,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Cherub Rock (Acoustic) (Live On MTV Europe, 1993)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Cherub Rock (Acoustic) (Live On MTV Europe, 1993)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30235",
+    "key": "/library/metadata/30235",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30235",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Today (Live In Chicago, 1993)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 218253,
+    "addedAt": 1741970262,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Today (Live In Chicago, 1993)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Today (Live In Chicago, 1993)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30236",
+    "key": "/library/metadata/30236",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30236",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Bugg Superstar",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 89946,
+    "addedAt": 1741970088,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Bugg Superstar",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Bugg Superstar",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30237",
+    "key": "/library/metadata/30237",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30237",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "I Am One (Live In Barcelona, 1993)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 7,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 475373,
+    "addedAt": 1741970407,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "I Am One (Live In Barcelona, 1993)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "I Am One (Live In Barcelona, 1993)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30238",
+    "key": "/library/metadata/30238",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30238",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Pulseczar",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 8,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 147213,
+    "addedAt": 1741970407,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Pulseczar",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Pulseczar",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30239",
+    "key": "/library/metadata/30239",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30239",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Soma (Live In London, 1994)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 9,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 392506,
+    "addedAt": 1741970301,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Soma (Live In London, 1994)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Soma (Live In London, 1994)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30240",
+    "key": "/library/metadata/30240",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30240",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Slunk (Live On Japanese TV, 1992)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 10,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 157333,
+    "addedAt": 1741970406,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Slunk (Live On Japanese TV, 1992)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Slunk (Live On Japanese TV, 1992)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30241",
+    "key": "/library/metadata/30241",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30241",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "French Movie Theme",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 11,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 110600,
+    "addedAt": 1741970407,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "French Movie Theme",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "French Movie Theme",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30242",
+    "key": "/library/metadata/30242",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30242",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Geek U.S.A. (Live On German TV, 1993)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 12,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 289800,
+    "addedAt": 1741970401,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Geek U.S.A. (Live On German TV, 1993)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Geek U.S.A. (Live On German TV, 1993)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30243",
+    "key": "/library/metadata/30243",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30243",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Mayonaise (Acoustic) (Live Everywhere, 1988-1994)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 13,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 263493,
+    "addedAt": 1741970425,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Mayonaise (Acoustic) (Live Everywhere, 1988-1994)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Mayonaise (Acoustic) (Live Everywhere, 1988-1994)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30244",
+    "key": "/library/metadata/30244",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30244",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Silverfuck (Live In London, 1994)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 14,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 810773,
+    "addedAt": 1741970423,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Silverfuck (Live In London, 1994)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Silverfuck (Live In London, 1994)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30245",
+    "key": "/library/metadata/30245",
+    "parentRatingKey": "30230",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30245",
+    "parentGuid": "local://30230",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Why Am I So Tired",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30230",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Earphoria",
+    "summary": "",
+    "index": 15,
+    "parentIndex": 1,
+    "parentYear": 2002,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 915933,
+    "addedAt": 1741970413,
+    "updatedAt": 1772680076,
+    "Image": [
+     {
+      "alt": "Why Am I So Tired",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Why Am I So Tired",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   }
+  ]
+ }
+}

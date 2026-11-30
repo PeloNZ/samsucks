@@ -1,0 +1,471 @@
+{
+ "MediaContainer": {
+  "size": 12,
+  "allowSync": true,
+  "art": "/library/metadata/30087/art/1795836640",
+  "grandparentRatingKey": 30087,
+  "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+  "grandparentTitle": "Smashing Pumpkins",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "30102",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Zeitgeist",
+  "parentYear": 2007,
+  "title1": "Smashing Pumpkins",
+  "title2": "Zeitgeist",
+  "viewGroup": "track",
+  "viewMode": 65593,
+  "Metadata": [
+   {
+    "ratingKey": "30103",
+    "key": "/library/metadata/30103",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30103",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Doomsday Clock",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 224733,
+    "addedAt": 1741970361,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "Doomsday Clock",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Doomsday Clock",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30104",
+    "key": "/library/metadata/30104",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30104",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "7 Shades Of Black",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 197093,
+    "addedAt": 1741970357,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "7 Shades Of Black",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "7 Shades Of Black",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30105",
+    "key": "/library/metadata/30105",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30105",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Bleeding The Orchid",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 243573,
+    "addedAt": 1741970159,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "Bleeding The Orchid",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Bleeding The Orchid",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30106",
+    "key": "/library/metadata/30106",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30106",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "That's The Way (My Love Is)",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 4,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 228800,
+    "addedAt": 1741970402,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "That's The Way (My Love Is)",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "That's The Way (My Love Is)",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30107",
+    "key": "/library/metadata/30107",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30107",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Tarantula",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 5,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 231333,
+    "addedAt": 1741970405,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "Tarantula",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Tarantula",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30108",
+    "key": "/library/metadata/30108",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30108",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Starz",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 6,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 223133,
+    "addedAt": 1741970367,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "Starz",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Starz",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30109",
+    "key": "/library/metadata/30109",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30109",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "United States",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 7,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 592960,
+    "addedAt": 1741970422,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "United States",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "United States",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30110",
+    "key": "/library/metadata/30110",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30110",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Neverlost",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 8,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 260933,
+    "addedAt": 1741970177,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "Neverlost",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Neverlost",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30111",
+    "key": "/library/metadata/30111",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30111",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Bring The Light",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 9,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 220533,
+    "addedAt": 1741970395,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "Bring The Light",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Bring The Light",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30112",
+    "key": "/library/metadata/30112",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30112",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "(Come On) Let's Go!",
+    "titleSort": "Come On) Let's Go!",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 10,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 199240,
+    "addedAt": 1741970268,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "(Come On) Let's Go!",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "(Come On) Let's Go!",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30113",
+    "key": "/library/metadata/30113",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30113",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "For God And Country",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 11,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 264800,
+    "addedAt": 1741970423,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "For God And Country",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "For God And Country",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   },
+   {
+    "ratingKey": "30114",
+    "key": "/library/metadata/30114",
+    "parentRatingKey": "30102",
+    "grandparentRatingKey": "30087",
+    "guid": "local://30114",
+    "parentGuid": "local://30102",
+    "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+    "type": "track",
+    "title": "Pomp And Circumstances",
+    "grandparentKey": "/library/metadata/30087",
+    "parentKey": "/library/metadata/30102",
+    "grandparentTitle": "Smashing Pumpkins",
+    "parentTitle": "Zeitgeist",
+    "summary": "",
+    "index": 12,
+    "parentIndex": 1,
+    "parentYear": 2007,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentArt": "/library/metadata/30087/art/1795836640",
+    "duration": 260293,
+    "addedAt": 1741970346,
+    "updatedAt": 1772680083,
+    "Image": [
+     {
+      "alt": "Pomp And Circumstances",
+      "type": "coverPoster",
+      "url": "/library/metadata/30087/thumb/1795836640"
+     },
+     {
+      "alt": "Pomp And Circumstances",
+      "type": "background",
+      "url": "/library/metadata/30087/art/1795836640"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 1,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/artist-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 5,
+  "librarySectionTitle": "Music",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "thumb": "/:/resources/artist.png",
+  "title1": "Music",
+  "title2": "All Artists",
+  "viewGroup": "artist",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "26947",
+    "key": "/library/metadata/26947/children",
+    "parentRatingKey": "26788",
+    "guid": "plex://album/5d07c69d403c640290b281be",
+    "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+    "studio": "Roadburn Records",
+    "type": "album",
+    "title": "Live at Roadburn 2012",
+    "parentKey": "/library/metadata/26788",
+    "parentTitle": "Chelsea Wolfe",
+    "index": 1,
+    "year": 2012,
+    "thumb": "/library/metadata/26947/thumb/1772506777",
+    "art": "/library/metadata/26788/art/1795836469",
+    "parentThumb": "/library/metadata/26788/thumb/1795836469",
+    "originallyAvailableAt": "2012-01-01",
+    "UltraBlurColors": {
+     "topLeft": "141314",
+     "topRight": "171414",
+     "bottomRight": "4b1413",
+     "bottomLeft": "441477"
+    },
+    "Genre": [
+     {
+      "tag": "Pop/Rock"
+     }
+    ]
+   }
+  ]
+ }
+}

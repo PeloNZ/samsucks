@@ -81,3 +81,26 @@ Captured 2026-11-29 on the same server through the app's dev build (unauthentica
 | `GET /library/sections/5/genre?type=9` and `?type=8` | 54 album genres and 12 artist genres: the lists differ by type. |
 | `GET /library/sections/5/decade?type=9` | 7 decades, keys `2020`, `2010` and so on. |
 
+## Artist and album pages (music-artist-album ticket 01)
+
+Captured 2026-11-30 on the same server (section 5), GET only, with `build/probe-artist.mjs` and `build/probe-artist-2.mjs` (139 calls, all 200). Fixtures: `test/fixtures/music/artist-album/`; its table is in `test/fixtures/music/README.md`.
+
+| Call | Result |
+|---|---|
+| `GET /library/sections/5/format?type=9` | `Album` 48478, `EP` 48641, `Single` 48596. |
+| `GET /library/sections/5/subformat?type=9` | `Compilation` 48479, `Demo` 48656, `Live` 48480, `Remix` 49100, `Soundtrack` 50523. |
+| `GET /library/metadata/{artist}?includeStations=1` | Smashing Pumpkins, Black Sabbath, Chelsea Wolfe: `Genre`, `Country`, `Style` (3–4), `Mood` (10), `Similar` (30 names), `summary` (7 679–13 690 chars), `UltraBlurColors`. Smashing Pumpkins and Black Sabbath have `Stations`; Chelsea Wolfe has none. AGONICA (`local://21776`) has none of these: no genre, country, tags, similar names, bio, station or `UltraBlurColors`. A tag is `{ id, filter: "style=48476", tag }`. |
+| `all?type=10&artist.id={a}&sort=ratingCount:desc&group=title&ratingCount>=1`, size 20 | Totals: Smashing Pumpkins 85, Black Sabbath 267, Chelsea Wolfe 136, AGONICA 0. Every row has `ratingCount`; titles are unique. The filter works when `>` is sent encoded (`ratingCount%3E=1`), as `Server.query()` sends it. |
+| `all?type=10&artist.id={a}&sort=viewCount:desc&viewCount>=1`, size 100 | Totals 140, 668, 104, 1. Rows repeat titles: Black Sabbath's 100 rows hold 15 titles, Smashing Pumpkins' 98. |
+| `all?type=9&artist.id={a}` | 15, 100, 21 and 1 albums. |
+| same plus `format={id}` or `subformat={id}` | Black Sabbath: Album 80, EP 2, Single 16 (2 albums have no format); Compilation 20, Demo 1, Live 16, Soundtrack 1. Smashing Pumpkins: Album 5 (10 have no format), Compilation 1, Demo 1. Chelsea Wolfe: Album 12, EP 5, Single 2, Live 1, Remix 1. AGONICA's one album has no format. |
+| `GET /library/metadata/{artist}/similar` | 10, 7, 0 and 0 library artists. |
+| `GET /library/metadata/{album}` | Matched albums have `summary`, `rating`, `studio`, `originallyAvailableAt`, `Style`, `Mood`. 11 of 15 Smashing Pumpkins albums have no styles and no summary (MACHINA 30203, Machina II 30177, Oceania 30163 and Rotten Apples 30144 have them). Unmatched dates read `YYYY-01-01`. |
+| `all?type=9&style={id}`, size 100 | 7 styles from Abyss (26869) and 13 (25667): totals 23 to 542. The list items carry no `Style`. |
+| `GET /library/metadata/{album}/children` | Credits (`originalTitle`): "Country Girl" on 27834 (album artist DIO) = "Ronnie James Dio feat Black Sabbath"; "Tales of a Scorched Earth" on Mellon Collie 30099 (album artist Smashing Pumpkins) = "The Smashing Pumpkins"; "Rev 22-20" on 23316 (Various Artists) = "Puscifier Feat. Maynard James, Keenan & Danny Lohner". "Free To Die (Feat. Filter)" (21686) has no `originalTitle`. Mob Rules 25568 has 40 tracks with repeated `index` values (two discs); 23316 has tracks with no `index`. |
+
+### Open questions
+
+1. **Artist by name.** `all?type=8&title={name}` finds artists, and `title` matches a substring without case: "Sabbath" gives 5 artists, "DIO" gives DIO, "DIO feat Deep Purple", "DIO feat Yngwie Malmsteen" and "Ronnie Dio And The Prophets". "DIO feat Deep Purple" gives exactly that artist. "The Smashing Pumpkins" gives none, because the library name is "Smashing Pumpkins": send the name with a leading "The " removed, then apply the name compare to the results. "Ronnie James Dio" and "Filter" give none.
+2. **Artist style filters the Artists library.** Yes. `all?type=8&style=48476` (Alternative/Indie Rock, an artist style of Smashing Pumpkins) gives 98 artists; `style=48710` gives 52.
+3. **Tag ids shared between item types.** Yes. `/style?type=8` lists 160 styles and `/style?type=9` lists 145; all 125 names in both lists have the same id.
