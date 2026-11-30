@@ -1076,6 +1076,16 @@ test('a stored queue the server no longer has (404) is cleared, and listeners he
   assert.deepEqual(audio.opened, []);
 });
 
+test('a resumed queue keeps its source: isSource is true for the album it was made from', async () => {
+  const { music } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  music.stop();
+  assert.equal(music.isSource('album', ALBUM.ratingKey), false);
+  await music.resumeStored();
+  assert.equal(music.isSource('album', ALBUM.ratingKey), true);
+  assert.equal(music.isSource('album', 'other'), false);
+});
+
 // Track 2 has a codec this device cannot play; the others play directly.
 const NOT_TRACK_2 = item => item.title !== 'Track 2';
 const transcodeCalls = plex => plex.calls.filter(c => c.path.startsWith('/audio/:/transcode/universal/'));
