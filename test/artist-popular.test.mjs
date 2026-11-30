@@ -231,7 +231,7 @@ test('AGONICA has no popular tracks: Most played comes first with its label, the
   assert.deepEqual(tabLabels(screen), ['Popular', 'Albums']);
   toContent();
   assert.deepEqual(readList(screen, 3), [['Nothing To No One', 'The Final Resistance ( A Tribute To Dark Tranquillity )', '2013', '1']]);
-  assert.equal(screen.el.all('pop-row').length, 1);
+  assert.equal(rows(screen).filter(r => r.style.visibility !== 'hidden').length, 1);
 });
 
 test('the Popular tab is hidden when there are no popular tracks, no plays and no albums; Down from Play goes nowhere', async () => {
