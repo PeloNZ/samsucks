@@ -258,6 +258,13 @@ test('Down through 100 albums moves the grid by transform and creates no DOM nod
 });
 
 
+// The tiles the user can see: in a shown row, shown themselves, and filled.
+const shownTiles = screen =>
+  screen.el
+    .all('grid-row')
+    .filter(r => r.style.visibility !== 'hidden')
+    .flatMap(r => r.all('tile'))
+    .filter(t => t.style.visibility !== 'hidden' && t.find('tile-cap').textContent);
 const tabLabels = screen => screen.el.all('artist-tab').map(t => t.getAttribute('aria-label'));
 const currentTab = screen =>
   screen.el
@@ -288,9 +295,7 @@ function readTab(screen) {
   return [...seen.values()];
 }
 const wanted = screen =>
-  screen.el
-    .all('tile')
-    .filter(t => t.style.visibility !== 'hidden')
+  shownTiles(screen)
     .map(t => t.find('tile-img')._want)
     .filter(Boolean)
     .map(u => Number(decodeURIComponent(u).match(/metadata\/(\d+)\/thumb/)[1]));
@@ -318,11 +323,11 @@ test('an album with no format is under Albums; a subformat Live album is only un
   screen.onKey('down');
   const albums = readTab(screen);
   assert.equal(albums.includes('Essentials'), true); // no format and no subformat
-  assert.equal(albums.includes('Live At Last'), false);
+  assert.equal(albums.includes('Live At Hammersmith Odeon [RHM2 07735]'), false);
   key(screen, 'right', 'right');
   assert.equal(currentTab(screen), 'Live');
   const live = readTab(screen);
-  assert.equal(live.includes('Live At Last'), true);
+  assert.equal(live.includes('Live At Hammersmith Odeon [RHM2 07735]'), true);
   assert.equal(live.includes('The End (EP) [none]'), true); // format EP and subformats Live and Compilation: Live wins
   assert.equal(readTab(screen).includes('Essentials'), false);
 });
@@ -336,7 +341,10 @@ test('a Demo or Soundtrack album is only under Other; a Single with no subformat
   assert.equal(singles.includes('Time Machine (CDS) [PRO-CD-5311]'), false); // a Single that is also a Soundtrack
   key(screen, 'right', 'right', 'right');
   assert.equal(currentTab(screen), 'Other');
-  assert.deepEqual(readTab(screen).sort(), ['Star Of India (Demo Archive Seventh Star Sessions - With Jeff Fenholt) (Demo)', 'Time Machine (CDS) [PRO-CD-5311]']);
+  assert.deepEqual(readTab(screen).sort(), [
+    'Star Of India (Demo Archive Seventh Star Sessions - With Jeff Fenholt) (Demo)',
+    'Time Machine (CDS) [PRO-CD-5311]',
+  ]);
 });
 
 test('a tab with no albums is hidden and Left and Right skip it, with no wrap at either end', async () => {
@@ -362,10 +370,7 @@ test('the tab changes at once: the grid shows the new tab and OK on a tile opens
   inject('right');
   inject('right');
   assert.deepEqual(
-    screen.el
-      .all('tile')
-      .filter(t => t.style.visibility !== 'hidden')
-      .map(t => t.find('tile-cap').textContent),
+    shownTiles(screen).map(t => t.find('tile-cap').textContent),
     ['Live at Roadburn 2012'],
   );
   inject('down');
@@ -405,7 +410,10 @@ test('the format and subformat ids come from the tag calls; the albums call runs
   const tagCalls = calls.filter(c => /\/(format|subformat)$/.test(c.path));
   assert.deepEqual(tagCalls.map(c => c.path).sort(), ['/library/sections/5/format', '/library/sections/5/subformat']);
   const typed = calls.filter(c => c.params.format || c.params.subformat);
-  assert.deepEqual(typed.map(c => Number(c.params.format || c.params.subformat) - ID_SHIFT).sort(), [48479, 48480, 48596, 48641, 48656, 49100, 50523]);
+  assert.deepEqual(
+    typed.map(c => Number(c.params.format || c.params.subformat) - ID_SHIFT).sort(),
+    [48479, 48480, 48596, 48641, 48656, 49100, 50523],
+  );
   assert.equal(calls.filter(c => c.path === '/library/sections/5/all' && !c.params.format && !c.params.subformat).length, 1);
 });
 

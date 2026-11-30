@@ -1,6 +1,8 @@
 // The artist page: a hero (photo, name, genre and country, Play, Shuffle and, when the artist has a station, Radio),
-// a tab row with one Albums tab, and a pooled grid of every album. Focus zones: hero buttons, tabs, content.
+// a tab row with one tab per album type that holds albums (Albums, Singles and EPs, Live, Compilations, Other),
+// and one pooled grid that shows the current tab's albums. Focus zones: hero buttons, tabs, content.
 // The shell draws at once from the item passed in; the detail and the albums load as parts, each with its own loader.
+// The album tabs appear when the albums and their types have loaded.
 // Up from the hero is left to the app, so the chip can take focus. Back is never handled: it leaves the page from any zone.
 import { h, setHtml, setText, toggleClass } from '../util/dom.js';
 import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
@@ -10,6 +12,7 @@ import { session } from '../session.js';
 import { Grid } from '../ui/grid.js';
 import { registry } from '../features/index.js';
 import { openItem, playMusic } from '../nav.js';
+import { loadAlbumTabs } from '../music/album-types.js';
 import { error } from '../util/log.js';
 
 const PHOTO = 360;
@@ -30,12 +33,12 @@ export function ArtistScreen(artist, { timers } = {}) {
   const factsPart = createPart(facts, el, 'facts-loader', timers);
 
   const tabs = h('div', 'artist-tabs', el);
-  const albumsTab = h('div', 'artist-tab on', tabs);
-  albumsTab.textContent = 'Albums';
-  albumsTab.setAttribute('role', 'tab');
-  albumsTab.setAttribute('aria-label', 'Albums');
+  /** The album type tabs that hold albums: { label, items, el }. */
+  let tabList = [];
+  let current = 0;
 
   let ownColors = null;
+  /** The albums of the current tab. */
   let albums = [];
   const tile = registry.kinds.square;
   const grid = new Grid({
@@ -70,7 +73,10 @@ export function ArtistScreen(artist, { timers } = {}) {
 
   function render() {
     heroButtons().forEach((b, i) => toggleClass(b, 'focus', zone === 'hero' && i === hero));
-    toggleClass(albumsTab, 'focus', zone === 'tabs');
+    tabList.forEach((t, i) => {
+      toggleClass(t.el, 'on', i === current);
+      toggleClass(t.el, 'focus', zone === 'tabs' && i === current);
+    });
     toggleClass(el, 'in-content', zone === 'content');
   }
   render();
@@ -103,14 +109,30 @@ export function ArtistScreen(artist, { timers } = {}) {
     return detail;
   }
 
+  /** Shows one album tab: the grid takes that tab's albums and starts at the first. */
+  function showTab(i) {
+    current = i;
+    albums = tabList[i] ? tabList[i].items : [];
+    grid.reset();
+    grid.setTotal(albums.length);
+    render();
+  }
+
   async function loadAlbums(detailLoaded) {
     try {
       const section = artist.librarySectionID || ((await detailLoaded) || {}).librarySectionID;
       if (!section) throw new Error('no library section for the artist');
-      albums = await session.server.artistAlbums(section, artist.ratingKey);
-      grid.setTotal(albums.length);
+      const typed = await loadAlbumTabs(session.server, section, artist.ratingKey);
+      tabList = typed.tabs.map(t => {
+        const el = h('div', 'artist-tab', tabs);
+        el.textContent = t.label;
+        el.setAttribute('role', 'tab');
+        el.setAttribute('aria-label', t.label);
+        return { ...t, el };
+      });
+      showTab(0);
       await detailLoaded; // the artist's own colours win over the first album's
-      const first = albums.find(a => a.UltraBlurColors);
+      const first = typed.albums.find(a => a.UltraBlurColors);
       if (!ownColors && first) paint(first.UltraBlurColors);
     } catch (e) {
       error('artist albums failed', artist.title, e);
@@ -145,17 +167,19 @@ export function ArtistScreen(artist, { timers } = {}) {
           else zone = zone === 'content' ? 'tabs' : 'hero';
           break;
         case 'down':
-          if (zone === 'hero') zone = 'tabs';
+          if (zone === 'hero') zone = tabList.length ? 'tabs' : 'hero';
           else if (zone === 'tabs' && albums.length) zone = 'content';
           else if (zone === 'content') grid.move(0, 1);
           break;
         case 'left':
           if (zone === 'hero') hero = Math.max(0, hero - 1);
-          else if (zone === 'content') grid.move(-1, 0);
+          else if (zone === 'tabs') showTab(Math.max(0, current - 1));
+          else grid.move(-1, 0);
           break;
         case 'right':
           if (zone === 'hero') hero = Math.min(heroButtons().length - 1, hero + 1);
-          else if (zone === 'content') grid.move(1, 0);
+          else if (zone === 'tabs') showTab(Math.min(tabList.length - 1, current + 1));
+          else grid.move(1, 0);
           break;
         case 'enter':
           if (zone === 'hero') activate();

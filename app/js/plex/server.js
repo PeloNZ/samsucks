@@ -170,9 +170,14 @@ export class Server {
     return (mc.Metadata || [])[0];
   }
 
-  /** Every album of an artist in a music section (the artist page's Albums tab). */
-  async artistAlbums(sectionId, artistKey) {
-    const { items } = await this.items(sectionId, 0, 500, { type: 9, 'artist.id': artistKey });
+  /**
+   * Every album of an artist in a music section, or only those with one tag.
+   * @param {string|number} sectionId
+   * @param {string|number} artistKey
+   * @param {{ format?: string, subformat?: string }} [tag]
+   */
+  async artistAlbums(sectionId, artistKey, tag = {}) {
+    const { items } = await this.items(sectionId, 0, 500, { type: 9, 'artist.id': artistKey, ...tag });
     return items;
   }
 
