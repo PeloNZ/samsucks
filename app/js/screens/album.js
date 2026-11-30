@@ -1,6 +1,7 @@
 // The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, an album strip above them, a pooled track list and a right column
 // with About this album. Similar albums is a full-width grid below the screen, in the same page element. Focus opens on track 1. The strip replaces the album shown in place.
-// Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
+// Play, Shuffle and Enter on a track start the music session and keep the page on top; the playing track's row has a marker.
+// The Play button shows Pause while this album is the music source and the state is not paused.
 // Down from the last track or the bottom of the right column enters Similar albums and scrolls the page up; Up returns; Back goes to Play.
 // The Artists › button of a track with a credit opens the Go to artist list.
 import { createAlbumSide } from '../ui/album-side.js';
@@ -19,7 +20,7 @@ import { isMultiDisc, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { oldestFirst } from '../music/release-order.js';
 import { music } from '../music/session.js';
-import { openDetailTag, openItem, playMusic } from '../nav.js';
+import { openDetailTag, openItem, playMusic, pressPlay } from '../nav.js';
 import { error } from '../util/log.js';
 
 const PAGE_H = 1080; // the page scrolls this far up to show Similar albums, which starts one screen below the top
@@ -60,7 +61,7 @@ function albumParts(album) {
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
     number: t => trackLabel(t, multiDisc),
     credit: t => (t.originalTitle && !sameName(t.originalTitle, t.grandparentTitle || '') ? t.originalTitle : ''),
-    play: { kind: 'album', item: album },
+    play: /** @type {{ kind: 'album', item: any }} */ ({ kind: 'album', item: album }),
     // The album artist, as the item that opens its artist page.
     albumArtist: { type: 'artist', ratingKey: album.parentRatingKey, title: album.parentTitle, thumb: album.parentThumb },
   };
@@ -212,6 +213,7 @@ export function AlbumScreen(album, { timers } = {}) {
   function showAlbum(next) {
     parts = albumParts(next);
     head.set(parts);
+    showPlayState();
     list.setTracks([]);
     loadAlbum();
   }
@@ -240,9 +242,18 @@ export function AlbumScreen(album, { timers } = {}) {
   loadStrip();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
-  const off = music.onChange(list.markPlaying);
+  const off = music.onChange(() => {
+    list.markPlaying();
+    showPlayState();
+  });
 
   const start = source => playMusic(Object.assign({}, parts.play, source));
+
+  // The Play button shows Pause while this album is the music source and not paused.
+  function showPlayState() {
+    head.setPlaying(music.isSource('album', parts.play.item.ratingKey) && music.state() !== 'paused');
+  }
+  showPlayState();
 
   return {
     el,
@@ -318,7 +329,8 @@ export function AlbumScreen(album, { timers } = {}) {
             if (list.count) zone = 'list';
             break;
           case 'enter':
-            start(button === 1 ? { shuffle: true } : {});
+            if (button === 1) start({ shuffle: true });
+            else pressPlay(parts.play);
             return true;
           default:
             return false;

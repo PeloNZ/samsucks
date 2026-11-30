@@ -5,7 +5,7 @@ const joinParts = parts => parts.filter(Boolean).join(' · ');
 /**
  * The chip text for a track and a playback state; empty when nothing plays, which hides the chip.
  * @param {{ title?: string, grandparentTitle?: string } | null} track
- * @param {'playing' | 'paused' | 'stopped'} state
+ * @param {'loading' | 'playing' | 'paused' | 'stopped'} state
  */
 export function chipText(track, state) {
   if (!track) return '';
@@ -19,7 +19,7 @@ const PAGES = ['home', 'music', 'album', 'artist', 'playlist', 'search'];
  * Makes the one chip element and adds it to the page. The app calls `refresh` when the top screen changes, `takeUp`
  * with a key no screen took, and `onKey` before the screen with every key.
  * @param {object} deps
- * @param {{ current: () => any, state: () => 'playing' | 'paused' | 'stopped', resumable: () => any, notice: () => string, onChange: (fn: () => void) => () => void }} deps.music
+ * @param {{ current: () => any, state: () => 'loading' | 'playing' | 'paused' | 'stopped', resumable: () => any, notice: () => string, onChange: (fn: () => void) => () => void }} deps.music
  * @param {() => string} deps.topName  The name of the top screen.
  * @param {() => void} deps.open  Opens now-playing; with nothing playing, resumes the stored queue first.
  * @param {Document} deps.doc

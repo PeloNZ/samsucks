@@ -4,8 +4,8 @@
 // The shell draws at once from the item passed in; the detail and the albums load as parts, each with its own loader.
 // The album tabs appear when the albums and their types have loaded.
 // Up from the hero is left to the app, so the chip can take focus. Back is never handled: it leaves the page from any zone.
-import { h, setText, show, toggleClass } from '../util/dom.js';
-import { iconButton, playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
+import { h, setHtml, setText, show, toggleClass } from '../util/dom.js';
+import { iconButton, pauseBars, playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPart } from '../ui/part.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
@@ -13,7 +13,8 @@ import { Grid } from '../ui/grid.js';
 import { createPopularList } from '../ui/popular-list.js';
 import { latestRelease, mostPlayedRows } from '../music/artist-popular.js';
 import { registry } from '../features/index.js';
-import { openDetailTag, openItem, playMusic } from '../nav.js';
+import { openDetailTag, openItem, playMusic, pressPlay } from '../nav.js';
+import { music } from '../music/session.js';
 import { loadAlbumTabs } from '../music/album-types.js';
 import { loadSimilarArtists } from '../music/similar.js';
 import { createAbout, hasAbout } from '../ui/about.js';
@@ -139,6 +140,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
       if (!detail) throw new Error('the server has no such artist');
       station = (detail.Stations && detail.Stations.Metadata && detail.Stations.Metadata[0]) || null;
       toggleClass(radio, 'hidden', !station);
+      showPlayState();
       const tags = list => (list || []).map(t => t.tag).join(', ');
       setText(facts, [tags(detail.Genre), tags(detail.Country)].filter(Boolean).join(' · '));
       ownColors = detail.UltraBlurColors || null;
@@ -288,17 +290,33 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   addAboutTab(detailLoaded);
   loadPopular(detailLoaded);
 
+  // Play shows Pause while the artist is the music source and the state is not paused; an album of the artist does not count.
+  // Radio shows Pause the same way for the artist's station.
+  function showPlayState() {
+    const notPaused = music.state() !== 'paused';
+    const set = (button, label, icon, on) => {
+      button.setAttribute('aria-label', on ? 'Pause' : label);
+      setHtml(button, on ? pauseBars : icon);
+    };
+    set(play, 'Play', playArrow, notPaused && music.isSource('artist', artist.ratingKey));
+    set(radio, 'Radio', radioIcon, notPaused && !!station && music.isSource('station', station.key));
+  }
+  showPlayState();
+  // The page listens until it is destroyed, also while hidden under another screen, so the buttons are right on return.
+  const off = music.onChange(showPlayState);
+
   function activate() {
     const b = heroButtons()[hero];
     if (b === shuffle) playMusic({ kind: 'artist', item: artist, shuffle: true });
-    else if (b === radio) playMusic({ kind: 'station', item: station });
-    else playMusic({ kind: 'artist', item: artist });
+    else if (b === radio) pressPlay({ kind: 'station', item: station });
+    else pressPlay({ kind: 'artist', item: artist });
   }
 
   return {
     el,
     ambience,
     name: 'artist',
+    destroy: off,
     onShow() {
       shown = true;
       if (colors) ambience.set(colors);

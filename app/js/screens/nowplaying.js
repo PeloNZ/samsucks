@@ -318,7 +318,9 @@ export function NowPlayingScreen() {
         case 'enter':
           if (button === 0) music.previous();
           else if (button === 1) {
-            if (music.state() === 'paused') music.resume();
+            const state = music.state();
+            if (state === 'paused') music.resume();
+            else if (state === 'loading') music.stop();
             else music.pause();
           } else if (button === 2) music.next();
           else if (button === 3) music.toggleShuffle().catch(e => error('music shuffle failed', e));

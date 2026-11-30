@@ -120,7 +120,7 @@ A screen is `{ el, onKey(action) -> bool?, onShow?, onHide?, destroy?, ambience?
 
 A route is `{ screen, item, opts? }`. `screen` is an id. `nav.js` holds the one table from id to constructor: `album`, `artist`, `detail`, `player`, `now-playing`, `library`, `music`, `playlist`. An unknown id logs a warning and opens nothing ([ADR 0006](docs/adr/0006-routes-name-screens-by-id.md)).
 
-`nav.itemRoute(item, 'open' | 'play')` asks the registry for the item type's route. A `now-playing` route with an item means: start the music queue, then show Now Playing.
+`nav.itemRoute(item, 'open' | 'play')` asks the registry for the item type's route. A `now-playing` route with an item means: start the music queue and stay on the screen. Only the chip opens Now Playing.
 
 ## Session and connection
 

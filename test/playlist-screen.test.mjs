@@ -10,6 +10,7 @@ const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic, music } = await import('../app/js/music/session.js');
 const { PlaylistScreen } = await import('../app/js/screens/playlist.js');
 const { session } = await import('../app/js/session.js');
+const icons = await import('../app/js/ui/icons.js');
 
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
@@ -68,7 +69,7 @@ async function open(list = tracks(5)) {
     getServer: () => server,
     getUserId: () => 7,
     store: { get: (_k, fallback) => fallback, set() {} },
-    createAudio: () => ({ open: url => opened.push(url), stop() {} }),
+    createAudio: () => ({ open: url => opened.push(url), stop() {}, pause() {}, resume() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
   const screen = PlaylistScreen(PLAYLIST);
@@ -145,4 +146,43 @@ test('a track playing from another source is not marked, though the playlist hol
   await music.play({ kind: 'album', item: { ratingKey: '32270' } }); // its queue starts with the playlist's first song
   assert.equal(music.current().title, 'Song 1');
   assert.deepEqual(playing(screen), []);
+});
+
+const playButton = screen => {
+  const b = screen.el.all('album-button')[0];
+  return [b.getAttribute('aria-label'), b.innerHTML];
+};
+const PLAY = ['Play', icons.playArrow];
+const PAUSE = ['Pause', icons.pauseBars];
+
+test('Play shows Pause on the press while the playlist plays, toggles, and cancels a waiting play', async () => {
+  const { screen } = await open();
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'loading');
+  assert.deepEqual(playButton(screen), PAUSE);
+  screen.onKey('enter'); // Pause while the queue loads cancels the play
+  assert.equal(music.state(), 'stopped');
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('enter');
+  await flush();
+  assert.deepEqual(playButton(screen), PAUSE);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'paused');
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'playing');
+  assert.deepEqual(playButton(screen), PAUSE);
+});
+
+test('Play shows Play while another source plays, and a press starts the playlist', async () => {
+  const { screen, calls } = await open();
+  await music.play({ kind: 'album', item: { ratingKey: '999', title: 'Other' } });
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('enter');
+  assert.equal(calls.filter(c => c.method === 'POST').pop().params.playlistID, '83597');
+  await flush();
+  assert.deepEqual(playButton(screen), PAUSE);
+  music.pause();
+  assert.deepEqual(playButton(screen), PLAY);
 });

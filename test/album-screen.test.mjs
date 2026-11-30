@@ -175,7 +175,7 @@ test('Up from the first track returns to the buttons, on Play', async () => {
       .all('focus')
       .map(e => e.getAttribute('aria-label'))
       .join(),
-    'Play',
+    'Pause', // the album plays, so the focused Play button shows Pause
   );
 });
 
@@ -229,28 +229,34 @@ test('Back is not handled, so the router returns to the previous screen and musi
   assert.equal(music.current().title, 'Track 1');
 });
 
-test('Play opens now-playing once the queue plays', async () => {
+test('Play keeps the album page on top, before and after the queue plays', async () => {
   const { screen } = await open();
+  router.reset(screen);
   screen.onKey('enter');
-  assert.notEqual(router.top().name, 'nowplaying'); // the queue is not made yet
+  assert.equal(router.top(), screen);
   await flush();
-  assert.equal(router.top().name, 'nowplaying');
+  assert.equal(router.top(), screen);
+  assert.equal(music.state(), 'playing');
 });
 
-test('Shuffle and Enter on a track open now-playing too', async () => {
+test('Shuffle and Enter on a track keep the album page on top too', async () => {
   const shuffled = await open();
+  router.reset(shuffled.screen);
   shuffled.screen.onKey('up');
   shuffled.screen.onKey('right');
   shuffled.screen.onKey('enter');
   await flush();
-  assert.equal(router.top().name, 'nowplaying');
+  assert.equal(router.top(), shuffled.screen);
+  assert.equal(music.state(), 'playing');
 
   reset();
   const from = await open();
+  router.reset(from.screen);
   from.screen.onKey('down');
   from.screen.onKey('enter');
   await flush();
-  assert.equal(router.top().name, 'nowplaying');
+  assert.equal(router.top(), from.screen);
+  assert.equal(music.state(), 'playing');
 });
 
 test('a play that fails opens nothing', async t => {
@@ -493,4 +499,70 @@ test('the strip scrolls by transform, reuses its tiles and creates no DOM node w
   assert.match(screen.el.find('strip-track').style.transform, /^translateX\(-?\d+px\)$/);
   assert.ok(stripTitles(screen).length <= tiles);
   assert.equal(focusedTile(screen).length, 1);
+});
+
+const playButton = screen => {
+  const b = screen.el.all('album-button')[0];
+  return [b.getAttribute('aria-label'), b.innerHTML];
+};
+const PLAY = ['Play', icons.playArrow];
+const PAUSE = ['Pause', icons.pauseBars];
+
+test('Play shows Pause on the press, before the queue is ready, and stays Pause once it plays', async () => {
+  const { screen } = await open();
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('up');
+  screen.onKey('enter');
+  assert.equal(music.state(), 'loading');
+  assert.deepEqual(playButton(screen), PAUSE);
+  await flush();
+  assert.equal(music.state(), 'playing');
+  assert.deepEqual(playButton(screen), PAUSE);
+});
+
+test('a press on Pause while the queue loads cancels the play', async () => {
+  const { screen, audio } = await open();
+  screen.onKey('up');
+  screen.onKey('enter');
+  screen.onKey('enter');
+  assert.equal(music.state(), 'stopped');
+  assert.deepEqual(playButton(screen), PLAY);
+  await flush();
+  assert.equal(music.state(), 'stopped');
+  assert.deepEqual(audio.opened, []);
+});
+
+test('the Play button toggles: Pause pauses, then Play resumes', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
+  screen.onKey('enter');
+  await flush();
+  screen.onKey('enter');
+  assert.equal(music.state(), 'paused');
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'playing');
+  assert.deepEqual(playButton(screen), PAUSE);
+});
+
+test('the Play button shows Play while another source plays, and a press starts this album', async () => {
+  const { screen, calls } = await open();
+  await music.play({ kind: 'album', item: { ratingKey: '999', title: 'Other' } });
+  assert.deepEqual(playButton(screen), PLAY);
+  screen.onKey('up');
+  screen.onKey('enter');
+  assert.equal(calls.filter(c => c.method === 'POST').pop().params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32270');
+  await flush();
+  assert.deepEqual(playButton(screen), PAUSE);
+});
+
+test('the Play button follows a state change made elsewhere', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
+  screen.onKey('enter');
+  await flush();
+  music.pause();
+  assert.deepEqual(playButton(screen), PLAY);
+  music.stop();
+  assert.deepEqual(playButton(screen), PLAY);
 });

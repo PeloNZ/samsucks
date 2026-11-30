@@ -31,11 +31,14 @@ export function createMusicKeys(session, top = () => undefined) {
     const end = session.duration();
     session.seek(Math.max(0, end > 0 ? Math.min(to, end) : to));
   };
+  const state = () => session.state();
+  // While the queue loads, nothing plays: Pause and Play/Pause cancel the waiting play.
+  const cancelOrPause = () => (state() === 'loading' ? session.stop() : session.pause());
   /** @type {Record<string, () => void>} */
   const actions = {
-    playpause: () => (session.state() === 'paused' ? session.resume() : session.pause()),
-    play: () => session.state() === 'paused' && session.resume(),
-    pause: () => session.state() === 'playing' && session.pause(),
+    playpause: () => (state() === 'paused' ? session.resume() : cancelOrPause()),
+    play: () => state() === 'paused' && session.resume(),
+    pause: () => (state() === 'loading' ? session.stop() : state() === 'playing' && session.pause()),
     stop: () => session.stop(),
     ff: () => seekBy(SEEK_MS),
     rw: () => seekBy(-SEEK_MS),

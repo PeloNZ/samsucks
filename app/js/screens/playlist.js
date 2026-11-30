@@ -1,5 +1,5 @@
 // The playlist page: a playlist's cover, title, tracks and numbering, with focus on Play and no right column.
-// Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
+// Play, Shuffle and Enter on a track start the music session and keep the page on top; the playing track's row has a marker.
 import { createHead } from '../ui/track-head.js';
 import { createTrackList } from '../ui/track-list.js';
 import { useAmbience } from '../ui/backdrop.js';
@@ -7,7 +7,7 @@ import { h } from '../util/dom.js';
 import { trackCount } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
-import { playMusic } from '../nav.js';
+import { playMusic, pressPlay } from '../nav.js';
 import { error } from '../util/log.js';
 
 /** The playlist page: tracks from any albums, numbered by place, each with its artist. */
@@ -32,7 +32,10 @@ export function PlaylistScreen(playlist) {
     head.setFocus(zone === 'buttons' ? button : -1);
     list.setActive(zone === 'list');
   }
+  // The Play button shows Pause while this playlist is the music source and not paused.
+  const showPlayState = () => head.setPlaying(music.isSource('playlist', playlist.ratingKey) && music.state() !== 'paused');
   render();
+  showPlayState();
 
   async function load() {
     try {
@@ -45,7 +48,10 @@ export function PlaylistScreen(playlist) {
   load();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
-  const off = music.onChange(list.markPlaying);
+  const off = music.onChange(() => {
+    list.markPlaying();
+    showPlayState();
+  });
   const start = source => playMusic(Object.assign({ kind: 'playlist', item: playlist }, source));
 
   return {
@@ -64,7 +70,8 @@ export function PlaylistScreen(playlist) {
             if (list.count) zone = 'list';
             break;
           case 'enter':
-            start(button === 1 ? { shuffle: true } : {});
+            if (button === 1) start({ shuffle: true });
+            else pressPlay({ kind: 'playlist', item: playlist });
             return true;
           default:
             return false;
