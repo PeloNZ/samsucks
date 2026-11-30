@@ -53,8 +53,14 @@ const MAX_FAILURES = 3; // this many playback errors in a row stop playback
 /** The message after a playback error. */
 export const CANT_PLAY = "Can't play on this device";
 
-/** Store key of the queue to resume: `{ queueId, itemId, userId, serverId, title, artist }`; title and artist name the item. */
+/** Store key of the queue to resume: `{ queueId, itemId, userId, serverId, title, artist, kind, from, key }`; title and artist name the item; kind, from and key name the source. */
 export const STORE_KEY = 'musicQueue';
+
+/**
+ * The key that names a queue source's item: `ratingKey`, or `key` for a station, which has no `ratingKey`.
+ * @param {{ ratingKey?: string, key?: string }} item
+ */
+export const sourceKey = item => item.ratingKey || item.key;
 
 /** @param {MusicDeps} deps */
 export function createMusicSession({ getServer, getUserId, store, createAudio, doc, timers, canPlay = () => true }) {
@@ -123,6 +129,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       artist: item.grandparentTitle,
       kind: source && source.kind, // a resumed queue keeps what it was made from
       from: source && source.item.title,
+      key: source && sourceKey(source.item),
     });
     if (!player) {
       player = createAudio({
@@ -459,7 +466,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       }
       if (gen !== generation || starting) return; // a play the user started during the read wins
       queueId = entry.queueId;
-      source = entry.kind ? { kind: entry.kind, item: { title: entry.from } } : null;
+      source = entry.kind ? { kind: entry.kind, item: { title: entry.from, ratingKey: entry.key } } : null;
       continuous = entry.kind === 'station';
       shuffled = !!mc.playQueueShuffled;
       hold(mc.Metadata, mc.playQueueSelectedItemID, WINDOW, mc.playQueueSelectedItemID);
@@ -552,7 +559,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
      */
     isSource(kind, ratingKey) {
       const from = starting ? pending : index >= 0 ? source : null;
-      return !!from && from.kind === kind && (from.item.ratingKey || from.item.key) === ratingKey;
+      return !!from && from.kind === kind && sourceKey(from.item) === ratingKey;
     },
 
     /** The held items after the current one, in play order. */
