@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { after, beforeEach, test } from 'node:test';
+import { FakeEl, installFakeDom } from './fake-dom.mjs';
+
+installFakeDom();
+
+const { Server } = await import('../app/js/plex/server.js');
+const { initClient } = await import('../app/js/plex/client.js');
+const { initMusic } = await import('../app/js/music/session.js');
+const { AlbumScreen } = await import('../app/js/screens/album.js');
+const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
+
+initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+
+const reset = () => {
+  router.init(new FakeEl('div'));
+  router.reset({ el: new FakeEl('div') });
+};
+beforeEach(reset);
+after(reset);
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const DIR = new URL('./fixtures/music/artist-album/', import.meta.url);
+const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8'));
+const detailOf = id => fixture('album-' + id + '-detail.json').MediaContainer.Metadata[0];
+
+// Plex behind fetch, answering with the ticket 01 probe responses.
+// `styleCalls` lists the style ids asked, in order. `hold` keeps the answers of the style ids it names until `release` runs.
+// `detail` replaces fields of an album's detail; an album with no fixture gets a matched detail with no styles.
+// `extra` adds albums to the front of a style's answer.
+function fakePlex({ hold = [], detail = {}, extra = {} } = {}) {
+  const styleCalls = [];
+  const held = {};
+  const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
+  const strip = fixture('chelsea-wolfe-albums.json').MediaContainer;
+  globalThis.fetch = async url => {
+    const u = new URL(String(url));
+    if (u.pathname === '/library/sections/5/all' && u.searchParams.get('type') === '9' && u.searchParams.get('style')) {
+      const id = u.searchParams.get('style');
+      styleCalls.push(id);
+      const mc = fixture('albums-style-' + id + '.json').MediaContainer;
+      const answer = reply({ ...mc, Metadata: [...(extra[id] || []), ...mc.Metadata] });
+      if (!hold.includes(id)) return answer;
+      return new Promise(resolve => {
+        held[id] = () => resolve(answer);
+      });
+    }
+    if (u.pathname === '/library/metadata/26788/children') return reply(strip);
+    const m = u.pathname.match(/^\/library\/metadata\/(\d+)(\/children)?$/);
+    if (!m) return { ok: false, status: 404, text: async () => '' };
+    if (m[2]) {
+      const file = 'album-' + m[1] + '-tracks.json';
+      return reply(existsSync(new URL(file, DIR)) ? fixture(file).MediaContainer : { size: 0, Metadata: [] });
+    }
+    const file = 'album-' + m[1] + '-detail.json';
+    const base = existsSync(new URL(file, DIR))
+      ? detailOf(m[1])
+      : { ...strip.Metadata.find(a => a.ratingKey === m[1]), guid: 'plex://album/x', librarySectionID: 5, Style: [] };
+    return reply({ size: 1, Metadata: [{ ...base, ...detail[m[1]] }] });
+  };
+  return { styleCalls, release: id => held[id]() };
+}
+
+async function open(id, options) {
+  const plex = fakePlex(options);
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  session.userId = 7;
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (_k, fallback) => fallback, set() {} },
+    createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 }),
+    doc: { hidden: false, addEventListener() {} },
+  });
+  const screen = AlbumScreen(detailOf(id));
+  router.push(screen);
+  await flush();
+  return { screen, ...plex };
+}
+
+const tiles = screen => screen.el.all('similar-tile').filter(t => t.style.visibility !== 'hidden');
+const labels = screen => tiles(screen).map(t => t.getAttribute('aria-label'));
+
+// Abyss (26869, Chelsea Wolfe) has four styles. Counting the albums of other artists across the four style answers by hand: the first six
+// by styles shared (2 each), ties in the order the answers list them.
+const ABYSS = [
+  'The 1975 (Deluxe Edition) · The 1975',
+  'The Optimist · Anathema',
+  'The Optimist · Anathema',
+  'AM · Arctic Monkeys',
+  'Relationship of Command · At the Drive-In',
+  'The Big Come Up · The Black Keys',
+];
+
+test('an album shows similar albums by other artists, most shared styles first', async () => {
+  const { screen } = await open('26869');
+  assert.deepEqual(labels(screen), ABYSS);
+  assert.equal(screen.el.find('album-side').find('similar-albums') !== null, true);
+});
+
+test('albums by the same artist are not similar', async () => {
+  const { screen } = await open('26869');
+  assert.equal(labels(screen).some(l => l.endsWith('· Chelsea Wolfe')), false);
+});
+
+test('an album with no styles shows no Similar albums and asks for no style', async () => {
+  const { screen, styleCalls } = await open('30246');
+  assert.equal(screen.el.find('similar-albums'), null);
+  assert.equal(screen.el.find('album-side').children.length, 0);
+  assert.deepEqual(styleCalls, []);
+});
