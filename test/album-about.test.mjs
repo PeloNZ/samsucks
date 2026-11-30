@@ -354,3 +354,29 @@ test('a late About answer for the old album does not bring back a box the new un
   await flush();
   assert.equal(side(screen).children.length, 0);
 });
+
+// Ticket 08: About this album takes the column Similar albums left. The text stays 28 px; the box shows more lines than the old six.
+test('a long review shows more than the old six lines of text (120 characters) and still opens the full text', async () => {
+  const { screen } = await open('25667');
+  const shown = screen.el
+    .find('about-bio')
+    .all('about-para')
+    .map(p => p.textContent)
+    .join('\n');
+  assert.ok(shown.length > 240, 'shown ' + shown.length);
+  screen.onKey('right');
+  screen.onKey('enter');
+  assert.ok(screen.el.find('text-panel').classList.contains('open'));
+});
+
+test('the review box keeps 28 px text and clamps to at least 12 lines inside the column', () => {
+  const css = readFileSync(new URL('../app/css/app.css', import.meta.url), 'utf8');
+  const rule = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].find(m => m[1].trim() === '.album-side .about-bio');
+  assert.ok(rule, 'rule exists');
+  assert.match(rule[2], /font-size:\s*28px/);
+  const lines = Number(/-webkit-line-clamp:\s*(\d+)/.exec(rule[2])[1]);
+  assert.ok(lines >= 12, 'clamp ' + lines);
+  // The box ends inside the bottom 5% margin line (1026 px) when the column starts at 172 px: 854 px at most.
+  const max = Number(/max-height:\s*(\d+)px/.exec(rule[2])[1]);
+  assert.ok(max <= 854 && max >= 12 * 28, 'max-height ' + max);
+});
