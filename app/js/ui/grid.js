@@ -4,7 +4,7 @@
 // focus ring moves horizontally on its own layer.
 import { h, setTransform } from '../util/dom.js';
 import { createPool, gridMove } from './pool.js';
-import { createTile, fillTile } from './tile.js';
+import { createTile, fillTile, markTile } from './tile.js';
 import { registry } from '../features/index.js';
 
 /**
@@ -153,6 +153,11 @@ export class Grid {
   select() {
     const item = this.current();
     if (item && this.onSelect) this.onSelect(item, this._index);
+  }
+
+  /** Shows or hides the playing album's mark on every tile; the owner calls it when the music session changes. */
+  markPlaying() {
+    for (const row of this.rows) for (const tile of row.tiles) markTile(tile);
   }
 
   fillRow(slot, r) {

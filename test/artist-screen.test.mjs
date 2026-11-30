@@ -8,6 +8,7 @@ const dom = installFakeDom();
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic, music } = await import('../app/js/music/session.js');
+const { playAlbum } = await import('./play-album.mjs');
 const { ArtistScreen } = await import('../app/js/screens/artist.js');
 const icons = await import('../app/js/ui/icons.js');
 const { session } = await import('../app/js/session.js');
@@ -761,4 +762,24 @@ test('Shuffle stays Shuffle and Radio shows Pause only while the artist station 
   screen.onKey('enter');
   assert.equal(music.state(), 'paused');
   assert.deepEqual(heroButton(screen, 'artist-radio'), ['Radio', icons.radio]);
+});
+
+const markedTiles = screen =>
+  shownTiles(screen)
+    .filter(t => t.find('tile-note').classList.contains('on'))
+    .map(t => t.find('tile-cap').textContent);
+
+test('the playing album shows the note mark in the Albums tab: a tile that binds later shows it, and Stop takes it away', async () => {
+  const { screen } = await open(SP);
+  await playAlbum(music, '30246'); // Adore, the first album
+  onRouter(screen);
+  inject('down');
+  inject('right');
+  assert.deepEqual(markedTiles(screen), ['Adore']);
+  await playAlbum(music, '30163'); // Oceania
+  assert.deepEqual(markedTiles(screen), ['Oceania']);
+  music.pause();
+  assert.deepEqual(markedTiles(screen), ['Oceania']);
+  music.stop();
+  assert.deepEqual(markedTiles(screen), []);
 });

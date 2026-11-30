@@ -96,6 +96,10 @@ const { HomeScreen } = await import('../app/js/screens/home.js');
 const router = await import('../app/js/router.js');
 const { initInput, inject } = await import('../app/js/input.js');
 const { session } = await import('../app/js/session.js');
+const { Server } = await import('../app/js/plex/server.js');
+const { initClient } = await import('../app/js/plex/client.js');
+const { initMusic, music } = await import('../app/js/music/session.js');
+const { playAlbum } = await import('./play-album.mjs');
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const SECTION = { key: '5', title: 'Music', type: 'artist' };
@@ -689,4 +693,48 @@ test('Left inside a Discover row moves through the row and keeps the Music scree
   inject('right');
   inject('left');
   assert.equal(router.top(), music);
+});
+
+// The music session behind the facade, on a fake audio player; playAlbum plays through it.
+function startMusic() {
+  initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (_k, fallback) => fallback, set() {} },
+    createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 }),
+    doc: { hidden: false, addEventListener() {} },
+  });
+}
+const noteTitles = screen =>
+  screen.el
+    .all('tile-note')
+    .filter(n => n.classList.contains('on'))
+    .map(n => n.parentNode.parentNode.find('tile-cap').textContent);
+
+test('the Albums grid shows the note mark on the playing album: a tile that binds later shows it, a change updates it, Stop takes it away', async () => {
+  startMusic();
+  await playAlbum(music, 'al2');
+  const { screen } = await open();
+  assert.deepEqual(noteTitles(screen), ['Album 2']);
+  await playAlbum(music, 'al5');
+  assert.deepEqual(noteTitles(screen), ['Album 5']);
+  music.pause();
+  assert.deepEqual(noteTitles(screen), ['Album 5']);
+  music.stop();
+  assert.deepEqual(noteTitles(screen), []);
+});
+
+test('Discover rows show the note mark on the playing album, and a destroyed screen stops listening', async () => {
+  startMusic();
+  const server = fakeServer();
+  server.sectionHubs = () => Promise.resolve([{ title: 'Recently added', context: 'hub.music.recent', Metadata: ALBUMS.slice(0, 4) }]);
+  const { screen } = await open(server, false);
+  assert.deepEqual(noteTitles(screen), []);
+  await playAlbum(music, 'al3');
+  assert.deepEqual(noteTitles(screen), ['Album 3']);
+  screen.destroy();
+  await playAlbum(music, 'al4');
+  assert.deepEqual(noteTitles(screen), ['Album 3']);
 });

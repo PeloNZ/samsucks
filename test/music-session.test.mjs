@@ -19,6 +19,7 @@ function track(n) {
     ratingKey: String(500 + n),
     key: '/library/metadata/' + (500 + n),
     title: 'Track ' + n,
+    parentRatingKey: n > 3 ? 'album-two' : ITEM.parentRatingKey, // tracks 4 and up come from a second album
     Media: [{ ...ITEM.Media[0], Part: [{ ...ITEM.Media[0].Part[0], key: '/library/parts/' + n + '/file.mp3' }] }],
   };
 }
@@ -1380,4 +1381,18 @@ test('a play that fails while music plays leaves the old source and the state pl
   assert.equal(music.state(), 'playing');
   assert.equal(music.isSource('album', '32270'), true);
   assert.equal(music.isSource('album', '777'), false);
+});
+
+test('currentAlbumKey is the album of the current track while it plays or pauses, follows a track from another album, and is null after stop', async () => {
+  const { music } = setup();
+  assert.equal(music.currentAlbumKey(), null);
+  await music.play({ kind: 'artist', item: { ratingKey: '32223' } });
+  assert.equal(music.currentAlbumKey(), ITEM.parentRatingKey);
+  music.pause();
+  assert.equal(music.currentAlbumKey(), ITEM.parentRatingKey);
+  music.resume();
+  await music.jump(1004);
+  assert.equal(music.currentAlbumKey(), 'album-two');
+  music.stop();
+  assert.equal(music.currentAlbumKey(), null);
 });

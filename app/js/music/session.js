@@ -676,6 +676,11 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       return () => listeners.delete(fn);
     },
 
+    /** The album ratingKey (`parentRatingKey`) of the current track while it plays or pauses; null when nothing plays. */
+    currentAlbumKey() {
+      return index >= 0 ? items[index].parentRatingKey || null : null;
+    },
+
     /** The queue item that plays now, or null. */
     current() {
       return index >= 0 ? items[index] : null;
@@ -716,6 +721,7 @@ export const music = {
   /** @param {() => void} fn */
   onChange: fn => (active ? active.onChange(fn) : () => {}),
   current: () => (active ? active.current() : null),
+  currentAlbumKey: () => (active ? active.currentAlbumKey() : null),
   next: () => (active ? active.next() : Promise.resolve()),
   previous: () => {
     if (active) active.previous();

@@ -8,6 +8,7 @@ import { error } from '../util/log.js';
 import * as icons from '../ui/icons.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { registry } from '../features/index.js';
+import { music } from '../music/session.js';
 
 const IME_DONE = 65376;
 const IME_CANCEL = 65385;
@@ -85,6 +86,9 @@ export function SearchScreen() {
     render();
     input.focus();
   }
+
+  // The screen listens until it is destroyed, also while hidden under another screen, so the album marks are right on return.
+  const off = music.onChange(() => rows.forEach(r => r.markPlaying()));
 
   input.addEventListener('input', () => {
     clearTimeout(timer);
@@ -166,6 +170,7 @@ export function SearchScreen() {
       return false;
     },
     destroy() {
+      off();
       clearTimeout(timer);
       generation++;
     },

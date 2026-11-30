@@ -525,6 +525,7 @@ The TV CPU is slow. The README records measurements.
 - `ui/row.js` and `ui/grid.js` are virtualized. They reuse a fixed pool of tiles (`ui/pool.js`, `ui/tile.js`) and move the track by `transform`. The focus ring stays still and content slides under it.
 - `ui/backdrop.js` draws the background as a 2×2 WebGL texture.
 - `ui/images.js` requests images at the exact on-screen size, which comes from the tile kind.
+- Every tile holds a note mark (`.tile-note`) for the album that holds the current track (`music.currentAlbumKey()`). A tile sets it when it binds an item (`markTile`). A screen that shows album tiles calls `markPlaying()` on its rows, grids, strip and card from `music.onChange`, and stops listening in `destroy`.
 - Animate only `transform` and `opacity`. Do not repaint large areas. Do not create DOM nodes while scrolling.
 - Measure a UI change on the TV with `__bench` before and after.
 

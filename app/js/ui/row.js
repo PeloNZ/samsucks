@@ -3,7 +3,7 @@
 // transform and the ring never repaints.
 import { h, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from './pool.js';
-import { createTile, fillTile } from './tile.js';
+import { createTile, fillTile, markTile } from './tile.js';
 import { registry } from '../features/index.js';
 
 const GAP = 28;
@@ -85,6 +85,11 @@ export class Row {
     this.pool.invalidate();
     for (const t of this.tiles) t.item = undefined;
     this.render();
+  }
+
+  /** Shows or hides the playing album's mark on every tile; the owner calls it when the music session changes. */
+  markPlaying() {
+    for (const tile of this.tiles) markTile(tile);
   }
 
   setTitle(title) {

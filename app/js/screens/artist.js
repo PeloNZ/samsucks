@@ -302,8 +302,12 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
     set(radio, 'Radio', radioIcon, notPaused && !!station && music.isSource('station', station.key));
   }
   showPlayState();
-  // The page listens until it is destroyed, also while hidden under another screen, so the buttons are right on return.
-  const off = music.onChange(showPlayState);
+  // The page listens until it is destroyed, also while hidden under another screen, so the buttons and album marks are right on return.
+  const off = music.onChange(() => {
+    showPlayState();
+    grid.markPlaying();
+    popular.markPlaying();
+  });
 
   function activate() {
     const b = heroButtons()[hero];

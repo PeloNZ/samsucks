@@ -2,7 +2,7 @@
 // Track rows are pooled: a fixed set of row elements is refilled as the list scrolls. A label or the card is one element.
 import { h, setStyle, setText, setTransform, toggleClass } from '../util/dom.js';
 import { createPool } from './pool.js';
-import { createTile, fillTile } from './tile.js';
+import { createTile, fillTile, markTile } from './tile.js';
 
 const ROW_H = 84;
 const LABEL_H = 60;
@@ -46,6 +46,8 @@ export function createPopularList({ top, height, onPlay, onOpen }) {
   let index = 0;
   let total = 0;
   let active = false;
+  /** The album card's tile, or null. */
+  let cardTile = null;
 
   const pool = createPool(POOL, {
     onAssign(slot, i) {
@@ -88,6 +90,7 @@ export function createPopularList({ top, height, onPlay, onOpen }) {
     /** @param {PopularSection[]} sections  Sections with no rows and no album are left out. The focus stays on its entry number. */
     setSections(sections) {
       statics.innerHTML = '';
+      cardTile = null;
       entries = [];
       rowList = [];
       let y = 0;
@@ -100,6 +103,7 @@ export function createPopularList({ top, height, onPlay, onOpen }) {
         if (section.album) {
           const tile = createTile('square', { caption: true });
           fillTile(tile, section.album);
+          cardTile = tile;
           const card = h('div', 'pop-card', statics);
           card.appendChild(tile.el);
           setTransform(card, 'translateY(' + y + 'px)');
@@ -116,6 +120,10 @@ export function createPopularList({ top, height, onPlay, onOpen }) {
       index = Math.max(0, Math.min(index, entries.length - 1));
       pool.invalidate();
       render();
+    },
+    /** Shows or hides the playing album's mark on the card; the owner calls it when the music session changes. */
+    markPlaying() {
+      if (cardTile) markTile(cardTile);
     },
     /** Shows the focus mark while the list has the focus. */
     setActive(on) {

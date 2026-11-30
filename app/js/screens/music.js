@@ -16,6 +16,7 @@ import { registry } from '../features/index.js';
 import { isStation, isStationHub } from '../features/music.js';
 import { openHome, openItem } from '../nav.js';
 import { error } from '../util/log.js';
+import { music } from '../music/session.js';
 import * as store from '../util/store.js';
 import { createLibrary } from '../library.js';
 import { viewKey } from '../library-view.js';
@@ -328,10 +329,17 @@ export function MusicScreen(section, opts = {}) {
     return false;
   }
 
+  // The screen listens until it is destroyed, also while hidden under another screen, so the album marks are right on return.
+  const off = music.onChange(() => {
+    grid.markPlaying();
+    rows.forEach(r => r.markPlaying());
+  });
+
   return {
     el,
     name: 'music',
     ambience,
+    destroy: off,
     onKey(action) {
       const own = current();
       if (own && own.panel.open) return own.panel.onKey(action);

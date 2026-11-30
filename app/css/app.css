@@ -547,6 +547,35 @@ html.fast .tile-img {
   background: var(--coral);
   transform-origin: 0 0;
 }
+/* The playing album's mark: the chip's quarter note over the cover, partly see-through so the cover shows. */
+.tile-note,
+.strip-note {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: rgba(11, 13, 18, 0.6);
+  color: var(--cream);
+  font: 700 36px / 56px var(--body);
+  text-align: center;
+  opacity: 0.85;
+}
+.tile-note.on,
+.strip-note.on {
+  display: block;
+}
+.strip-note {
+  top: 4px;
+  left: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  font-size: 30px;
+  line-height: 44px;
+}
 .tile-badge {
   position: absolute;
   top: 10px;
