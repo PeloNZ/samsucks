@@ -30,7 +30,8 @@ const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8')).Med
 
 // Plex behind fetch: the album's real tracks and detail from the ticket 01 probe. `mutate` edits each track.
 // `lookups` maps a title searched in the Artists library to the fixture that answers it; any other title finds nothing.
-async function open(id, mutate = t => t, lookups = {}) {
+// `tweak.item` edits the album item the screen opens from; `tweak.noDetail` makes the album detail fail. The album's artist detail always answers with the section.
+async function open(id, mutate = t => t, lookups = {}, tweak = {}) {
   const detailFile = 'album-' + id + '-detail.json';
   const detail = existsSync(new URL(detailFile, DIR))
     ? fixture(detailFile).Metadata[0]
@@ -54,7 +55,8 @@ async function open(id, mutate = t => t, lookups = {}) {
       return reply(file ? fixture('artist-by-title-' + file + '.json') : { size: 0, totalSize: 0 });
     }
     if (u.pathname === '/library/metadata/' + id + '/children') return reply({ size: tracks.length, Metadata: tracks });
-    if (u.pathname === '/library/metadata/' + id) return reply({ Metadata: [detail] });
+    if (u.pathname === '/library/metadata/' + id) return tweak.noDetail ? { ok: false, status: 500, text: async () => '' } : reply({ Metadata: [detail] });
+    if (u.pathname === '/library/metadata/' + detail.parentRatingKey) return reply({ Metadata: [{ ratingKey: detail.parentRatingKey, librarySectionID: 5 }] });
     if (u.pathname.endsWith('/children')) return reply({ size: 0, Metadata: [] }); // the album strip
     if (init.method === 'POST' && u.pathname === '/playQueues') {
       const items = tracks.map((t, i) => ({ ...t, playQueueItemID: 2000 + i }));
@@ -73,7 +75,7 @@ async function open(id, mutate = t => t, lookups = {}) {
     createAudio: () => ({ open: url => opened.push(url), stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
-  const screen = AlbumScreen(detail);
+  const screen = AlbumScreen(tweak.item ? tweak.item(detail) : detail);
   router.push(screen);
   await flush();
   return { screen, opened, calls };
@@ -112,6 +114,19 @@ test('OK on "Artists ›" lists the album artist, then the credit names; names n
   );
   assert.equal(names(screen)[1].find('artist-list-note').textContent, 'not in your library');
   assert.equal(names(screen)[2].find('artist-list-note').textContent, '');
+});
+
+test('Go to artist finds the artists when the album item has no section and its detail fails: the album artist detail names the section', async () => {
+  const bare = d => ({ ...d, librarySectionID: undefined });
+  const o = await open('27834', t => t, { 'Black Sabbath': 'black-sabbath' }, { item: bare, noDetail: true });
+  goTo(o.screen, 'Country Girl');
+  o.screen.onKey('right');
+  o.screen.onKey('enter');
+  await flush();
+  assert.equal(
+    names(o.screen)[2].classList.contains('dim'),
+    false,
+  );
 });
 
 const credited = text => t => (t.title === 'Country Girl' ? { ...t, originalTitle: text } : t);

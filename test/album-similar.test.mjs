@@ -101,6 +101,12 @@ test('an album shows similar albums by other artists, most shared styles first',
   assert.equal(screen.el.find('album-side').find('similar-albums') !== null, true);
 });
 
+test('an album detail with no guid still shows About and Similar albums', async () => {
+  const { screen } = await open('26869', { detail: { 26869: { guid: null } } });
+  assert.equal(screen.el.find('about-bio') !== null, true);
+  assert.equal(tiles(screen).length, 6);
+});
+
 test('albums by the same artist are not similar', async () => {
   const { screen } = await open('26869');
   assert.equal(
