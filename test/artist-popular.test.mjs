@@ -128,6 +128,28 @@ const rule = selector => {
 };
 const rows = screen => screen.el.all('pop-row');
 const text = (row, cls) => row.find(cls).textContent;
+const labels = screen => screen.el.all('pop-label').map(l => l.textContent);
+// Every row of the open Popular list, top to bottom: Down walks the list and each step collects the rows that are filled.
+function readList(screen, steps = 300) {
+  const seen = new Map();
+  const collect = () => {
+    for (const row of screen.el.all('pop-row')) {
+      if (row.style.visibility === 'hidden') continue;
+      const y = Number(row.style.transform.match(/translateY\((\d+)px\)/)[1]);
+      seen.set(y, [text(row, 'pop-title'), text(row, 'pop-album'), text(row, 'pop-year'), text(row, 'pop-count')]);
+    }
+  };
+  collect();
+  for (let i = 0; i < steps; i++) {
+    inject('down');
+    collect();
+  }
+  return [...seen.entries()].sort((a, b) => a[0] - b[0]).map(e => e[1]);
+}
+const toContent = () => {
+  inject('down');
+  inject('down');
+};
 
 test('a track row is one line, 84 px high: title left; album and year right, the album cut with an ellipsis', async () => {
   const { screen } = await open(SP);
@@ -145,6 +167,29 @@ test('a track row is one line, 84 px high: title left; album and year right, the
 
 test('a long album name stays whole in the row, for the CSS to cut', async () => {
   const { screen } = await open(BS);
-  const long = rows(screen).map(r => text(r, 'pop-album')).find(t => t.startsWith('We Sold Our Soul'));
+  toContent();
+  const long = readList(screen).map(r => r[1]).find(t => t.startsWith('We Sold Our Soul'));
   assert.equal(long, "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]");
+});
+
+test('Most played follows Popular, each with a small label; its rows show the play count and Popular rows show none', async () => {
+  const { screen } = await open(SP);
+  assert.deepEqual(labels(screen), ['Popular', 'Most played']);
+  toContent();
+  const all = readList(screen);
+  assert.equal(all.length, 20 + 98); // 20 popular tracks, then 98 titles of the 100 most played rows
+  assert.equal(all[0][3], '');
+  assert.deepEqual(all.slice(20, 22), [
+    ['The Everlasting Gaze', 'MACHINA/the machines of God', '2000', '9'],
+    ['Stand Inside Your Love', 'MACHINA/the machines of God', '2000', '7'],
+  ]);
+});
+
+test('Most played lists each title once: a song on several albums (Black Sabbath) shows 15 titles', async () => {
+  const { screen } = await open(BS);
+  toContent();
+  const most = readList(screen).filter(r => r[3] !== '');
+  assert.equal(most.length, 15);
+  assert.equal(most.filter(r => r[0] === 'Sabbath Bloody Sabbath').length, 1);
+  assert.equal(most.find(r => r[0] === 'Sabbath Bloody Sabbath')[3], '27');
 });
