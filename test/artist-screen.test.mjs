@@ -158,3 +158,13 @@ test('an artist the server has no genre or country for shows no facts line', asy
   const { screen } = await open(AG);
   assert.equal(screen.el.find('artist-facts').textContent, '');
 });
+
+test('the page background takes the artist\'s UltraBlurColors', async () => {
+  await open(SP);
+  assert.deepEqual(currentColors(), { topLeft: '072b60', topRight: '102f6d', bottomRight: '2b255b', bottomLeft: '15337d' });
+});
+
+test('an artist with no colours (AGONICA) takes the colours of its first album', async () => {
+  await open(AG);
+  assert.deepEqual(currentColors(), { topLeft: '1f1e1e', topRight: '973b3e', bottomRight: '923f45', bottomLeft: '4c4b50' });
+});
