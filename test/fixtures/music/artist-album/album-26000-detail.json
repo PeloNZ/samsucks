@@ -1,0 +1,308 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "26000",
+        "key": "/library/metadata/26000/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1cd403c640290877eb4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Raw Power",
+        "type": "album",
+        "title": "Between Heaven And Hell [RAW CD 104]",
+        "parentKey": "/library/metadata/25444",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Black Sabbath",
+        "summary": "",
+        "index": 1,
+        "rating": 6,
+        "year": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1995-01-01",
+        "leafCount": 15,
+        "addedAt": 1758018261,
+        "updatedAt": 1783741149,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "Between Heaven And Hell [RAW CD 104]",
+            "type": "coverPoster",
+            "url": "/library/metadata/26000/thumb/1783741149"
+          },
+          {
+            "alt": "Between Heaven And Hell [RAW CD 104]",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "182d51",
+          "topRight": "466837",
+          "bottomRight": "8e4722",
+          "bottomLeft": "2f2c2c"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Style": [
+          {
+            "id": 48472,
+            "filter": "style=48472",
+            "tag": "Heavy Metal"
+          },
+          {
+            "id": 51641,
+            "filter": "style=51641",
+            "tag": "British Metal"
+          },
+          {
+            "id": 52184,
+            "filter": "style=52184",
+            "tag": "Album Rock"
+          }
+        ],
+        "Format": [
+          {
+            "id": 48478,
+            "filter": "format=48478",
+            "tag": "Album"
+          }
+        ],
+        "Subformat": [
+          {
+            "id": 48479,
+            "filter": "subformat=48479",
+            "tag": "Compilation"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://015fa157-cb41-4d57-827c-f89b08caf40a"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 50138,
+            "filter": "mood=50138",
+            "tag": "Cold"
+          },
+          {
+            "id": 48491,
+            "filter": "mood=48491",
+            "tag": "Menacing"
+          },
+          {
+            "id": 48534,
+            "filter": "mood=48534",
+            "tag": "Angry"
+          },
+          {
+            "id": 48553,
+            "filter": "mood=48553",
+            "tag": "Somber"
+          },
+          {
+            "id": 48494,
+            "filter": "mood=48494",
+            "tag": "Hostile"
+          },
+          {
+            "id": 48693,
+            "filter": "mood=48693",
+            "tag": "Confident"
+          },
+          {
+            "id": 48783,
+            "filter": "mood=48783",
+            "tag": "Gritty"
+          },
+          {
+            "id": 48488,
+            "filter": "mood=48488",
+            "tag": "Nocturnal"
+          },
+          {
+            "id": 48724,
+            "filter": "mood=48724",
+            "tag": "Bravado"
+          },
+          {
+            "id": 48503,
+            "filter": "mood=48503",
+            "tag": "Intense"
+          },
+          {
+            "id": 48467,
+            "filter": "mood=48467",
+            "tag": "Enigmatic"
+          },
+          {
+            "id": 48707,
+            "filter": "mood=48707",
+            "tag": "Bitter"
+          },
+          {
+            "id": 48490,
+            "filter": "mood=48490",
+            "tag": "Brooding"
+          },
+          {
+            "id": 48784,
+            "filter": "mood=48784",
+            "tag": "Searching"
+          },
+          {
+            "id": 50438,
+            "filter": "mood=50438",
+            "tag": "Greasy"
+          },
+          {
+            "id": 48925,
+            "filter": "mood=48925",
+            "tag": "Yearning"
+          },
+          {
+            "id": 48640,
+            "filter": "mood=48640",
+            "tag": "Malevolent"
+          },
+          {
+            "id": 48569,
+            "filter": "mood=48569",
+            "tag": "Aggressive"
+          },
+          {
+            "id": 48677,
+            "filter": "mood=48677",
+            "tag": "Rousing"
+          },
+          {
+            "id": 48864,
+            "filter": "mood=48864",
+            "tag": "Gutsy"
+          },
+          {
+            "id": 48722,
+            "filter": "mood=48722",
+            "tag": "Trippy"
+          },
+          {
+            "id": 48492,
+            "filter": "mood=48492",
+            "tag": "Visceral"
+          },
+          {
+            "id": 48726,
+            "filter": "mood=48726",
+            "tag": "Druggy"
+          },
+          {
+            "id": 48562,
+            "filter": "mood=48562",
+            "tag": "Hypnotic"
+          },
+          {
+            "id": 48487,
+            "filter": "mood=48487",
+            "tag": "Ominous"
+          },
+          {
+            "id": 50387,
+            "filter": "mood=50387",
+            "tag": "Knotty"
+          },
+          {
+            "id": 48508,
+            "filter": "mood=48508",
+            "tag": "Tense/Anxious"
+          },
+          {
+            "id": 48495,
+            "filter": "mood=48495",
+            "tag": "Theatrical"
+          },
+          {
+            "id": 48689,
+            "filter": "mood=48689",
+            "tag": "Energetic"
+          },
+          {
+            "id": 48554,
+            "filter": "mood=48554",
+            "tag": "Urgent"
+          },
+          {
+            "id": 48821,
+            "filter": "mood=48821",
+            "tag": "Lively"
+          },
+          {
+            "id": 48484,
+            "filter": "mood=48484",
+            "tag": "Confrontational"
+          },
+          {
+            "id": 48678,
+            "filter": "mood=48678",
+            "tag": "Swaggering"
+          },
+          {
+            "id": 48873,
+            "filter": "mood=48873",
+            "tag": "Street-Smart"
+          },
+          {
+            "id": 48680,
+            "filter": "mood=48680",
+            "tag": "Passionate"
+          },
+          {
+            "id": 48489,
+            "filter": "mood=48489",
+            "tag": "Paranoid"
+          },
+          {
+            "id": 48921,
+            "filter": "mood=48921",
+            "tag": "Crunchy"
+          },
+          {
+            "id": 48682,
+            "filter": "mood=48682",
+            "tag": "Brash"
+          },
+          {
+            "id": 48504,
+            "filter": "mood=48504",
+            "tag": "Gloomy"
+          },
+          {
+            "id": 48959,
+            "filter": "mood=48959",
+            "tag": "Dreamy"
+          },
+          {
+            "id": 48557,
+            "filter": "mood=48557",
+            "tag": "Dramatic"
+          }
+        ]
+      }
+    ]
+  }
+}

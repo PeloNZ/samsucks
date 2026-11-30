@@ -1,0 +1,80 @@
+{
+  "MediaContainer": {
+    "size": 5,
+    "totalSize": 5,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "25444",
+        "key": "/library/metadata/25444/children",
+        "guid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "type": "artist",
+        "title": "Black Sabbath",
+        "index": 1,
+        "thumb": "/library/metadata/25444/thumb/1795836365",
+        "art": "/library/metadata/25444/art/1795836365",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "United Kingdom"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25758",
+        "key": "/library/metadata/25758/children",
+        "guid": "local://25758",
+        "type": "artist",
+        "title": "Black Sabbath & Ray Gillen",
+        "index": 1
+      },
+      {
+        "ratingKey": "25557",
+        "key": "/library/metadata/25557/children",
+        "guid": "local://25557",
+        "type": "artist",
+        "title": "Black Sabbath Featuring Tony Iommi",
+        "index": 1
+      },
+      {
+        "ratingKey": "25724",
+        "key": "/library/metadata/25724/children",
+        "guid": "local://25724",
+        "type": "artist",
+        "title": "Earth - (Pre Black Sabbath)",
+        "index": 1
+      },
+      {
+        "ratingKey": "25768",
+        "key": "/library/metadata/25768/children",
+        "guid": "local://25768",
+        "type": "artist",
+        "title": "Mythology (Pre-Black Sabbath)",
+        "index": 1
+      }
+    ]
+  }
+}

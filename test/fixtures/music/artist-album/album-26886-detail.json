@@ -1,0 +1,151 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "26886",
+        "key": "/library/metadata/26886/children",
+        "parentRatingKey": "26788",
+        "guid": "plex://album/5d07c5f8403c640290ad073f",
+        "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "studio": "Sargent House",
+        "type": "album",
+        "title": "Apokalypsis",
+        "parentKey": "/library/metadata/26788",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Chelsea Wolfe",
+        "summary": "Chelsea Wolfe showed she was capable of gossamer ballads and searing noise on The Grime and the Glow, but she brought more color and shade to those extremes on Apokalypsis. Wolfe recorded the album after moving to L.A.; working in a proper studio with musicians including her soon-to-be longtime collaborator Ben Chisholm, she makes the most of her more polished surroundings, just as she used The Grime and the Glow's lo-fi recording techniques to their fullest. \"Mer\" and \"Tracks (Tall Bodies)\" expand on her previous album's prettiest moments, delivering unsettling beauty that's too subtly nightmarish to be called dreamy, while \"Moses\" returns in its definitive version, all towering drums, echoing harmonies, and snarling guitars. Indeed, Apokalypsis tends toward the electric side of her doom-folk with the punky \"Demons\" and epic penultimate track \"Pale on Pale,\" which evokes sinister rites with its dive-bombing riffs, serpentine vocal melody, and foggy organ. At times, the album feels a little bit like a sampler as Wolfe tries on the different sounds at her disposal, spanning the metallic mid-album interlude \"Movie Screen,\" the caustic yet ethereal \"The Wasteland,\" and the shimmering \"Friedrichshain.\" However, things never feel scattered, and Apokalypsis' experiments lend to the album's more nuanced approach. ~ Heather Phares",
+        "index": 1,
+        "rating": 7,
+        "year": 2011,
+        "thumb": "/library/metadata/26886/thumb/1772506766",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26788/thumb/1795836469",
+        "originallyAvailableAt": "2011-01-01",
+        "leafCount": 10,
+        "addedAt": 1758018534,
+        "updatedAt": 1772506766,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "Apokalypsis",
+            "type": "coverPoster",
+            "url": "/library/metadata/26886/thumb/1772506766"
+          },
+          {
+            "alt": "Apokalypsis",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "241e1d",
+          "topRight": "894730",
+          "bottomRight": "723528",
+          "bottomLeft": "5c2721"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Style": [
+          {
+            "id": 48476,
+            "filter": "style=48476",
+            "tag": "Alternative/Indie Rock"
+          },
+          {
+            "id": 48684,
+            "filter": "style=48684",
+            "tag": "Indie Rock"
+          },
+          {
+            "id": 49094,
+            "filter": "style=49094",
+            "tag": "Indie Electronic"
+          },
+          {
+            "id": 48475,
+            "filter": "style=48475",
+            "tag": "Experimental Rock"
+          }
+        ],
+        "Format": [
+          {
+            "id": 48478,
+            "filter": "format=48478",
+            "tag": "Album"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://dbb82e50-011c-4775-8a2d-e9d524420af2"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48566,
+            "filter": "mood=48566",
+            "tag": "Atmospheric"
+          },
+          {
+            "id": 48833,
+            "filter": "mood=48833",
+            "tag": "Outrageous"
+          },
+          {
+            "id": 48490,
+            "filter": "mood=48490",
+            "tag": "Brooding"
+          },
+          {
+            "id": 48722,
+            "filter": "mood=48722",
+            "tag": "Trippy"
+          },
+          {
+            "id": 48503,
+            "filter": "mood=48503",
+            "tag": "Intense"
+          },
+          {
+            "id": 48488,
+            "filter": "mood=48488",
+            "tag": "Nocturnal"
+          },
+          {
+            "id": 49822,
+            "filter": "mood=49822",
+            "tag": "Intimate"
+          },
+          {
+            "id": 48532,
+            "filter": "mood=48532",
+            "tag": "Bleak"
+          },
+          {
+            "id": 48559,
+            "filter": "mood=48559",
+            "tag": "Volatile"
+          },
+          {
+            "id": 48508,
+            "filter": "mood=48508",
+            "tag": "Tense/Anxious"
+          }
+        ]
+      }
+    ]
+  }
+}

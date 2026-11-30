@@ -1,0 +1,48 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "totalSize": 1,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "32826",
+        "key": "/library/metadata/32826/children",
+        "guid": "plex://artist/5d07bc25403c6402904c5c51",
+        "type": "artist",
+        "title": "Puscifer",
+        "index": 1,
+        "thumb": "/library/metadata/32826/thumb/1795836844",
+        "art": "/library/metadata/32826/art/1795836844",
+        "UltraBlurColors": {
+          "topLeft": "570d10",
+          "topRight": "8a4631",
+          "bottomRight": "4c1b03",
+          "bottomLeft": "a10c17"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "United States of America"
+          }
+        ]
+      }
+    ]
+  }
+}

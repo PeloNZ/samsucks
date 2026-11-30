@@ -4,7 +4,8 @@ import { connection } from './connection.js';
 import { registry } from './features/index.js';
 import { error, warn } from './util/log.js';
 import { music } from './music/session.js';
-import { AlbumScreen, PlaylistScreen } from './screens/album.js';
+import { AlbumScreen } from './screens/album.js';
+import { PlaylistScreen } from './screens/playlist.js';
 import { ArtistScreen } from './screens/artist.js';
 import { DetailScreen } from './screens/detail.js';
 import { LibraryScreen } from './screens/library.js';
@@ -95,6 +96,36 @@ export function libraryRoute(section, reg = registry) {
 
 export function openLibrary(section) {
   openRoute(libraryRoute(section));
+}
+
+/**
+ * The route to a music library of one item type, filtered by one tag. The filter is a view that is not saved.
+ * @param {{ key: string|number, title: string }} section  The music section.
+ * @param {8 | 9} itemType  8 opens Artists, 9 opens Albums.
+ * @param {{ id: string, key: string|number, title: string }} filter  The filter id ('style' or 'mood'), the tag id and the tag name.
+ * @param {import('./features/registry.js').Registry} [reg]
+ * @returns {import('./features/registry.js').Route | null}
+ */
+export function tagLibraryRoute(section, itemType, filter, reg = registry) {
+  const owner = reg.sectionWithView(itemType);
+  if (!owner) return null;
+  return {
+    screen: owner.entry.screen,
+    item: { type: owner.type, key: String(section.key), title: section.title },
+    opts: { itemType, filter: { id: filter.id, key: String(filter.key), title: filter.title } },
+  };
+}
+
+/**
+ * Opens the library of one item type in the music section of an artist or album detail, filtered by one of its chips.
+ * @param {{ librarySectionID: string|number, librarySectionTitle: string }} detail
+ * @param {8 | 9} itemType
+ * @param {string} key  The chip row key: 'Style' or 'Mood'.
+ * @param {{ id: number, tag: string }} tag
+ */
+export function openDetailTag(detail, itemType, key, tag) {
+  const section = { key: detail.librarySectionID, title: detail.librarySectionTitle };
+  openRoute(tagLibraryRoute(section, itemType, { id: key.toLowerCase(), key: tag.id, title: tag.tag }));
 }
 
 export function openSearch() {

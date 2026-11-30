@@ -1,0 +1,690 @@
+{
+  "MediaContainer": {
+    "size": 16,
+    "allowSync": true,
+    "art": "/library/metadata/26788/art/1795836469",
+    "grandparentRatingKey": 26788,
+    "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+    "grandparentTitle": "Chelsea Wolfe",
+    "identifier": "com.plexapp.plugins.library",
+    "key": "26869",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "parentIndex": 1,
+    "parentTitle": "Abyss (Deluxe Edition)",
+    "parentYear": 2016,
+    "summary": "On Abyss, Chelsea Wolfe brings the heaviness in her music to the fore in a way that's more natural, and more compelling, than merely \"going metal.\" Given the darkness and drama present even on her unplugged album Unknown Rooms -- as well as tours and collaborations with artists such as Russian Circles -- it was inevitable that she'd embrace her metal leanings more fully, but Abyss exceeds expectations. As always, she enlists old and new collaborators to help her bring these songs to their full, heavy glory. Along with her longtime bandmates Ben Chisholm and Dylan Fujioka, this time the players include Russian Circles' Mike Sullivan and True Widow's D.H. Phillips, and their contributions make each of the album's meditations on love and loss feel like an event. \"Iron Moon\" -- which was inspired by the poetry of a suicidal Chinese factory worker -- alone boasts guitars that shift from a viper's nest to folky delicacy to obliterating blasts. This heaviness is a perfect contrast to Wolfe's vocals, which sound clearer, purer and in the case of \"Dragged Out,\" where they hover like tortured souls over a pit of lower-than-low riffs, eerier than ever. However, Wolfe is too much of an artist to just rely on metal tropes, and many of Abyss' best songs defy easy classification. She pairs tightly wound industrial beats and swooning vocals with doom metal guitars on \"Carrion Flowers\" for an effect that's alternately slinky and head-banging; \"After the Fall\" is even more eclectic, combining deconstructed electronics and seething riffs in an unsettling and captivating fashion. Meanwhile, the stand-out \"Survive\" focuses on her vocals -- which have an R&B cool to them here -- and thundering drums for its formidable, desperate sensuality. Wolfe also finds time to honor the ethereal side of her music, and respites such as the string-driven \"Grey Days\" and \"Crazy Love,\" and the gorgeous \"Maw\" are gentler but no less compelling than the album's climaxes. More than ever, Abyss proves that she knows when to unleash her full fury and when to rein it in, and the results are stunning. ~ Heather Phares",
+    "thumb": "/library/metadata/26869/thumb/1772506763",
+    "title1": "Chelsea Wolfe",
+    "title2": "Abyss (Deluxe Edition)",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "26870",
+        "key": "/library/metadata/26870",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3c403c640290e254ee",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Carrion Flowers",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 85533,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 290768,
+        "addedAt": 1755425380,
+        "updatedAt": 1795836471,
+        "Image": [
+          {
+            "alt": "Carrion Flowers",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Carrion Flowers",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26871",
+        "key": "/library/metadata/26871",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3b403c640290e24dff",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Iron Moon",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 75068,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 346880,
+        "addedAt": 1755425369,
+        "updatedAt": 1795836471,
+        "Image": [
+          {
+            "alt": "Iron Moon",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Iron Moon",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26872",
+        "key": "/library/metadata/26872",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3b403c640290e24edd",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Dragged Out",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 59249,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 260545,
+        "addedAt": 1755425372,
+        "updatedAt": 1795836471,
+        "Image": [
+          {
+            "alt": "Dragged Out",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Dragged Out",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26873",
+        "key": "/library/metadata/26873",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3b403c640290e250e4",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Maw",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 52521,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 354377,
+        "addedAt": 1755425363,
+        "updatedAt": 1795836471,
+        "Image": [
+          {
+            "alt": "Maw",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Maw",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26874",
+        "key": "/library/metadata/26874",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3b403c640290e2508b",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Grey Days",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 53399,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 319791,
+        "addedAt": 1755425358,
+        "updatedAt": 1795836471,
+        "Image": [
+          {
+            "alt": "Grey Days",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Grey Days",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26875",
+        "key": "/library/metadata/26875",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3b403c640290e24f6c",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "After the Fall",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 57705,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 335934,
+        "addedAt": 1755425360,
+        "updatedAt": 1795836471,
+        "Image": [
+          {
+            "alt": "After the Fall",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "After the Fall",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26876",
+        "key": "/library/metadata/26876",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3b403c640290e24f1d",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Crazy Love",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 48541,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 213838,
+        "addedAt": 1755425370,
+        "updatedAt": 1795836471,
+        "Image": [
+          {
+            "alt": "Crazy Love",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Crazy Love",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26877",
+        "key": "/library/metadata/26877",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3c403c640290e25666",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Simple Death",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 49773,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 322324,
+        "addedAt": 1755425380,
+        "updatedAt": 1795836471,
+        "Image": [
+          {
+            "alt": "Simple Death",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Simple Death",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26878",
+        "key": "/library/metadata/26878",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3b403c640290e25046",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Survive",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 55127,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 338808,
+        "addedAt": 1755425367,
+        "updatedAt": 1795836472,
+        "Image": [
+          {
+            "alt": "Survive",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Survive",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26879",
+        "key": "/library/metadata/26879",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3b403c640290e25224",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Color of Blood",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "ratingCount": 47422,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 288653,
+        "addedAt": 1755425345,
+        "updatedAt": 1795836472,
+        "Image": [
+          {
+            "alt": "Color of Blood",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Color of Blood",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26880",
+        "key": "/library/metadata/26880",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07ed3c403c640290e25723",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "The Abyss",
+        "titleSort": "Abyss",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "ratingCount": 40974,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 252368,
+        "addedAt": 1755425379,
+        "updatedAt": 1795836472,
+        "Image": [
+          {
+            "alt": "The Abyss",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "The Abyss",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26881",
+        "key": "/library/metadata/26881",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07f3d6403c64029033c1de",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Hypnos (Bonus Track)",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "ratingCount": 13684,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 241266,
+        "addedAt": 1755425353,
+        "updatedAt": 1795836472,
+        "Image": [
+          {
+            "alt": "Hypnos (Bonus Track)",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Hypnos (Bonus Track)",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26882",
+        "key": "/library/metadata/26882",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07f3d7403c64029033c703",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Flame (Bonus Track)",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "ratingCount": 8782,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 218044,
+        "addedAt": 1755425367,
+        "updatedAt": 1795836472,
+        "Image": [
+          {
+            "alt": "Flame (Bonus Track)",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Flame (Bonus Track)",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26883",
+        "key": "/library/metadata/26883",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07f417403c64029036d2d1",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Grey Days (Demo) [Bonus Track]",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 1,
+        "ratingCount": 2716,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 354403,
+        "addedAt": 1755425351,
+        "updatedAt": 1795836472,
+        "Image": [
+          {
+            "alt": "Grey Days (Demo) [Bonus Track]",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Grey Days (Demo) [Bonus Track]",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26884",
+        "key": "/library/metadata/26884",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07f417403c64029036d490",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Simple Death (Demo) [Bonus Track]",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 15,
+        "parentIndex": 1,
+        "ratingCount": 2317,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 318406,
+        "addedAt": 1755425353,
+        "updatedAt": 1795836472,
+        "Image": [
+          {
+            "alt": "Simple Death (Demo) [Bonus Track]",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Simple Death (Demo) [Bonus Track]",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26885",
+        "key": "/library/metadata/26885",
+        "parentRatingKey": "26869",
+        "grandparentRatingKey": "26788",
+        "guid": "plex://track/5d07f417403c64029036d68a",
+        "parentGuid": "plex://album/5d07c948403c640290c74b39",
+        "grandparentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "parentStudio": "Sargent House",
+        "type": "track",
+        "title": "Survive (Demo) [Bonus Track]",
+        "grandparentKey": "/library/metadata/26788",
+        "parentKey": "/library/metadata/26869",
+        "grandparentTitle": "Chelsea Wolfe",
+        "parentTitle": "Abyss (Deluxe Edition)",
+        "summary": "",
+        "index": 16,
+        "parentIndex": 1,
+        "ratingCount": 2240,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26869/thumb/1772506763",
+        "grandparentThumb": "/library/metadata/26788/thumb/1795836469",
+        "grandparentArt": "/library/metadata/26788/art/1795836469",
+        "duration": 334733,
+        "addedAt": 1755425364,
+        "updatedAt": 1795836472,
+        "Image": [
+          {
+            "alt": "Survive (Demo) [Bonus Track]",
+            "type": "coverPoster",
+            "url": "/library/metadata/26788/thumb/1795836469"
+          },
+          {
+            "alt": "Survive (Demo) [Bonus Track]",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ]
+      }
+    ]
+  }
+}

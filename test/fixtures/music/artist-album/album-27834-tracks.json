@@ -1,0 +1,561 @@
+{
+  "MediaContainer": {
+    "size": 14,
+    "allowSync": true,
+    "art": "/library/metadata/26980/art/1795836969",
+    "grandparentRatingKey": 26980,
+    "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+    "grandparentTitle": "DIO",
+    "identifier": "com.plexapp.plugins.library",
+    "key": "27834",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "parentIndex": 1,
+    "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+    "parentYear": 2011,
+    "thumb": "/library/metadata/27834/thumb/1758018875",
+    "title1": "DIO",
+    "title2": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "27835",
+        "key": "/library/metadata/27835",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27835",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "The Mob Rules",
+        "titleSort": "Mob Rules",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 192574,
+        "addedAt": 1755424461,
+        "Image": [
+          {
+            "alt": "The Mob Rules",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "The Mob Rules",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27836",
+        "key": "/library/metadata/27836",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27836",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Voodoo",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 272457,
+        "addedAt": 1755424462,
+        "Image": [
+          {
+            "alt": "Voodoo",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Voodoo",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27837",
+        "key": "/library/metadata/27837",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27837",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Country Girl",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "originalTitle": "Ronnie James Dio feat Black Sabbath",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 242912,
+        "addedAt": 1755424462,
+        "Image": [
+          {
+            "alt": "Country Girl",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Country Girl",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27838",
+        "key": "/library/metadata/27838",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27838",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Holy Diver",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 350667,
+        "addedAt": 1755424506,
+        "Image": [
+          {
+            "alt": "Holy Diver",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Holy Diver",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27839",
+        "key": "/library/metadata/27839",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27839",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Rainbow In The Dark",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 253779,
+        "addedAt": 1755424489,
+        "Image": [
+          {
+            "alt": "Rainbow In The Dark",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Rainbow In The Dark",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27840",
+        "key": "/library/metadata/27840",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27840",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "We Rock",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 273658,
+        "addedAt": 1755424496,
+        "Image": [
+          {
+            "alt": "We Rock",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "We Rock",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27841",
+        "key": "/library/metadata/27841",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27841",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Rock'n'Roll Children",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 271908,
+        "addedAt": 1755424491,
+        "Image": [
+          {
+            "alt": "Rock'n'Roll Children",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Rock'n'Roll Children",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27842",
+        "key": "/library/metadata/27842",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27842",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "All The Fools Sailed Away",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 431647,
+        "addedAt": 1755424505,
+        "Image": [
+          {
+            "alt": "All The Fools Sailed Away",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "All The Fools Sailed Away",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27843",
+        "key": "/library/metadata/27843",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27843",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "I",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 310360,
+        "addedAt": 1755424539,
+        "Image": [
+          {
+            "alt": "I",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "I",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27844",
+        "key": "/library/metadata/27844",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27844",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Push",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 247092,
+        "addedAt": 1755424478,
+        "Image": [
+          {
+            "alt": "Push",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Push",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27845",
+        "key": "/library/metadata/27845",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27845",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "One More For The Road",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 197694,
+        "addedAt": 1755424539,
+        "Image": [
+          {
+            "alt": "One More For The Road",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "One More For The Road",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27846",
+        "key": "/library/metadata/27846",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27846",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Shadow Of The Wind",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 337737,
+        "addedAt": 1755424539,
+        "Image": [
+          {
+            "alt": "Shadow Of The Wind",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Shadow Of The Wind",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27847",
+        "key": "/library/metadata/27847",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27847",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Neon Knights [Live]",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 469733,
+        "addedAt": 1755424469,
+        "Image": [
+          {
+            "alt": "Neon Knights [Live]",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Neon Knights [Live]",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      },
+      {
+        "ratingKey": "27848",
+        "key": "/library/metadata/27848",
+        "parentRatingKey": "27834",
+        "grandparentRatingKey": "26980",
+        "guid": "local://27848",
+        "parentGuid": "local://27834",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "track",
+        "title": "Bible Black",
+        "grandparentKey": "/library/metadata/26980",
+        "parentKey": "/library/metadata/27834",
+        "grandparentTitle": "DIO",
+        "parentTitle": "The Ronnie James Dio Story : Mightier Than The Sword [CD 2]",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 1,
+        "parentYear": 2011,
+        "thumb": "/library/metadata/27834/thumb/1758018875",
+        "art": "/library/metadata/26980/art/1795836969",
+        "parentThumb": "/library/metadata/27834/thumb/1758018875",
+        "grandparentThumb": "/library/metadata/26980/thumb/1795836969",
+        "grandparentArt": "/library/metadata/26980/art/1795836969",
+        "duration": 388466,
+        "addedAt": 1755424507,
+        "Image": [
+          {
+            "alt": "Bible Black",
+            "type": "coverPoster",
+            "url": "/library/metadata/26980/thumb/1795836969"
+          },
+          {
+            "alt": "Bible Black",
+            "type": "background",
+            "url": "/library/metadata/26980/art/1795836969"
+          }
+        ]
+      }
+    ]
+  }
+}

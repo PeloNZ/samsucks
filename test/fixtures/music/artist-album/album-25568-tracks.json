@@ -1,0 +1,1745 @@
+{
+  "MediaContainer": {
+    "size": 40,
+    "allowSync": true,
+    "art": "/library/metadata/25444/art/1795836365",
+    "grandparentRatingKey": 25444,
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentTitle": "Black Sabbath",
+    "identifier": "com.plexapp.plugins.library",
+    "key": "25568",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "parentIndex": 1,
+    "parentTitle": "Mob Rules [1989, 23PD-126]",
+    "parentYear": 1981,
+    "summary": "After a steady decline in both inspiration, mental stability, and commercial appeal throughout the second half of the '70s, metal icons Black Sabbath were reborn with 1980's Heaven and Hell. The album would be their first with new vocalist Ronnie James Dio, whose passionate, controlled wail broke new ground for the band and helped drive a comeback. 1981's Mob Rules was a quick follow-up to Heaven and Hell, continuing the momentum of that record's energy as well as its shift away from dark metal to more commercial hard rock. Tony Iommi's signature guitar playing takes on new forms throughout the album, with Zeppelin-esque riffing on \"Slipping Away,\" slithering bluesy rock playing on \"Voodoo,\" and a strikingly different approach to soloing, shifting from the laser-focused slow burn of early Sabbath albums to a more frenetic, technically showy style on some tracks. Speedy album opener \"Turn Up the Night\" is one of the more spirited and pop-friendly moments of any Sabbath record, with a hooky and melodic chorus and Iommi running through fast-paced leads and trills that were no doubt taking notes from Eddie Van Halen, who was perhaps the most celebrated guitarist in the world in 1981. Mob Rules delved more into experimentation with keyboards and synthesizers, with auxiliary player Geoff Nicholls adding cinematic synth bedding to the epic churn of \"The Sign of the Southern Cross\" and spacy atmosphere to \"Falling Off the Edge of the World,\" among other synth contributions. New drummer Vinny Appice replaced original Sabbath drummer Bill Ward, pushing the sound even further from the band's original sludgy approach. These changes, along with Dio's fantasy-based lyrics and a red-lined mix by producer Martin Birch put Mob Rules closer in line with the emerging New Wave of British Heavy Metal than the druggy devil-worshiping doom metal Black Sabbath first built their name on. While it was a solid album, Mob Rules might have followed the template established on Heaven and Hell a little too closely. The pacing and flow of the record was almost identical to its predecessor, from the chuggy opener of \"Turn Up the Night\" mirroring Heaven and Hell's \"Neon Nights\" straight through to final track \"Over and Over\" feeling like a continuation of \"Lonely Is the Word,\" the searching, midtempo finale of the previous album. It didn't sell quite as well as Heaven and Hell, and Dio and Appice left the band soon afterward, (though Dio's relationship with Sabbath would be complex and sprawling) leaving Black Sabbath to reconfigure throughout the '80s with mixed results. Mob Rules and Heaven and Hell work well as each other's companion pieces, making the first round of Dio-fronted Sabbath material a bright spot surrounded by relatively grim efforts on either side. ~ Fred Thomas",
+    "thumb": "/library/metadata/25568/thumb/1783741196",
+    "title1": "Black Sabbath",
+    "title2": "Mob Rules [1989, 23PD-126]",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "25569",
+        "key": "/library/metadata/25569",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff60",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Turn Up The Night",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 140223,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 223268,
+        "addedAt": 1755425026,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Turn Up The Night",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Turn Up The Night",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26715",
+        "key": "/library/metadata/26715",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff60",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Turn Up the Night (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 140223,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 222093,
+        "addedAt": 1755424904,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Turn Up the Night (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Turn Up the Night (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25570",
+        "key": "/library/metadata/25570",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff62",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Voodoo",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 123960,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 273397,
+        "addedAt": 1755424995,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Voodoo",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Voodoo",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26716",
+        "key": "/library/metadata/26716",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff62",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Voodoo (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 123960,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 272378,
+        "addedAt": 1755424904,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Voodoo (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Voodoo (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25571",
+        "key": "/library/metadata/25571",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff64",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Sign Of The Southern Cross",
+        "titleSort": "Sign Of The Southern Cross",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 93591,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 470047,
+        "addedAt": 1755425033,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "The Sign Of The Southern Cross",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Sign Of The Southern Cross",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26717",
+        "key": "/library/metadata/26717",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff64",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Sign of the Southern Cross (2021 Remaster)",
+        "titleSort": "Sign of the Southern Cross (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 93591,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 469760,
+        "addedAt": 1755424913,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "The Sign of the Southern Cross (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Sign of the Southern Cross (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25572",
+        "key": "/library/metadata/25572",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff66",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "E5150",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 84897,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 170318,
+        "addedAt": 1755424991,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "E5150",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "E5150",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26718",
+        "key": "/library/metadata/26718",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff66",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "E5150 (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 84897,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 169273,
+        "addedAt": 1755424904,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "E5150 (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "E5150 (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25573",
+        "key": "/library/metadata/25573",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff69",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Mob Rules",
+        "titleSort": "Mob Rules",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 149606,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 195631,
+        "addedAt": 1755425034,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "The Mob Rules",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Mob Rules",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26719",
+        "key": "/library/metadata/26719",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff69",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Mob Rules (2021 Remaster)",
+        "titleSort": "Mob Rules (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 149606,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 195343,
+        "addedAt": 1755424899,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "The Mob Rules (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Mob Rules (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25574",
+        "key": "/library/metadata/25574",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff6b",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Country Girl",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 97830,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 243513,
+        "addedAt": 1755425034,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Country Girl",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Country Girl",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26720",
+        "key": "/library/metadata/26720",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff6b",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Country Girl (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 97830,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 242677,
+        "addedAt": 1755424848,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Country Girl (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Country Girl (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25575",
+        "key": "/library/metadata/25575",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff6c",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Slipping Away",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 77405,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 226272,
+        "addedAt": 1755424987,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Slipping Away",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Slipping Away",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26721",
+        "key": "/library/metadata/26721",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff6c",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Slipping Away (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 77405,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 225724,
+        "addedAt": 1755424967,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Slipping Away (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Slipping Away (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25576",
+        "key": "/library/metadata/25576",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff6d",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Falling Off The Edge Of The World",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 76249,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 304169,
+        "addedAt": 1755425034,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Falling Off The Edge Of The World",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Falling Off The Edge Of The World",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26722",
+        "key": "/library/metadata/26722",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff6d",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Falling Off the Edge of the World (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 76249,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 303438,
+        "addedAt": 1755424893,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Falling Off the Edge of the World (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Falling Off the Edge of the World (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25577",
+        "key": "/library/metadata/25577",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff6f",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Over And Over",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 73436,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 330605,
+        "addedAt": 1755425034,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Over And Over",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Over And Over",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26723",
+        "key": "/library/metadata/26723",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f4ff6f",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Over and Over (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 73436,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 330814,
+        "addedAt": 1755424946,
+        "updatedAt": 1795836419,
+        "Image": [
+          {
+            "alt": "Over and Over (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Over and Over (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26724",
+        "key": "/library/metadata/26724",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07dab4403c640290e784e1",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Mob Rules (Heavy Metal Soundtrack Version) (2021 Remaster)",
+        "titleSort": "Mob Rules (Heavy Metal Soundtrack Version) (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 193906,
+        "addedAt": 1755424946,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "The Mob Rules (Heavy Metal Soundtrack Version) (2021 Remaster)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Mob Rules (Heavy Metal Soundtrack Version) (2021 Remaster)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26725",
+        "key": "/library/metadata/26725",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07dab4403c640290e784df",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Die Young (Live B-Side)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 243983,
+        "addedAt": 1755424850,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "Die Young (Live B-Side)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Die Young (Live B-Side)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26726",
+        "key": "/library/metadata/26726",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2ddd81266002d2b466a",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Mob Rules (2019 Remix)",
+        "titleSort": "Mob Rules (2019 Remix)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 204277,
+        "addedAt": 1755424946,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "The Mob Rules (2019 Remix)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Mob Rules (2019 Remix)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26727",
+        "key": "/library/metadata/26727",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07d442403c6402907b236b",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Country Girl (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 239124,
+        "addedAt": 1755424858,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "Country Girl (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Country Girl (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26728",
+        "key": "/library/metadata/26728",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2dd95950f002db44e38",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Slipping Away (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 195578,
+        "addedAt": 1755424967,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "Slipping Away (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Slipping Away (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26729",
+        "key": "/library/metadata/26729",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2ddfec8ea002c06fcc8",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Mob Rules (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+        "titleSort": "Mob Rules (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 15,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 201822,
+        "addedAt": 1755424946,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "The Mob Rules (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Mob Rules (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26730",
+        "key": "/library/metadata/26730",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2ddc64020002c890c90",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Voodoo (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 16,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 346200,
+        "addedAt": 1755424946,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "Voodoo (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Voodoo (Live at the Hammersmith Odeon, London, UK, 12/31/1981)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26731",
+        "key": "/library/metadata/26731",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee041b14760002de97e54",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Intro (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 17,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 59193,
+        "addedAt": 1755424852,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "Intro (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Intro (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26732",
+        "key": "/library/metadata/26732",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2dd65a5a9002c461fd3",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Neon Knights (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 18,
+        "parentIndex": 1,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 265508,
+        "addedAt": 1755424905,
+        "updatedAt": 1758018461,
+        "Image": [
+          {
+            "alt": "Neon Knights (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Neon Knights (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26701",
+        "key": "/library/metadata/26701",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2d21aeb27002c23a38e",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "N.I.B. (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 362919,
+        "addedAt": 1755424972,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "N.I.B. (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "N.I.B. (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26702",
+        "key": "/library/metadata/26702",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2d25ad8d4002d712985",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Children of the Sea (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 433998,
+        "addedAt": 1755424860,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Children of the Sea (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Children of the Sea (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26703",
+        "key": "/library/metadata/26703",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2d2b14760002de993d3",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Voodoo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 352679,
+        "addedAt": 1755424914,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Voodoo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Voodoo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26704",
+        "key": "/library/metadata/26704",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2d253b2b5002c40a661",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Black Sabbath (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 450168,
+        "addedAt": 1755424946,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Black Sabbath (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Black Sabbath (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26705",
+        "key": "/library/metadata/26705",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2d2ae310f002ce3771e",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "War Pigs (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 439275,
+        "addedAt": 1755424867,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "War Pigs (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "War Pigs (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26706",
+        "key": "/library/metadata/26706",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2d2afeda7002d37831a",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Drum Solo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 186775,
+        "addedAt": 1755424870,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Drum Solo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Drum Solo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26707",
+        "key": "/library/metadata/26707",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2dde60827002c9913e0",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Iron Man (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 489456,
+        "addedAt": 1755424906,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Iron Man (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Iron Man (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26708",
+        "key": "/library/metadata/26708",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2dd884b60002d66420b",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Mob Rules (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "titleSort": "Mob Rules (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 216215,
+        "addedAt": 1755424873,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "The Mob Rules (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Mob Rules (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26709",
+        "key": "/library/metadata/26709",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2dd213da0002d853296",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Heaven and Hell (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 584463,
+        "addedAt": 1755425026,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Heaven and Hell (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Heaven and Hell (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26710",
+        "key": "/library/metadata/26710",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2ddf74324002c4e4dc8",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Guitar Solo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 190354,
+        "addedAt": 1755424916,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Guitar Solo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Guitar Solo (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26711",
+        "key": "/library/metadata/26711",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee2dd6c9fc1002c718b6a",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "The Sign of the Southern Cross (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "titleSort": "Sign of the Southern Cross (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 449488,
+        "addedAt": 1755424973,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "The Sign of the Southern Cross (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Sign of the Southern Cross (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26712",
+        "key": "/library/metadata/26712",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee064fe3080002ddb4981",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Paranoid (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 210050,
+        "addedAt": 1755424865,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Paranoid (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Paranoid (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26713",
+        "key": "/library/metadata/26713",
+        "parentRatingKey": "25568",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/603ee0648fe672002c0b72d9",
+        "parentGuid": "plex://album/5d07c180403c64029084d123",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Rhino",
+        "type": "track",
+        "title": "Children of the Grave (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25568",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Mob Rules [1989, 23PD-126]",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 2,
+        "parentYear": 1981,
+        "thumb": "/library/metadata/25568/thumb/1783741196",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25568/thumb/1783741196",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 327941,
+        "addedAt": 1755424918,
+        "updatedAt": 1758018456,
+        "Image": [
+          {
+            "alt": "Children of the Grave (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Children of the Grave (Live at Portland Memorial Coliseum, Portland, OR, 4/22/1982)",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      }
+    ]
+  }
+}

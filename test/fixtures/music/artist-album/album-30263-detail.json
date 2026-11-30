@@ -1,0 +1,83 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "30263",
+        "key": "/library/metadata/30263/children",
+        "parentRatingKey": "30087",
+        "guid": "plex://album/5d07c670403c640290b1139d",
+        "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "studio": "[no label]",
+        "type": "album",
+        "title": "Adore Demos II",
+        "parentKey": "/library/metadata/30087",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Smashing Pumpkins",
+        "summary": "",
+        "index": 1,
+        "year": 1999,
+        "thumb": "/library/metadata/30263/thumb/1772680076",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30087/thumb/1795836640",
+        "originallyAvailableAt": "1999-01-01",
+        "leafCount": 17,
+        "addedAt": 1758019278,
+        "updatedAt": 1772680076,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "Adore Demos II",
+            "type": "coverPoster",
+            "url": "/library/metadata/30263/thumb/1772680076"
+          },
+          {
+            "alt": "Adore Demos II",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "2a2f2a",
+          "topRight": "32332c",
+          "bottomRight": "444c44",
+          "bottomLeft": "15160f"
+        },
+        "Format": [
+          {
+            "id": 48478,
+            "filter": "format=48478",
+            "tag": "Album"
+          }
+        ],
+        "Subformat": [
+          {
+            "id": 48656,
+            "filter": "subformat=48656",
+            "tag": "Demo"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://1b40b1db-a11f-4206-8f69-5acf863a0c56"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48490,
+            "filter": "mood=48490",
+            "tag": "Brooding"
+          }
+        ]
+      }
+    ]
+  }
+}

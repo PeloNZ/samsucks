@@ -1,0 +1,221 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "26324",
+        "key": "/library/metadata/26324/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c17d403c64029084b737",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Rhino",
+        "type": "album",
+        "title": "Black Box... [R2 73923]: Black Sabbath",
+        "parentKey": "/library/metadata/25444",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Black Sabbath",
+        "summary": "Black Sabbath's debut album is the birth of heavy metal as we now know it. Compatriots like Blue Cheer, Led Zeppelin, and Deep Purple were already setting new standards for volume and heaviness in the realms of psychedelia, blues-rock, and prog rock. Yet of these metal pioneers, Sabbath are the only one whose sound today remains instantly recognizable as heavy metal, even after decades of evolution in the genre. Circumstance certainly played some role in the birth of this musical revolution -- the sonic ugliness reflecting the bleak industrial nightmare of Birmingham; guitarist Tony Iommi's loss of two fingertips, which required him to play slower and to slacken the strings by tuning his guitar down, thus creating Sabbath's signature style. These qualities set the band apart, but they weren't wholly why this debut album transcends its clear roots in blues-rock and psychedelia to become something more. Sabbath's genius was finding the hidden malevolence in the blues, and then bludgeoning the listener over the head with it. Take the legendary album-opening title cut. The standard pentatonic blues scale always added the tritone, or flatted fifth, as the so-called \"blues note\"; Sabbath simply extracted it and came up with one of the simplest yet most definitive heavy metal riffs of all time. Thematically, most of heavy metal's great lyrical obsessions are not only here, they're all crammed onto side one. \"Black Sabbath,\" \"The Wizard,\" \"Behind the Wall of Sleep,\" and \"N.I.B.\" evoke visions of evil, paganism, and the occult as filtered through horror films and the writings of J.R.R. Tolkien, H.P. Lovecraft, and Dennis Wheatley. Even if the album ended here, it would still be essential listening. Unfortunately, much of side two is given over to loose blues-rock jamming learned through Cream, which plays squarely into the band's limitations. For all his stylistic innovations and strengths as a composer, Iommi isn't a hugely accomplished soloist. By the end of the murky, meandering, ten-minute cover of the Aynsley Dunbar Retaliation's \"Warning,\" you can already hear him recycling some of the same simple blues licks he used on side one (plus, the word \"warn\" never even appears in the song, because Ozzy Osbourne misheard the original lyrics). (The British release included another cover, a version of Crow's \"Evil Woman\" that doesn't quite pack the muscle of the band's originals; the American version substituted \"Wicked World,\" which is much preferred by fans.) But even if the seams are still showing on this quickly recorded document, Black Sabbath is nonetheless a revolutionary debut whose distinctive ideas merely await a bit more focus and development. Henceforth Black Sabbath would forge ahead with a vision that was wholly theirs. ~ Steve Huey",
+        "index": 1,
+        "rating": 9,
+        "year": 1970,
+        "thumb": "/library/metadata/26324/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "leafCount": 6,
+        "addedAt": 1758018124,
+        "updatedAt": 1783741149,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "Black Box... [R2 73923]: Black Sabbath",
+            "type": "coverPoster",
+            "url": "/library/metadata/26324/thumb/1783741149"
+          },
+          {
+            "alt": "Black Box... [R2 73923]: Black Sabbath",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "4b1e1a",
+          "topRight": "86312b",
+          "bottomRight": "713329",
+          "bottomLeft": "923f45"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Style": [
+          {
+            "id": 52184,
+            "filter": "style=52184",
+            "tag": "Album Rock"
+          },
+          {
+            "id": 48982,
+            "filter": "style=48982",
+            "tag": "Hard Rock"
+          },
+          {
+            "id": 48472,
+            "filter": "style=48472",
+            "tag": "Heavy Metal"
+          },
+          {
+            "id": 51641,
+            "filter": "style=51641",
+            "tag": "British Metal"
+          }
+        ],
+        "Format": [
+          {
+            "id": 48478,
+            "filter": "format=48478",
+            "tag": "Album"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://c00bd7fd-cd9e-4b4f-a9c1-ad9d07d2258a"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48707,
+            "filter": "mood=48707",
+            "tag": "Bitter"
+          },
+          {
+            "id": 48532,
+            "filter": "mood=48532",
+            "tag": "Bleak"
+          },
+          {
+            "id": 48971,
+            "filter": "mood=48971",
+            "tag": "Spooky"
+          },
+          {
+            "id": 50138,
+            "filter": "mood=50138",
+            "tag": "Cold"
+          },
+          {
+            "id": 48463,
+            "filter": "mood=48463",
+            "tag": "Nihilistic"
+          },
+          {
+            "id": 48959,
+            "filter": "mood=48959",
+            "tag": "Dreamy"
+          },
+          {
+            "id": 48486,
+            "filter": "mood=48486",
+            "tag": "Angst-Ridden"
+          },
+          {
+            "id": 48508,
+            "filter": "mood=48508",
+            "tag": "Tense/Anxious"
+          },
+          {
+            "id": 48491,
+            "filter": "mood=48491",
+            "tag": "Menacing"
+          },
+          {
+            "id": 48504,
+            "filter": "mood=48504",
+            "tag": "Gloomy"
+          },
+          {
+            "id": 48495,
+            "filter": "mood=48495",
+            "tag": "Theatrical"
+          },
+          {
+            "id": 50438,
+            "filter": "mood=50438",
+            "tag": "Greasy"
+          },
+          {
+            "id": 48693,
+            "filter": "mood=48693",
+            "tag": "Confident"
+          },
+          {
+            "id": 48873,
+            "filter": "mood=48873",
+            "tag": "Street-Smart"
+          },
+          {
+            "id": 50387,
+            "filter": "mood=50387",
+            "tag": "Knotty"
+          },
+          {
+            "id": 48489,
+            "filter": "mood=48489",
+            "tag": "Paranoid"
+          },
+          {
+            "id": 48925,
+            "filter": "mood=48925",
+            "tag": "Yearning"
+          },
+          {
+            "id": 48487,
+            "filter": "mood=48487",
+            "tag": "Ominous"
+          },
+          {
+            "id": 48557,
+            "filter": "mood=48557",
+            "tag": "Dramatic"
+          },
+          {
+            "id": 48726,
+            "filter": "mood=48726",
+            "tag": "Druggy"
+          },
+          {
+            "id": 48467,
+            "filter": "mood=48467",
+            "tag": "Enigmatic"
+          },
+          {
+            "id": 48864,
+            "filter": "mood=48864",
+            "tag": "Gutsy"
+          },
+          {
+            "id": 48569,
+            "filter": "mood=48569",
+            "tag": "Aggressive"
+          },
+          {
+            "id": 48490,
+            "filter": "mood=48490",
+            "tag": "Brooding"
+          }
+        ]
+      }
+    ]
+  }
+}

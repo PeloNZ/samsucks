@@ -1,0 +1,83 @@
+{
+  "MediaContainer": {
+    "size": 4,
+    "totalSize": 4,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "26980",
+        "key": "/library/metadata/26980/children",
+        "guid": "plex://artist/5d07bbfc403c6402904a5cdd",
+        "type": "artist",
+        "title": "DIO",
+        "index": 1,
+        "thumb": "/library/metadata/26980/thumb/1795836969",
+        "art": "/library/metadata/26980/art/1795836969",
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "United States of America"
+          }
+        ]
+      },
+      {
+        "ratingKey": "28009",
+        "key": "/library/metadata/28009/children",
+        "guid": "local://28009",
+        "type": "artist",
+        "title": "DIO feat Deep Purple",
+        "index": 1
+      },
+      {
+        "ratingKey": "27578",
+        "key": "/library/metadata/27578/children",
+        "guid": "local://27578",
+        "type": "artist",
+        "title": "DIO feat Yngwie Malmsteen",
+        "index": 1
+      },
+      {
+        "ratingKey": "27593",
+        "key": "/library/metadata/27593/children",
+        "guid": "plex://artist/5d07bc4d403c6402904e7eb0",
+        "type": "artist",
+        "title": "Ronnie Dio And The Prophets",
+        "index": 1,
+        "thumb": "/library/metadata/27593/thumb/1795836496",
+        "UltraBlurColors": {
+          "topLeft": "472214",
+          "topRight": "8b4a1d",
+          "bottomRight": "230d03",
+          "bottomLeft": "280403"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "United States of America"
+          }
+        ]
+      }
+    ]
+  }
+}

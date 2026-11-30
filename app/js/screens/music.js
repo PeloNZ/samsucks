@@ -41,7 +41,11 @@ const TABS = [
   },
 ];
 
-export function MusicScreen(section) {
+/**
+ * @param {any} section
+ * @param {{ itemType?: number, filter?: { id: string, key: string, title: string } }} [opts]  `itemType` opens that library tab; with `filter`, the tab opens on that one filter, which is not saved.
+ */
+export function MusicScreen(section, opts = {}) {
   const el = h('div', 'screen library music');
   const ambience = useAmbience();
   const head = h('header', 'lib-head', el);
@@ -83,6 +87,10 @@ export function MusicScreen(section) {
       itemType: tab.type,
       sorts: lists.sorts,
       filters: lists.filters,
+      only:
+        opts.filter && opts.itemType === tab.type
+          ? { id: opts.filter.id, value: { key: opts.filter.key, title: opts.filter.title } }
+          : undefined,
       onChange: what => {
         if (current() !== own) return; // another tab is shown
         if (what === 'view') drawView(own);
@@ -99,8 +107,9 @@ export function MusicScreen(section) {
     const own = current();
     return own ? own.lib.item(i) : items[i];
   };
-  let tabIndex = 0;
-  let zone = 'rows'; // 'rows' (Discover), 'grid' (Albums, Artists) or 'tabs'
+  const first = TABS.findIndex(tab => tab.type && tab.type === opts.itemType);
+  let tabIndex = Math.max(0, first);
+  let zone = first > 0 ? 'grid' : 'rows'; // 'rows' (Discover), 'grid' (Albums, Artists) or 'tabs'
   let rows = [];
   let rowIndex = 0;
   let pages = new Map(); // page -> 'loading' | true

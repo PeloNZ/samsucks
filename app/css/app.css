@@ -677,7 +677,7 @@ html.fast .nav-track {
   height: 880px;
   overflow: hidden;
 }
-/* Album page: cover on the left, info and a pooled track list on the right. Rows move by transform. */
+/* Album page: cover on the left, info and a pooled track list beside it, a right column after them. Rows move by transform. */
 .album-cover {
   position: absolute;
   left: 96px;
@@ -707,11 +707,122 @@ html.fast .nav-track {
 .album-buttons {
   margin: 32px 0 24px;
 }
-/* Artist page: photo and name on top, the albums row below. */
+/* Album layout L3: the track list narrows to leave the right column free. */
+.album-l3 .album-info {
+  width: 600px;
+}
+.album-l3 .track-row {
+  width: 600px;
+}
+.album-l3 .track-artist {
+  max-width: 160px;
+}
+/* Album strip: small covers along the top, moved by transform. */
+.album-strip {
+  position: absolute;
+  left: 96px;
+  top: 54px;
+  width: 1728px;
+  height: 96px;
+  overflow: hidden;
+}
+.strip-track {
+  position: relative;
+  height: 96px;
+  transition: transform 180ms ease-out;
+}
+.strip-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 247, 230, 0.08);
+}
+.strip-cover {
+  width: 96px;
+  height: 96px;
+}
+.strip-tile.focus {
+  box-shadow: 0 0 0 4px var(--cream);
+}
+.album-side {
+  position: absolute;
+  left: 1424px;
+  top: 172px;
+  width: 400px;
+}
+/* About this album: the review box, facts and chips stack in the 400 px column. */
+.album-side .about {
+  position: static;
+  width: auto;
+}
+.album-side .about-bio {
+  padding: 16px 20px;
+  font-size: 28px;
+  -webkit-line-clamp: 6;
+  max-height: 280px;
+}
+.about-fact {
+  display: flex;
+  margin: 16px 20px 0;
+  font: 500 28px / 1.3 var(--body);
+}
+.about-fact-label {
+  margin-right: 16px;
+  color: var(--dim);
+}
+.about-fact-value {
+  color: var(--cream);
+}
+.album-side .about-chip {
+  margin: 0 8px 8px 0;
+  padding: 8px 20px;
+}
+/* Similar albums: two rows of three covers under About this album. */
+.similar-albums {
+  margin-top: 24px;
+}
+.similar-title {
+  margin: 0 20px 12px;
+  font: 700 28px / 1.3 var(--body);
+  color: var(--dim);
+}
+.similar-tiles {
+  display: flex;
+  flex-wrap: wrap;
+}
+.similar-tile {
+  width: 112px;
+  height: 112px;
+  margin: 0 16px 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 247, 230, 0.08);
+}
+.similar-cover {
+  width: 112px;
+  height: 112px;
+}
+.similar-name {
+  height: 36px;
+  margin: 0 20px;
+  font: 500 28px / 36px var(--body);
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.similar-tile.focus {
+  box-shadow: 0 0 0 4px var(--cream);
+}
+/* Artist page: hero (photo, name, facts, buttons), the tab row, then the tab's content. Nothing in the outer 5%. */
 .artist-photo {
   position: absolute;
   left: 96px;
-  top: 150px;
+  top: 60px;
   width: 360px;
   height: 360px;
   border-radius: 12px;
@@ -719,24 +830,268 @@ html.fast .nav-track {
 }
 .artist-name {
   position: absolute;
-  left: 520px;
-  top: 150px;
-  width: 1304px;
+  left: 500px;
+  top: 64px;
+  width: 1324px;
   font: 700 64px / 1.1 var(--display);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.artist-play {
+.artist-facts {
   position: absolute;
-  left: 520px;
-  top: 250px;
+  left: 500px;
+  top: 148px;
+  width: 1324px;
+  height: 40px;
+  font: 500 30px / 40px var(--body);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.artist-albums {
+.artist-buttons {
   position: absolute;
+  left: 500px;
+  top: 210px;
+}
+.artist-tabs {
+  position: absolute;
+  left: 96px;
+  top: 450px;
+  white-space: nowrap;
+}
+.artist-tab {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 10px 24px;
+  border-radius: 26px;
+  font: 600 28px / 1 var(--body);
+  color: var(--dim);
+}
+.artist-tab.on {
+  color: var(--cream);
+}
+.artist-tab.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+/* The Popular tab: track rows that scroll by transform. */
+.pop {
+  position: absolute;
+  left: 88px;
+  width: 1776px;
+  overflow: hidden;
+}
+.pop-track {
+  position: absolute;
+  top: 0;
   left: 0;
+  width: 1776px;
+  will-change: transform;
+  transition: transform 260ms var(--ease);
+}
+.pop-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 1776px;
+  height: 84px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font: 600 30px / 1 var(--body);
+  white-space: nowrap;
+  will-change: transform;
+}
+.pop-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 48px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pop-label {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  height: 60px;
+  font: 600 28px / 60px var(--body);
+  color: var(--dim);
+  will-change: transform;
+}
+.pop-count {
+  flex: 0 0 auto;
+  margin-right: 32px;
+  color: var(--dim);
+}
+.pop-album {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 760px;
+  margin-right: 32px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+  color: var(--dim);
+}
+.pop-year {
+  flex: 0 0 auto;
+  width: 90px;
+  text-align: right;
+  color: var(--dim);
+}
+.artist.in-content .pop-row.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.artist.in-content .pop-row.focus .pop-album,
+.artist.in-content .pop-row.focus .pop-year {
+  color: var(--bg);
+}
+/* The library artists of the Similar tab are tiles; the names the library lacks are plain text under them, never focused. */
+.artist-similar-names {
+  position: absolute;
+  left: 96px;
+  top: 890px;
+  width: 1728px;
+  max-height: 120px;
+  font: 500 28px / 40px var(--body);
+  color: var(--dim);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.artist-similar-names.no-tiles {
   top: 560px;
-  width: 1920px;
+  max-height: 440px;
+  -webkit-line-clamp: 11;
+}
+/* The grid's ring shows only while the content has focus. */
+.artist:not(.in-content) .grid .ring {
+  opacity: 0;
+}
+/* About tab: the bio box, then the style and mood chips. Flex with margins; no outer 5%. */
+.about {
+  position: absolute;
+  left: 96px;
+  top: 560px;
+  width: 1728px;
+}
+.about-bio {
+  box-sizing: border-box;
+  padding: 20px 28px;
+  border-radius: 12px;
+  font: 400 30px / 1.45 var(--body);
+  color: rgba(255, 247, 230, 0.85);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 220px;
+}
+.about-bio.focus {
+  background: rgba(255, 247, 230, 0.14);
+  color: var(--cream);
+}
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.about-chip {
+  margin: 0 12px 12px 0;
+  padding: 12px 28px;
+  border-radius: 28px;
+  background: rgba(255, 247, 230, 0.1);
+  font: 500 28px / 1 var(--body);
+  color: var(--cream);
+}
+.about-chip.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+/* The full-text panel: an overlay over the screen. The text scrolls by transform on the body. */
+.text-panel {
+  position: absolute;
+  left: 192px;
+  top: 108px;
+  width: 1536px;
+  height: 864px;
+  box-sizing: border-box;
+  z-index: 30;
+  border-radius: 16px;
+  background: var(--raised);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+  pointer-events: none;
+}
+.text-panel.open {
+  opacity: 1;
+  transform: none;
+}
+.text-panel-view {
+  position: absolute;
+  left: 48px;
+  top: 40px;
+  right: 48px;
+  bottom: 40px;
+  overflow: hidden;
+}
+.text-panel-body {
+  font: 400 30px / 1.5 var(--body);
+  color: var(--cream);
+  white-space: pre-wrap;
+  will-change: transform;
+}
+/* A part of a page fades in by opacity when its data lands; its loader shows after 100 ms. */
+.part {
+  opacity: 0;
+  transition: opacity 250ms ease;
+  will-change: opacity;
+}
+.part.on {
+  opacity: 1;
+}
+.part-loader {
+  display: none;
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 5px solid rgba(255, 247, 230, 0.2);
+  border-top-color: var(--cream);
+  border-radius: 50%;
+  will-change: transform;
+  animation: spin 0.9s linear infinite;
+}
+.part-loader.on {
+  display: block;
+}
+.facts-loader {
+  left: 500px;
+  top: 150px;
+}
+.albums-loader,
+.popular-loader {
+  left: 940px;
+  top: 760px;
+}
+.names-loader {
+  left: 940px;
+  top: 900px;
+}
+/* The loaders of the album page's right column, over the 400 px column. */
+.album-l3 .about-loader {
+  left: 1604px;
+  top: 300px;
+}
+.album-l3 .similar-loader {
+  left: 1604px;
+  top: 620px;
 }
 .track-list {
   position: relative;
@@ -783,6 +1138,23 @@ html.fast .track-track {
 .track-time {
   margin-left: 24px;
   color: var(--dim);
+}
+.track-artists {
+  margin-left: 16px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.track-artists:empty {
+  display: none;
+}
+.track-row.focus .track-artists {
+  color: var(--bg);
+}
+.track-row.focus .track-artists.focus {
+  background: var(--coral);
+  color: var(--cream);
 }
 .track-row.playing .track-num,
 .track-row.playing .track-title {
@@ -1780,7 +2152,7 @@ html.fast .track-track {
   font: 500 24px / 30px var(--body);
   color: var(--coral);
 }
-/* A button that shows only an icon: Previous, Play/Pause, Next, Shuffle and Repeat, the album page's Play and Shuffle, and the artist page's Play all. */
+/* A button that shows only an icon: Previous, Play/Pause, Next, Shuffle and Repeat, the album page's Play and Shuffle, and the artist page's Play, Shuffle and Radio. */
 .btn-icon {
   min-width: 96px;
   justify-content: center;
@@ -1895,4 +2267,48 @@ html.fast .np-rows {
   color: #9f9;
   font: 18px monospace;
   pointer-events: none;
+}
+/* The Go to artist list: an overlay over the album page. Names not in the library are dimmed. */
+.artist-list {
+  position: absolute;
+  left: 480px;
+  top: 150px;
+  width: 960px;
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 30;
+  border-radius: 16px;
+  background: var(--raised);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+  pointer-events: none;
+}
+.artist-list.open {
+  opacity: 1;
+  transform: none;
+}
+.artist-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font: 400 32px / 1 var(--body);
+  color: var(--cream);
+}
+.artist-list-row.dim {
+  color: var(--dim);
+}
+.artist-list-row.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.artist-list-note {
+  margin-left: 24px;
+  font-size: 28px;
+}
+.artist-list-note:empty {
+  display: none;
 }

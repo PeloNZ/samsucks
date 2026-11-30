@@ -1,0 +1,83 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "totalSize": 2,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "25893",
+        "key": "/library/metadata/25893/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c23e403c6402908b8d40",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "NMC Music",
+        "type": "album",
+        "title": "Black Mass (EP) [pilot 49]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 1999,
+        "thumb": "/library/metadata/25893/thumb/1783741156",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1999-01-01",
+        "UltraBlurColors": {
+          "topLeft": "461a3e",
+          "topRight": "903b60",
+          "bottomRight": "26261f",
+          "bottomLeft": "5b5b65"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25898",
+        "key": "/library/metadata/25898/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c9d6403c640290cc76ed",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "[no label]",
+        "type": "album",
+        "title": "The End (EP) [none]",
+        "titleSort": "End (EP) [none]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 7,
+        "year": 2016,
+        "thumb": "/library/metadata/25898/thumb/1772506669",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2016-01-01",
+        "UltraBlurColors": {
+          "topLeft": "551112",
+          "topRight": "5e2625",
+          "bottomRight": "a32a2a",
+          "bottomLeft": "93403f"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      }
+    ]
+  }
+}

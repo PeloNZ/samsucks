@@ -1,0 +1,151 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "26869",
+        "key": "/library/metadata/26869/children",
+        "parentRatingKey": "26788",
+        "guid": "plex://album/5d07c948403c640290c74b39",
+        "parentGuid": "plex://artist/5d07bd4b403c6402905c68f3",
+        "studio": "Sargent House",
+        "type": "album",
+        "title": "Abyss (Deluxe Edition)",
+        "parentKey": "/library/metadata/26788",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Chelsea Wolfe",
+        "summary": "On Abyss, Chelsea Wolfe brings the heaviness in her music to the fore in a way that's more natural, and more compelling, than merely \"going metal.\" Given the darkness and drama present even on her unplugged album Unknown Rooms -- as well as tours and collaborations with artists such as Russian Circles -- it was inevitable that she'd embrace her metal leanings more fully, but Abyss exceeds expectations. As always, she enlists old and new collaborators to help her bring these songs to their full, heavy glory. Along with her longtime bandmates Ben Chisholm and Dylan Fujioka, this time the players include Russian Circles' Mike Sullivan and True Widow's D.H. Phillips, and their contributions make each of the album's meditations on love and loss feel like an event. \"Iron Moon\" -- which was inspired by the poetry of a suicidal Chinese factory worker -- alone boasts guitars that shift from a viper's nest to folky delicacy to obliterating blasts. This heaviness is a perfect contrast to Wolfe's vocals, which sound clearer, purer and in the case of \"Dragged Out,\" where they hover like tortured souls over a pit of lower-than-low riffs, eerier than ever. However, Wolfe is too much of an artist to just rely on metal tropes, and many of Abyss' best songs defy easy classification. She pairs tightly wound industrial beats and swooning vocals with doom metal guitars on \"Carrion Flowers\" for an effect that's alternately slinky and head-banging; \"After the Fall\" is even more eclectic, combining deconstructed electronics and seething riffs in an unsettling and captivating fashion. Meanwhile, the stand-out \"Survive\" focuses on her vocals -- which have an R&B cool to them here -- and thundering drums for its formidable, desperate sensuality. Wolfe also finds time to honor the ethereal side of her music, and respites such as the string-driven \"Grey Days\" and \"Crazy Love,\" and the gorgeous \"Maw\" are gentler but no less compelling than the album's climaxes. More than ever, Abyss proves that she knows when to unleash her full fury and when to rein it in, and the results are stunning. ~ Heather Phares",
+        "index": 1,
+        "rating": 8,
+        "year": 2016,
+        "thumb": "/library/metadata/26869/thumb/1772506763",
+        "art": "/library/metadata/26788/art/1795836469",
+        "parentThumb": "/library/metadata/26788/thumb/1795836469",
+        "originallyAvailableAt": "2016-01-01",
+        "leafCount": 16,
+        "addedAt": 1758018532,
+        "updatedAt": 1772506763,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "Abyss (Deluxe Edition)",
+            "type": "coverPoster",
+            "url": "/library/metadata/26869/thumb/1772506763"
+          },
+          {
+            "alt": "Abyss (Deluxe Edition)",
+            "type": "background",
+            "url": "/library/metadata/26788/art/1795836469"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "2a2e33",
+          "topRight": "28292e",
+          "bottomRight": "3f434d",
+          "bottomLeft": "316091"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Style": [
+          {
+            "id": 48476,
+            "filter": "style=48476",
+            "tag": "Alternative/Indie Rock"
+          },
+          {
+            "id": 49094,
+            "filter": "style=49094",
+            "tag": "Indie Electronic"
+          },
+          {
+            "id": 48684,
+            "filter": "style=48684",
+            "tag": "Indie Rock"
+          },
+          {
+            "id": 48475,
+            "filter": "style=48475",
+            "tag": "Experimental Rock"
+          }
+        ],
+        "Format": [
+          {
+            "id": 48478,
+            "filter": "format=48478",
+            "tag": "Album"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://0c577779-5265-4dd9-abd7-ed0703b240d7"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 48532,
+            "filter": "mood=48532",
+            "tag": "Bleak"
+          },
+          {
+            "id": 48507,
+            "filter": "mood=48507",
+            "tag": "Eerie"
+          },
+          {
+            "id": 48566,
+            "filter": "mood=48566",
+            "tag": "Atmospheric"
+          },
+          {
+            "id": 48559,
+            "filter": "mood=48559",
+            "tag": "Volatile"
+          },
+          {
+            "id": 48557,
+            "filter": "mood=48557",
+            "tag": "Dramatic"
+          },
+          {
+            "id": 48503,
+            "filter": "mood=48503",
+            "tag": "Intense"
+          },
+          {
+            "id": 49822,
+            "filter": "mood=49822",
+            "tag": "Intimate"
+          },
+          {
+            "id": 48490,
+            "filter": "mood=48490",
+            "tag": "Brooding"
+          },
+          {
+            "id": 48722,
+            "filter": "mood=48722",
+            "tag": "Trippy"
+          },
+          {
+            "id": 48488,
+            "filter": "mood=48488",
+            "tag": "Nocturnal"
+          }
+        ]
+      }
+    ]
+  }
+}

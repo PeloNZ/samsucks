@@ -1,4 +1,21 @@
-// Inline SVG icons (stroke/fill use currentColor).
+// Inline SVG icons (stroke/fill use currentColor), and the icon button that shows one.
+import { h, setHtml } from '../util/dom.js';
+
+/**
+ * A focusable icon button: `btn btn-icon` plus `className`, named by `label` for screen readers.
+ * @param {HTMLElement} parent
+ * @param {string} className
+ * @param {string} label
+ * @param {string} icon  An SVG string from this module.
+ */
+export function iconButton(parent, className, label, icon) {
+  const b = h('div', 'btn btn-icon ' + className, parent);
+  b.setAttribute('role', 'button');
+  b.setAttribute('aria-label', label);
+  setHtml(b, icon);
+  return b;
+}
+
 export const play =
   '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
 export const pause =

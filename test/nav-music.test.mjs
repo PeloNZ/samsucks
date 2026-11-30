@@ -8,7 +8,7 @@ installFakeDom();
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
 const { initMusic } = await import('../app/js/music/session.js');
-const { openItem, openMusic, playItem, screenFor } = await import('../app/js/nav.js');
+const { openItem, openMusic, playItem, screenFor, tagLibraryRoute } = await import('../app/js/nav.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
 
@@ -129,4 +129,14 @@ test('Enter on a track result plays it: a queue from the track uri, then now-pla
   const post = calls.find(c => c.method === 'POST');
   assert.equal(post.params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/32271');
   assert.equal(router.top().name, 'nowplaying');
+});
+
+test('the tag library route opens the music screen on the item type, with the one filter', () => {
+  const route = tagLibraryRoute({ key: 5, title: 'Music' }, 9, { id: 'style', key: 48476, title: 'Grunge' });
+  assert.deepEqual(route, {
+    screen: 'music',
+    item: { type: 'artist', key: '5', title: 'Music' },
+    opts: { itemType: 9, filter: { id: 'style', key: '48476', title: 'Grunge' } },
+  });
+  assert.equal(screenFor(route).name, 'music');
 });

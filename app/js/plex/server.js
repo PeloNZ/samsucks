@@ -1,6 +1,7 @@
 // Plex Media Server API, scoped to the features this client uses.
 import { registry } from '../features/index.js';
 import { request, withQuery, identity } from './client.js';
+import { sameName } from '../util/names.js';
 
 // Keep the hubs some feature declares (`accepts`, from the registry). A mixed hub loses items whose type is no declared
 // hub type; a hub left empty is dropped.
@@ -25,6 +26,7 @@ export class Server {
     this.name = name;
     this.id = id;
     this.cache = new Map();
+    this.styleAlbums = new Map();
   }
 
   /**
@@ -164,9 +166,104 @@ export class Server {
     return (mc.Directory || []).map(d => ({ key: String(d.key), title: d.title }));
   }
 
+  /**
+   * The library artist with this name in a music section, or null. `title` matches a substring, so the name compare picks
+   * from the answers. A leading "The " is dropped from the search: the library name often lacks it.
+   * @param {string|number} sectionId
+   * @param {string} name
+   */
+  async artistByName(sectionId, name) {
+    const title = name.replace(/^the /i, '');
+    // `title` matches a substring, so the exact name can sort after other matches: read pages of 50 until it shows or they run out.
+    for (let start = 0; ; start += 50) {
+      const { total, items } = await this.items(sectionId, start, 50, { type: 8, title });
+      const found = items.find(a => sameName(a.title, name));
+      if (found) return found;
+      if (!items.length || start + 50 >= total) return null;
+    }
+  }
+
+  /**
+   * The first 100 albums with one style: `GET /library/sections/{id}/all?type=9&style={styleId}`. One call per section and style for the life of the server object.
+   * @param {string|number} sectionId
+   * @param {string|number} styleId
+   * @returns {Promise<any[]>}
+   */
+  albumsWithStyle(sectionId, styleId) {
+    const key = sectionId + ':' + styleId;
+    let albums = this.styleAlbums.get(key);
+    if (!albums) {
+      albums = this.items(sectionId, 0, 100, { type: 9, style: styleId }).then(r => r.items);
+      this.styleAlbums.set(key, albums);
+      albums.catch(() => this.styleAlbums.delete(key));
+    }
+    return albums;
+  }
+
+  /** An artist with its station: `GET /library/metadata/{id}?includeStations=1`. */
+  async artist(ratingKey) {
+    return (await this.metadataOf(ratingKey, { includeStations: 1 })).item;
+  }
+
+  /** The artists in the library that Plex calls similar to one artist: `GET /library/metadata/{id}/similar`. */
+  async similarArtists(ratingKey) {
+    const mc = await this.get('/library/metadata/' + ratingKey + '/similar');
+    return mc.Metadata || [];
+  }
+
+  /**
+   * Every album of an artist in a music section, or only those with one tag.
+   * @param {string|number} sectionId
+   * @param {string|number} artistKey
+   * @param {{ format?: string, subformat?: string }} [tag]
+   */
+  async artistAlbums(sectionId, artistKey, tag = {}) {
+    const { items } = await this.items(sectionId, 0, 500, { type: 9, 'artist.id': artistKey, ...tag });
+    return items;
+  }
+
+  /**
+   * The first page (about 20) of an artist's tracks that carry a popularity count, most popular first, one per title.
+   * @param {string|number} sectionId
+   * @param {string|number} artistKey
+   */
+  async popularTracks(sectionId, artistKey) {
+    const { items } = await this.items(sectionId, 0, 20, {
+      type: 10,
+      'artist.id': artistKey,
+      sort: 'ratingCount:desc',
+      group: 'title',
+      'ratingCount>': 1,
+    });
+    return items;
+  }
+
+  /**
+   * The first 100 tracks the user played, most played first. A song on several albums comes back once per album.
+   * @param {string|number} sectionId
+   * @param {string|number} artistKey
+   */
+  async mostPlayedTracks(sectionId, artistKey) {
+    const { items } = await this.items(sectionId, 0, 100, {
+      type: 10,
+      'artist.id': artistKey,
+      sort: 'viewCount:desc',
+      'viewCount>': 1,
+    });
+    return items;
+  }
+
+  /**
+   * `GET /library/metadata/{id}` with a query.
+   * @returns {Promise<{ mc: any, item: any }>}  The container and its first item.
+   */
+  async metadataOf(ratingKey, query) {
+    const mc = await this.get('/library/metadata/' + ratingKey, query);
+    return { mc, item: (mc.Metadata || [])[0] };
+  }
+
   async metadata(ratingKey) {
-    const mc = await this.get('/library/metadata/' + ratingKey, { includeOnDeck: 1, includeExtras: 0 });
-    const item = (mc.Metadata || [])[0];
+    const { mc, item } = await this.metadataOf(ratingKey, { includeOnDeck: 1, includeExtras: 0 });
     if (item && mc.OnDeck && mc.OnDeck.Metadata) item.onDeck = mc.OnDeck.Metadata[0];
     return item;
   }

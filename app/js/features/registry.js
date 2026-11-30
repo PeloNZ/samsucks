@@ -97,6 +97,7 @@ const CORE_KINDS = {
  * @property {(itemType: string) => TypeEntry | null} type
  * @property {(dir: {type: string}) => boolean} acceptsSection
  * @property {(dir: {type: string}) => SectionEntry | null} section
+ * @property {(itemType: number) => { type: string, entry: SectionEntry } | null} sectionWithView  The section type that lists one item type, such as Music for 8 and 9.
  * @property {(hub: {type: string}) => boolean} acceptsHub        For the main Home.
  * @property {(hub: {type: string}) => boolean} acceptsSearchHub  For Search: `hubTypes` and `searchHubTypes`.
  * @property {RemoteKey[]} keys                    All features' extra remote keys, in list order.
@@ -180,6 +181,10 @@ export function createRegistry(features) {
     onKey: action => features.some(feature => (feature.onKey ? feature.onKey(action) === true : false)),
     acceptsSection: dir => sections.has(dir.type),
     section: dir => sections.get(dir.type) || null,
+    sectionWithView: itemType => {
+      for (const [type, entry] of sections) if (entry.views && entry.views[itemType]) return { type, entry };
+      return null;
+    },
     acceptsHub: hub => hubTypes.has(hub.type),
     acceptsSearchHub: hub => hubTypes.has(hub.type) || searchHubTypes.has(hub.type),
     type: itemType => types.get(itemType) || null,

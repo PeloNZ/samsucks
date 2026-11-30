@@ -1,0 +1,372 @@
+{
+  "MediaContainer": {
+    "size": 50,
+    "totalSize": 52,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "25188",
+        "key": "/library/metadata/25188/children",
+        "type": "artist",
+        "title": "Alice in Chains",
+        "thumb": "/library/metadata/25188/thumb/1795836350"
+      },
+      {
+        "ratingKey": "33141",
+        "key": "/library/metadata/33141/children",
+        "type": "artist",
+        "title": "Cake",
+        "thumb": "/library/metadata/33141/thumb/1795836909"
+      },
+      {
+        "ratingKey": "33138",
+        "key": "/library/metadata/33138/children",
+        "type": "artist",
+        "title": "Coldplay",
+        "thumb": "/library/metadata/33138/thumb/1795836909"
+      },
+      {
+        "ratingKey": "33159",
+        "key": "/library/metadata/33159/children",
+        "type": "artist",
+        "title": "Collective Soul",
+        "thumb": "/library/metadata/33159/thumb/1795836911"
+      },
+      {
+        "ratingKey": "32798",
+        "key": "/library/metadata/32798/children",
+        "type": "artist",
+        "title": "The Cranberries",
+        "thumb": "/library/metadata/32798/thumb/1795836839"
+      },
+      {
+        "ratingKey": "25040",
+        "key": "/library/metadata/25040/children",
+        "type": "artist",
+        "title": "Deftones",
+        "thumb": "/library/metadata/25040/thumb/1795836338"
+      },
+      {
+        "ratingKey": "30737",
+        "key": "/library/metadata/30737/children",
+        "type": "artist",
+        "title": "Faith No More",
+        "thumb": "/library/metadata/30737/thumb/1795836686"
+      },
+      {
+        "ratingKey": "29119",
+        "key": "/library/metadata/29119/children",
+        "type": "artist",
+        "title": "Foo Fighters",
+        "thumb": "/library/metadata/29119/thumb/1795836566"
+      },
+      {
+        "ratingKey": "32801",
+        "key": "/library/metadata/32801/children",
+        "type": "artist",
+        "title": "The Goo Goo Dolls",
+        "thumb": "/library/metadata/32801/thumb/1795836954"
+      },
+      {
+        "ratingKey": "32563",
+        "key": "/library/metadata/32563/children",
+        "type": "artist",
+        "title": "Green Day",
+        "thumb": "/library/metadata/32563/thumb/1795836807"
+      },
+      {
+        "ratingKey": "28256",
+        "key": "/library/metadata/28256/children",
+        "type": "artist",
+        "title": "Hole",
+        "thumb": "/library/metadata/28256/thumb/1795836511"
+      },
+      {
+        "ratingKey": "33013",
+        "key": "/library/metadata/33013/children",
+        "type": "artist",
+        "title": "I Am Giant",
+        "thumb": "/library/metadata/33013/thumb/1795836870"
+      },
+      {
+        "ratingKey": "33060",
+        "key": "/library/metadata/33060/children",
+        "type": "artist",
+        "title": "Idlewild",
+        "thumb": "/library/metadata/33060/thumb/1795836903"
+      },
+      {
+        "ratingKey": "22543",
+        "key": "/library/metadata/22543/children",
+        "type": "artist",
+        "title": "Incubus",
+        "thumb": "/library/metadata/22543/thumb/1795837285"
+      },
+      {
+        "ratingKey": "33032",
+        "key": "/library/metadata/33032/children",
+        "type": "artist",
+        "title": "Jack's Mannequin",
+        "thumb": "/library/metadata/33032/thumb/1795836872"
+      },
+      {
+        "ratingKey": "30553",
+        "key": "/library/metadata/30553/children",
+        "type": "artist",
+        "title": "Karnivool",
+        "thumb": "/library/metadata/30553/thumb/1795836672"
+      },
+      {
+        "ratingKey": "22688",
+        "key": "/library/metadata/22688/children",
+        "type": "artist",
+        "title": "Kelly Jones",
+        "thumb": "/library/metadata/22688/thumb/1795837302"
+      },
+      {
+        "ratingKey": "32788",
+        "key": "/library/metadata/32788/children",
+        "type": "artist",
+        "title": "The Killers",
+        "thumb": "/library/metadata/32788/thumb/1795837047"
+      },
+      {
+        "ratingKey": "24437",
+        "key": "/library/metadata/24437/children",
+        "type": "artist",
+        "title": "KMFDM",
+        "thumb": "/library/metadata/24437/thumb/1795836288"
+      },
+      {
+        "ratingKey": "28240",
+        "key": "/library/metadata/28240/children",
+        "type": "artist",
+        "title": "L7",
+        "thumb": "/library/metadata/28240/thumb/1795836509"
+      },
+      {
+        "ratingKey": "30613",
+        "key": "/library/metadata/30613/children",
+        "type": "artist",
+        "title": "Live",
+        "thumb": "/library/metadata/30613/thumb/1795836678"
+      },
+      {
+        "ratingKey": "31493",
+        "key": "/library/metadata/31493/children",
+        "type": "artist",
+        "title": "Massive Attack",
+        "thumb": "/library/metadata/31493/thumb/1795836738"
+      },
+      {
+        "ratingKey": "31243",
+        "key": "/library/metadata/31243/children",
+        "type": "artist",
+        "title": "Muse",
+        "thumb": "/library/metadata/31243/thumb/1795836723"
+      },
+      {
+        "ratingKey": "32876",
+        "key": "/library/metadata/32876/children",
+        "type": "artist",
+        "title": "New Radicals",
+        "thumb": "/library/metadata/32876/thumb/1795836852"
+      },
+      {
+        "ratingKey": "32879",
+        "key": "/library/metadata/32879/children",
+        "type": "artist",
+        "title": "Nine Inch Nails",
+        "thumb": "/library/metadata/32879/thumb/1795836853"
+      },
+      {
+        "ratingKey": "28425",
+        "key": "/library/metadata/28425/children",
+        "type": "artist",
+        "title": "Nirvana",
+        "thumb": "/library/metadata/28425/thumb/1795836526"
+      },
+      {
+        "ratingKey": "32873",
+        "key": "/library/metadata/32873/children",
+        "type": "artist",
+        "title": "No Doubt",
+        "thumb": "/library/metadata/32873/thumb/1795836851"
+      },
+      {
+        "ratingKey": "32762",
+        "key": "/library/metadata/32762/children",
+        "type": "artist",
+        "title": "The Offspring",
+        "thumb": "/library/metadata/32762/thumb/1795836830"
+      },
+      {
+        "ratingKey": "32867",
+        "key": "/library/metadata/32867/children",
+        "type": "artist",
+        "title": "Our Lady Peace",
+        "thumb": "/library/metadata/32867/thumb/1795837049"
+      },
+      {
+        "ratingKey": "28726",
+        "key": "/library/metadata/28726/children",
+        "type": "artist",
+        "title": "Pearl Jam",
+        "thumb": "/library/metadata/28726/thumb/1795836547"
+      },
+      {
+        "ratingKey": "22471",
+        "key": "/library/metadata/22471/children",
+        "type": "artist",
+        "title": "A Perfect Circle",
+        "thumb": "/library/metadata/22471/thumb/1795837280"
+      },
+      {
+        "ratingKey": "32870",
+        "key": "/library/metadata/32870/children",
+        "type": "artist",
+        "title": "Pete Yorn",
+        "thumb": "/library/metadata/32870/thumb/1795836849"
+      },
+      {
+        "ratingKey": "22793",
+        "key": "/library/metadata/22793/children",
+        "type": "artist",
+        "title": "Placebo",
+        "thumb": "/library/metadata/22793/thumb/1795837303"
+      },
+      {
+        "ratingKey": "31197",
+        "key": "/library/metadata/31197/children",
+        "type": "artist",
+        "title": "Portishead",
+        "thumb": "/library/metadata/31197/thumb/1795836719"
+      },
+      {
+        "ratingKey": "32839",
+        "key": "/library/metadata/32839/children",
+        "type": "artist",
+        "title": "Powderfinger",
+        "thumb": "/library/metadata/32839/thumb/1795836845"
+      },
+      {
+        "ratingKey": "22529",
+        "key": "/library/metadata/22529/children",
+        "type": "artist",
+        "title": "Prophets Of Rage",
+        "thumb": "/library/metadata/22529/thumb/1795837283"
+      },
+      {
+        "ratingKey": "23614",
+        "key": "/library/metadata/23614/children",
+        "type": "artist",
+        "title": "The Raconteurs",
+        "thumb": "/library/metadata/23614/thumb/1795837350"
+      },
+      {
+        "ratingKey": "29906",
+        "key": "/library/metadata/29906/children",
+        "type": "artist",
+        "title": "Radiohead",
+        "thumb": "/library/metadata/29906/thumb/1795836629"
+      },
+      {
+        "ratingKey": "24233",
+        "key": "/library/metadata/24233/children",
+        "type": "artist",
+        "title": "Rage Against The Machine",
+        "thumb": "/library/metadata/24233/thumb/1795836272"
+      },
+      {
+        "ratingKey": "21283",
+        "key": "/library/metadata/21283/children",
+        "type": "artist",
+        "title": "Red Hot Chili Peppers",
+        "thumb": "/library/metadata/21283/thumb/1795837168"
+      },
+      {
+        "ratingKey": "32820",
+        "key": "/library/metadata/32820/children",
+        "type": "artist",
+        "title": "Scott Stapp",
+        "thumb": "/library/metadata/32820/thumb/1795836843"
+      },
+      {
+        "ratingKey": "23070",
+        "key": "/library/metadata/23070/children",
+        "type": "artist",
+        "title": "Silverchair",
+        "thumb": "/library/metadata/23070/thumb/1795837321"
+      },
+      {
+        "ratingKey": "24141",
+        "key": "/library/metadata/24141/children",
+        "type": "artist",
+        "title": "Skunk Anansie",
+        "thumb": "/library/metadata/24141/thumb/1795836268"
+      },
+      {
+        "ratingKey": "23490",
+        "key": "/library/metadata/23490/children",
+        "type": "artist",
+        "title": "Slowdive",
+        "thumb": "/library/metadata/23490/thumb/1795837338"
+      },
+      {
+        "ratingKey": "30087",
+        "key": "/library/metadata/30087/children",
+        "type": "artist",
+        "title": "Smashing Pumpkins",
+        "thumb": "/library/metadata/30087/thumb/1795836640"
+      },
+      {
+        "ratingKey": "21067",
+        "key": "/library/metadata/21067/children",
+        "type": "artist",
+        "title": "Soundgarden",
+        "thumb": "/library/metadata/21067/thumb/1795837120"
+      },
+      {
+        "ratingKey": "22617",
+        "key": "/library/metadata/22617/children",
+        "type": "artist",
+        "title": "Stereophonics",
+        "thumb": "/library/metadata/22617/thumb/1795837289"
+      },
+      {
+        "ratingKey": "23958",
+        "key": "/library/metadata/23958/children",
+        "type": "artist",
+        "title": "Stone Temple Pilots",
+        "thumb": "/library/metadata/23958/thumb/1795836258"
+      },
+      {
+        "ratingKey": "32637",
+        "key": "/library/metadata/32637/children",
+        "type": "artist",
+        "title": "The Verve",
+        "thumb": "/library/metadata/32637/thumb/1795836814"
+      },
+      {
+        "ratingKey": "32733",
+        "key": "/library/metadata/32733/children",
+        "type": "artist",
+        "title": "The Vines",
+        "thumb": "/library/metadata/32733/thumb/1795836827"
+      }
+    ]
+  }
+}

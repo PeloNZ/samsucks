@@ -48,3 +48,24 @@ Invented ids and names. The Music screen tests and `tools/ui-check.mjs` assert o
 - `artists.json`: `GET /library/sections/{id}/all?type=8&sort=titleSort`.
 - `hubs.json`: `GET /hubs` with an album hub. The main Home must not show it. A real server returns an empty `home.music.recent` hub here.
 - `section-hubs.json`: `GET /hubs/sections/{id}`: six hubs in server order. Recently Added, Recently Played and Popular show in Discover. A station hub, a mix hub (`hub.music.mixes`: not seen on a real server) and an empty hub are dropped.
+
+## Artist and album pages (music-artist-album ticket 01)
+
+`artist-album/` holds real responses from 2026-11-30. `project/music/probe.md` ("Artist and album pages") has the calls and findings. Each file is `{ "MediaContainer": … }`. Scrubbed as above, and also: no `Media`, `Location`, `lastViewedAt`, `skipCount`, `userRating` or `viewedLeafCount`; `viewCount` is kept only in `*-most-played.json`. List files keep every item but only the fields the pages read; `size` and `totalSize` are real.
+
+| File | Call |
+|---|---|
+| `tags-format.json`, `tags-subformat.json` | `GET /library/sections/5/format?type=9`, `/subformat?type=9` |
+| `{artist}-detail.json` | `GET /library/metadata/{a}?includeStations=1` |
+| `{artist}-popular.json` | `all?type=10&artist.id={a}&sort=ratingCount:desc&group=title&ratingCount>=1`, size 20 |
+| `{artist}-most-played.json` | `all?type=10&artist.id={a}&sort=viewCount:desc&viewCount>=1`, size 100 |
+| `{artist}-albums.json` | `all?type=9&artist.id={a}` |
+| `{artist}-albums-format-{name}.json`, `{artist}-albums-subformat-{name}.json` | same plus `format={id}` or `subformat={id}` |
+| `{artist}-similar.json` | `GET /library/metadata/{a}/similar` |
+| `album-{id}-detail.json`, `album-{id}-tracks.json` | `GET /library/metadata/{id}`, `/children` |
+| `albums-style-{id}.json` | `all?type=9&style={id}`, size 100 |
+| `artists-style-{id}.json` | `all?type=8&style={id}`, size 50 |
+| `artist-by-title-{name}.json` | `all?type=8&title={name}`, size 50 |
+| `track-search-{name}.json`, `track-21686.json` | `all?type=10&title={name}`; `GET /library/metadata/21686` |
+
+Artists: `smashing-pumpkins` 30087, `black-sabbath` 25444, `chelsea-wolfe` 26788, `agonica` 21776. Credit albums: 27834 (DIO, "Country Girl"), 30099 (Smashing Pumpkins, "Tales of a Scorched Earth" credited "The Smashing Pumpkins"), 23316 (Various Artists, "Rev 22-20"), 21673 (Health, "Free To Die (Feat. Filter)").

@@ -1,0 +1,557 @@
+{
+  "MediaContainer": {
+    "size": 12,
+    "allowSync": true,
+    "art": "/library/metadata/25444/art/1795836365",
+    "grandparentRatingKey": 25444,
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentTitle": "Black Sabbath",
+    "identifier": "com.plexapp.plugins.library",
+    "key": "25667",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "parentIndex": 1,
+    "parentTitle": "13 [B0018545-72]",
+    "parentYear": 2013,
+    "summary": "There's a lot of pressure involved with being the rulers of the underworld, and nobody knows it better than Black Sabbath in 2013. Inarguable legends and at least partially responsible for creating heavy metal as we know it with their classic '70s material, Sabbath have spawned generations of followers and become one of the final words of the genre. There have been countless reunions and mutations of the band following vocalist Ozzy Osbourne's first dismissal in 1978, and even 13 doesn't quite deliver on fans' decades-long desires to see all four original members back together. Original drummer Bill Ward sits the record out due to disputes over the recording contract, with Audioslave/Rage Against the Machine drummer Brad Wilk providing beats in his stead. Despite this considerable absence, 13 comes closest to recapturing the desperate feel, plodding grooves, and unparalleled metal magic of those first classic Sabbath records than anything the members of the band have done since, in any permutation or combination. Kicking off with two sludgy tracks, each over eight-minutes long, the Rick Rubin-produced 13 takes a few moments to get its legs. Once warmed up, however, each element falls somewhere between studied re-creation of the past and logical progression, be it Tony Iommi's spooky guitar tone, Ozzy's nasal howl, or the panic attack dynamics and sense of nuclear dread that made the moods of Sabotage and Vol. 4 so thick. Sharp tempo changes and caustic drop-tuned blues metal riffs make up tracks like \"God Is Dead?\" and the doomy \"Age of Reason.\" Many of the album's eight tracks stretch past the seven-minute mark, full of heavy compositional shifting. The mellower acoustic track \"Zeitgeist\" rewrites the spacy \"Planet Caravan\" from second album Paranoid, revisiting the same cosmic motif of that song, complete with Iommi's most Django Reinhardt-influenced soloing. The lyrics, all penned by bassist Geezer Butler, are focused on internal religious and mental conflicts, with final track \"Dear Father\" tackling living with memories of abuse. The album is heavier, more precise, and more interesting than the past several decades of output from the bandmembers would suggest. Without fully replicating the energy of their untouchable first six records, Sabbath have risen to the unique challenge of not becoming self-caricatures, turning in something new while still reactivating the strengths of their younger days. The backwards-looking tendencies of 13 are something the band is fully aware of, as signified by the reappearance of rain and church bells sound effects on the last track, the same sounds that opened their first album in 1970. The influence of early Sabbath has become so omnipresent that it's come back to influence its very creators four decades later, but the results are unexpectedly brilliant, apocalyptic, and essential for any die-hard metal fan. ~ Fred Thomas",
+    "thumb": "/library/metadata/25667/thumb/1772506633",
+    "title1": "Black Sabbath",
+    "title2": "13 [B0018545-72]",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "25668",
+        "key": "/library/metadata/25668",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07e283403c640290643296",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "End Of The Beginning",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 147174,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 486269,
+        "addedAt": 1755425029,
+        "updatedAt": 1795836366,
+        "Image": [
+          {
+            "alt": "End Of The Beginning",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "End Of The Beginning",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25669",
+        "key": "/library/metadata/25669",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07e283403c640290643088",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "God Is Dead?",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 271743,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 532297,
+        "addedAt": 1755425029,
+        "updatedAt": 1795836366,
+        "Image": [
+          {
+            "alt": "God Is Dead?",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "God Is Dead?",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25670",
+        "key": "/library/metadata/25670",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07e283403c640290642fc9",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Loner",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 174042,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 299964,
+        "addedAt": 1755425031,
+        "updatedAt": 1795836366,
+        "Image": [
+          {
+            "alt": "Loner",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Loner",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25671",
+        "key": "/library/metadata/25671",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07e283403c640290642f32",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Zeitgeist",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 144385,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 277838,
+        "addedAt": 1755425027,
+        "updatedAt": 1795836366,
+        "Image": [
+          {
+            "alt": "Zeitgeist",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Zeitgeist",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25672",
+        "key": "/library/metadata/25672",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07e282403c640290642dbf",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Age Of Reason",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 115380,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 421093,
+        "addedAt": 1755425034,
+        "updatedAt": 1795836366,
+        "Image": [
+          {
+            "alt": "Age Of Reason",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Age Of Reason",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25673",
+        "key": "/library/metadata/25673",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07e283403c640290643069",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Live Forever",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 102381,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 286537,
+        "addedAt": 1755425027,
+        "updatedAt": 1795836366,
+        "Image": [
+          {
+            "alt": "Live Forever",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Live Forever",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25674",
+        "key": "/library/metadata/25674",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07e283403c6402906433ca",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Damaged Soul",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 98567,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 471693,
+        "addedAt": 1755425027,
+        "updatedAt": 1795836366,
+        "Image": [
+          {
+            "alt": "Damaged Soul",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Damaged Soul",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25675",
+        "key": "/library/metadata/25675",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07e283403c64029064324c",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Dear Father",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 89384,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 440215,
+        "addedAt": 1755425027,
+        "updatedAt": 1795836366,
+        "Image": [
+          {
+            "alt": "Dear Father",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Dear Father",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25676",
+        "key": "/library/metadata/25676",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "local://25676",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Methademic",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 358243,
+        "addedAt": 1755425034,
+        "updatedAt": 1758018135,
+        "Image": [
+          {
+            "alt": "Methademic",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Methademic",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25677",
+        "key": "/library/metadata/25677",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "local://25677",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Peace Of Mind",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 220786,
+        "addedAt": 1755425027,
+        "updatedAt": 1758018135,
+        "Image": [
+          {
+            "alt": "Peace Of Mind",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Peace Of Mind",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25678",
+        "key": "/library/metadata/25678",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "local://25678",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Pariah",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 334654,
+        "addedAt": 1755425029,
+        "updatedAt": 1758018135,
+        "Image": [
+          {
+            "alt": "Pariah",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Pariah",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25679",
+        "key": "/library/metadata/25679",
+        "parentRatingKey": "25667",
+        "grandparentRatingKey": "25444",
+        "guid": "local://25679",
+        "parentGuid": "plex://album/5d07c754403c640290b7750e",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Vertigo",
+        "type": "track",
+        "title": "Naïveté In Black",
+        "titleSort": "Naivete In Black",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25667",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "13 [B0018545-72]",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/25667/thumb/1772506633",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25667/thumb/1772506633",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 230791,
+        "addedAt": 1755425026,
+        "updatedAt": 1758018135,
+        "Image": [
+          {
+            "alt": "Naïveté In Black",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Naïveté In Black",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      }
+    ]
+  }
+}

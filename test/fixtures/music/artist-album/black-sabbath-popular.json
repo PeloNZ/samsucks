@@ -1,0 +1,583 @@
+{
+  "MediaContainer": {
+    "size": 20,
+    "totalSize": 267,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "25884",
+        "key": "/library/metadata/25884",
+        "parentRatingKey": "25883",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07d2b1403c64029061e74e",
+        "parentGuid": "plex://album/5d07ca80403c640290d3c268",
+        "type": "track",
+        "title": "Paranoid (Live)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25883",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid (CDS) [EPC 666599 2]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1857655,
+        "parentYear": 1998,
+        "thumb": "/library/metadata/25883/thumb/1783741201",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25883/thumb/1783741201",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 231836,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25446",
+        "key": "/library/metadata/25446",
+        "parentRatingKey": "25445",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25445",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1857202,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25445/thumb/1783741176",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25445/thumb/1783741176",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 168489,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25662",
+        "key": "/library/metadata/25662",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 4,
+        "parentIndex": 2,
+        "ratingCount": 1267779,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 358635,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26584",
+        "key": "/library/metadata/26584",
+        "parentRatingKey": "26583",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "War Pigs/Luke's Wall",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26583",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid (remastered)",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1000123,
+        "parentYear": 2020,
+        "thumb": "/library/metadata/26583/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26583/thumb/1783741202",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 475219,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25659",
+        "key": "/library/metadata/25659",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 1,
+        "parentIndex": 2,
+        "ratingCount": 963599,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 478693,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25661",
+        "key": "/library/metadata/25661",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07ce92403c6402900936b9",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Planet Caravan",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 3,
+        "parentIndex": 2,
+        "ratingCount": 670288,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 274808,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25610",
+        "key": "/library/metadata/25610",
+        "parentRatingKey": "25606",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e4a5",
+        "parentGuid": "plex://album/5d07c17d403c64029084b740",
+        "type": "track",
+        "title": "Children Of The Grave",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25606",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Master Of Reality [1989, 23PD-135]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 635781,
+        "parentYear": 1971,
+        "thumb": "/library/metadata/25606/thumb/1783741194",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25606/thumb/1783741194",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 316943,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26048",
+        "key": "/library/metadata/26048",
+        "parentRatingKey": "26032",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c17d403c64029084b743",
+        "type": "track",
+        "title": "N. I. B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26032",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]",
+        "index": 16,
+        "parentIndex": 1,
+        "ratingCount": 585481,
+        "parentYear": 1975,
+        "thumb": "/library/metadata/26032/thumb/1783741240",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26032/thumb/1783741240",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 365139,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25648",
+        "key": "/library/metadata/25648",
+        "parentRatingKey": "25644",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25644",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1989, 23PD-133]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 585450,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25644/thumb/1783741160",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25644/thumb/1783741160",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 365844,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25645",
+        "key": "/library/metadata/25645",
+        "parentRatingKey": "25644",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25644",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1989, 23PD-133]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567449,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25644/thumb/1783741160",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25644/thumb/1783741160",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 380107,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25646",
+        "key": "/library/metadata/25646",
+        "parentRatingKey": "25644",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25644",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1989, 23PD-133]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561823,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25644/thumb/1783741160",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25644/thumb/1783741160",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 263418,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25663",
+        "key": "/library/metadata/25663",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48199",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Electric Funeral",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 5,
+        "parentIndex": 2,
+        "ratingCount": 561642,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 293015,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25607",
+        "key": "/library/metadata/25607",
+        "parentRatingKey": "25606",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba59",
+        "parentGuid": "plex://album/5d07c17d403c64029084b740",
+        "type": "track",
+        "title": "Sweet Leaf",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25606",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Master Of Reality [1989, 23PD-135]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 550754,
+        "parentYear": 1971,
+        "thumb": "/library/metadata/25606/thumb/1783741194",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25606/thumb/1783741194",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 305632,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26684",
+        "key": "/library/metadata/26684",
+        "parentRatingKey": "26680",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f50243",
+        "parentGuid": "plex://album/5d07c180403c64029084d129",
+        "type": "track",
+        "title": "Heaven and Hell (2021 Remaster)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26680",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Heaven and Hell (Deluxe Edition)",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 547774,
+        "parentYear": 2021,
+        "thumb": "/library/metadata/26680/thumb/1793161795",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26680/thumb/1793161795",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 417280,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25582",
+        "key": "/library/metadata/25582",
+        "parentRatingKey": "25578",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb5403c640290f50243",
+        "parentGuid": "plex://album/5d07c180403c64029084d129",
+        "type": "track",
+        "title": "Heaven And Hell",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25578",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Heaven And Hell [1989, 23PD-123]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 547581,
+        "parentYear": 1980,
+        "thumb": "/library/metadata/25578/thumb/1783741181",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25578/thumb/1783741181",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 418716,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25616",
+        "key": "/library/metadata/25616",
+        "parentRatingKey": "25615",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c17d403c64029084b734",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25615",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Sabbath Bloody Sabbath [1989, 23PD-125]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 479594,
+        "parentYear": 1973,
+        "thumb": "/library/metadata/25615/thumb/1795836437",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25615/thumb/1795836437",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 344137,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26591",
+        "key": "/library/metadata/26591",
+        "parentRatingKey": "26583",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f481a6",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Jack the Stripper/Fairies Wear Boots",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26583",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid (remastered)",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 404817,
+        "parentYear": 2020,
+        "thumb": "/library/metadata/26583/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26583/thumb/1783741202",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 374360,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25666",
+        "key": "/library/metadata/25666",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f481a6",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Fairies Wear Boots",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 8,
+        "parentIndex": 2,
+        "ratingCount": 399167,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 375066,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25664",
+        "key": "/library/metadata/25664",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f4819a",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Hand Of Doom",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 6,
+        "parentIndex": 2,
+        "ratingCount": 394430,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 429635,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25627",
+        "key": "/library/metadata/25627",
+        "parentRatingKey": "25624",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4f",
+        "parentGuid": "plex://album/5d07c17c403c64029084b2c4",
+        "type": "track",
+        "title": "Changes",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25624",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Vol. 4 [1989, 23PD-136]",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 390180,
+        "parentYear": 1972,
+        "thumb": "/library/metadata/25624/thumb/1783741238",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25624/thumb/1783741238",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 285675,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      }
+    ]
+  }
+}

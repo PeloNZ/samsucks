@@ -1,0 +1,396 @@
+{
+  "MediaContainer": {
+    "size": 10,
+    "allowSync": true,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentRatingKey": 30087,
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentTitle": "Smashing Pumpkins",
+    "identifier": "com.plexapp.plugins.library",
+    "key": "30219",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "parentIndex": 1,
+    "parentTitle": "Gish",
+    "parentYear": 1991,
+    "title1": "Smashing Pumpkins",
+    "title2": "Gish",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "30220",
+        "key": "/library/metadata/30220",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30220",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "I Am One",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 247133,
+        "addedAt": 1741970480,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "I Am One",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "I Am One",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30221",
+        "key": "/library/metadata/30221",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30221",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Siva",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 260760,
+        "addedAt": 1741970440,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Siva",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Siva",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30222",
+        "key": "/library/metadata/30222",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30222",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Rhinoceros",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 392866,
+        "addedAt": 1741970497,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Rhinoceros",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Rhinoceros",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30223",
+        "key": "/library/metadata/30223",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30223",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Bury Me",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 288306,
+        "addedAt": 1741970497,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Bury Me",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Bury Me",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30224",
+        "key": "/library/metadata/30224",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30224",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Crush",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 215000,
+        "addedAt": 1741970492,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Crush",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Crush",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30225",
+        "key": "/library/metadata/30225",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30225",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Suffer",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 311026,
+        "addedAt": 1741970466,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Suffer",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Suffer",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30226",
+        "key": "/library/metadata/30226",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30226",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Snail",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 311000,
+        "addedAt": 1741970118,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Snail",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Snail",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30227",
+        "key": "/library/metadata/30227",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30227",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Tristessa",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 213600,
+        "addedAt": 1741970501,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Tristessa",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Tristessa",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30228",
+        "key": "/library/metadata/30228",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30228",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Window Paine",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 351973,
+        "addedAt": 1741970494,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Window Paine",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Window Paine",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30229",
+        "key": "/library/metadata/30229",
+        "parentRatingKey": "30219",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30229",
+        "parentGuid": "local://30219",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Daydream",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30219",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Gish",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "parentYear": 1991,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 188360,
+        "addedAt": 1741970499,
+        "updatedAt": 1772680077,
+        "Image": [
+          {
+            "alt": "Daydream",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Daydream",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      }
+    ]
+  }
+}

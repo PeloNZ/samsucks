@@ -1,0 +1,693 @@
+{
+  "MediaContainer": {
+    "size": 15,
+    "allowSync": true,
+    "art": "/library/metadata/25444/art/1795836365",
+    "grandparentRatingKey": 25444,
+    "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+    "grandparentTitle": "Black Sabbath",
+    "identifier": "com.plexapp.plugins.library",
+    "key": "26000",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "parentIndex": 1,
+    "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+    "parentYear": 1995,
+    "thumb": "/library/metadata/26000/thumb/1783741149",
+    "title1": "Black Sabbath",
+    "title2": "Between Heaven And Hell [RAW CD 104]",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "26001",
+        "key": "/library/metadata/26001",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdd8403c640290f83dd1",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Hole In The Sky",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 240247,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 242390,
+        "addedAt": 1755424565,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Hole In The Sky",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Hole In The Sky",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26002",
+        "key": "/library/metadata/26002",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e4a8",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Into The Void",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 370477,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 374177,
+        "addedAt": 1755424538,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Into The Void",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Into The Void",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26003",
+        "key": "/library/metadata/26003",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 479370,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 346383,
+        "addedAt": 1755424572,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Sabbath Bloody Sabbath",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Sabbath Bloody Sabbath",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26004",
+        "key": "/library/metadata/26004",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cde1403c640290f91992",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 584817,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 324571,
+        "addedAt": 1755424577,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "N.I.B.",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "N.I.B.",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26005",
+        "key": "/library/metadata/26005",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 1856372,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 168881,
+        "addedAt": 1755424524,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Paranoid",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Paranoid",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26006",
+        "key": "/library/metadata/26006",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 999173,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 475872,
+        "addedAt": 1755424719,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "War Pigs",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "War Pigs",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26007",
+        "key": "/library/metadata/26007",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 1294578,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 355683,
+        "addedAt": 1755424578,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Iron Man",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Iron Man",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26008",
+        "key": "/library/metadata/26008",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d4",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Wicked World",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 284959,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 287242,
+        "addedAt": 1755424532,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Wicked World",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Wicked World",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26009",
+        "key": "/library/metadata/26009",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdcc403c640290f71394",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Supernaut",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 284704,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 283663,
+        "addedAt": 1755424565,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Supernaut",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Supernaut",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26010",
+        "key": "/library/metadata/26010",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cde1403c640290f919a3",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Back Street Kids",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "ratingCount": 79698,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 229825,
+        "addedAt": 1755424580,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Back Street Kids",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Back Street Kids",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26011",
+        "key": "/library/metadata/26011",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cde1403c640290f919a5",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Never Say Die",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "ratingCount": 227629,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 230399,
+        "addedAt": 1755424596,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Never Say Die",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Never Say Die",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26012",
+        "key": "/library/metadata/26012",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cde1403c640290f919a7",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Neon Knights",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "ratingCount": 254632,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 231209,
+        "addedAt": 1755424498,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Neon Knights",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Neon Knights",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26013",
+        "key": "/library/metadata/26013",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cde1403c640290f919a9",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Mob Rules",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "ratingCount": 12902,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 193593,
+        "addedAt": 1755424596,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "Mob Rules",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Mob Rules",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26014",
+        "key": "/library/metadata/26014",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cde1403c640290f919ac",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "The Dark/Zero The Hero",
+        "titleSort": "Dark/Zero The Hero",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 1,
+        "ratingCount": 20234,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 499905,
+        "addedAt": 1755424557,
+        "updatedAt": 1793849625,
+        "Image": [
+          {
+            "alt": "The Dark/Zero The Hero",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "The Dark/Zero The Hero",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26015",
+        "key": "/library/metadata/26015",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "parentStudio": "Raw Power",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "summary": "",
+        "index": 15,
+        "parentIndex": 1,
+        "ratingCount": 567114,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "grandparentArt": "/library/metadata/25444/art/1795836365",
+        "duration": 378174,
+        "addedAt": 1755424596,
+        "updatedAt": 1793849626,
+        "Image": [
+          {
+            "alt": "Black Sabbath",
+            "type": "coverPoster",
+            "url": "/library/metadata/25444/thumb/1795836365"
+          },
+          {
+            "alt": "Black Sabbath",
+            "type": "background",
+            "url": "/library/metadata/25444/art/1795836365"
+          }
+        ],
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # 06: About tab and full-text panel
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 03
 Spec: `project/music-artist-album/spec.md`
 User stories: 35–38, 40, 41 (no bio)
@@ -13,12 +13,16 @@ Build the panel so ticket 10 reuses it for the album review.
 
 ## Acceptance criteria
 
-- [ ] The bio box ends with an ellipsis and fits the screen; Smashing Pumpkins' 13 000-character bio opens in full in the panel.
-- [ ] Up and Down scroll the panel; OK closes it; Back closes it and does not leave the screen.
-- [ ] While the panel is open no other key reaches the screen.
-- [ ] Styles and moods show as chips.
-- [ ] AGONICA shows no About tab; Chelsea Wolfe shows About if it has a bio or tags.
-- [ ] The panel scrolls with `transform` only.
-- [ ] Tests drive the screen through `onKey` or `inject`, with Plex faked at `fetch` and the fake DOM. Expected values come from the brief and the fixtures, not from the code.
-- [ ] Performance rules hold: animate only `transform` and `opacity`; pooled tiles; exact image sizes; flex with margins, no CSS grid, no `gap`; nothing in the outer 5%; body text at least 28 px.
-- [ ] `./scripts/dev.sh ./scripts/check.sh` passes.
+- [x] The bio box ends with an ellipsis and fits the screen; Smashing Pumpkins' 13 000-character bio opens in full in the panel.
+- [x] Up and Down scroll the panel; OK closes it; Back closes it and does not leave the screen.
+- [x] While the panel is open no other key reaches the screen.
+- [x] Styles and moods show as chips.
+- [x] AGONICA shows no About tab; Chelsea Wolfe shows About if it has a bio or tags.
+- [x] The panel scrolls with `transform` only.
+- [x] Tests drive the screen through `onKey` or `inject`, with Plex faked at `fetch` and the fake DOM. Expected values come from the brief and the fixtures, not from the code.
+- [x] Performance rules hold: animate only `transform` and `opacity`; pooled tiles; exact image sizes; flex with margins, no CSS grid, no `gap`; nothing in the outer 5%; body text at least 28 px.
+- [x] `./scripts/dev.sh ./scripts/check.sh` passes.
+
+## Answer
+
+Merged from branch `worktree-agent-a4442b86caee16dee` (41c185a). Panel: `app/js/ui/text-panel.js` (reused by ticket 10; scrolls with `translateY`). About view: `app/js/ui/about.js`, which the album page uses too (bio cut at 400 characters with an ellipsis, chip rows). Tab order follows ticket 05: About shows as soon as the detail lands, and the album tabs are inserted before Similar and About when typing completes. Not tested: no bio with tags (no fixture has it).

@@ -1,0 +1,2891 @@
+{
+  "MediaContainer": {
+    "size": 100,
+    "totalSize": 668,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "26003",
+        "key": "/library/metadata/26003",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 479370,
+        "viewCount": 27,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 346383,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26298",
+        "key": "/library/metadata/26298",
+        "parentRatingKey": "26297",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c17d403c64029084b734",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26297",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Box... [R2 73923]: Sabbath Bloody Sabbath",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 479594,
+        "viewCount": 27,
+        "parentYear": 1973,
+        "thumb": "/library/metadata/26297/thumb/1795836372",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26297/thumb/1795836372",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 345077,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26021",
+        "key": "/library/metadata/26021",
+        "parentRatingKey": "26016",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c1b4403c64029086a032",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26016",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Blackest Sabbath [PPD-1083]",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 479474,
+        "viewCount": 27,
+        "parentYear": 1989,
+        "thumb": "/library/metadata/26016/thumb/1783741162",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26016/thumb/1783741162",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 342177,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26781",
+        "key": "/library/metadata/26781",
+        "parentRatingKey": "26777",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26777",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits (2016 Remaster)",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 479605,
+        "viewCount": 27,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26777/thumb/1783741177",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26777/thumb/1783741177",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 347663,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25964",
+        "key": "/library/metadata/25964",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 12,
+        "parentIndex": 1,
+        "ratingCount": 479594,
+        "viewCount": 27,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 345782,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26389",
+        "key": "/library/metadata/26389",
+        "parentRatingKey": "26388",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c17d403c64029084b734",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26388",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Sabbath Bloody Sabbath [1986, NELCD 6017]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 479586,
+        "viewCount": 27,
+        "parentYear": 1973,
+        "thumb": "/library/metadata/26388/thumb/1795836436",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26388/thumb/1795836436",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 346671,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25616",
+        "key": "/library/metadata/25616",
+        "parentRatingKey": "25615",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c17d403c64029084b734",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25615",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Sabbath Bloody Sabbath [1989, 23PD-125]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 479594,
+        "viewCount": 27,
+        "parentYear": 1973,
+        "thumb": "/library/metadata/25615/thumb/1795836437",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25615/thumb/1795836437",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 344137,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26497",
+        "key": "/library/metadata/26497",
+        "parentRatingKey": "26496",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c17d403c64029084b734",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26496",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Sabbath Bloody Sabbath [2012, UIGY-9087]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 479594,
+        "viewCount": 27,
+        "parentYear": 1973,
+        "thumb": "/library/metadata/26496/thumb/1795836438",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26496/thumb/1795836438",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 345861,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26373",
+        "key": "/library/metadata/26373",
+        "parentRatingKey": "26372",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c26a403c6402908d37bd",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26372",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Singles (1970-1978) [CMKBX002]: Sabbath Bloody Sabbath",
+        "index": 1,
+        "parentIndex": 1,
+        "viewCount": 27,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/26372/thumb/1783741222",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26372/thumb/1783741222",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 346226
+      },
+      {
+        "ratingKey": "26210",
+        "key": "/library/metadata/26210",
+        "parentRatingKey": "26174",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07cbce403c640290e217f4",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26174",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ten Year War",
+        "index": 34,
+        "parentIndex": 1,
+        "ratingCount": 479370,
+        "viewCount": 27,
+        "parentYear": 2017,
+        "thumb": "/library/metadata/26174/thumb/1783741228",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26174/thumb/1783741228",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 346671,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26044",
+        "key": "/library/metadata/26044",
+        "parentRatingKey": "26032",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba50",
+        "parentGuid": "plex://album/5d07c17d403c64029084b743",
+        "type": "track",
+        "title": "Sabbath Bloody Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26032",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]",
+        "index": 12,
+        "parentIndex": 1,
+        "ratingCount": 479605,
+        "viewCount": 27,
+        "parentYear": 1975,
+        "thumb": "/library/metadata/26032/thumb/1783741240",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26032/thumb/1783741240",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 347794,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26434",
+        "key": "/library/metadata/26434",
+        "parentRatingKey": "26430",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26430",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1986, NELCD 6002]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 585450,
+        "viewCount": 8,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26430/thumb/1783741159",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26430/thumb/1783741159",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 368744,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25648",
+        "key": "/library/metadata/25648",
+        "parentRatingKey": "25644",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25644",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1989, 23PD-133]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 585450,
+        "viewCount": 8,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25644/thumb/1783741160",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25644/thumb/1783741160",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 365844,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26596",
+        "key": "/library/metadata/26596",
+        "parentRatingKey": "26592",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26592",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [2012, UIGY-9094]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 585450,
+        "viewCount": 8,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26592/thumb/1783741161",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26592/thumb/1783741161",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 364355,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26779",
+        "key": "/library/metadata/26779",
+        "parentRatingKey": "26777",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26777",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits (2016 Remaster)",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 585481,
+        "viewCount": 8,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26777/thumb/1783741177",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26777/thumb/1783741177",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 336013,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25966",
+        "key": "/library/metadata/25966",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 14,
+        "parentIndex": 1,
+        "ratingCount": 585450,
+        "viewCount": 8,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 366315,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26164",
+        "key": "/library/metadata/26164",
+        "parentRatingKey": "26132",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f5e2a",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26132",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ozzy Osbourne Years [ESBCD 142]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 585481,
+        "viewCount": 8,
+        "parentYear": 1991,
+        "thumb": "/library/metadata/26132/thumb/1795836423",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26132/thumb/1795836423",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 368744,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26237",
+        "key": "/library/metadata/26237",
+        "parentRatingKey": "26174",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07cbce403c640290e217f4",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26174",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ten Year War",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 584817,
+        "viewCount": 8,
+        "parentYear": 2017,
+        "thumb": "/library/metadata/26174/thumb/1783741228",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26174/thumb/1783741228",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 364538,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26082",
+        "key": "/library/metadata/26082",
+        "parentRatingKey": "26079",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c3ed403c6402909b23ac",
+        "type": "track",
+        "title": "N.I.B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26079",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Under Wheels Of Confusion [ESF CD 419]",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 585450,
+        "viewCount": 8,
+        "parentYear": 1996,
+        "thumb": "/library/metadata/26079/thumb/1783741234",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26079/thumb/1783741234",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 365766,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26048",
+        "key": "/library/metadata/26048",
+        "parentRatingKey": "26032",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4c",
+        "parentGuid": "plex://album/5d07c17d403c64029084b743",
+        "type": "track",
+        "title": "N. I. B.",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26032",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]",
+        "index": 16,
+        "parentIndex": 1,
+        "ratingCount": 585481,
+        "viewCount": 8,
+        "parentYear": 1975,
+        "thumb": "/library/metadata/26032/thumb/1783741240",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26032/thumb/1783741240",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 365139,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26005",
+        "key": "/library/metadata/26005",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 1856372,
+        "viewCount": 6,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 168881,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26353",
+        "key": "/library/metadata/26353",
+        "parentRatingKey": "26351",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26351",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Box... [R2 73923]: Paranoid",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 1857655,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26351/thumb/1783741152",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26351/thumb/1783741152",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 172538,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25890",
+        "key": "/library/metadata/25890",
+        "parentRatingKey": "25889",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c49c403c640290a13f51",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25889",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath (CDS) [CD3-5]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1857655,
+        "viewCount": 6,
+        "parentYear": 1988,
+        "thumb": "/library/metadata/25889/thumb/1783741158",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25889/thumb/1783741158",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 168933,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26435",
+        "key": "/library/metadata/26435",
+        "parentRatingKey": "26430",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Evil Woman",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26430",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1986, NELCD 6002]",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 233619,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26430/thumb/1783741159",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26430/thumb/1783741159",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 204904,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25649",
+        "key": "/library/metadata/25649",
+        "parentRatingKey": "25644",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Evil Woman, Don't Play Your Games With Me",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25644",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1989, 23PD-133]",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 26843,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25644/thumb/1783741160",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25644/thumb/1783741160",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 205871,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26597",
+        "key": "/library/metadata/26597",
+        "parentRatingKey": "26592",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Evil Woman, Don't Play Your Games With Me",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26592",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [2012, UIGY-9094]",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 26843,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26592/thumb/1783741161",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26592/thumb/1783741161",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 202161,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26018",
+        "key": "/library/metadata/26018",
+        "parentRatingKey": "26016",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c1b4403c64029086a032",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26016",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Blackest Sabbath [PPD-1083]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 1856849,
+        "viewCount": 6,
+        "parentYear": 1989,
+        "thumb": "/library/metadata/26016/thumb/1783741162",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26016/thumb/1783741162",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 168385,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25446",
+        "key": "/library/metadata/25446",
+        "parentRatingKey": "25445",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25445",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1857202,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25445/thumb/1783741176",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25445/thumb/1783741176",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 168489,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26778",
+        "key": "/library/metadata/26778",
+        "parentRatingKey": "26777",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26777",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits (2016 Remaster)",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1857655,
+        "viewCount": 6,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26777/thumb/1783741177",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26777/thumb/1783741177",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 168437,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25953",
+        "key": "/library/metadata/25953",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1857607,
+        "viewCount": 6,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 170266,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25963",
+        "key": "/library/metadata/25963",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "Evil Woman (Don't Play Your Games With Me)",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 11,
+        "parentIndex": 1,
+        "ratingCount": 26843,
+        "viewCount": 6,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 202997,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26165",
+        "key": "/library/metadata/26165",
+        "parentRatingKey": "26132",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f5e2a",
+        "type": "track",
+        "title": "Evil Woman",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26132",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ozzy Osbourne Years [ESBCD 142]",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 233624,
+        "viewCount": 6,
+        "parentYear": 1991,
+        "thumb": "/library/metadata/26132/thumb/1795836423",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26132/thumb/1795836423",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 204826,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26169",
+        "key": "/library/metadata/26169",
+        "parentRatingKey": "26132",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f5e2a",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26132",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ozzy Osbourne Years [ESBCD 142]",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 1857655,
+        "viewCount": 6,
+        "parentYear": 1991,
+        "thumb": "/library/metadata/26132/thumb/1795836423",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26132/thumb/1795836423",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 169064,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26585",
+        "key": "/library/metadata/26585",
+        "parentRatingKey": "26583",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26583",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid (remastered)",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 1857655,
+        "viewCount": 6,
+        "parentYear": 2020,
+        "thumb": "/library/metadata/26583/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26583/thumb/1783741202",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 168463,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26412",
+        "key": "/library/metadata/26412",
+        "parentRatingKey": "26410",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26410",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1986, NELCD 6003]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 1857607,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26410/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26410/thumb/1783741202",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 169038,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25660",
+        "key": "/library/metadata/25660",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 2,
+        "parentIndex": 2,
+        "ratingCount": 1825894,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 172878,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26577",
+        "key": "/library/metadata/26577",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 2,
+        "parentIndex": 2,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 173165
+      },
+      {
+        "ratingKey": "25716",
+        "key": "/library/metadata/25716",
+        "parentRatingKey": "25715",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c49c403c640290a13f51",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25715",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid/The Wizard (7'') [6059 010]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1857655,
+        "viewCount": 6,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25715/thumb/1783741204",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25715/thumb/1783741204",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 170893,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26364",
+        "key": "/library/metadata/26364",
+        "parentRatingKey": "26363",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07c26a403c6402908d37bd",
+        "type": "track",
+        "title": "Evil Woman",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26363",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Singles (1970-1978) [CMKBX002]: Evil Woman/Wicked World",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 233564,
+        "viewCount": 6,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/26363/thumb/1783741220",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26363/thumb/1783741220",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 202997,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26376",
+        "key": "/library/metadata/26376",
+        "parentRatingKey": "26375",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c26a403c6402908d37bd",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26375",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Singles (1970-1978) [CMKBX002]: Paranoid/The Wizard",
+        "index": 1,
+        "parentIndex": 1,
+        "viewCount": 6,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/26375/thumb/1783741222",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26375/thumb/1783741222",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 170736
+      },
+      {
+        "ratingKey": "26054",
+        "key": "/library/metadata/26054",
+        "parentRatingKey": "26049",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f635c",
+        "type": "track",
+        "title": "Evil Woman",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26049",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Symptom Of The Universe: The Original Black Sabbath 1970-1978 [R2 73772]",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 233616,
+        "viewCount": 6,
+        "parentYear": 2002,
+        "thumb": "/library/metadata/26049/thumb/1795836450",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26049/thumb/1795836450",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 203154,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26055",
+        "key": "/library/metadata/26055",
+        "parentRatingKey": "26049",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f635c",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26049",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Symptom Of The Universe: The Original Black Sabbath 1970-1978 [R2 73772]",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 1857538,
+        "viewCount": 6,
+        "parentYear": 2002,
+        "thumb": "/library/metadata/26049/thumb/1795836450",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26049/thumb/1795836450",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 170004,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26238",
+        "key": "/library/metadata/26238",
+        "parentRatingKey": "26174",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07cbce403c640290e217f4",
+        "type": "track",
+        "title": "Evil Woman, Don't Play Your Games with Me",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26174",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ten Year War",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 233521,
+        "viewCount": 6,
+        "parentYear": 2017,
+        "thumb": "/library/metadata/26174/thumb/1783741228",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26174/thumb/1783741228",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 202239,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26083",
+        "key": "/library/metadata/26083",
+        "parentRatingKey": "26079",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d3",
+        "parentGuid": "plex://album/5d07c3ed403c6402909b23ac",
+        "type": "track",
+        "title": "Evil Woman",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26079",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Under Wheels Of Confusion [ESF CD 419]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 233619,
+        "viewCount": 6,
+        "parentYear": 1996,
+        "thumb": "/library/metadata/26079/thumb/1783741234",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26079/thumb/1783741234",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 204251,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26086",
+        "key": "/library/metadata/26086",
+        "parentRatingKey": "26079",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c3ed403c6402909b23ac",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26079",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Under Wheels Of Confusion [ESF CD 419]",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 1857607,
+        "viewCount": 6,
+        "parentYear": 1996,
+        "thumb": "/library/metadata/26079/thumb/1783741234",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26079/thumb/1783741234",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 170501,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26036",
+        "key": "/library/metadata/26036",
+        "parentRatingKey": "26032",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48193",
+        "parentGuid": "plex://album/5d07c17d403c64029084b743",
+        "type": "track",
+        "title": "Paranoid",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26032",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 1857655,
+        "viewCount": 6,
+        "parentYear": 1975,
+        "thumb": "/library/metadata/26032/thumb/1783741240",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26032/thumb/1783741240",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 172695,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26006",
+        "key": "/library/metadata/26006",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 999173,
+        "viewCount": 5,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 475872,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26007",
+        "key": "/library/metadata/26007",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 1294578,
+        "viewCount": 5,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 355683,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26015",
+        "key": "/library/metadata/26015",
+        "parentRatingKey": "26000",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c1cd403c640290877eb4",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26000",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Between Heaven And Hell [RAW CD 104]",
+        "index": 15,
+        "parentIndex": 1,
+        "ratingCount": 567114,
+        "viewCount": 5,
+        "parentYear": 1995,
+        "thumb": "/library/metadata/26000/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26000/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 378174,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26325",
+        "key": "/library/metadata/26325",
+        "parentRatingKey": "26324",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26324",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567463,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26324/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26324/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 378984,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26326",
+        "key": "/library/metadata/26326",
+        "parentRatingKey": "26324",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26324",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Box... [R2 73923]: Black Sabbath",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561830,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26324/thumb/1783741149",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26324/thumb/1783741149",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 263601,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26352",
+        "key": "/library/metadata/26352",
+        "parentRatingKey": "26351",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26351",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Box... [R2 73923]: Paranoid",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1000123,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26351/thumb/1783741152",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26351/thumb/1783741152",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 477387,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26355",
+        "key": "/library/metadata/26355",
+        "parentRatingKey": "26351",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26351",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Box... [R2 73923]: Paranoid",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 1295723,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26351/thumb/1783741152",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26351/thumb/1783741152",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 358530,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26334",
+        "key": "/library/metadata/26334",
+        "parentRatingKey": "26331",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4f",
+        "parentGuid": "plex://album/5d07c17c403c64029084b2c4",
+        "type": "track",
+        "title": "Changes",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26331",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Box... [R2 73923]: Vol. 4",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 390180,
+        "viewCount": 5,
+        "parentYear": 1972,
+        "thumb": "/library/metadata/26331/thumb/1783741156",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26331/thumb/1783741156",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 284708,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26337",
+        "key": "/library/metadata/26337",
+        "parentRatingKey": "26331",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdc9403c640290f6cac6",
+        "parentGuid": "plex://album/5d07c17c403c64029084b2c4",
+        "type": "track",
+        "title": "Snowblind",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26331",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Box... [R2 73923]: Vol. 4",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 323672,
+        "viewCount": 5,
+        "parentYear": 1972,
+        "thumb": "/library/metadata/26331/thumb/1783741156",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26331/thumb/1783741156",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 333270,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25891",
+        "key": "/library/metadata/25891",
+        "parentRatingKey": "25889",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c49c403c640290a13f51",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25889",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath (CDS) [CD3-5]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 1295723,
+        "viewCount": 5,
+        "parentYear": 1988,
+        "thumb": "/library/metadata/25889/thumb/1783741158",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25889/thumb/1783741158",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 356022,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25892",
+        "key": "/library/metadata/25892",
+        "parentRatingKey": "25889",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c49c403c640290a13f51",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25889",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath (CDS) [CD3-5]",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 1000123,
+        "viewCount": 5,
+        "parentYear": 1988,
+        "thumb": "/library/metadata/25889/thumb/1783741158",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25889/thumb/1783741158",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 472894,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26431",
+        "key": "/library/metadata/26431",
+        "parentRatingKey": "26430",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26430",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1986, NELCD 6002]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567449,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26430/thumb/1783741159",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26430/thumb/1783741159",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 382040,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26432",
+        "key": "/library/metadata/26432",
+        "parentRatingKey": "26430",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26430",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1986, NELCD 6002]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561823,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26430/thumb/1783741159",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26430/thumb/1783741159",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 264803,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25653",
+        "key": "/library/metadata/25653",
+        "parentRatingKey": "25652",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25652",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1987, 1871-2]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567436,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25652/thumb/1783741159",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25652/thumb/1783741159",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 380290,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25654",
+        "key": "/library/metadata/25654",
+        "parentRatingKey": "25652",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25652",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1987, 1871-2]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561817,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25652/thumb/1783741159",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25652/thumb/1783741159",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 263810,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25645",
+        "key": "/library/metadata/25645",
+        "parentRatingKey": "25644",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25644",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1989, 23PD-133]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567449,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25644/thumb/1783741160",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25644/thumb/1783741160",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 380107,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25646",
+        "key": "/library/metadata/25646",
+        "parentRatingKey": "25644",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25644",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [1989, 23PD-133]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561823,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25644/thumb/1783741160",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25644/thumb/1783741160",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 263418,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26593",
+        "key": "/library/metadata/26593",
+        "parentRatingKey": "26592",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26592",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [2012, UIGY-9094]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567449,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26592/thumb/1783741161",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26592/thumb/1783741161",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 376372,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26594",
+        "key": "/library/metadata/26594",
+        "parentRatingKey": "26592",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c17d403c64029084b737",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26592",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Black Sabbath [2012, UIGY-9094]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561823,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26592/thumb/1783741161",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26592/thumb/1783741161",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 261381,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26017",
+        "key": "/library/metadata/26017",
+        "parentRatingKey": "26016",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c1b4403c64029086a032",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26016",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Blackest Sabbath [PPD-1083]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567240,
+        "viewCount": 5,
+        "parentYear": 1989,
+        "thumb": "/library/metadata/26016/thumb/1783741162",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26016/thumb/1783741162",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 380891,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26019",
+        "key": "/library/metadata/26019",
+        "parentRatingKey": "26016",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c1b4403c64029086a032",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26016",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Blackest Sabbath [PPD-1083]",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 1294949,
+        "viewCount": 5,
+        "parentYear": 1989,
+        "thumb": "/library/metadata/26016/thumb/1783741162",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26016/thumb/1783741162",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 353854,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26780",
+        "key": "/library/metadata/26780",
+        "parentRatingKey": "26777",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4f",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "Changes",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26777",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits (2016 Remaster)",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 390180,
+        "viewCount": 5,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26777/thumb/1783741177",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26777/thumb/1783741177",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 282514,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26782",
+        "key": "/library/metadata/26782",
+        "parentRatingKey": "26777",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26777",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits (2016 Remaster)",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 1295723,
+        "viewCount": 5,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26777/thumb/1783741177",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26777/thumb/1783741177",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 355343,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26783",
+        "key": "/library/metadata/26783",
+        "parentRatingKey": "26777",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26777",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits (2016 Remaster)",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 567463,
+        "viewCount": 5,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26777/thumb/1783741177",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26777/thumb/1783741177",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 379219,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26784",
+        "key": "/library/metadata/26784",
+        "parentRatingKey": "26777",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c287403c6402908e4539",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26777",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Greatest Hits (2016 Remaster)",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 1000123,
+        "viewCount": 5,
+        "parentYear": 2016,
+        "thumb": "/library/metadata/26777/thumb/1783741177",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26777/thumb/1783741177",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 475219,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25954",
+        "key": "/library/metadata/25954",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 1295665,
+        "viewCount": 5,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 355474,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25955",
+        "key": "/library/metadata/25955",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4f",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "Changes",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 390164,
+        "viewCount": 5,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 283245,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25957",
+        "key": "/library/metadata/25957",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 1000082,
+        "viewCount": 5,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 476577,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25960",
+        "key": "/library/metadata/25960",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 561823,
+        "viewCount": 5,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 265064,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25961",
+        "key": "/library/metadata/25961",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdc9403c640290f6cac6",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "Snowblind",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 323660,
+        "viewCount": 5,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 329717,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25965",
+        "key": "/library/metadata/25965",
+        "parentRatingKey": "25952",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c3ae403c640290990312",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25952",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Iron Man: The Best Of Black Sabbath [4605026711785]",
+        "index": 13,
+        "parentIndex": 1,
+        "ratingCount": 567449,
+        "viewCount": 5,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/25952/thumb/1783741183",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25952/thumb/1783741183",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 378357,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26161",
+        "key": "/library/metadata/26161",
+        "parentRatingKey": "26132",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f5e2a",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26132",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ozzy Osbourne Years [ESBCD 142]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567463,
+        "viewCount": 5,
+        "parentYear": 1991,
+        "thumb": "/library/metadata/26132/thumb/1795836423",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26132/thumb/1795836423",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 381309,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26162",
+        "key": "/library/metadata/26162",
+        "parentRatingKey": "26132",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f5e2a",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26132",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ozzy Osbourne Years [ESBCD 142]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561830,
+        "viewCount": 5,
+        "parentYear": 1991,
+        "thumb": "/library/metadata/26132/thumb/1795836423",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26132/thumb/1795836423",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 264803,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26168",
+        "key": "/library/metadata/26168",
+        "parentRatingKey": "26132",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f5e2a",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26132",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ozzy Osbourne Years [ESBCD 142]",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 1000123,
+        "viewCount": 5,
+        "parentYear": 1991,
+        "thumb": "/library/metadata/26132/thumb/1795836423",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26132/thumb/1795836423",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 474096,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26171",
+        "key": "/library/metadata/26171",
+        "parentRatingKey": "26132",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f5e2a",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26132",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ozzy Osbourne Years [ESBCD 142]",
+        "index": 11,
+        "parentIndex": 1,
+        "ratingCount": 1295723,
+        "viewCount": 5,
+        "parentYear": 1991,
+        "thumb": "/library/metadata/26132/thumb/1795836423",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26132/thumb/1795836423",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 354690,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26584",
+        "key": "/library/metadata/26584",
+        "parentRatingKey": "26583",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "War Pigs/Luke's Wall",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26583",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid (remastered)",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1000123,
+        "viewCount": 5,
+        "parentYear": 2020,
+        "thumb": "/library/metadata/26583/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26583/thumb/1783741202",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 475219,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26587",
+        "key": "/library/metadata/26587",
+        "parentRatingKey": "26583",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26583",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid (remastered)",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 1295723,
+        "viewCount": 5,
+        "parentYear": 2020,
+        "thumb": "/library/metadata/26583/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26583/thumb/1783741202",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 355343,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26411",
+        "key": "/library/metadata/26411",
+        "parentRatingKey": "26410",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26410",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1986, NELCD 6003]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 1000082,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26410/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26410/thumb/1783741202",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 476368,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26414",
+        "key": "/library/metadata/26414",
+        "parentRatingKey": "26410",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26410",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1986, NELCD 6003]",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 1295665,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/26410/thumb/1783741202",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26410/thumb/1783741202",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 355265,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25659",
+        "key": "/library/metadata/25659",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 1,
+        "parentIndex": 2,
+        "ratingCount": 963599,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 478693,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26576",
+        "key": "/library/metadata/26576",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "War Pigs/Luke's Wall",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 1,
+        "parentIndex": 2,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 478275
+      },
+      {
+        "ratingKey": "25662",
+        "key": "/library/metadata/25662",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 4,
+        "parentIndex": 2,
+        "ratingCount": 1267779,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 358635,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26578",
+        "key": "/library/metadata/26578",
+        "parentRatingKey": "25658",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c17d403c64029084b67d",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25658",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid [1989, 23PD-134]",
+        "index": 4,
+        "parentIndex": 2,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25658/thumb/1783741203",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25658/thumb/1783741203",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 353906
+      },
+      {
+        "ratingKey": "25717",
+        "key": "/library/metadata/25717",
+        "parentRatingKey": "25715",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c49c403c640290a13f51",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/25715",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Paranoid/The Wizard (7'') [6059 010]",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561830,
+        "viewCount": 5,
+        "parentYear": 1970,
+        "thumb": "/library/metadata/25715/thumb/1783741204",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25715/thumb/1783741204",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 264542,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26377",
+        "key": "/library/metadata/26377",
+        "parentRatingKey": "26375",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c26a403c6402908d37bd",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26375",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Singles (1970-1978) [CMKBX002]: Paranoid/The Wizard",
+        "index": 2,
+        "parentIndex": 1,
+        "viewCount": 5,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/26375/thumb/1783741222",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26375/thumb/1783741222",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 260832
+      },
+      {
+        "ratingKey": "26374",
+        "key": "/library/metadata/26374",
+        "parentRatingKey": "26372",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4f",
+        "parentGuid": "plex://album/5d07c26a403c6402908d37bd",
+        "type": "track",
+        "title": "Changes",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26372",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Singles (1970-1978) [CMKBX002]: Sabbath Bloody Sabbath",
+        "index": 2,
+        "parentIndex": 1,
+        "viewCount": 5,
+        "parentYear": 2000,
+        "thumb": "/library/metadata/26372/thumb/1783741222",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26372/thumb/1783741222",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 281626
+      },
+      {
+        "ratingKey": "26050",
+        "key": "/library/metadata/26050",
+        "parentRatingKey": "26049",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f635c",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26049",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Symptom Of The Universe: The Original Black Sabbath 1970-1978 [R2 73772]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567436,
+        "viewCount": 5,
+        "parentYear": 2002,
+        "thumb": "/library/metadata/26049/thumb/1795836450",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26049/thumb/1795836450",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 377861,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26052",
+        "key": "/library/metadata/26052",
+        "parentRatingKey": "26049",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f635c",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26049",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Symptom Of The Universe: The Original Black Sabbath 1970-1978 [R2 73772]",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 561817,
+        "viewCount": 5,
+        "parentYear": 2002,
+        "thumb": "/library/metadata/26049/thumb/1795836450",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26049/thumb/1795836450",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 261328,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26056",
+        "key": "/library/metadata/26056",
+        "parentRatingKey": "26049",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48197",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f635c",
+        "type": "track",
+        "title": "Iron Man",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26049",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Symptom Of The Universe: The Original Black Sabbath 1970-1978 [R2 73772]",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 1295629,
+        "viewCount": 5,
+        "parentYear": 2002,
+        "thumb": "/library/metadata/26049/thumb/1795836450",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26049/thumb/1795836450",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 356649,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26057",
+        "key": "/library/metadata/26057",
+        "parentRatingKey": "26049",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb0403c640290f48192",
+        "parentGuid": "plex://album/5d07c2a4403c6402908f635c",
+        "type": "track",
+        "title": "War Pigs",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26049",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Symptom Of The Universe: The Original Black Sabbath 1970-1978 [R2 73772]",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 1000027,
+        "viewCount": 5,
+        "parentYear": 2002,
+        "thumb": "/library/metadata/26049/thumb/1795836450",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26049/thumb/1795836450",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 476029,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26234",
+        "key": "/library/metadata/26234",
+        "parentRatingKey": "26174",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07cbce403c640290e217f4",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26174",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ten Year War",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567114,
+        "viewCount": 5,
+        "parentYear": 2017,
+        "thumb": "/library/metadata/26174/thumb/1783741228",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26174/thumb/1783741228",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 378305,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26235",
+        "key": "/library/metadata/26235",
+        "parentRatingKey": "26174",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdbf403c640290f5e5d0",
+        "parentGuid": "plex://album/5d07cbce403c640290e217f4",
+        "type": "track",
+        "title": "The Wizard",
+        "titleSort": "Wizard",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26174",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ten Year War",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 561534,
+        "viewCount": 5,
+        "parentYear": 2017,
+        "thumb": "/library/metadata/26174/thumb/1783741228",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26174/thumb/1783741228",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 262817,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26202",
+        "key": "/library/metadata/26202",
+        "parentRatingKey": "26174",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba4f",
+        "parentGuid": "plex://album/5d07cbce403c640290e217f4",
+        "type": "track",
+        "title": "Changes",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26174",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "The Ten Year War",
+        "index": 26,
+        "parentIndex": 1,
+        "ratingCount": 389807,
+        "viewCount": 5,
+        "parentYear": 2017,
+        "thumb": "/library/metadata/26174/thumb/1783741228",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26174/thumb/1783741228",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 282540,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26080",
+        "key": "/library/metadata/26080",
+        "parentRatingKey": "26079",
+        "grandparentRatingKey": "25444",
+        "guid": "plex://track/5d07cdb2403c640290f4ba52",
+        "parentGuid": "plex://album/5d07c3ed403c6402909b23ac",
+        "type": "track",
+        "title": "Black Sabbath",
+        "grandparentKey": "/library/metadata/25444",
+        "parentKey": "/library/metadata/26079",
+        "grandparentTitle": "Black Sabbath",
+        "parentTitle": "Under Wheels Of Confusion [ESF CD 419]",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 567449,
+        "viewCount": 5,
+        "parentYear": 1996,
+        "thumb": "/library/metadata/26079/thumb/1783741234",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/26079/thumb/1783741234",
+        "grandparentThumb": "/library/metadata/25444/thumb/1795836365",
+        "duration": 381518,
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      }
+    ]
+  }
+}

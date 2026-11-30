@@ -1,0 +1,141 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "allowSync": true,
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "Metadata": [
+      {
+        "ratingKey": "30163",
+        "key": "/library/metadata/30163/children",
+        "parentRatingKey": "30087",
+        "guid": "plex://album/5d07c66a403c640290b0d67c",
+        "parentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "studio": "Martha’s Music",
+        "type": "album",
+        "title": "Oceania",
+        "parentKey": "/library/metadata/30087",
+        "librarySectionTitle": "Music",
+        "librarySectionID": 5,
+        "librarySectionKey": "/library/sections/5",
+        "parentTitle": "Smashing Pumpkins",
+        "summary": "Following up on, and in many ways amending, much of the bombastic overcompensation of 2007's Zeitgeist, Smashing Pumpkins 2012 release Oceania is an exuberant, gloriously melodic, fluid return to form for Billy Corgan. While Zeitgeist certainly contained many of the elements that make for a classic Smashing Pumpkins release -- including slabs of distorted guitars, passionate vocals, and poetic lyrics, not to mention drummer Jimmy Chamberlin, who was the sole remaining original member besides Corgan and who subsequently left the band -- there was something cold and perhaps a bit too calculated about the production. Ultimately, Zeitgeist didn't do much to dissuade audiences that Corgan, undeniably the mastermind behind the best Pumpkins work, was now overvaluing his abilities in an attempt to recapture fans disillusioned by his various side projects. Thankfully, none of these concerns are applicable to Oceania. Ostensibly an \"album within an album\" of the greater 44-track Teargarden by Kaleidyscope concept project, Oceania works as a stand-alone album. Conceptual conceits aside, these are some of the most memorable and rousing songs Corgan has delivered since 1993's Siamese Dream, the album that Oceania most closely mirrors in tone and aesthetic. Which isn't to say that Corgan is treading old ground; on the contrary, there is something fresh and inspired about the songs on Oceania. Admittedly, kicking the album off with the heavy psychedelic acid rock groove of \"Quasar\" -- in which Corgan croons several EST-era-style affirmations including, \"God right on! Krishna right on! Mark right on!\" -- is a move that almost begs comparisons to Smashing Pumpkins' euphoria-inducing 1991 single \"Siva.\" A similar sentiment comes to mind with the latter album rocker \"The Chimera,\" a classic rock-sounding groover that sparkles with crisscross laser-beam guitar lines recalling the jewel-toned guitar heroics of Queen's Brian May. But these are welcome comparisons, born out of Corgan finally delivering a gorgeous and cohesive set of songs that balance some his more arch, cerebral inclinations with his generously romantic and sweepingly cinematic gift for revelatory guitar rock. Elsewhere, we get the soaring \"Panopticon\" and the minor-key, prog rock-inflected drama of \"Violet Rays.\" However, Oceania is perhaps best represented by the euphoric mid-album ballad \"Pinwheels.\" Starting with a repeated keyboard line and building to swells of acoustic and electric guitar before settling into one of the most swoon-worthy melodic anthems Corgan has ever written, \"Pinwheels,\" much like the rest of Oceania, is a masterpiece of pop songcraft and rock production. As Corgan croons on the song's chorus, \"Sister soul, lovers of the tune, sing!/I got you/I got you.\" On Oceania, the Smashing Pumpkins definitely have us. ~ Matt Collar",
+        "index": 1,
+        "rating": 8,
+        "year": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30087/thumb/1795836640",
+        "originallyAvailableAt": "2012-01-01",
+        "leafCount": 13,
+        "addedAt": 1758019272,
+        "updatedAt": 1772680080,
+        "loudnessAnalysisVersion": "2",
+        "Image": [
+          {
+            "alt": "Oceania",
+            "type": "coverPoster",
+            "url": "/library/metadata/30163/thumb/1772680080"
+          },
+          {
+            "alt": "Oceania",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "07304e",
+          "topRight": "0d2c2c",
+          "bottomRight": "0e382f",
+          "bottomLeft": "236056"
+        },
+        "Genre": [
+          {
+            "id": 48461,
+            "filter": "genre=48461",
+            "tag": "Pop/Rock"
+          }
+        ],
+        "Style": [
+          {
+            "id": 48476,
+            "filter": "style=48476",
+            "tag": "Alternative/Indie Rock"
+          },
+          {
+            "id": 48710,
+            "filter": "style=48710",
+            "tag": "Alternative Pop/Rock"
+          }
+        ],
+        "Format": [
+          {
+            "id": 48478,
+            "filter": "format=48478",
+            "tag": "Album"
+          }
+        ],
+        "Guid": [
+          {
+            "id": "mbid://2a7197da-e76c-4793-b812-b3e6e37a5526"
+          }
+        ],
+        "Mood": [
+          {
+            "id": 50478,
+            "filter": "mood=50478",
+            "tag": "Hungry"
+          },
+          {
+            "id": 48864,
+            "filter": "mood=48864",
+            "tag": "Gutsy"
+          },
+          {
+            "id": 48693,
+            "filter": "mood=48693",
+            "tag": "Confident"
+          },
+          {
+            "id": 48783,
+            "filter": "mood=48783",
+            "tag": "Gritty"
+          },
+          {
+            "id": 48677,
+            "filter": "mood=48677",
+            "tag": "Rousing"
+          },
+          {
+            "id": 48639,
+            "filter": "mood=48639",
+            "tag": "Uncompromising"
+          },
+          {
+            "id": 48503,
+            "filter": "mood=48503",
+            "tag": "Intense"
+          },
+          {
+            "id": 51732,
+            "filter": "mood=51732",
+            "tag": "Tragic"
+          },
+          {
+            "id": 48495,
+            "filter": "mood=48495",
+            "tag": "Theatrical"
+          },
+          {
+            "id": 48784,
+            "filter": "mood=48784",
+            "tag": "Searching"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "MediaContainer": {
+    "size": 13,
+    "allowSync": true,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentRatingKey": 30087,
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentTitle": "Smashing Pumpkins",
+    "identifier": "com.plexapp.plugins.library",
+    "key": "30163",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "parentIndex": 1,
+    "parentTitle": "Oceania",
+    "parentYear": 2012,
+    "summary": "Following up on, and in many ways amending, much of the bombastic overcompensation of 2007's Zeitgeist, Smashing Pumpkins 2012 release Oceania is an exuberant, gloriously melodic, fluid return to form for Billy Corgan. While Zeitgeist certainly contained many of the elements that make for a classic Smashing Pumpkins release -- including slabs of distorted guitars, passionate vocals, and poetic lyrics, not to mention drummer Jimmy Chamberlin, who was the sole remaining original member besides Corgan and who subsequently left the band -- there was something cold and perhaps a bit too calculated about the production. Ultimately, Zeitgeist didn't do much to dissuade audiences that Corgan, undeniably the mastermind behind the best Pumpkins work, was now overvaluing his abilities in an attempt to recapture fans disillusioned by his various side projects. Thankfully, none of these concerns are applicable to Oceania. Ostensibly an \"album within an album\" of the greater 44-track Teargarden by Kaleidyscope concept project, Oceania works as a stand-alone album. Conceptual conceits aside, these are some of the most memorable and rousing songs Corgan has delivered since 1993's Siamese Dream, the album that Oceania most closely mirrors in tone and aesthetic. Which isn't to say that Corgan is treading old ground; on the contrary, there is something fresh and inspired about the songs on Oceania. Admittedly, kicking the album off with the heavy psychedelic acid rock groove of \"Quasar\" -- in which Corgan croons several EST-era-style affirmations including, \"God right on! Krishna right on! Mark right on!\" -- is a move that almost begs comparisons to Smashing Pumpkins' euphoria-inducing 1991 single \"Siva.\" A similar sentiment comes to mind with the latter album rocker \"The Chimera,\" a classic rock-sounding groover that sparkles with crisscross laser-beam guitar lines recalling the jewel-toned guitar heroics of Queen's Brian May. But these are welcome comparisons, born out of Corgan finally delivering a gorgeous and cohesive set of songs that balance some his more arch, cerebral inclinations with his generously romantic and sweepingly cinematic gift for revelatory guitar rock. Elsewhere, we get the soaring \"Panopticon\" and the minor-key, prog rock-inflected drama of \"Violet Rays.\" However, Oceania is perhaps best represented by the euphoric mid-album ballad \"Pinwheels.\" Starting with a repeated keyboard line and building to swells of acoustic and electric guitar before settling into one of the most swoon-worthy melodic anthems Corgan has ever written, \"Pinwheels,\" much like the rest of Oceania, is a masterpiece of pop songcraft and rock production. As Corgan croons on the song's chorus, \"Sister soul, lovers of the tune, sing!/I got you/I got you.\" On Oceania, the Smashing Pumpkins definitely have us. ~ Matt Collar",
+    "thumb": "/library/metadata/30163/thumb/1772680080",
+    "title1": "Smashing Pumpkins",
+    "title2": "Oceania",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "30164",
+        "key": "/library/metadata/30164",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3bf2",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Quasar",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "ratingCount": 75361,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 296333,
+        "addedAt": 1741970102,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Quasar",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Quasar",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30165",
+        "key": "/library/metadata/30165",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3b74",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Panopticon",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "ratingCount": 73072,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 232280,
+        "addedAt": 1741970419,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Panopticon",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Panopticon",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30166",
+        "key": "/library/metadata/30166",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3a30",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "The Celestials",
+        "titleSort": "Celestials",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "ratingCount": 77587,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 237706,
+        "addedAt": 1741970357,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "The Celestials",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "The Celestials",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30167",
+        "key": "/library/metadata/30167",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f39e6",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Violet Rays",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "ratingCount": 64032,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 259039,
+        "addedAt": 1741970277,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Violet Rays",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Violet Rays",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30168",
+        "key": "/library/metadata/30168",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3943",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "My Love Is Winter",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "ratingCount": 74895,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 212066,
+        "addedAt": 1741970177,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "My Love Is Winter",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "My Love Is Winter",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30169",
+        "key": "/library/metadata/30169",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3c33",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "One Diamond, One Heart",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "ratingCount": 53481,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 229973,
+        "addedAt": 1741970351,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "One Diamond, One Heart",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "One Diamond, One Heart",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30170",
+        "key": "/library/metadata/30170",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3bf4",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Pinwheels",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "ratingCount": 51516,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 344133,
+        "addedAt": 1741970378,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Pinwheels",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Pinwheels",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30171",
+        "key": "/library/metadata/30171",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3b77",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Oceania",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "ratingCount": 50774,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 546560,
+        "addedAt": 1741970395,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Oceania",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Oceania",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30172",
+        "key": "/library/metadata/30172",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3a31",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Pale Horse",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "ratingCount": 64473,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 277600,
+        "addedAt": 1741970234,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Pale Horse",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Pale Horse",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30173",
+        "key": "/library/metadata/30173",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f39e7",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "The Chimera",
+        "titleSort": "Chimera",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "ratingCount": 52427,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 256733,
+        "addedAt": 1741970426,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "The Chimera",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "The Chimera",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30174",
+        "key": "/library/metadata/30174",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3944",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Glissandra",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "ratingCount": 43195,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 246946,
+        "addedAt": 1741970377,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Glissandra",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Glissandra",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30175",
+        "key": "/library/metadata/30175",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3c36",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Inkless",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "ratingCount": 42748,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 188240,
+        "addedAt": 1741970383,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Inkless",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Inkless",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30176",
+        "key": "/library/metadata/30176",
+        "parentRatingKey": "30163",
+        "grandparentRatingKey": "30087",
+        "guid": "plex://track/5d07df41403c6402902f3bf6",
+        "parentGuid": "plex://album/5d07c66a403c640290b0d67c",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "parentStudio": "Martha’s Music",
+        "type": "track",
+        "title": "Wildflower",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30163",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Oceania",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "ratingCount": 39823,
+        "parentYear": 2012,
+        "thumb": "/library/metadata/30163/thumb/1772680080",
+        "art": "/library/metadata/30087/art/1795836640",
+        "parentThumb": "/library/metadata/30163/thumb/1772680080",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 284640,
+        "addedAt": 1741970309,
+        "updatedAt": 1795836646,
+        "Image": [
+          {
+            "alt": "Wildflower",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Wildflower",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      }
+    ]
+  }
+}

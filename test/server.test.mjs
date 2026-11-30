@@ -346,3 +346,21 @@ test('filterValues sends the item type when given, so an album list and an artis
   assert.match(calls[0], /\/library\/sections\/5\/genre\?.*type=9/);
   assert.doesNotMatch(calls[1], /type=/);
 });
+
+test('artistByName reads past the first 50 substring matches to find the exact name', async () => {
+  // "Hum" also matches 60 longer names; the exact "Hum" sorts after them.
+  const others = Array.from({ length: 60 }, (_, i) => ({ ratingKey: String(100 + i), type: 'artist', title: 'Humble ' + i }));
+  const all = others.concat([{ ratingKey: '999', type: 'artist', title: 'Hum' }]);
+  const starts = [];
+  globalThis.fetch = async url => {
+    const u = new URL(String(url));
+    const start = Number(u.searchParams.get('X-Plex-Container-Start'));
+    const size = Number(u.searchParams.get('X-Plex-Container-Size'));
+    starts.push(start);
+    const mc = { size: Math.min(size, all.length - start), totalSize: all.length, Metadata: all.slice(start, start + size) };
+    return { ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) };
+  };
+  const found = await server.artistByName(5, 'Hum');
+  assert.equal(found && found.ratingKey, '999');
+  assert.deepEqual(starts, [0, 50]);
+});

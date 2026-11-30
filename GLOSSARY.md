@@ -109,9 +109,17 @@ _Avoid_: Music screen (the code name), music library page
 A Plex library of section type `artist`. Audiobook libraries have the same type and show as music. The main Home shows no music rows.
 _Avoid_: artist library
 
+**Album strip**:
+The row of the artist's album covers at the top of the album page, oldest first, with every copy of a duplicate album. Left and Right on it replace the album shown in place: same screen, new tracks. With fast presses the last album wins. Up from Play and Shuffle reaches it; Up from it leaves the screen to the chip.
+_Avoid_: album carousel, discography row
+
 **Album page**:
-The screen that opens from an album tile. It shows the cover, title, "Artist · year", Play, Shuffle and a pooled track list. The playing track's row has a marker.
+The screen that opens from an album tile, in layout L3. It shows the cover, title, "Artist · year", Play, Shuffle and a pooled track list on the left, and a right column with About this album (review, facts, style and mood chips) and Similar albums. Each part loads on its own, shows a loader after 100 ms and fades in. Focus opens on track 1; Up from track 1 reaches Play and Shuffle, and Up from those reaches the album strip. Track numbers are the server's `index` values, gaps included. The playing track's row has a marker. The playlist page shares the track list but keeps its own layout, with focus on Play.
 _Avoid_: album detail
+
+**Artist page**:
+The screen that opens from an artist tile. A hero shows the photo, name, genre and country, Play, Shuffle and, when the server has a station for the artist, Radio. A tab row sits under it, with the tabs Popular, one per album type that holds albums (a pooled grid), Similar and About; each tab shows only when its data has content. Focus opens on Play; its zones are the hero buttons, the tabs and the content. Each part loads on its own, shows a loader after 100 ms and fades in. Back leaves the page from any zone.
+_Avoid_: artist detail
 
 **Music session**:
 The one object that plays music: the server play queue, the window of it the TV holds, the current item and the audio player. It lives outside any screen, so music keeps playing across navigation. Starting a video, leaving the app and a user switch stop it.
@@ -132,6 +140,14 @@ _Avoid_: mini player, now-playing bar
 **Stored queue**:
 The music session's note of the last queue (queue id, item, user, server, track, kind and source title). It lets the chip offer the queue after a relaunch, for the user and server that played it; another user's or server's is cleared.
 _Avoid_: saved queue, history
+
+**Credit**:
+The artist a track names in its `originalTitle` when it differs from the album artist. Names compare by lower case, collapsed spaces, trim and dropping a leading "the ". The album page shows it right-aligned on the row, with an "Artists ›" button at the row's end. Never read from the track title.
+_Avoid_: guest artist, featured artist
+
+**Go to artist list**:
+The overlay that OK on a row's "Artists ›" button opens. It lists the album artist first, then the credit names, with no repeats by the name compare. A credit that is one library artist ("DIO feat Deep Purple") is one name; any other credit splits on " feat ", " feat. ", " ft. ", " featuring ", " with ", " vs ", " & ", ", ", " / " and "; " (a comma inside a name splits wrongly). A name is looked up in the Artists library with `type=8&title={name}`, minus a leading "The ", and counts only when the name compare matches a result. Names not in the library are dimmed, marked "not in your library" and skipped by Up and Down. OK on a name opens its artist page; Back closes the list.
+_Avoid_: artist menu, credit menu
 
 **Square tile**:
 The tile kind `square` that Music adds: 240 px by 240 px, six per row in a grid. Album, artist and track items use it.

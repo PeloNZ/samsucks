@@ -1,0 +1,443 @@
+{
+  "MediaContainer": {
+    "size": 16,
+    "totalSize": 16,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "25701",
+        "key": "/library/metadata/25701/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07ca81403c640290d3cd64",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Black Moon (CDS) [IRSD-002]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1989,
+        "thumb": "/library/metadata/25701/thumb/1772506648",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1989-01-01",
+        "UltraBlurColors": {
+          "topLeft": "103143",
+          "topRight": "2f2d37",
+          "bottomRight": "2a6482",
+          "bottomLeft": "2c2a31"
+        }
+      },
+      {
+        "ratingKey": "25889",
+        "key": "/library/metadata/25889/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c49c403c640290a13f51",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Castle Communications",
+        "type": "album",
+        "title": "Black Sabbath (CDS) [CD3-5]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 9,
+        "year": 1988,
+        "thumb": "/library/metadata/25889/thumb/1783741158",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1988-01-01",
+        "UltraBlurColors": {
+          "topLeft": "1b2c0b",
+          "topRight": "854f09",
+          "bottomRight": "ae1619",
+          "bottomLeft": "181f08"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25698",
+        "key": "/library/metadata/25698/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c2cc403c64029090e052",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Devil And Daughter (12'') [EIRST 115]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1989,
+        "thumb": "/library/metadata/25698/thumb/1772506666",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1989-01-01",
+        "UltraBlurColors": {
+          "topLeft": "003441",
+          "topRight": "1f4e5c",
+          "bottomRight": "232224",
+          "bottomLeft": "292a2b"
+        }
+      },
+      {
+        "ratingKey": "25712",
+        "key": "/library/metadata/25712/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c61a403c640290ae253d",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Fontana",
+        "type": "album",
+        "title": "Evil Woman/Wicked World (7'') [TF 1067]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1970,
+        "thumb": "/library/metadata/25712/thumb/1772506676",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "282e37",
+          "topRight": "333438",
+          "bottomRight": "9a3b16",
+          "bottomLeft": "9d371d"
+        }
+      },
+      {
+        "ratingKey": "25708",
+        "key": "/library/metadata/25708/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c279403c6402908db348",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Feels Good To Me (CDS) [EIRSCD 148]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1990,
+        "thumb": "/library/metadata/25708/thumb/1772506676",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1990-01-01",
+        "UltraBlurColors": {
+          "topLeft": "1b2b54",
+          "topRight": "15171f",
+          "bottomRight": "213462",
+          "bottomLeft": "3b498e"
+        }
+      },
+      {
+        "ratingKey": "25680",
+        "key": "/library/metadata/25680/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07ca80403c640290d3c296",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Get A Grip (CDS) [CDSP111]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1995,
+        "thumb": "/library/metadata/25680/thumb/1772506679",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1995-01-01",
+        "UltraBlurColors": {
+          "topLeft": "0a2523",
+          "topRight": "0a2523",
+          "bottomRight": "0b2623",
+          "bottomLeft": "345e3a"
+        }
+      },
+      {
+        "ratingKey": "25704",
+        "key": "/library/metadata/25704/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c2a4403c6402908f5e1f",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Headless Cross (CDS) [CD45-8202]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 8,
+        "year": 1989,
+        "thumb": "/library/metadata/25704/thumb/1795836400",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1989-01-01",
+        "UltraBlurColors": {
+          "topLeft": "292828",
+          "topRight": "373737",
+          "bottomRight": "2b2b2b",
+          "bottomLeft": "141314"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25907",
+        "key": "/library/metadata/25907/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07cc3f403c640290e60bf4",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Reprise Records",
+        "type": "album",
+        "title": "I (CDS) [PRO-CD-5704]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1992,
+        "thumb": "/library/metadata/25907/thumb/1783741182",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1992-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4e1b10",
+          "topRight": "2b686d",
+          "bottomRight": "a52b16",
+          "bottomLeft": "6f5b20"
+        }
+      },
+      {
+        "ratingKey": "25694",
+        "key": "/library/metadata/25694/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07ca81403c640290d3ce10",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Master Of Insanity (CDS) [7243 8 80243 2]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1992,
+        "thumb": "/library/metadata/25694/thumb/1783741192",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1992-01-01",
+        "UltraBlurColors": {
+          "topLeft": "472213",
+          "topRight": "9a3a2b",
+          "bottomRight": "1f1f22",
+          "bottomLeft": "343b7a"
+        }
+      },
+      {
+        "ratingKey": "25690",
+        "key": "/library/metadata/25690/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07ca81403c640290d3ce10",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "Master Of Insanity (CDS) [7243 8 80245 2]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1992,
+        "thumb": "/library/metadata/25690/thumb/1783741192",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1992-01-01",
+        "UltraBlurColors": {
+          "topLeft": "1f2957",
+          "topRight": "323475",
+          "bottomRight": "7c5424",
+          "bottomLeft": "343393"
+        }
+      },
+      {
+        "ratingKey": "25883",
+        "key": "/library/metadata/25883/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07ca80403c640290d3c268",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Epic",
+        "type": "album",
+        "title": "Paranoid (CDS) [EPC 666599 2]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1998,
+        "thumb": "/library/metadata/25883/thumb/1783741201",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1998-01-01",
+        "UltraBlurColors": {
+          "topLeft": "263313",
+          "topRight": "1b1d1a",
+          "bottomRight": "1b1e1c",
+          "bottomLeft": "434044"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25715",
+        "key": "/library/metadata/25715/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c49c403c640290a13f51",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "Paranoid/The Wizard (7'') [6059 010]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 10,
+        "year": 1970,
+        "thumb": "/library/metadata/25715/thumb/1783741204",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1970-01-01",
+        "UltraBlurColors": {
+          "topLeft": "060312",
+          "topRight": "060417",
+          "bottomRight": "050311",
+          "bottomLeft": "050311"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25682",
+        "key": "/library/metadata/25682/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c2a4403c6402908f5e11",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Epic",
+        "type": "album",
+        "title": "Psycho Man (CDS) [ESK 41026]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 1998,
+        "thumb": "/library/metadata/25682/thumb/1783741207",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1998-01-01",
+        "UltraBlurColors": {
+          "topLeft": "060707",
+          "topRight": "040404",
+          "bottomRight": "020c0a",
+          "bottomLeft": "2d2d31"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "26369",
+        "key": "/library/metadata/26369/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5f6b552e536c39029377fbcf",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Vertigo",
+        "type": "album",
+        "title": "The Singles (1970-1978) [CMKBX002]: Never Say Die",
+        "titleSort": "Singles (1970-1978) [CMKBX002]: Never Say Die",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "rating": 3,
+        "year": 2000,
+        "thumb": "/library/metadata/26369/thumb/1772506735",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "2000-01-01",
+        "UltraBlurColors": {
+          "topLeft": "4c1e11",
+          "topRight": "7e5129",
+          "bottomRight": "934222",
+          "bottomLeft": "884b2e"
+        },
+        "Genre": [
+          {
+            "tag": "Pop/Rock"
+          }
+        ]
+      },
+      {
+        "ratingKey": "25887",
+        "key": "/library/metadata/25887/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07ca80403c640290d3c290",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "Reprise Records",
+        "type": "album",
+        "title": "Time Machine (CDS) [PRO-CD-5311]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1990,
+        "thumb": "/library/metadata/25887/thumb/1783741230",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1990-01-01",
+        "UltraBlurColors": {
+          "topLeft": "501a10",
+          "topRight": "11687f",
+          "bottomRight": "00721f",
+          "bottomLeft": "00712d"
+        }
+      },
+      {
+        "ratingKey": "25686",
+        "key": "/library/metadata/25686/children",
+        "parentRatingKey": "25444",
+        "guid": "plex://album/5d07c1b1403c640290867823",
+        "parentGuid": "plex://artist/5d07bbfc403c6402904a5db4",
+        "studio": "I.R.S. Records",
+        "type": "album",
+        "title": "TV Crimes (CDS) [7243 8 80130 2 4]",
+        "parentKey": "/library/metadata/25444",
+        "parentTitle": "Black Sabbath",
+        "index": 1,
+        "year": 1992,
+        "thumb": "/library/metadata/25686/thumb/1783741231",
+        "art": "/library/metadata/25444/art/1795836365",
+        "parentThumb": "/library/metadata/25444/thumb/1795836365",
+        "originallyAvailableAt": "1992-01-01",
+        "UltraBlurColors": {
+          "topLeft": "2c221f",
+          "topRight": "5a504e",
+          "bottomRight": "3a1319",
+          "bottomLeft": "4e2716"
+        }
+      }
+    ]
+  }
+}

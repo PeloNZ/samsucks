@@ -1,0 +1,546 @@
+{
+  "MediaContainer": {
+    "size": 14,
+    "allowSync": true,
+    "art": "/library/metadata/30087/art/1795836640",
+    "grandparentRatingKey": 30087,
+    "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+    "grandparentTitle": "Smashing Pumpkins",
+    "identifier": "com.plexapp.plugins.library",
+    "key": "30115",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "parentIndex": 1,
+    "parentTitle": "Pisces Iscariot",
+    "parentYear": 1994,
+    "title1": "Smashing Pumpkins",
+    "title2": "Pisces Iscariot",
+    "viewGroup": "track",
+    "viewMode": 65593,
+    "Metadata": [
+      {
+        "ratingKey": "30116",
+        "key": "/library/metadata/30116",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30116",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Soothe",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 1,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 156173,
+        "addedAt": 1741970385,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Soothe",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Soothe",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30117",
+        "key": "/library/metadata/30117",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30117",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Frail And Bedazzled",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 2,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 197866,
+        "addedAt": 1741970386,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Frail And Bedazzled",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Frail And Bedazzled",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30118",
+        "key": "/library/metadata/30118",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30118",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Plume",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 3,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 217333,
+        "addedAt": 1741970412,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Plume",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Plume",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30119",
+        "key": "/library/metadata/30119",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30119",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Whir",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 4,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 250066,
+        "addedAt": 1741970062,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Whir",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Whir",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30120",
+        "key": "/library/metadata/30120",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30120",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Blew Away",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 5,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 212466,
+        "addedAt": 1741970416,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Blew Away",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Blew Away",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30121",
+        "key": "/library/metadata/30121",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30121",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Pissant",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 6,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 151093,
+        "addedAt": 1741970195,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Pissant",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Pissant",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30122",
+        "key": "/library/metadata/30122",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30122",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Hello Kitty Kat",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 7,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 272400,
+        "addedAt": 1741970408,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Hello Kitty Kat",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Hello Kitty Kat",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30123",
+        "key": "/library/metadata/30123",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30123",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Obscured",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 8,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 322266,
+        "addedAt": 1741970417,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Obscured",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Obscured",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30124",
+        "key": "/library/metadata/30124",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30124",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Landslide",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 9,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 190840,
+        "addedAt": 1741970021,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Landslide",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Landslide",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30125",
+        "key": "/library/metadata/30125",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30125",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Starla",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 10,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 661226,
+        "addedAt": 1741970342,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Starla",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Starla",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30126",
+        "key": "/library/metadata/30126",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30126",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Blue",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 11,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 199706,
+        "addedAt": 1741970307,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Blue",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Blue",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30127",
+        "key": "/library/metadata/30127",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30127",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "A Girl Named Sandoz",
+        "titleSort": "Girl Named Sandoz",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 12,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 214933,
+        "addedAt": 1741970367,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "A Girl Named Sandoz",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "A Girl Named Sandoz",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30128",
+        "key": "/library/metadata/30128",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30128",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "La Dolly Vita",
+        "titleSort": "Dolly Vita",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 13,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 256600,
+        "addedAt": 1741970208,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "La Dolly Vita",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "La Dolly Vita",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      },
+      {
+        "ratingKey": "30129",
+        "key": "/library/metadata/30129",
+        "parentRatingKey": "30115",
+        "grandparentRatingKey": "30087",
+        "guid": "local://30129",
+        "parentGuid": "local://30115",
+        "grandparentGuid": "plex://artist/5d07bc02403c6402904aa1c0",
+        "type": "track",
+        "title": "Spaced",
+        "grandparentKey": "/library/metadata/30087",
+        "parentKey": "/library/metadata/30115",
+        "grandparentTitle": "Smashing Pumpkins",
+        "parentTitle": "Pisces Iscariot",
+        "summary": "",
+        "index": 14,
+        "parentIndex": 1,
+        "parentYear": 1994,
+        "art": "/library/metadata/30087/art/1795836640",
+        "grandparentThumb": "/library/metadata/30087/thumb/1795836640",
+        "grandparentArt": "/library/metadata/30087/art/1795836640",
+        "duration": 144426,
+        "addedAt": 1741969867,
+        "updatedAt": 1772680081,
+        "Image": [
+          {
+            "alt": "Spaced",
+            "type": "coverPoster",
+            "url": "/library/metadata/30087/thumb/1795836640"
+          },
+          {
+            "alt": "Spaced",
+            "type": "background",
+            "url": "/library/metadata/30087/art/1795836640"
+          }
+        ]
+      }
+    ]
+  }
+}

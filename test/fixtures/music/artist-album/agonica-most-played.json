@@ -1,0 +1,43 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "totalSize": 1,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "21778",
+        "key": "/library/metadata/21778",
+        "parentRatingKey": "21777",
+        "grandparentRatingKey": "21776",
+        "guid": "local://21778",
+        "parentGuid": "local://21777",
+        "type": "track",
+        "title": "Nothing To No One",
+        "grandparentKey": "/library/metadata/21776",
+        "parentKey": "/library/metadata/21777",
+        "grandparentTitle": "AGONICA",
+        "parentTitle": "The Final Resistance ( A Tribute To Dark Tranquillity )",
+        "index": 9,
+        "parentIndex": 1,
+        "viewCount": 1,
+        "parentYear": 2013,
+        "thumb": "/library/metadata/21777/thumb/1772163319",
+        "parentThumb": "/library/metadata/21777/thumb/1772163319",
+        "duration": 259265
+      }
+    ]
+  }
+}

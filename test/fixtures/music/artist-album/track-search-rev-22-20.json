@@ -1,0 +1,42 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "totalSize": 1,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/artist-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 5,
+    "librarySectionTitle": "Music",
+    "mediaTagPrefix": "/system/bundle/media/flags/",
+    "mediaTagVersion": 1792751798,
+    "nocache": true,
+    "thumb": "/:/resources/artist.png",
+    "title1": "Music",
+    "title2": "All Artists",
+    "viewGroup": "artist",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "23319",
+        "key": "/library/metadata/23319",
+        "parentRatingKey": "23316",
+        "grandparentRatingKey": "21170",
+        "guid": "local://23319",
+        "parentGuid": "local://23316",
+        "type": "track",
+        "title": "Rev 22-20",
+        "grandparentKey": "/library/metadata/21170",
+        "parentKey": "/library/metadata/23316",
+        "grandparentTitle": "Various Artists",
+        "parentTitle": "Underworld Soundtrack",
+        "originalTitle": "Puscifier Feat. Maynard James, Keenan & Danny Lohner",
+        "parentIndex": 1,
+        "parentYear": 2003,
+        "art": "/library/metadata/21170/art/1622413259",
+        "grandparentThumb": "/library/metadata/21170/thumb/1622413259",
+        "duration": 279066
+      }
+    ]
+  }
+}
