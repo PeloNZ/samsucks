@@ -282,6 +282,7 @@ function TrackPage(src) {
     tracks = [];
     focus = 0;
     load();
+    loadAbout();
   }
   // A chip opens the Albums library of the album's section with that style or mood.
   const openChip = (detail, key, tag) =>
@@ -289,9 +290,18 @@ function TrackPage(src) {
 
   // About this album for the album shown: built when its detail lands, absent for an unmatched album.
   let about = null;
+  let aboutGeneration = 0;
+  function clearAbout() {
+    if (about) side.removeChild(about.el);
+    about = null;
+    if (zone === 'side') zone = 'list';
+  }
   async function loadAbout() {
+    const mine = ++aboutGeneration;
+    clearAbout();
     try {
       const detail = await src.about();
+      if (mine !== aboutGeneration) return;
       if (detail.guid.startsWith('local://')) return;
       about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), { facts: albumFacts(detail), chars: REVIEW_CHARS, className: 'album-about', leftExits: true });
       about.show(true);
