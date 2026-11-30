@@ -103,7 +103,10 @@ test('an album shows similar albums by other artists, most shared styles first',
 
 test('albums by the same artist are not similar', async () => {
   const { screen } = await open('26869');
-  assert.equal(labels(screen).some(l => l.endsWith('· Chelsea Wolfe')), false);
+  assert.equal(
+    labels(screen).some(l => l.endsWith('· Chelsea Wolfe')),
+    false,
+  );
 });
 
 test('an album with no styles shows no Similar albums and asks for no style', async () => {
@@ -176,7 +179,14 @@ test('a strip move to an album with no styles removes Similar albums', async () 
 });
 
 test('a style asked for twice, by two albums or by a move back, is fetched once', async () => {
-  const detail = { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }, { id: 48476, tag: 'Alternative/Indie Rock' }] } };
+  const detail = {
+    26856: {
+      Style: [
+        { id: 48475, tag: 'Experimental Rock' },
+        { id: 48476, tag: 'Alternative/Indie Rock' },
+      ],
+    },
+  };
   const { screen, styleCalls } = await open('26869', { detail });
   toStrip(screen);
   await stripTo(screen, BIRTH, 'right');
