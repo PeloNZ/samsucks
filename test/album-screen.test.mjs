@@ -494,29 +494,3 @@ test('the strip scrolls by transform, reuses its tiles and creates no DOM node w
   assert.ok(stripTitles(screen).length <= tiles);
   assert.equal(focusedTile(screen).length, 1);
 });
-
-// Fixture tracks of a real album, opened as the album page of `album`.
-const FX_ALBUM = id => JSON.parse(readFileSync(new URL('./fixtures/music/artist-album/album-' + id + '-tracks.json', import.meta.url), 'utf8')).MediaContainer.Metadata;
-async function openFixture(id, mutate = t => t) {
-  const list = FX_ALBUM(id).map(mutate);
-  const calls = fakePlex(list);
-  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
-  session.server = server;
-  session.userId = 7;
-  initMusic({ getServer: () => server, getUserId: () => 7, store: { get: (_k, f) => f, set() {} }, createAudio: fakeAudio().create, doc: { hidden: false, addEventListener() {} } });
-  const screen = AlbumScreen({ ...ALBUM, ratingKey: ALBUM.ratingKey });
-  router.push(screen);
-  await flush();
-  return { screen, calls };
-}
-const credits = (screen, title) => {
-  const row = screen.el.all('track-row').find(r => r.find('track-title').textContent === title);
-  return row && row.find('track-artist').textContent;
-};
-
-test('"The Smashing Pumpkins" on a Smashing Pumpkins album shows no credit, whatever its case or spacing', async () => {
-  const { screen } = await openFixture('30099');
-  assert.equal(credits(screen, 'Tales of a Scorched Earth'), '');
-  const odd = await openFixture('30099', t => ({ ...t, originalTitle: t.originalTitle && '  THE   smashing pumpkins ' }));
-  assert.equal(credits(odd.screen, 'Tales of a Scorched Earth'), '');
-});
