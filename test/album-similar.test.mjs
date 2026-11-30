@@ -186,7 +186,8 @@ test('a style asked for twice, by two albums or by a move back, is fetched once'
 });
 
 test("a late style answer for the old album never shows on the new album's page", async () => {
-  const { screen, release } = await open('26869', { hold: ['48476'], detail: { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
+  const detail = { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } };
+  const { screen, release } = await open('26869', { hold: ['48476'], detail });
   toStrip(screen);
   await stripTo(screen, BIRTH, 'right');
   release('48476');
