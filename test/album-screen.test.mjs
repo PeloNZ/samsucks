@@ -15,7 +15,7 @@ const router = await import('../app/js/router.js');
 
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
-// A fresh stack for each test. Playing opens now-playing, whose clock stops when its screen leaves the stack.
+// A fresh stack for each test.
 const reset = () => {
   router.init(new FakeEl('div'));
   router.reset({ el: new FakeEl('div') });

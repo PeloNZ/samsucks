@@ -834,7 +834,7 @@ html.fast .nav-track {
   will-change: transform;
   transition: transform 260ms var(--ease);
 }
-/* Similar albums: a full-width grid one screen below the top of the page, 54 px inside its bottom edge when scrolled. */
+/* Similar albums: a full-width grid one screen below the top of the page; the page scrolls up 1080 px, which puts the grid 54 px below the top edge. */
 .similar-albums {
   position: absolute;
   top: 1134px;

@@ -91,7 +91,7 @@ function startRouter() {
   initInput({ document: globalThis.document, raf: cb => cb() });
 }
 
-// Playing opens now-playing, whose clock stops when its screen leaves the stack.
+// A fresh stack for each test.
 const reset = () => {
   startRouter();
   router.reset({ el: new FakeEl('div') });
