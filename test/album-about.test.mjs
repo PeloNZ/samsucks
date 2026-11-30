@@ -86,3 +86,20 @@ test('a matched album shows the review cut with an ellipsis, rating, label and d
   assert.equal(fact(screen, 'Released'), '2013-01-01');
   assert.equal(screen.el.find('album-about').parentNode, side(screen));
 });
+
+test('an unmatched album (local:// guid) shows no About this album box', async () => {
+  const { screen } = await open('30246');
+  assert.equal(side(screen).children.length, 0);
+});
+
+test('a matched album with one mood and the label "[no label]" shows them as given, with no review or rating', async () => {
+  const { screen } = await open('30263');
+  assert.ok(!screen.el.find('about-bio'));
+  assert.ok(!fact(screen, 'Critic rating'));
+  assert.equal(fact(screen, 'Label'), '[no label]');
+  assert.equal(fact(screen, 'Released'), '1999-01-01');
+  assert.deepEqual(
+    screen.el.all('about-chip').map(c => c.textContent),
+    ['Brooding'],
+  );
+});
