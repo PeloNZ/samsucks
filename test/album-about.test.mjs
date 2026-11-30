@@ -205,3 +205,51 @@ test('OK on a mood chip opens the Albums library filtered by that mood', async (
   assert.equal(filtered.length > 0, true);
   assert.equal(filtered[0].type, '9');
 });
+
+// The strip runs oldest first: ... Adore (30246, unmatched), Adore Demos II (30263), Machina II (30177), MACHINA (30203) ...
+const toStrip = screen => {
+  screen.onKey('up'); // list to buttons
+  screen.onKey('up'); // buttons to strip
+};
+
+test('a strip move shows the new album\'s About this album', async () => {
+  const { screen } = await open('30263');
+  toStrip(screen);
+  screen.onKey('right');
+  await flush();
+  assert.equal(screen.el.find('album-title').textContent, 'Machina II / The Friends and Enemies of Modern Music (Q101)');
+  assert.equal(screen.el.all('album-about').length, 1);
+  assert.equal(fact(screen, 'Label'), 'Q101');
+  assert.equal(fact(screen, 'Critic rating'), '6');
+  assert.equal(fact(screen, 'Released'), '2000-01-01');
+});
+
+test('a strip move to an unmatched album removes the box', async () => {
+  const { screen } = await open('30263');
+  toStrip(screen);
+  screen.onKey('left');
+  await flush();
+  assert.equal(screen.el.find('album-title').textContent, 'Adore');
+  assert.equal(side(screen).children.length, 0);
+});
+
+test('a late About answer for the old album never shows', async () => {
+  const { screen, release } = await open('30263', { hold: ['30263'] });
+  toStrip(screen);
+  screen.onKey('right');
+  await flush();
+  release('30263');
+  await flush();
+  assert.equal(screen.el.all('album-about').length, 1);
+  assert.equal(fact(screen, 'Label'), 'Q101');
+});
+
+test('a late About answer for the old album does not bring back a box the new unmatched album should not show', async () => {
+  const { screen, release } = await open('30263', { hold: ['30263'] });
+  toStrip(screen);
+  screen.onKey('left');
+  await flush();
+  release('30263');
+  await flush();
+  assert.equal(side(screen).children.length, 0);
+});
