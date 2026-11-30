@@ -110,7 +110,7 @@ A Plex library of section type `artist`. Audiobook libraries have the same type 
 _Avoid_: artist library
 
 **Album page**:
-The screen that opens from an album tile. It shows the cover, title, "Artist · year", Play, Shuffle and a pooled track list. The playing track's row has a marker.
+The screen that opens from an album tile, in layout L3. It shows the cover, title, "Artist · year", Play, Shuffle and a pooled track list on the left, and an empty right column that the album-detail tickets fill. Focus opens on track 1; Up from track 1 reaches Play and Shuffle, and Up from those leaves the screen to the chip. Track numbers are the server's `index` values, gaps included. The playing track's row has a marker. The playlist page shares the track list but keeps its own layout, with focus on Play.
 _Avoid_: album detail
 
 **Music session**:

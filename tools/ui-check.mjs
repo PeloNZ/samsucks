@@ -749,9 +749,9 @@ const scenarios = {
       seen.some(u => u.startsWith('/photo/:/transcode') && /width=600&height=600/.test(u)),
     );
     await t.shot('album');
-    await key('Enter'); // Play
+    await key('Enter'); // track 1: focus opens on it
 
-    // Play opens now-playing. The tracks last 2 s, so the checks pause first.
+    // Playing a track opens now-playing. The tracks last 2 s, so the checks pause first.
     const np = sel => t.text('.nowplaying ' + sel);
     const title = want => t.until(w => (document.querySelector('.nowplaying .np-title') || {}).textContent === w, want);
     t.expect('Play opens now-playing', await t.until(() => document.querySelector('.nowplaying:not(.hidden)') !== null));
