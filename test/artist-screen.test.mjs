@@ -7,7 +7,8 @@ const dom = installFakeDom();
 
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
-const { initMusic } = await import('../app/js/music/session.js');
+const { initMusic, music } = await import('../app/js/music/session.js');
+const { playAlbum } = await import('./play-album.mjs');
 const { ArtistScreen } = await import('../app/js/screens/artist.js');
 const icons = await import('../app/js/ui/icons.js');
 const { session } = await import('../app/js/session.js');
@@ -712,4 +713,24 @@ test('Similar and About show before the album types are known; the album tabs th
   key(screen, 'down', 'right');
   assert.equal(currentTab(screen), 'Albums');
   assert.equal(shownTiles(screen).length > 0, true);
+});
+
+const markedTiles = screen =>
+  shownTiles(screen)
+    .filter(t => t.find('tile-note').classList.contains('on'))
+    .map(t => t.find('tile-cap').textContent);
+
+test('the playing album shows the note mark in the Albums tab: a tile that binds later shows it, and Stop takes it away', async () => {
+  const { screen } = await open(SP);
+  await playAlbum(music, '30246'); // Adore, the first album
+  onRouter(screen);
+  inject('down');
+  inject('right');
+  assert.deepEqual(markedTiles(screen), ['Adore']);
+  await playAlbum(music, '30163'); // Oceania
+  assert.deepEqual(markedTiles(screen), []); // Adore no longer plays; Oceania is below the first rows
+  await playAlbum(music, '30246');
+  assert.deepEqual(markedTiles(screen), ['Adore']);
+  music.stop();
+  assert.deepEqual(markedTiles(screen), []);
 });

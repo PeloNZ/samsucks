@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { after, beforeEach, test } from 'node:test';
 import { FakeEl, installFakeDom } from './fake-dom.mjs';
+import { playAlbum as play } from './play-album.mjs';
 
 installFakeDom();
 
@@ -390,27 +391,7 @@ test('with no Similar albums, Down from the last track stays on the track and th
   assert.equal(scrollOf(screen), TOP);
 });
 
-// Plays an album through the music session: the fake server answers a one-track queue from that album.
-async function playAlbum(albumKey) {
-  const other = globalThis.fetch;
-  globalThis.fetch = async (url, init = {}) => {
-    const u = new URL(String(url));
-    if (init.method === 'POST' && u.pathname === '/playQueues') {
-      const item = { ...queueTrack, parentRatingKey: albumKey };
-      const mc = { playQueueID: 77, playQueueSelectedItemID: item.playQueueItemID, playQueueTotalCount: 1, Metadata: [item] };
-      return { ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) };
-    }
-    if (u.pathname === '/audio/:/transcode/universal/decision') {
-      const decision = readFileSync(new URL('./fixtures/music/transcode-decision-ok.json', import.meta.url), 'utf8');
-      return { ok: true, text: async () => decision };
-    }
-    if (u.pathname.startsWith('/:/') || u.pathname.startsWith('/audio/')) return { ok: true, text: async () => '' };
-    return other(url, init);
-  };
-  await music.play({ kind: 'album', item: { ratingKey: albumKey, type: 'album', title: 'x' } });
-  globalThis.fetch = other;
-}
-const queueTrack = JSON.parse(readFileSync(new URL('./fixtures/music/play-queue-album.json', import.meta.url), 'utf8')).MediaContainer.Metadata[0];
+const playAlbum = key => play(music, key);
 
 // The titles of the tiles that show the note mark in a block of the page.
 const similarMarks = screen =>

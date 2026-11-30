@@ -7,7 +7,8 @@ const dom = installFakeDom();
 
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
-const { initMusic } = await import('../app/js/music/session.js');
+const { initMusic, music } = await import('../app/js/music/session.js');
+const { playAlbum } = await import('./play-album.mjs');
 const { ArtistScreen } = await import('../app/js/screens/artist.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
@@ -298,4 +299,19 @@ test('after scrolling, the focused row holds the focused track: 24 Downs from th
   const focus = rows(screen).filter(r => r.classList.contains('focus'));
   assert.equal(focus.length, 1);
   assert.equal(text(focus[0], 'pop-title'), 'I of the Mourning');
+});
+
+test('the latest release card shows the note mark while that album plays, also when paused, and not after Stop', async () => {
+  const { screen } = await open(SP);
+  const noteOn = () => card(screen).find('tile-note').classList.contains('on');
+  assert.equal(noteOn(), false);
+  await playAlbum(music, '30163'); // Oceania
+  assert.equal(noteOn(), true);
+  music.pause();
+  assert.equal(noteOn(), true);
+  await playAlbum(music, '30246'); // Adore
+  assert.equal(noteOn(), false);
+  await playAlbum(music, '30163');
+  music.stop();
+  assert.equal(noteOn(), false);
 });
