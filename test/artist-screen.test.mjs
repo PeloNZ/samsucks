@@ -304,7 +304,7 @@ const keysOf = file => fixture(FX + file).MediaContainer.Metadata.map(a => Numbe
 
 test('Black Sabbath albums split into five tabs, then Similar, in order, no tab with the whole 100', async () => {
   const { screen } = await open(BS);
-  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Compilations', 'Other', 'Similar']);
+  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Compilations', 'Other', 'Similar', 'About']);
   assert.equal(currentTab(screen), 'Albums');
 });
 
@@ -350,18 +350,18 @@ test('a Demo or Soundtrack album is only under Other; a Single with no subformat
 
 test('a tab with no albums is hidden and Left and Right skip it, with no wrap at either end', async () => {
   const { screen } = await open(CW);
-  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Other', 'Similar']); // no Compilations
+  assert.deepEqual(tabLabels(screen), ['Albums', 'Singles and EPs', 'Live', 'Other', 'Similar', 'About']); // no Compilations
   key(screen, 'down');
   assert.equal(focused(screen), 'Albums');
   screen.onKey('left'); // first Left does nothing
   assert.equal(focused(screen), 'Albums');
-  for (const expect of ['Singles and EPs', 'Live', 'Other', 'Similar', 'Similar']) {
+  for (const expect of ['Singles and EPs', 'Live', 'Other', 'Similar', 'About', 'About']) {
     assert.equal(screen.onKey('right'), true);
     assert.equal(focused(screen), expect);
     assert.equal(currentTab(screen), expect);
   }
   screen.onKey('left');
-  assert.equal(focused(screen), 'Other');
+  assert.equal(focused(screen), 'Similar');
 });
 
 test('the tab changes at once: the grid shows the new tab and OK on a tile opens its album page', async () => {
@@ -500,7 +500,7 @@ const similarNames = screen => screen.el.find('artist-similar-names').textConten
 
 test('Smashing Pumpkins has a Similar tab after the album tabs; its tiles are the ten library similar artists', async () => {
   const { screen } = await open(SP);
-  assert.equal(tabLabels(screen).at(-1), 'Similar');
+  assert.deepEqual(tabLabels(screen).slice(-2), ['Similar', 'About']);
   key(screen, 'down');
   for (let i = 0; i < 8 && currentTab(screen) !== 'Similar'; i++) key(screen, 'right');
   assert.deepEqual(
@@ -561,8 +561,6 @@ test('Chelsea Wolfe has a Similar tab with 30 names, no tiles and no Radio; Down
   assert.equal(screen.onKey('down'), true);
   assert.equal(focused(screen), 'Similar');
   assert.equal(screen.el.classList.contains('in-content'), false);
-  screen.onKey('right'); // no wrap
-  assert.equal(focused(screen), 'Similar');
   screen.onKey('up');
   assert.equal(focused(screen), 'Play');
 });
@@ -598,4 +596,19 @@ test('the Similar tiles request no image until the tab is shown, then at 240 by 
     urls.every(u => /width=240&height=240/.test(u)),
     true,
   );
+});
+
+test('Similar and About show before the album types are known; the album tabs then take their place before them', async () => {
+  let release;
+  const gate = new Promise(resolve => {
+    release = resolve;
+  });
+  const { screen } = await open(SP, { gates: { '/library/sections/5/format': gate } });
+  assert.deepEqual(tabLabels(screen), ['Similar', 'About']);
+  assert.equal(shownTiles(screen).length, 0); // no tab shows content until the albums settle
+  release();
+  await flush();
+  assert.deepEqual(tabLabels(screen), ['Albums', 'Compilations', 'Other', 'Similar', 'About']);
+  assert.equal(currentTab(screen), 'Albums');
+  assert.equal(shownTiles(screen).length > 0, true);
 });
