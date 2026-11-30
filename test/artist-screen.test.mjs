@@ -275,3 +275,26 @@ test('a part that arrives before 100 ms never shows its loader', async () => {
   assert.equal(screen.el.find('albums-loader').classList.contains('on'), false);
   assert.equal(screen.el.find('artist-facts').classList.contains('on'), true);
 });
+
+test('colours that arrive after the user left the page do not repaint the background', async () => {
+  let release;
+  const gate = new Promise(resolve => (release = resolve));
+  const { screen } = await open(BS, { gates: { '/library/metadata/25444': gate } });
+  const before = currentColors();
+  onRouter(screen);
+  inject('back');
+  release();
+  await flush();
+  assert.deepEqual(currentColors(), before);
+  assert.notEqual(currentColors().topLeft, '292828'); // Black Sabbath's colour
+});
+
+test('with the section id on the item, the albums load without waiting for the detail', async () => {
+  let release;
+  const gate = new Promise(resolve => (release = resolve));
+  const { screen } = await open({ ...SP, librarySectionID: 5 }, { gates: { '/library/metadata/30087': gate } });
+  const titles = screen.el.all('tile').map(t => t.find('tile-cap').textContent).filter(Boolean);
+  assert.equal(titles.length > 0, true);
+  release();
+  await flush();
+});
