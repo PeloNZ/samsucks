@@ -326,7 +326,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
         case 'down':
           if (zone === 'hero') zone = tabList.length ? 'tabs' : 'hero';
           else if (zone === 'tabs' && (onPopular() ? popular.count : shownGrid.total || onAbout())) zone = 'content';
-          else if (zone === 'content') (onPopular() ? popular.move(1) : shownGrid.move(0, 1));
+          else if (zone === 'content') onPopular() ? popular.move(1) : shownGrid.move(0, 1);
           break;
         case 'left':
           if (zone === 'hero') hero = Math.max(0, hero - 1);

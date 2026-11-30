@@ -62,10 +62,13 @@ function fakePlex({ edit = (_name, mc) => mc, fail = [], gateAlbums } = {}) {
         }
       }
     }
-    if (!name || fail.includes(name) || !existsSync(new URL('./fixtures/music/' + FX + name, import.meta.url))) return { ok: false, status: 404, text: async () => '' };
+    if (!name || fail.includes(name) || !existsSync(new URL('./fixtures/music/' + FX + name, import.meta.url)))
+      return { ok: false, status: 404, text: async () => '' };
     if (gateAlbums && params.type === '9') await gateAlbums;
     const body = fixture(FX + name).MediaContainer;
-    if (tagList) body.Directory.forEach(d => (d.key = String(Number(d.key) + ID_SHIFT)));
+    if (tagList) {
+      for (const d of body.Directory) d.key = String(Number(d.key) + ID_SHIFT);
+    }
     return reply(edit(name, body));
   };
   return calls;
@@ -171,7 +174,9 @@ test('a track row is one line, 84 px high: title left; album and year right, the
 test('a long album name stays whole in the row, for the CSS to cut', async () => {
   const { screen } = await open(BS);
   toContent();
-  const long = readList(screen).map(r => r[1]).find(t => t.startsWith('We Sold Our Soul'));
+  const long = readList(screen)
+    .map(r => r[1])
+    .find(t => t.startsWith('We Sold Our Soul'));
   assert.equal(long, "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]");
 });
 
@@ -198,7 +203,9 @@ test('Most played lists each title once: a song on several albums (Black Sabbath
 });
 
 // The Popular list's focus stops: the track rows, then the card.
-const down = n => { for (let i = 0; i < n; i++) inject('down'); };
+const down = n => {
+  for (let i = 0; i < n; i++) inject('down');
+};
 const card = screen => screen.el.find('pop-card');
 
 test('the latest release card follows the lists; it shows the newest album by date (Oceania, 2012) and OK opens its page', async () => {
@@ -214,9 +221,17 @@ test('the latest release card follows the lists; it shows the newest album by da
 });
 
 test('with the same date the newer year wins; an album with no date is oldest', async () => {
-  const dated = (key, date, year) => ({ ratingKey: key, key: '/library/metadata/' + key, type: 'album', title: 'A' + key, originallyAvailableAt: date, year });
+  const dated = (key, date, year) => ({
+    ratingKey: key,
+    key: '/library/metadata/' + key,
+    type: 'album',
+    title: 'A' + key,
+    originallyAvailableAt: date,
+    year,
+  });
   const edit = (name, mc) => {
-    if (name === 'chelsea-wolfe-albums.json') mc.Metadata = [dated('1', '2020-05-05', 2020), dated('2', '2020-05-05', 2021), dated('3', undefined, 2030)];
+    if (name === 'chelsea-wolfe-albums.json')
+      mc.Metadata = [dated('1', '2020-05-05', 2020), dated('2', '2020-05-05', 2021), dated('3', undefined, 2030)];
     return mc;
   };
   const { screen } = await open(CW, { edit });
@@ -239,7 +254,13 @@ test('the Popular tab is hidden when there are no popular tracks, no plays and n
   const { screen } = await open(AG, { fail });
   assert.deepEqual(tabLabels(screen), []);
   inject('down');
-  assert.equal(screen.el.all('focus').map(e => e.getAttribute('aria-label')).join(), 'Play');
+  assert.equal(
+    screen.el
+      .all('focus')
+      .map(e => e.getAttribute('aria-label'))
+      .join(),
+    'Play',
+  );
 });
 
 test('Popular shows as the first tab while the albums are still being typed', async () => {

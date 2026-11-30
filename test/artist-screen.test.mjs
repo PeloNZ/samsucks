@@ -423,7 +423,10 @@ test('the format and subformat ids come from the tag calls; the albums call runs
     typed.map(c => Number(c.params.format || c.params.subformat) - ID_SHIFT).sort(),
     [48479, 48480, 48596, 48641, 48656, 49100, 50523],
   );
-  assert.equal(calls.filter(c => c.path === '/library/sections/5/all' && c.params.type === '9' && !c.params.format && !c.params.subformat).length, 1);
+  assert.equal(
+    calls.filter(c => c.path === '/library/sections/5/all' && c.params.type === '9' && !c.params.format && !c.params.subformat).length,
+    1,
+  );
 });
 
 // Timers that run only when the test says so.
