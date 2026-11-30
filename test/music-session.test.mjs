@@ -1358,3 +1358,26 @@ test('a play that fails while loading goes back to stopped and clears the source
   assert.equal(music.state(), 'stopped');
   assert.equal(music.isSource('album', '32270'), false);
 });
+
+test('a play while music plays moves the source and the state to the new play on the press', async () => {
+  const { music } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  const other = { ratingKey: '777', title: 'Other' };
+  const playing = music.play({ kind: 'album', item: other });
+  assert.equal(music.state(), 'loading');
+  assert.equal(music.isSource('album', '777'), true);
+  assert.equal(music.isSource('album', '32270'), false);
+  await playing;
+  assert.equal(music.state(), 'playing');
+  assert.equal(music.isSource('album', '777'), true);
+});
+
+test('a play that fails while music plays leaves the old source and the state playing', async () => {
+  const { music } = setup();
+  await music.play({ kind: 'album', item: ALBUM });
+  globalThis.fetch = async () => ({ ok: false, status: 500, text: async () => '' });
+  await assert.rejects(music.play({ kind: 'album', item: { ratingKey: '777', title: 'Other' } }));
+  assert.equal(music.state(), 'playing');
+  assert.equal(music.isSource('album', '32270'), true);
+  assert.equal(music.isSource('album', '777'), false);
+});
