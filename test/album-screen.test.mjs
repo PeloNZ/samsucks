@@ -315,3 +315,77 @@ test('track numbers are the server index values, gaps included', async () => {
     ['1', '2', '4', '5'],
   );
 });
+
+// The album strip: the artist's albums come from the artist's children, one call, and the strip sorts them oldest first.
+const ARTIST = '90';
+const STRIP_ALBUM = { ...ALBUM, parentRatingKey: ARTIST };
+const album = (ratingKey, title, year, date) => ({
+  ratingKey,
+  type: 'album',
+  title,
+  parentTitle: 'The Beatles',
+  parentRatingKey: ARTIST,
+  year,
+  originallyAvailableAt: date,
+  thumb: '/library/metadata/' + ratingKey + '/thumb/1',
+});
+// Out of date order on purpose; 402 and 403 are two copies of one album.
+const DISCOGRAPHY = [
+  STRIP_ALBUM,
+  album('401', 'Help!', 1965, '1965-08-06'),
+  album('402', 'Abbey Road', 1969, '1969-09-26'),
+  album('403', 'Abbey Road', 1969, '1969-09-26'),
+];
+
+// Plex behind fetch for the strip: the artist's albums and the tracks of each album. `hold` keeps the track answers of the albums it names until `release` runs.
+function fakeStripPlex({ albums = DISCOGRAPHY, hold = [] } = {}) {
+  const calls = [];
+  const held = {};
+  const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
+  const tracksOf = key => tracks(3).map(t => ({ ...t, ratingKey: key + t.ratingKey, key: '/library/metadata/' + key + t.ratingKey, title: key + ' ' + t.title, parentRatingKey: key }));
+  globalThis.fetch = async url => {
+    const u = new URL(String(url));
+    calls.push(u.pathname);
+    if (u.pathname === '/library/metadata/' + ARTIST + '/children') return reply({ size: albums.length, Metadata: albums });
+    const m = u.pathname.match(/^\/library\/metadata\/(\d+)\/children$/);
+    if (m) {
+      const answer = reply({ size: 3, Metadata: tracksOf(m[1]) });
+      if (!hold.includes(m[1])) return answer;
+      return new Promise(resolve => {
+        held[m[1]] = () => resolve(answer);
+      });
+    }
+    return { ok: false, status: 404, text: async () => '' };
+  };
+  return { calls, release: key => held[key]() };
+}
+
+async function openStrip(options) {
+  const plex = fakeStripPlex(options);
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  session.userId = 7;
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (_k, fallback) => fallback, set() {} },
+    createAudio: fakeAudio().create,
+    doc: { hidden: false, addEventListener() {} },
+  });
+  const screen = AlbumScreen(STRIP_ALBUM);
+  router.push(screen);
+  await flush();
+  return { screen, ...plex };
+}
+
+const stripTitles = screen =>
+  screen.el
+    .all('strip-tile')
+    .filter(t => t.style.visibility !== 'hidden')
+    .map(t => t.getAttribute('aria-label'));
+
+test('the strip shows the artist\'s albums oldest first, with both copies of a duplicate', async () => {
+  const { screen, calls } = await openStrip();
+  assert.deepEqual(stripTitles(screen), ['Help!', 'Abbey Road', 'Abbey Road', '1']);
+  assert.ok(calls.includes('/library/metadata/90/children'));
+});
