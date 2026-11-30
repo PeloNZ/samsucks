@@ -4,6 +4,8 @@
 import { h, setHtml, setText, setTransform, toggleClass } from '../util/dom.js';
 import { playArrow, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPool } from '../ui/pool.js';
+import { createAbout } from '../ui/artist-about.js';
+import { createTextPanel } from '../ui/text-panel.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
@@ -19,6 +21,21 @@ const STRIP_TILE = 96; // album strip cover size
 const STRIP_STEP = STRIP_TILE + 16;
 const STRIP_W = 1728; // 96 px margin each side
 const STRIP_POOL = Math.floor(STRIP_W / STRIP_STEP) + 2;
+const REVIEW_CHARS = 160; // about eight lines at 28 px in the 400 px column
+
+/**
+ * The About this album facts the detail has, in display order. A missing field is left out.
+ * @param {any} detail
+ */
+function albumFacts(detail) {
+  return [
+    ['Critic rating', detail.rating],
+    ['Label', detail.studio],
+    ['Released', detail.originallyAvailableAt],
+  ]
+    .filter(([, value]) => value !== undefined && value !== null && value !== '')
+    .map(([label, value]) => ({ label, value: String(value) }));
+}
 
 /**
  * What a track page needs from its source.
@@ -28,6 +45,7 @@ const STRIP_POOL = Math.floor(STRIP_W / STRIP_STEP) + 2;
  * @property {string} title
  * @property {string} meta
  * @property {() => Promise<any[]>} load          The tracks, in display order.
+ * @property {() => Promise<any>} [about]           The album detail About this album shows.
  * @property {(track: any, now: any, from: import('../music/session.js').QueueSource) => boolean} isPlaying
  *   True when `now`, the playing queue item of the queue made from `from`, is this track of this page.
  * @property {(track: any, i: number) => string | number} number  The number column of the track at position `i`.
@@ -53,7 +71,7 @@ function oldestFirst(albums) {
 /**
  * What changes with the album shown: the page header, the tracks and the play source.
  * @param {any} album
- * @returns {Pick<TrackPageSource, 'cover' | 'title' | 'meta' | 'load' | 'isPlaying' | 'number' | 'artist' | 'play'>}
+ * @returns {Pick<TrackPageSource, 'cover' | 'title' | 'meta' | 'load' | 'about' | 'isPlaying' | 'number' | 'artist' | 'play'>}
  */
 function albumParts(album) {
   let multiDisc = false;
@@ -66,6 +84,7 @@ function albumParts(album) {
       multiDisc = isMultiDisc(tracks);
       return tracks;
     },
+    about: () => session.server.metadata(album.ratingKey),
     // The playing track is on this album and has this track's ratingKey.
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
     number: t => trackLabel(t, multiDisc),
@@ -158,7 +177,8 @@ function TrackPage(src) {
 
   const list = h('div', 'track-list', info);
   list.style.height = LIST_H + 'px';
-  if (src.album) h('div', 'album-side', el); // tickets 10 and 11 fill it
+  const side = src.album ? h('div', 'album-side', el) : null; // About this album; ticket 11 adds Similar albums
+  const panel = src.album ? createTextPanel(el) : null;
   const track = h('div', 'track-track', list);
   const rows = [];
   for (let i = 0; i < POOL; i++) {
@@ -262,8 +282,21 @@ function TrackPage(src) {
     focus = 0;
     load();
   }
+  // About this album for the album shown: built when its detail lands, absent for an unmatched album.
+  let about = null;
+  async function loadAbout() {
+    try {
+      const detail = await src.about();
+      if (detail.guid.startsWith('local://')) return;
+      about = createAbout(side, detail, panel, undefined, { facts: albumFacts(detail), chars: REVIEW_CHARS, className: 'album-about' });
+      about.show(true);
+    } catch (e) {
+      error('album about failed', src.title, e);
+    }
+  }
   render();
   load();
+  if (src.album) loadAbout();
   if (src.strip) loadStrip();
 
   // The page listens until it is destroyed, also while hidden under another screen, so the marker is right on return.
