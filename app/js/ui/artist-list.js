@@ -2,6 +2,7 @@
 // While it is open it takes every key: Up and Down move between names in the library, OK opens one, Back closes.
 // A name not in the library is dimmed, marked, and skipped by focus.
 import { h, setText, toggleClass } from '../util/dom.js';
+import { createOverlay } from './overlay.js';
 
 const POOL = 8; // names shown; a longer credit is cut
 
@@ -21,7 +22,7 @@ export function createArtistList(parent, onPick) {
   /** @type {{ name: string, artist: any }[]} */
   let entries = [];
   let focus = 0;
-  let open = false;
+  const overlay = createOverlay(el);
 
   const render = () => {
     rows.forEach((row, i) => {
@@ -37,15 +38,11 @@ export function createArtistList(parent, onPick) {
     }
     render();
   };
-  const close = () => {
-    open = false;
-    toggleClass(el, 'open', false);
-  };
 
   return {
     el,
     get isOpen() {
-      return open;
+      return overlay.isOpen;
     },
     /**
      * Shows the names, focus on the first one in the library.
@@ -65,17 +62,16 @@ export function createArtistList(parent, onPick) {
         entries.findIndex(e => e.artist),
       );
       render();
-      open = true;
-      toggleClass(el, 'open', true);
+      overlay.open();
     },
     /** Handles every key while open. Returns true. */
     onKey(action) {
       if (action === 'down') move(1);
       else if (action === 'up') move(-1);
-      else if (action === 'back') close();
+      else if (action === 'back') overlay.close();
       else if (action === 'enter' && entries[focus] && entries[focus].artist) {
         const artist = entries[focus].artist;
-        close();
+        overlay.close();
         onPick(artist);
       }
       return true;

@@ -36,33 +36,46 @@ export function rankSimilar(lists, artistKey, max = SIMILAR_MAX) {
 
 /**
  * The Similar albums block: a heading and one cover tile per album, three to a row.
- * Left from the first tile of a row, Up from the first row and Back return false so the screen can use them. OK calls `onOpen` with the album.
- * @param {HTMLElement} parent
- * @param {any[]} albums
+ * It is built once, with `SIMILAR_MAX` tiles, and filled by `set(albums)`: a tile with no album is hidden. No element is made after that.
+ * Left from the first tile of a row, Up from the first row and Back return false so the screen can use them.
+ * OK calls `onOpen` with the album.
  * @param {{ image(path: string, w: number, h: number): string }} server
  * @param {(album: any) => void} onOpen
  */
-export function createSimilar(parent, albums, server, onOpen) {
-  const el = h('div', 'similar-albums', parent);
+export function createSimilar(server, onOpen) {
+  const el = h('div', 'similar-albums', null);
   h('div', 'similar-title', el).textContent = 'Similar albums';
   const row = h('div', 'similar-tiles', el);
-  const names = albums.map(album => album.title + ' · ' + album.parentTitle);
   const caption = h('div', 'similar-name', el);
-  const tiles = albums.map((album, j) => {
+  const tiles = [];
+  for (let j = 0; j < SIMILAR_MAX; j++) {
     const tile = h('div', 'similar-tile', row);
     tile.setAttribute('role', 'img');
-    tile.setAttribute('aria-label', names[j]);
-    h('img', 'similar-cover', tile).src = server.image(album.thumb, TILE, TILE);
-    return tile;
-  });
+    tiles.push({ el: tile, img: h('img', 'similar-cover', tile) });
+  }
+  let albums = [];
+  let names = [];
   let focus = false;
   let i = 0;
   const render = () => {
-    tiles.forEach((t, j) => toggleClass(t, 'focus', focus && j === i));
+    tiles.forEach((t, j) => toggleClass(t.el, 'focus', focus && j === i));
     setText(caption, focus ? names[i] : '');
   };
   return {
     el,
+    /** Shows these albums (at most `SIMILAR_MAX`), from the first tile. */
+    set(next) {
+      albums = next;
+      names = albums.map(album => album.title + ' · ' + album.parentTitle);
+      tiles.forEach((t, j) => {
+        t.el.style.visibility = j < albums.length ? '' : 'hidden';
+        if (j >= albums.length) return;
+        t.el.setAttribute('aria-label', names[j]);
+        t.img.src = server.image(albums[j].thumb, TILE, TILE);
+      });
+      i = 0;
+      render();
+    },
     /** Gives the block focus on its first tile (true) or takes it back (false). */
     setFocus(on) {
       if (on && !focus) i = 0;

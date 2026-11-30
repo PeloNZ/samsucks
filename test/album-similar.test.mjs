@@ -21,6 +21,23 @@ const reset = () => {
 beforeEach(reset);
 after(reset);
 
+// Timers the test moves by hand.
+function fakeTimers() {
+  const pending = new Map();
+  let next = 1;
+  return {
+    now: () => 0,
+    setTimeout: (fn, ms) => {
+      pending.set(next, { fn, ms });
+      return next++;
+    },
+    clearTimeout: id => pending.delete(id),
+    fire: () => {
+      for (const t of [...pending.values()]) t.fn();
+    },
+  };
+}
+
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const DIR = new URL('./fixtures/music/artist-album/', import.meta.url);
 const fixture = name => JSON.parse(readFileSync(new URL(name, DIR), 'utf8'));
@@ -75,7 +92,7 @@ async function open(id, options) {
     createAudio: () => ({ open() {}, stop() {}, pause() {}, resume() {}, restart() {}, seek() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
-  const screen = AlbumScreen(detailOf(id));
+  const screen = AlbumScreen(detailOf(id), { timers: options && options.timers });
   router.push(screen);
   await flush();
   return { screen, ...plex };
@@ -99,6 +116,24 @@ test('an album shows similar albums by other artists, most shared styles first',
   const { screen } = await open('26869');
   assert.deepEqual(labels(screen), ABYSS);
   assert.equal(screen.el.find('album-side').find('similar-albums') !== null, true);
+});
+
+test('an album detail with no guid still shows About and Similar albums', async () => {
+  const { screen } = await open('26869', { detail: { 26869: { guid: null } } });
+  assert.equal(screen.el.find('about-bio') !== null, true);
+  assert.equal(tiles(screen).length, 6);
+});
+
+test('Similar albums is a part: a loader after 100 ms, a fade when the style answers land', async () => {
+  const timers = fakeTimers();
+  const { screen, release } = await open('26869', { hold: ['48476'], timers });
+  timers.fire();
+  assert.equal(screen.el.find('similar-loader').classList.contains('on'), true);
+  assert.equal(screen.el.find('similar-albums'), null);
+  release('48476');
+  await flush();
+  assert.equal(screen.el.find('similar-loader').classList.contains('on'), false);
+  assert.equal(screen.el.find('similar-albums').classList.contains('on'), true);
 });
 
 test('albums by the same artist are not similar', async () => {
@@ -169,6 +204,19 @@ test('a strip move shows the similar albums of the new album', async () => {
   toStrip(screen);
   await stripTo(screen, BIRTH, 'right');
   assert.deepEqual(labels(screen), STYLE_48475);
+});
+
+test('a strip move refills the similar tiles: the same tile elements show the new albums', async () => {
+  const { screen } = await open('26869', { detail: { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
+  const before = screen.el.all('similar-tile');
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  const after = screen.el.all('similar-tile');
+  assert.equal(after.length, before.length);
+  assert.equal(
+    after.every((t, i) => t === before[i]),
+    true,
+  );
 });
 
 test('a strip move to an album with no styles removes Similar albums', async () => {

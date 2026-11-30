@@ -196,8 +196,7 @@ export class Server {
 
   /** An artist with its station: `GET /library/metadata/{id}?includeStations=1`. */
   async artist(ratingKey) {
-    const mc = await this.get('/library/metadata/' + ratingKey, { includeStations: 1 });
-    return (mc.Metadata || [])[0];
+    return (await this.metadataOf(ratingKey, { includeStations: 1 })).item;
   }
 
   /** The artists in the library that Plex calls similar to one artist: `GET /library/metadata/{id}/similar`. */
@@ -248,9 +247,17 @@ export class Server {
     return items;
   }
 
+  /**
+   * `GET /library/metadata/{id}` with a query.
+   * @returns {Promise<{ mc: any, item: any }>}  The container and its first item.
+   */
+  async metadataOf(ratingKey, query) {
+    const mc = await this.get('/library/metadata/' + ratingKey, query);
+    return { mc, item: (mc.Metadata || [])[0] };
+  }
+
   async metadata(ratingKey) {
-    const mc = await this.get('/library/metadata/' + ratingKey, { includeOnDeck: 1, includeExtras: 0 });
-    const item = (mc.Metadata || [])[0];
+    const { mc, item } = await this.metadataOf(ratingKey, { includeOnDeck: 1, includeExtras: 0 });
     if (item && mc.OnDeck && mc.OnDeck.Metadata) item.onDeck = mc.OnDeck.Metadata[0];
     return item;
   }

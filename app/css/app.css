@@ -755,7 +755,7 @@ html.fast .nav-track {
   width: 400px;
 }
 /* About this album: the review box, facts and chips stack in the 400 px column. */
-.album-side .artist-about {
+.album-side .about {
   position: static;
   width: auto;
 }
@@ -974,7 +974,7 @@ html.fast .nav-track {
   opacity: 0;
 }
 /* About tab: the bio box, then the style and mood chips. Flex with margins; no outer 5%. */
-.artist-about {
+.about {
   position: absolute;
   left: 96px;
   top: 560px;
@@ -1075,9 +1075,23 @@ html.fast .nav-track {
   left: 500px;
   top: 150px;
 }
-.albums-loader {
+.albums-loader,
+.popular-loader {
   left: 940px;
   top: 760px;
+}
+.names-loader {
+  left: 940px;
+  top: 900px;
+}
+/* The loaders of the album page's right column, over the 400 px column. */
+.album-l3 .about-loader {
+  left: 1604px;
+  top: 300px;
+}
+.album-l3 .similar-loader {
+  left: 1604px;
+  top: 620px;
 }
 .track-list {
   position: relative;
