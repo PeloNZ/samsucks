@@ -2,6 +2,7 @@
 import { h } from '../util/dom.js';
 
 export const SIMILAR_MAX = 6; // tiles in the column; two rows of three
+const PER_ARTIST = 2;
 const TILE = 112; // cover size
 
 /**
@@ -21,10 +22,15 @@ export function rankSimilar(lists, artistKey, max = SIMILAR_MAX) {
       else found.set(album.ratingKey, { album, shared: 1, order: found.size });
     }
   }
+  const perArtist = {};
   return [...found.values()]
     .sort((a, b) => b.shared - a.shared || a.order - b.order)
-    .slice(0, max)
-    .map(f => f.album);
+    .map(f => f.album)
+    .filter(album => {
+      perArtist[album.parentRatingKey] = (perArtist[album.parentRatingKey] || 0) + 1;
+      return perArtist[album.parentRatingKey] <= PER_ARTIST;
+    })
+    .slice(0, max);
 }
 
 /**
