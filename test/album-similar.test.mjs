@@ -136,3 +136,61 @@ test('a similar tile asks for its cover at the exact tile size', async () => {
   assert.equal(src.searchParams.get('height'), '112');
   assert.equal(src.searchParams.get('url'), '/library/metadata/32808/thumb/1772680280');
 });
+
+// The strip runs oldest first: ... I Love You All The Time, Abyss (Deluxe Edition) (26869), Hiss Spun, ..., Birth of Violence (26856) ...
+const toStrip = screen => {
+  screen.onKey('up'); // list to buttons
+  screen.onKey('up'); // buttons to strip
+};
+async function stripTo(screen, title, key) {
+  for (let i = 0; i < 12 && screen.el.find('album-title').textContent !== title; i++) {
+    screen.onKey(key);
+    await flush();
+  }
+  assert.equal(screen.el.find('album-title').textContent, title);
+}
+const BIRTH = 'Birth of Violence';
+const ABYSS_TITLE = 'Abyss (Deluxe Edition)';
+// Style 48475 alone: the albums of other artists it lists, two per artist, in the answer's order.
+const STYLE_48475 = [
+  'Aladdin Sane · David Bowie',
+  'Legacy [Deluxe Edition] · David Bowie',
+  'Amputechture · The Mars Volta',
+  'In Absentia · Porcupine Tree',
+  'Amnesiac (1) · Radiohead',
+  'Hail to the Thief · Radiohead',
+];
+
+test('a strip move shows the similar albums of the new album', async () => {
+  const { screen } = await open('26869', { detail: { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  assert.deepEqual(labels(screen), STYLE_48475);
+});
+
+test('a strip move to an album with no styles removes Similar albums', async () => {
+  const { screen } = await open('26869', { detail: { 26856: { Style: [] } } });
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  assert.equal(screen.el.find('similar-albums'), null);
+});
+
+test('a style asked for twice, by two albums or by a move back, is fetched once', async () => {
+  const detail = { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }, { id: 48476, tag: 'Alternative/Indie Rock' }] } };
+  const { screen, styleCalls } = await open('26869', { detail });
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  await stripTo(screen, ABYSS_TITLE, 'left');
+  assert.deepEqual([...styleCalls].sort(), ['48475', '48476', '48684', '49094']);
+  assert.deepEqual(labels(screen), ABYSS);
+});
+
+test("a late style answer for the old album never shows on the new album's page", async () => {
+  const { screen, release } = await open('26869', { hold: ['48476'], detail: { 26856: { Style: [{ id: 48475, tag: 'Experimental Rock' }] } } });
+  toStrip(screen);
+  await stripTo(screen, BIRTH, 'right');
+  release('48476');
+  await flush();
+  assert.deepEqual(labels(screen), STYLE_48475);
+  assert.equal(screen.el.all('similar-albums').length, 1);
+});
