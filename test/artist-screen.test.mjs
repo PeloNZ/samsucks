@@ -104,7 +104,7 @@ async function open(artist = SP, { gates, timers, fail } = {}) {
     getServer: () => server,
     getUserId: () => 7,
     store: { get: (_k, fallback) => fallback, set() {} },
-    createAudio: () => ({ open: url => opened.push(url), stop() {}, time: () => 0 }),
+    createAudio: () => ({ open: url => opened.push(url), stop() {}, pause() {}, resume() {}, time: () => 0 }),
     doc: { hidden: false, addEventListener() {} },
   });
   const screen = ArtistScreen(artist, { timers });
@@ -713,4 +713,52 @@ test('Similar and About show before the album types are known; the album tabs th
   key(screen, 'down', 'right');
   assert.equal(currentTab(screen), 'Albums');
   assert.equal(shownTiles(screen).length > 0, true);
+});
+
+const heroButton = (screen, cls) => {
+  const b = screen.el.find(cls);
+  return [b.getAttribute('aria-label'), b.innerHTML];
+};
+const PLAY = ['Play', icons.playArrow];
+const PAUSE = ['Pause', icons.pauseBars];
+
+test('the artist Play shows Pause on the press while the artist plays from it, and toggles', async () => {
+  const { screen } = await open();
+  assert.deepEqual(heroButton(screen, 'artist-play'), PLAY);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'loading');
+  assert.deepEqual(heroButton(screen, 'artist-play'), PAUSE);
+  await flush();
+  assert.deepEqual(heroButton(screen, 'artist-play'), PAUSE);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'paused');
+  assert.deepEqual(heroButton(screen, 'artist-play'), PLAY);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'playing');
+  assert.deepEqual(heroButton(screen, 'artist-play'), PAUSE);
+});
+
+test('the artist Play stays Play while one of the artist albums plays from the album page, and a press starts the artist', async () => {
+  const { screen, calls } = await open();
+  await music.play({ kind: 'album', item: { ratingKey: '999', title: 'An album of the artist' } });
+  assert.deepEqual(heroButton(screen, 'artist-play'), PLAY);
+  screen.onKey('enter');
+  assert.equal(calls.filter(c => c.method === 'POST').pop().params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/30087');
+  await flush();
+  assert.deepEqual(heroButton(screen, 'artist-play'), PAUSE);
+});
+
+test('Shuffle stays Shuffle and Radio shows Pause only while the artist station plays', async () => {
+  const { screen } = await open(SP);
+  await music.play({ kind: 'artist', item: SP });
+  assert.deepEqual(heroButton(screen, 'artist-radio'), ['Radio', icons.radio]);
+  screen.onKey('right');
+  screen.onKey('right');
+  screen.onKey('enter');
+  await flush();
+  assert.deepEqual(heroButton(screen, 'artist-radio'), PAUSE);
+  assert.deepEqual(heroButton(screen, 'artist-play'), PLAY);
+  screen.onKey('enter');
+  assert.equal(music.state(), 'paused');
+  assert.deepEqual(heroButton(screen, 'artist-radio'), ['Radio', icons.radio]);
 });
