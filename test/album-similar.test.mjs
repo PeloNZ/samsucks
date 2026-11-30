@@ -7,7 +7,7 @@ installFakeDom();
 
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
-const { initMusic } = await import('../app/js/music/session.js');
+const { initMusic, music } = await import('../app/js/music/session.js');
 const { AlbumScreen } = await import('../app/js/screens/album.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
@@ -388,4 +388,80 @@ test('with no Similar albums, Down from the last track stays on the track and th
   assert.equal(focused(screen), 'track ' + last);
   assert.equal(inGrid(screen), false);
   assert.equal(scrollOf(screen), TOP);
+});
+
+// Plays an album through the music session: the fake server answers a one-track queue from that album.
+async function playAlbum(albumKey) {
+  const other = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    const u = new URL(String(url));
+    if (init.method === 'POST' && u.pathname === '/playQueues') {
+      const item = { ...queueTrack, parentRatingKey: albumKey };
+      const mc = { playQueueID: 77, playQueueSelectedItemID: item.playQueueItemID, playQueueTotalCount: 1, Metadata: [item] };
+      return { ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) };
+    }
+    if (u.pathname === '/audio/:/transcode/universal/decision') {
+      const decision = readFileSync(new URL('./fixtures/music/transcode-decision-ok.json', import.meta.url), 'utf8');
+      return { ok: true, text: async () => decision };
+    }
+    if (u.pathname.startsWith('/:/') || u.pathname.startsWith('/audio/')) return { ok: true, text: async () => '' };
+    return other(url, init);
+  };
+  await music.play({ kind: 'album', item: { ratingKey: albumKey, type: 'album', title: 'x' } });
+  globalThis.fetch = other;
+}
+const queueTrack = JSON.parse(readFileSync(new URL('./fixtures/music/play-queue-album.json', import.meta.url), 'utf8')).MediaContainer.Metadata[0];
+
+// The titles of the tiles that show the note mark in a block of the page.
+const similarMarks = screen =>
+  screen.el
+    .find('similar-albums')
+    .all('tile-note')
+    .filter(n => n.classList.contains('on'))
+    .map(n => n.parentNode.parentNode.find('tile-cap').textContent);
+const stripMarks = screen =>
+  screen.el
+    .find('album-strip')
+    .all('strip-note')
+    .filter(n => n.classList.contains('on'))
+    .map(n => n.parentNode.getAttribute('aria-label'));
+
+test('the playing album shows the note mark in Similar albums; the mark follows the track and goes after stop', async () => {
+  const { screen } = await open('26869');
+  assert.deepEqual(similarMarks(screen), []);
+  await playAlbum('32808'); // The 1975 (Deluxe Edition), the first similar album
+  assert.deepEqual(similarMarks(screen), ['The 1975 (Deluxe Edition)']);
+  music.pause();
+  assert.deepEqual(similarMarks(screen), ['The 1975 (Deluxe Edition)']);
+  music.resume();
+  await playAlbum('26869'); // the album shown, by another artist's list: no similar tile holds it
+  assert.deepEqual(similarMarks(screen), []);
+  await playAlbum('32808');
+  music.stop();
+  assert.deepEqual(similarMarks(screen), []);
+});
+
+test('the playing album shows the note mark on its cover in the album strip, and only there', async () => {
+  const { screen } = await open('26869');
+  assert.deepEqual(stripMarks(screen), []);
+  await playAlbum('26869');
+  assert.deepEqual(stripMarks(screen), ['Abyss (Deluxe Edition)']);
+  await playAlbum('26886'); // Apokalypsis
+  assert.deepEqual(stripMarks(screen), ['Apokalypsis']);
+  music.stop();
+  assert.deepEqual(stripMarks(screen), []);
+});
+
+test('a hidden album page keeps its marks right: a change while another screen covers it shows on return', async () => {
+  const { screen } = await open('26869');
+  router.push({ el: new FakeEl('div') });
+  await playAlbum('32808');
+  assert.deepEqual(similarMarks(screen), ['The 1975 (Deluxe Edition)']);
+});
+
+test('a destroyed album page stops listening to the music session', async () => {
+  const { screen } = await open('26869');
+  router.back();
+  await playAlbum('32808');
+  assert.deepEqual(similarMarks(screen), []);
 });
