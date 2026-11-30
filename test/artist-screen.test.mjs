@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { after, afterEach, test } from 'node:test';
 import { FakeEl, installFakeDom } from './fake-dom.mjs';
 
-installFakeDom();
+const dom = installFakeDom();
 
 const { Server } = await import('../app/js/plex/server.js');
 const { initClient } = await import('../app/js/plex/client.js');
@@ -202,4 +202,37 @@ test('Back leaves the screen from the hero, the tab and the content, without scr
     inject('back');
     assert.equal(router.top(), base, 'after ' + downs + ' Down');
   }
+});
+
+const BS = { ratingKey: '25444', type: 'artist', title: 'Black Sabbath', thumb: '/library/metadata/25444/thumb/1' };
+
+test('the Albums tab lists every album as a tile; OK on the second opens its album page', async () => {
+  const { screen } = await open(SP);
+  const albums = fixture(FX + 'smashing-pumpkins-albums.json').MediaContainer.Metadata;
+  const tiles = screen.el.all('tile').filter(t => t.find('tile-cap').textContent);
+  assert.deepEqual(
+    tiles.slice(0, 2).map(t => t.find('tile-cap').textContent),
+    [albums[0].title, albums[1].title],
+  );
+  onRouter(screen);
+  inject('down');
+  inject('down');
+  inject('right');
+  inject('enter');
+  assert.equal(router.top().name, 'album');
+  assert.equal(router.top().el.find('album-title').textContent, albums[1].title);
+});
+
+test('Down through 100 albums moves the grid by transform and creates no DOM node', async () => {
+  const { screen } = await open(BS);
+  onRouter(screen);
+  inject('down');
+  inject('down');
+  const track = screen.el.find('grid-track');
+  const before = track.style.transform;
+  const made = dom.created();
+  for (let i = 0; i < 6; i++) inject('down'); // six rows of six
+  assert.notEqual(track.style.transform, before);
+  assert.match(track.style.transform, /^translateY\(-\d+px\)$/);
+  assert.equal(dom.created(), made);
 });
