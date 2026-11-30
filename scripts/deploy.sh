@@ -59,4 +59,11 @@ done
 [ -n "$DEVICE" ] || cant_reach_tv "$CONNECT_OUT"
 
 "$TIZEN" install -n "$WGT" -t "$DEVICE" | grep -E 'install completed|Installed|error|fail' || true
-if [ "$RUN" = 1 ]; then "$TIZEN" run -p "$APP_ID" -t "$DEVICE" | tail -1; fi
+if [ "$RUN" = 1 ]; then
+  "$TIZEN" run -p "$APP_ID" -t "$DEVICE" | tail -1
+  # Give the app time to show the "Who is watching?" screen.
+  sleep "${TV_LOGIN_DELAY:-5}"
+  if [ "$DEV" = 1 ]; then login_args=(--dev); else login_args=(); fi
+  "$ROOT/scripts/tv-login.sh" ${login_args[@]+"${login_args[@]}"} ||
+    echo "Login failed. Run ./scripts/tv-login.sh$([ "$DEV" = 1 ] && echo ' --dev') when the app shows the user screen." >&2
+fi

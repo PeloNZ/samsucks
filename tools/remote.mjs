@@ -27,8 +27,18 @@ const steps = process.argv.slice(2).flatMap(a => {
 });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+console.error('ws connect:', url.replace(/token=[^&]*/, 'token=…'));
 const ws = new WebSocket(url);
+const press = key =>
+  ws.send(
+    JSON.stringify({
+      method: 'ms.remote.control',
+      params: { Cmd: 'Click', DataOfCmd: key, Option: 'false', TypeOfRemote: 'SendRemoteKey' },
+    }),
+  );
+ws.onopen = () => console.error('ws open');
 ws.onmessage = async ev => {
+  console.error('ws message:', String(ev.data).replace(/("token":\s*")[^"]*/, '$1…'));
   const msg = JSON.parse(ev.data);
   if (msg.event !== 'ms.channel.connect') return;
   const t = msg.data && msg.data.token;
@@ -41,17 +51,7 @@ ws.onmessage = async ev => {
       await sleep(s.wait);
       continue;
     }
-    ws.send(
-      JSON.stringify({
-        method: 'ms.remote.control',
-        params: {
-          Cmd: 'Click',
-          DataOfCmd: s.key,
-          Option: 'false',
-          TypeOfRemote: 'SendRemoteKey',
-        },
-      }),
-    );
+    press(s.key);
     await sleep(gap);
   }
   await sleep(200);
@@ -61,7 +61,10 @@ ws.onerror = e => {
   console.error('remote error:', e.message || e);
   process.exit(1);
 };
-ws.onclose = () => process.exit(0);
+ws.onclose = ev => {
+  console.error('ws close:', ev.code, ev.reason);
+  process.exit(0);
+};
 setTimeout(() => {
   console.error('timed out (accept the prompt on the TV?)');
   process.exit(1);

@@ -24,7 +24,7 @@ Unit tests use Node's built-in `node:test` and `node:assert` (no npm). They impo
 
 `dev.sh` passes the host's LAN IP as `HOST_IP`; `setup.sh` uses it instead of the container's IP. `setup.sh` logs all tool output to `build/setup.log` and keeps the installer download in `build/downloads/`.
 
-All TV commands read `.env` (made by `./scripts/setup.sh`): `TV_IP`, `TV_SDB_PORT`, `TIZEN_STUDIO`, `TIZEN_SIGN_PROFILE`, `DEV_HOST`, `DEV_SKIP_LOGIN`, `PLEX_SERVER_URL`, `TV_REMOTE_TOKEN`.
+All TV commands read `.env` (made by `./scripts/setup.sh`): `TV_IP`, `TV_SDB_PORT`, `TIZEN_STUDIO`, `TIZEN_SIGN_PROFILE`, `DEV_HOST`, `DEV_SKIP_LOGIN`, `PLEX_SERVER_URL`, `TV_REMOTE_TOKEN`. `deploy.sh` runs `scripts/tv-login.sh` after launch; it reads `TV_PIN` (4 digits; asks when unset), `TV_USER_POSITION` (tiles right of the first user, default 0) and `TV_LOGIN_DELAY` (seconds to wait after launch, default 5). With `--dev` it sends keys through the devserver; otherwise through the TV websocket (`tools/remote.mjs`).
 
     ./scripts/setup.sh                # one-time: Tizen CLI, find TV, signing cert
     ./scripts/deploy.sh               # release build → package → install → launch
