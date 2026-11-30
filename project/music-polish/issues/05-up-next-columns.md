@@ -1,6 +1,6 @@
 # 05: Up next columns line up
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: None (can start immediately)
 Spec: `project/music-polish/spec.md`
 User stories: 42–43
