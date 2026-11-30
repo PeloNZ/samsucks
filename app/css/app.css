@@ -1075,9 +1075,14 @@ html.fast .nav-track {
   left: 500px;
   top: 150px;
 }
-.albums-loader {
+.albums-loader,
+.popular-loader {
   left: 940px;
   top: 760px;
+}
+.similar-loader {
+  left: 940px;
+  top: 900px;
 }
 .track-list {
   position: relative;

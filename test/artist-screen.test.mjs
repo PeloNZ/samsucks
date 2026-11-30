@@ -65,8 +65,8 @@ function fakePlex(gates = {}) {
     }
     const similar = u.pathname.match(/^\/library\/metadata\/(\d+)\/similar$/);
     if (similar && SLUG[similar[1]]) body = fixture(FX + SLUG[similar[1]] + '-similar.json');
-    if (!body) return { ok: false, status: 404, text: async () => '' };
     if (gates[u.pathname]) await gates[u.pathname];
+    if (!body) return { ok: false, status: 404, text: async () => '' };
     return reply(body.MediaContainer);
   };
   return calls;

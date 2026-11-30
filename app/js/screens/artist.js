@@ -66,6 +66,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   });
   el.appendChild(popular.el);
   show(popular.el, false);
+  const popularPart = createPart(popular.el, el, 'popular-loader', timers);
   /** The Popular tab, made when it first has content. */
   let popularTab = null;
   const onPopular = () => !!popularTab && tabList[current] === popularTab;
@@ -88,6 +89,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   toggleClass(similarGrid.el, 'hidden', true);
   el.appendChild(similarGrid.el);
   const similarNames = h('div', 'artist-similar-names hidden', el);
+  const similarPart = createPart(similarNames, el, 'similar-loader', timers);
   /** The grid that shows the current tab. */
   let shownGrid = grid;
 
@@ -239,6 +241,7 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
     } catch (e) {
       error('artist popular tab failed', artist.title, e);
     }
+    popularPart.done();
   }
 
   async function loadAlbums(detailLoaded) {
@@ -275,11 +278,13 @@ export function ArtistScreen(artist, { timers, measure } = {}) {
   async function addSimilarTab(detailLoaded) {
     try {
       const { artists, names } = await loadSimilar(session.server, artist.ratingKey, detailLoaded);
-      if (!artists.length && !names.length) return;
-      setGroup('similar', [makeTab('Similar', { id: 'similar', items: artists, names })]);
+      if (artists.length || names.length) {
+        setGroup('similar', [makeTab('Similar', { id: 'similar', items: artists, names })]);
+      }
     } catch (e) {
       error('artist similar failed', artist.title, e);
     }
+    similarPart.done();
   }
 
   const detailLoaded = loadDetail();
