@@ -262,3 +262,13 @@ test('with no About box, Right from a track goes to the first similar tile', asy
   assert.equal(screen.onKey('right'), true);
   assert.equal(focusedTile(screen), 0);
 });
+
+test('the focused similar tile shows its title and artist as a caption; the caption is empty without focus', async () => {
+  const { screen } = await open('26869');
+  assert.equal(screen.el.find('similar-name').textContent, '');
+  ['right', 'down', 'down', 'down', 'right'].forEach(k => screen.onKey(k));
+  assert.equal(screen.el.find('similar-name').textContent, ABYSS[1]);
+  screen.onKey('left');
+  screen.onKey('left');
+  assert.equal(screen.el.find('similar-name').textContent, '');
+});
