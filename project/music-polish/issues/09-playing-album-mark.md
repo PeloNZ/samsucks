@@ -1,6 +1,6 @@
 # 09: Playing album mark
 
-Status: ready-for-agent
+Status: resolved
 Blocked by: 04, 07
 Spec: `project/music-polish/spec.md`
 User stories: 31–39
