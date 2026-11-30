@@ -118,3 +118,33 @@ test('Down, Down, OK from the page start plays the top popular track: an artist 
   assert.equal(post(calls).params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/30087');
   assert.equal(post(calls).params.key, '/library/metadata/30153'); // "1979", first of smashing-pumpkins-popular.json
 });
+
+const css = readFileSync(new URL('../app/css/app.css', import.meta.url), 'utf8');
+// The declarations of the one rule whose selector list is exactly `selector`.
+const rule = selector => {
+  const m = css.match(new RegExp('(?:^|\\n)' + selector.replace(/[.]/g, '\\.') + ' \\{([^}]*)\\}'));
+  assert.ok(m, 'no CSS rule for ' + selector);
+  return m[1];
+};
+const rows = screen => screen.el.all('pop-row');
+const text = (row, cls) => row.find(cls).textContent;
+
+test('a track row is one line, 84 px high: title left; album and year right, the album cut with an ellipsis', async () => {
+  const { screen } = await open(SP);
+  const first = rows(screen)[0];
+  assert.deepEqual(
+    [text(first, 'pop-title'), text(first, 'pop-album'), text(first, 'pop-year')],
+    ['1979', 'Rotten Apples: Greatest Hits', '2001'],
+  );
+  assert.match(rule('.pop-row'), /height: 84px/);
+  assert.match(rule('.pop-row'), /white-space: nowrap/);
+  assert.match(rule('.pop-album'), /text-overflow: ellipsis/);
+  assert.match(rule('.pop-album'), /overflow: hidden/);
+  assert.equal(first.all('pop-num').length + first.all('pop-bar').length + first.all('pop-time').length, 0);
+});
+
+test('a long album name stays whole in the row, for the CSS to cut', async () => {
+  const { screen } = await open(BS);
+  const long = rows(screen).map(r => text(r, 'pop-album')).find(t => t.startsWith('We Sold Our Soul'));
+  assert.equal(long, "We Sold Our Soul For Rock 'N' Roll [1986, CCSCD 249]");
+});
