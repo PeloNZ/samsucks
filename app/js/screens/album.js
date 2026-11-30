@@ -6,6 +6,7 @@ import { playArrow, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPool } from '../ui/pool.js';
 import { createAbout } from '../ui/artist-about.js';
 import { createTextPanel } from '../ui/text-panel.js';
+import { createSimilar, rankSimilar } from '../ui/similar-albums.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
@@ -300,23 +301,46 @@ function TrackPage(src) {
     about = null;
     if (zone === 'side') zone = 'list';
   }
+  // Similar albums by other artists, ranked by the styles of the album shown: hidden when it has none.
+  let similar = null;
+  function clearSimilar() {
+    if (similar) side.removeChild(similar.el);
+    similar = null;
+  }
+  async function loadSimilar(detail, mine) {
+    const styles = detail.Style || [];
+    if (!styles.length) return;
+    try {
+      const lists = await Promise.all(styles.map(s => session.server.albumsWithStyle(detail.librarySectionID, s.id)));
+      if (mine !== aboutGeneration) return;
+      const albums = rankSimilar(lists, detail.parentRatingKey);
+      if (albums.length) similar = createSimilar(side, albums, session.server);
+    } catch (e) {
+      error('similar albums failed', src.title, e);
+    }
+  }
   async function loadAbout() {
     const mine = ++aboutGeneration;
     clearAbout();
+    clearSimilar();
+    let detail;
     try {
-      const detail = await src.about();
+      detail = await src.about();
       if (mine !== aboutGeneration) return;
-      if (detail.guid.startsWith('local://')) return;
-      about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), {
-        facts: albumFacts(detail),
-        chars: REVIEW_CHARS,
-        className: 'album-about',
-        leftExits: true,
-      });
-      about.show(true);
+      if (!detail.guid.startsWith('local://')) {
+        about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), {
+          facts: albumFacts(detail),
+          chars: REVIEW_CHARS,
+          className: 'album-about',
+          leftExits: true,
+        });
+        about.show(true);
+      }
     } catch (e) {
       error('album about failed', src.title, e);
+      return;
     }
+    await loadSimilar(detail, mine);
   }
   render();
   load();

@@ -25,6 +25,7 @@ export class Server {
     this.name = name;
     this.id = id;
     this.cache = new Map();
+    this.styleAlbums = new Map();
   }
 
   /**
@@ -162,6 +163,23 @@ export class Server {
   async filterValues(sectionId, filterId, type) {
     const mc = await this.get('/library/sections/' + sectionId + '/' + filterId, type ? { type } : undefined);
     return (mc.Directory || []).map(d => ({ key: String(d.key), title: d.title }));
+  }
+
+  /**
+   * The first 100 albums with one style: `GET /library/sections/{id}/all?type=9&style={styleId}`. One call per section and style for the life of the server object.
+   * @param {string|number} sectionId
+   * @param {string|number} styleId
+   * @returns {Promise<any[]>}
+   */
+  albumsWithStyle(sectionId, styleId) {
+    const key = sectionId + ':' + styleId;
+    let albums = this.styleAlbums.get(key);
+    if (!albums) {
+      albums = this.items(sectionId, 0, 100, { type: 9, style: styleId }).then(r => r.items);
+      this.styleAlbums.set(key, albums);
+      albums.catch(() => this.styleAlbums.delete(key));
+    }
+    return albums;
   }
 
   /** An artist with its station: `GET /library/metadata/{id}?includeStations=1`. */
