@@ -13,6 +13,7 @@ const icons = await import('../app/js/ui/icons.js');
 const { session } = await import('../app/js/session.js');
 const router = await import('../app/js/router.js');
 const { initInput, inject } = await import('../app/js/input.js');
+const { currentColors } = await import('../app/js/ui/backdrop.js');
 
 initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
 
@@ -24,6 +25,7 @@ const ITEM = fixture('play-queue-artist.json').MediaContainer.Metadata[0];
 const FX = 'artist-album/';
 const SP = { ratingKey: '30087', type: 'artist', title: 'Smashing Pumpkins', thumb: '/library/metadata/30087/thumb/1795836640' };
 const CW = { ratingKey: '26788', type: 'artist', title: 'Chelsea Wolfe', thumb: '/library/metadata/26788/thumb/1' };
+const AG = { ratingKey: '21776', type: 'artist', title: 'AGONICA', thumb: '' };
 const SLUG = { 30087: 'smashing-pumpkins', 26788: 'chelsea-wolfe', 21776: 'agonica', 25444: 'black-sabbath' };
 const SP_STATION = 'server://m1/com.plexapp.plugins.library/library/metadata/30087/station/c7b035bc-683e-4f0b-af01-976266cd0386?type=10';
 
@@ -145,4 +147,14 @@ test('with no station there is no Radio button and Right stops at Shuffle', asyn
 test('Up on Play is left to the app, so the chip can take focus', async () => {
   const { screen } = await open();
   assert.equal(screen.onKey('up'), false);
+});
+
+test('genre and country show under the name when the detail has them', async () => {
+  const { screen } = await open(SP);
+  assert.equal(screen.el.find('artist-facts').textContent, 'Pop/Rock · United States of America');
+});
+
+test('an artist the server has no genre or country for shows no facts line', async () => {
+  const { screen } = await open(AG);
+  assert.equal(screen.el.find('artist-facts').textContent, '');
 });
