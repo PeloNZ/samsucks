@@ -29,7 +29,8 @@ const ID_SHIFT = 1000;
 
 // Plex behind fetch, answering with the ticket 01 probe responses (test/fixtures/music/README.md).
 // `edit(name, container)` may change the container of a fixture before it is sent; `fail` lists fixture names that answer 404.
-function fakePlex({ edit = (_name, mc) => mc, fail = [] } = {}) {
+// `gateAlbums` is a promise that every albums call (type 9) waits for.
+function fakePlex({ edit = (_name, mc) => mc, fail = [], gateAlbums } = {}) {
   const calls = [];
   const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
   globalThis.fetch = async (url, init = {}) => {
@@ -62,6 +63,7 @@ function fakePlex({ edit = (_name, mc) => mc, fail = [] } = {}) {
       }
     }
     if (!name || fail.includes(name) || !existsSync(new URL('./fixtures/music/' + FX + name, import.meta.url))) return { ok: false, status: 404, text: async () => '' };
+    if (gateAlbums && params.type === '9') await gateAlbums;
     const body = fixture(FX + name).MediaContainer;
     if (tagList) body.Directory.forEach(d => (d.key = String(Number(d.key) + ID_SHIFT)));
     return reply(edit(name, body));
@@ -218,4 +220,36 @@ test('with the same date the newer year wins; an album with no date is oldest', 
   };
   const { screen } = await open(CW, { edit });
   assert.equal(card(screen).find('tile-cap').textContent, 'A2');
+});
+
+const tabLabels = screen => screen.el.all('artist-tab').map(t => t.getAttribute('aria-label'));
+
+test('AGONICA has no popular tracks: Most played comes first with its label, then the card; the albums tab stays', async () => {
+  const { screen } = await open(AG);
+  assert.deepEqual(labels(screen), ['Most played', 'Latest release']);
+  assert.deepEqual(tabLabels(screen), ['Popular', 'Albums']);
+  toContent();
+  assert.deepEqual(readList(screen, 3), [['Nothing To No One', 'The Final Resistance ( A Tribute To Dark Tranquillity )', '2013', '1']]);
+  assert.equal(screen.el.all('pop-row').length, 1);
+});
+
+test('the Popular tab is hidden when there are no popular tracks, no plays and no albums; Down from Play goes nowhere', async () => {
+  const fail = ['agonica-popular.json', 'agonica-most-played.json', 'agonica-albums.json'];
+  const { screen } = await open(AG, { fail });
+  assert.deepEqual(tabLabels(screen), []);
+  inject('down');
+  assert.equal(screen.el.all('focus').map(e => e.getAttribute('aria-label')).join(), 'Play');
+});
+
+test('Popular shows as the first tab while the albums are still being typed', async () => {
+  let release;
+  const gateAlbums = new Promise(resolve => {
+    release = resolve;
+  });
+  const { screen } = await open(SP, { gateAlbums });
+  assert.deepEqual(tabLabels(screen), ['Popular']);
+  release();
+  await flush();
+  assert.equal(tabLabels(screen)[0], 'Popular');
+  assert.equal(tabLabels(screen).length > 1, true);
 });
