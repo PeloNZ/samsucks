@@ -61,7 +61,7 @@ function albumParts(album) {
     isPlaying: (t, now) => now.ratingKey === t.ratingKey && now.parentRatingKey === album.ratingKey,
     number: t => trackLabel(t, multiDisc),
     credit: t => (t.originalTitle && !sameName(t.originalTitle, t.grandparentTitle || '') ? t.originalTitle : ''),
-    play: { kind: 'album', item: album },
+    play: /** @type {{ kind: 'album', item: any }} */ ({ kind: 'album', item: album }),
     // The album artist, as the item that opens its artist page.
     albumArtist: { type: 'artist', ratingKey: album.parentRatingKey, title: album.parentTitle, thumb: album.parentThumb },
   };
@@ -254,7 +254,6 @@ export function AlbumScreen(album, { timers } = {}) {
     head.setPlaying(music.isSource('album', parts.play.item.ratingKey) && music.state() !== 'paused');
   }
   showPlayState();
-
 
   return {
     el,
