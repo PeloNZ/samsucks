@@ -111,3 +111,66 @@ test('OK on "Artists ›" lists the album artist first, then each credit name; n
   assert.equal(names(screen)[1].find('artist-list-note').textContent, 'not in your library');
   assert.equal(names(screen)[2].find('artist-list-note').textContent, '');
 });
+
+const credited = text => t => (t.title === 'Country Girl' ? { ...t, originalTitle: text } : t);
+const texts = screen => names(screen).map(nameText);
+const dimmed = screen => names(screen).map(r => r.classList.contains('dim'));
+const focusedName = screen => names(screen).filter(r => r.classList.contains('focus')).map(nameText);
+const lookedUp = calls => calls.filter(c => c.includes('type=8')).map(c => new URL('http://x' + c).searchParams.get('title'));
+
+test('Down skips a name not in the library; OK on a library name opens its artist page', async () => {
+  const { screen } = await openList();
+  assert.deepEqual(focusedName(screen), ['DIO']);
+  screen.onKey('down');
+  assert.deepEqual(focusedName(screen), ['Black Sabbath']);
+  screen.onKey('down');
+  assert.deepEqual(focusedName(screen), ['Black Sabbath']);
+  screen.onKey('up');
+  screen.onKey('up');
+  assert.deepEqual(focusedName(screen), ['DIO']);
+  screen.onKey('down');
+  assert.equal(screen.onKey('enter'), true);
+  assert.equal(router.top().name, 'artist');
+});
+
+test('Back closes the list and leaves the album page', async () => {
+  const { screen } = await openList();
+  assert.equal(screen.onKey('back'), true);
+  assert.ok(!listOf(screen).classList.contains('open'));
+  assert.equal(router.top(), screen);
+});
+
+test('a credit that is one library artist shows as one name', async () => {
+  const { screen, calls } = await openList({ 'DIO feat Deep Purple': 'dio-feat-deep-purple' }, credited('DIO feat Deep Purple'));
+  assert.deepEqual(texts(screen), ['DIO', 'DIO feat Deep Purple']);
+  assert.deepEqual(dimmed(screen), [false, false]);
+  assert.deepEqual(lookedUp(calls), ['DIO feat Deep Purple']);
+});
+
+test('a credit splits on every separator, case-insensitive', async () => {
+  const split = async (credit, expected) => {
+    const { screen, calls } = await openList({}, credited(credit));
+    assert.deepEqual(texts(screen), ['DIO', ...expected]);
+    assert.deepEqual(lookedUp(calls), [credit, ...expected]);
+  };
+  await split('Ann Feat Bob feat. Cy FT. Di Featuring Ed', ['Ann', 'Bob', 'Cy', 'Di', 'Ed']);
+  await split('Fay WITH Gus vs Hal & Ike', ['Fay', 'Gus', 'Hal', 'Ike']);
+  await split('Jo, Kim / Lu; Mo', ['Jo', 'Kim', 'Lu', 'Mo']);
+});
+
+test('a name that is in the library once is not listed twice, whatever its case or leading "The"', async () => {
+  const { screen } = await openList({ 'Black Sabbath': 'black-sabbath' }, credited('the dio & Black Sabbath feat BLACK  sabbath'));
+  assert.deepEqual(texts(screen), ['DIO', 'Black Sabbath']);
+});
+
+test('a substring match is not a match: "Sabbath" is not in the library when only longer names contain it', async () => {
+  const { screen } = await openList({ Sabbath: 'sabbath' }, credited('Sabbath'));
+  assert.deepEqual(texts(screen), ['DIO', 'Sabbath']);
+  assert.deepEqual(dimmed(screen), [false, true]);
+});
+
+test('the lookup drops a leading "The": "The Smashing Pumpkins" is found as "Smashing Pumpkins"', async () => {
+  const { screen, calls } = await openList({ 'Smashing Pumpkins': 'smashing-pumpkins' }, credited('The Smashing Pumpkins'));
+  assert.deepEqual(lookedUp(calls), ['Smashing Pumpkins']);
+  assert.deepEqual(dimmed(screen), [false, false]);
+});

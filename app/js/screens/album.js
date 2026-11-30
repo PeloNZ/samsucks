@@ -6,12 +6,14 @@ import { playArrow, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPool } from '../ui/pool.js';
 import { createAbout } from '../ui/artist-about.js';
 import { createTextPanel } from '../ui/text-panel.js';
+import { createArtistList } from '../ui/artist-list.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { sameName } from '../util/names.js';
+import { splitCredit } from '../util/credit.js';
 import { clock, isMultiDisc, trackCount, trackLabel } from '../util/format.js';
 import { session } from '../session.js';
 import { music } from '../music/session.js';
-import { openTagLibrary, playMusic } from '../nav.js';
+import { openItem, openTagLibrary, playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 const COVER = 600;
@@ -53,6 +55,7 @@ function albumFacts(detail) {
  * @property {(track: any, i: number) => string | number} number  The number column of the track at position `i`.
  * @property {(track: any) => string} artist      The artist column.
  * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
+ * @property {any} [albumArtist]                    The album artist's item, for the Go to artist list.
  * @property {boolean} [album]                      Album layout: focus opens on the first track and a right column sits beside the tracks.
  * @property {{ current: any, load: () => Promise<any[]>, parts: (album: any) => Partial<TrackPageSource> }} [strip]
  *   Album strip: the album first shown, the artist's albums, and the source parts of another album.
@@ -92,6 +95,8 @@ function albumParts(album) {
     number: t => trackLabel(t, multiDisc),
     artist: t => (t.originalTitle && !sameName(t.originalTitle, t.grandparentTitle || '') ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
+    // The album artist, as the item that opens its artist page.
+    albumArtist: { type: 'artist', ratingKey: album.parentRatingKey, title: album.parentTitle, thumb: album.parentThumb },
   };
 }
 
@@ -181,6 +186,7 @@ function TrackPage(src) {
   list.style.height = LIST_H + 'px';
   const side = src.album ? h('div', 'album-side', el) : null; // About this album; ticket 11 adds Similar albums
   const panel = src.album ? createTextPanel(el) : null;
+  const artistList = src.album ? createArtistList(el, artist => openItem(artist)) : null;
   const track = h('div', 'track-track', list);
   const rows = [];
   for (let i = 0; i < POOL; i++) {
@@ -316,6 +322,7 @@ function TrackPage(src) {
     try {
       const detail = await src.about();
       if (mine !== aboutGeneration) return;
+      if (detail.librarySectionID) sectionId = detail.librarySectionID;
       if (detail.guid.startsWith('local://')) return;
       about = createAbout(side, detail, panel, (key, tag) => openChip(detail, key, tag), {
         facts: albumFacts(detail),
@@ -327,6 +334,17 @@ function TrackPage(src) {
     } catch (e) {
       error('album about failed', src.title, e);
     }
+  }
+  // The Go to artist list: the album artist, then the credit as one library artist or split into names.
+  let sectionId = src.strip ? src.strip.current.librarySectionID : undefined; // the detail's section replaces it when About loads
+  async function openArtistList(credit) {
+    const find = name => session.server.artistByName(sectionId, name).catch(() => null);
+    const whole = await find(credit);
+    const names = whole ? [credit] : splitCredit(credit);
+    const found = whole ? [whole] : await Promise.all(names.map(find));
+    const list = [{ name: src.albumArtist.title, artist: src.albumArtist }];
+    names.forEach((name, i) => list.push({ name, artist: found[i] }));
+    artistList.open(list.filter((e, i) => list.findIndex(o => sameName(o.name, e.name)) === i));
   }
   render();
   load();
@@ -345,6 +363,7 @@ function TrackPage(src) {
     destroy: off,
     onKey(action) {
       if (panel && panel.isOpen) return panel.onKey(action);
+      if (artistList && artistList.isOpen) return artistList.onKey(action);
       if (zone === 'side') {
         if (about.onKey(action)) return true;
         if (action === 'left') {
@@ -410,8 +429,8 @@ function TrackPage(src) {
           }
           break;
         case 'enter':
-          // The button opens nothing yet; OK on it does nothing.
-          if (!onArtists) start({ track: tracks[focus] });
+          if (onArtists) openArtistList(src.artist(tracks[focus]));
+          else start({ track: tracks[focus] });
           return true;
         default:
           return false;

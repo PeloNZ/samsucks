@@ -2217,3 +2217,47 @@ html.fast .np-rows {
   font: 18px monospace;
   pointer-events: none;
 }
+/* The Go to artist list: an overlay over the album page. Names not in the library are dimmed. */
+.artist-list {
+  position: absolute;
+  left: 480px;
+  top: 150px;
+  width: 960px;
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 30;
+  border-radius: 16px;
+  background: var(--raised);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+  pointer-events: none;
+}
+.artist-list.open {
+  opacity: 1;
+  transform: none;
+}
+.artist-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font: 400 32px / 1 var(--body);
+  color: var(--cream);
+}
+.artist-list-row.dim {
+  color: var(--dim);
+}
+.artist-list-row.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.artist-list-note {
+  margin-left: 24px;
+  font-size: 28px;
+}
+.artist-list-note:empty {
+  display: none;
+}

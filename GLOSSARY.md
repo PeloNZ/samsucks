@@ -145,6 +145,10 @@ _Avoid_: saved queue, history
 The artist a track names in its `originalTitle` when it differs from the album artist. Names compare by lower case, collapsed spaces, trim and dropping a leading "the ". The album page shows it right-aligned on the row, with an "Artists ›" button at the row's end. Never read from the track title.
 _Avoid_: guest artist, featured artist
 
+**Go to artist list**:
+The overlay that OK on a row's "Artists ›" button opens. It lists the album artist first, then the credit names, with no repeats by the name compare. A credit that is one library artist ("DIO feat Deep Purple") is one name; any other credit splits on " feat ", " feat. ", " ft. ", " featuring ", " with ", " vs ", " & ", ", ", " / " and "; " (a comma inside a name splits wrongly). A name is looked up in the Artists library with `type=8&title={name}`, minus a leading "The ", and counts only when the name compare matches a result. Names not in the library are dimmed, marked "not in your library" and skipped by Up and Down. OK on a name opens its artist page; Back closes the list.
+_Avoid_: artist menu, credit menu
+
 **Square tile**:
 The tile kind `square` that Music adds: 240 px by 240 px, six per row in a grid. Album, artist and track items use it.
 _Avoid_: cover tile
