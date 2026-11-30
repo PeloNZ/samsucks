@@ -126,3 +126,15 @@ test('unused fields are empty or zero', () => {
   const p = present(movie, 'poster');
   assert.deepEqual(p, { art: '/m/thumb', look: null, logo: '', title: 'Heat', subtitle: '1995', meta: '', badge: '', progress: 0 });
 });
+
+test('music tiles show no played check', () => {
+  for (const type of ['album', 'artist', 'track', 'playlist']) {
+    assert.equal(present({ type, title: 'X', viewCount: 3, thumb: '/t' }, 'poster').badge, '', type);
+    assert.equal(present({ type, title: 'X', viewCount: 3, thumb: '/t' }, 'grid').badge, '', type);
+  }
+});
+
+test('movie and episode tiles keep the played check', () => {
+  assert.equal(present({ type: 'movie', title: 'Heat', viewCount: 1 }, 'poster').badge, '✓');
+  assert.equal(present({ type: 'episode', title: 'Pilot', viewCount: 1 }, 'wide').badge, '✓');
+});
