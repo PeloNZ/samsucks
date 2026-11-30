@@ -254,12 +254,11 @@ test('Enter on a playlist opens the playlist page', async () => {
   assert.equal(router.top().name, 'playlist');
 });
 
-test('Down from the tab bar returns to the grid; Left on Discover and Right on Playlists stay put', async () => {
+test('Down from the tab bar returns to the grid; Right on Playlists stays put', async () => {
   const { screen, server } = await open();
   screen.onKey('up');
   screen.onKey('left');
   await flush();
-  screen.onKey('left');
   assert.equal(tabState(screen)[0][1], true, 'on Discover');
   const calls = server.itemCalls.length;
   screen.onKey('right');
@@ -660,4 +659,34 @@ test('a CH letter leaves the focus line when the view changes', async () => {
   screen.onKey('yellow');
   await flush();
   assert.equal(screen.el.find('lib-focus').textContent, '');
+});
+
+test('Left on the Discover tab opens Home at once, and Back on Home leaves no Music screen behind', async () => {
+  startRouter();
+  const server = Object.assign(discoverServer([]), { sections: () => Promise.resolve([SECTION]), hubs: () => Promise.resolve([]) });
+  session.userId = 7;
+  session.server = Object.assign(server, { id: 'srv' });
+  const earlier = { name: 'earlier', el: new FakeEl('div') };
+  router.reset(earlier);
+  const music = MusicScreen(SECTION);
+  router.push(music);
+  await flush();
+  assert.equal(tabState(music)[0][2], true, 'no Discover row: the tab bar has focus');
+  inject('left');
+  await flush();
+  assert.equal(router.top().name, 'home');
+  assert.equal(music.el.parentNode, null, 'the Music screen is gone');
+  assert.equal(earlier.el.parentNode, null, 'the stack was reset');
+});
+
+test('Left inside a Discover row moves through the row and keeps the Music screen', async () => {
+  startRouter();
+  session.userId = 7;
+  session.server = Object.assign(discoverServer(), { id: 'srv' });
+  const music = MusicScreen(SECTION);
+  router.reset(music);
+  await flush();
+  inject('right');
+  inject('left');
+  assert.equal(router.top(), music);
 });

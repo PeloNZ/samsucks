@@ -8,6 +8,7 @@ import { AlbumScreen } from './screens/album.js';
 import { PlaylistScreen } from './screens/playlist.js';
 import { ArtistScreen } from './screens/artist.js';
 import { DetailScreen } from './screens/detail.js';
+import { HomeScreen } from './screens/home.js';
 import { LibraryScreen } from './screens/library.js';
 import { MusicScreen } from './screens/music.js';
 import { NowPlayingScreen } from './screens/nowplaying.js';
@@ -159,6 +160,11 @@ export function openMusic() {
     .resumeStored()
     .then(() => music.current() && router.top() === asker && openNowPlaying())
     .catch(e => error('music resume failed', e));
+}
+
+// Home (Movies and TV) replaces the whole stack.
+export function openHome() {
+  router.reset(HomeScreen());
 }
 
 export function openSettings() {

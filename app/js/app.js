@@ -5,7 +5,6 @@ import { registry } from './features/index.js';
 import { session, signOut } from './session.js';
 import { connection } from './connection.js';
 import { createLaunch } from './launch.js';
-import { HomeScreen } from './screens/home.js';
 import { LoginScreen } from './screens/login.js';
 import { initHud } from './ui/hud.js';
 import { initInput } from './input.js';
@@ -20,9 +19,7 @@ import { musicKeys } from './music/keys.js';
 import { createAudioPlayer } from './platform/player.js';
 import { musicDirectPlay } from './platform/capabilities.js';
 
-function goHome() {
-  router.reset(HomeScreen());
-}
+const goHome = nav.openHome;
 
 function goLogin() {
   router.reset(LoginScreen({ onDone: () => launch.afterSignIn() }));

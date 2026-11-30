@@ -14,7 +14,7 @@ import { prefetch } from '../ui/images.js';
 import { isFast } from '../input.js';
 import { registry } from '../features/index.js';
 import { isStation, isStationHub } from '../features/music.js';
-import { openItem } from '../nav.js';
+import { openHome, openItem } from '../nav.js';
 import { error } from '../util/log.js';
 import * as store from '../util/store.js';
 import { createLibrary } from '../library.js';
@@ -339,7 +339,8 @@ export function MusicScreen(section, opts = {}) {
       if (zone === 'tabs') {
         switch (action) {
           case 'left':
-            pickTab(tabIndex - 1);
+            if (tabIndex === 0) openHome();
+            else pickTab(tabIndex - 1);
             return true;
           case 'right':
             pickTab(tabIndex + 1);
