@@ -1,5 +1,5 @@
 // Similar albums: the albums of other artists that share the most styles with the album shown.
-import { h, toggleClass } from '../util/dom.js';
+import { h, setText, toggleClass } from '../util/dom.js';
 
 export const SIMILAR_MAX = 6; // tiles in the column; two rows of three
 const PER_ARTIST = 2;
@@ -46,16 +46,21 @@ export function createSimilar(parent, albums, server, onOpen) {
   const el = h('div', 'similar-albums', parent);
   h('div', 'similar-title', el).textContent = 'Similar albums';
   const row = h('div', 'similar-tiles', el);
-  const tiles = albums.map(album => {
+  const names = albums.map(album => album.title + ' · ' + album.parentTitle);
+  const caption = h('div', 'similar-name', el);
+  const tiles = albums.map((album, j) => {
     const tile = h('div', 'similar-tile', row);
     tile.setAttribute('role', 'img');
-    tile.setAttribute('aria-label', album.title + ' · ' + album.parentTitle);
+    tile.setAttribute('aria-label', names[j]);
     h('img', 'similar-cover', tile).src = server.image(album.thumb, TILE, TILE);
     return tile;
   });
   let focus = false;
   let i = 0;
-  const render = () => tiles.forEach((t, j) => toggleClass(t, 'focus', focus && j === i));
+  const render = () => {
+    tiles.forEach((t, j) => toggleClass(t, 'focus', focus && j === i));
+    setText(caption, focus ? names[i] : '');
+  };
   return {
     el,
     /** Gives the block focus on its first tile (true) or takes it back (false). */

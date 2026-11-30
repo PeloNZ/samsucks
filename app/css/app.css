@@ -803,6 +803,15 @@ html.fast .nav-track {
   width: 112px;
   height: 112px;
 }
+.similar-name {
+  height: 36px;
+  margin: 0 20px;
+  font: 500 28px / 36px var(--body);
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .similar-tile.focus {
   box-shadow: 0 0 0 4px var(--cream);
 }
