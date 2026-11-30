@@ -3,6 +3,7 @@
 // Up from the hero is left to the app, so the chip can take focus.
 import { h, setHtml, setText, toggleClass } from '../util/dom.js';
 import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
+import { createPart } from '../ui/part.js';
 import { useAmbience } from '../ui/backdrop.js';
 import { session } from '../session.js';
 import { Grid } from '../ui/grid.js';
@@ -14,13 +15,18 @@ const PHOTO = 360;
 const GRID_TOP = 560;
 const GAP_X = 64; // six 240 px tiles fill the grid width
 
-export function ArtistScreen(artist) {
+/**
+ * @param {any} artist
+ * @param {{ timers?: import('../util/timers.js').Timers }} [deps]
+ */
+export function ArtistScreen(artist, { timers } = {}) {
   const el = h('div', 'screen artist');
   const ambience = useAmbience();
   const photo = h('img', 'artist-photo', el);
   photo.src = session.server.image(artist.thumb, PHOTO, PHOTO);
   h('h1', 'artist-name', el).textContent = artist.title;
   const facts = h('div', 'artist-facts', el);
+  const factsPart = createPart(facts, el, 'facts-loader', timers);
 
   const tabs = h('div', 'artist-tabs', el);
   const albumsTab = h('div', 'artist-tab on', tabs);
@@ -41,6 +47,7 @@ export function ArtistScreen(artist) {
     onSelect: item => openItem(item),
   });
   el.appendChild(grid.el);
+  const gridPart = createPart(grid.el, el, 'albums-loader', timers);
 
   const buttons = h('div', 'artist-buttons', el);
   const button = (className, label, icon) => {
@@ -81,6 +88,7 @@ export function ArtistScreen(artist) {
     } catch (e) {
       error('artist detail failed', artist.title, e);
     }
+    factsPart.done();
     try {
       const section = artist.librarySectionID || (detail && detail.librarySectionID);
       albums = await session.server.artistAlbums(section, artist.ratingKey);
@@ -90,6 +98,7 @@ export function ArtistScreen(artist) {
     } catch (e) {
       error('artist albums failed', artist.title, e);
     }
+    gridPart.done();
   }
   load();
 
