@@ -7,6 +7,8 @@ export interface Screen {
   el: HTMLElement;
   /** Label for the dev HUD. */
   name?: string;
+  /** True for the video player: the music media keys leave every media key to the screen. */
+  ownsMediaKeys?: boolean;
   /** The router calls restore() before onShow(). */
   ambience?: { restore(): void };
   /** Return true when the key was handled. */
