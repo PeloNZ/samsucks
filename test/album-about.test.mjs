@@ -138,7 +138,7 @@ test('Down and Up move between the review box and the chips; Left returns to the
   const { screen } = await open('25667');
   screen.onKey('down');
   screen.onKey('down');
-  assert.equal(focused(screen), 'track Track 3');
+  assert.equal(focused(screen), 'track Loner');
   screen.onKey('right');
   screen.onKey('down');
   assert.equal(focused(screen), 'Heavy Metal');
@@ -150,7 +150,7 @@ test('Down and Up move between the review box and the chips; Left returns to the
   assert.equal(screen.onKey('up'), true);
   screen.onKey('down');
   assert.equal(screen.onKey('left'), true);
-  assert.equal(focused(screen), 'track Track 3');
+  assert.equal(focused(screen), 'track Loner');
 });
 
 test('Left from the first chip returns to the track row; Left from a later chip moves along the row', async () => {
@@ -162,7 +162,7 @@ test('Left from the first chip returns to the track row; Left from a later chip 
   screen.onKey('left');
   assert.equal(focused(screen), 'Heavy Metal');
   screen.onKey('left');
-  assert.equal(focused(screen), 'track Track 1');
+  assert.equal(focused(screen), 'track End Of The Beginning');
 });
 
 test('with no review, Right from a track goes to the first chip', async () => {

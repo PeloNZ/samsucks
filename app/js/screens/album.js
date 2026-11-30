@@ -21,7 +21,7 @@ const STRIP_TILE = 96; // album strip cover size
 const STRIP_STEP = STRIP_TILE + 16;
 const STRIP_W = 1728; // 96 px margin each side
 const STRIP_POOL = Math.floor(STRIP_W / STRIP_STEP) + 2;
-const REVIEW_CHARS = 160; // about eight lines at 28 px in the 400 px column
+const REVIEW_CHARS = 120; // about six lines at 28 px in the 400 px column
 
 /**
  * The About this album facts the detail has, in display order. A missing field is left out.
@@ -196,7 +196,7 @@ function TrackPage(src) {
 
   /** @type {any[]} */
   let tracks = [];
-  let zone = src.album ? 'list' : 'buttons'; // 'strip', 'buttons' or 'list'
+  let zone = src.album ? 'list' : 'buttons'; // 'strip', 'buttons', 'list' or 'side' (the right column)
   let stripIndex = -1; // the strip tile of the album shown
   let button = 0; // 0 Play, 1 Shuffle
   let focus = 0; // focused track
@@ -246,6 +246,7 @@ function TrackPage(src) {
     toggleClass(play, 'focus', zone === 'buttons' && button === 0);
     toggleClass(shuffle, 'focus', zone === 'buttons' && button === 1);
     for (const row of rows) toggleClass(row.el, 'focus', zone === 'list' && row.index === focus);
+    if (about) about.setFocus(zone === 'side');
   }
 
   async function loadStrip() {
@@ -288,7 +289,7 @@ function TrackPage(src) {
     try {
       const detail = await src.about();
       if (detail.guid.startsWith('local://')) return;
-      about = createAbout(side, detail, panel, undefined, { facts: albumFacts(detail), chars: REVIEW_CHARS, className: 'album-about' });
+      about = createAbout(side, detail, panel, undefined, { facts: albumFacts(detail), chars: REVIEW_CHARS, className: 'album-about', leftExits: true });
       about.show(true);
     } catch (e) {
       error('album about failed', src.title, e);
@@ -310,6 +311,15 @@ function TrackPage(src) {
     ambience,
     destroy: off,
     onKey(action) {
+      if (panel && panel.isOpen) return panel.onKey(action);
+      if (zone === 'side') {
+        if (about.onKey(action)) return true;
+        if (action === 'left') {
+          zone = 'list';
+          render();
+        }
+        return action === 'left' || action === 'up';
+      }
       if (zone === 'strip') {
         if (action === 'left' || action === 'right') {
           const next = stripIndex + (action === 'left' ? -1 : 1);
@@ -357,7 +367,9 @@ function TrackPage(src) {
           if (focus < tracks.length - 1) focus++;
           break;
         case 'left':
+          break;
         case 'right':
+          if (about) zone = 'side';
           break;
         case 'enter':
           start({ track: tracks[focus] });

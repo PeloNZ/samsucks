@@ -22,13 +22,14 @@ export function cutText(text, chars = BIO_CHARS) {
  * The About view: a focusable bio box that opens the full text in the panel, then a row of style chips and a row of mood chips.
  * OK on a chip calls `onTag` with its row key ('Style' or 'Mood') and the tag.
  * `facts` are plain label and value lines between the text box and the chips; `chars` sets where the text is cut; `className` is added to the view.
+ * With `leftExits`, Left from the first item of a row returns false so the screen can take focus back.
  * @param {HTMLElement} parent
  * @param {any} detail  The artist detail.
  * @param {{ open(text: string): void }} panel
  * @param {(key: string, tag: { id: number, tag: string }) => void} [onTag]
- * @param {{ facts?: { label: string, value: string }[], chars?: number, className?: string }} [options]
+ * @param {{ facts?: { label: string, value: string }[], chars?: number, className?: string, leftExits?: boolean }} [options]
  */
-export function createAbout(parent, detail, panel, onTag, { facts = [], chars, className = '' } = {}) {
+export function createAbout(parent, detail, panel, onTag, { facts = [], chars, className = '', leftExits = false } = {}) {
   const el = h('div', ('artist-about hidden ' + className).trim(), parent);
   const bio = detail.summary ? h('div', 'about-bio', el) : null;
   if (bio) bio.textContent = cutText(detail.summary, chars);
@@ -88,8 +89,10 @@ export function createAbout(parent, detail, panel, onTag, { facts = [], chars, c
           r++;
           c = Math.min(c, rows[r].length - 1);
         }
-      } else if (action === 'left') c = Math.max(0, c - 1);
-      else if (action === 'right') c = Math.min(rows[r].length - 1, c + 1);
+      } else if (action === 'left') {
+        if (leftExits && c === 0) return false;
+        c = Math.max(0, c - 1);
+      } else if (action === 'right') c = Math.min(rows[r].length - 1, c + 1);
       else return false;
       render();
       return true;
