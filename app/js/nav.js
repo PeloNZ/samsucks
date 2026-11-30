@@ -52,7 +52,7 @@ function openRoute(route) {
   if (route && route.screen === 'now-playing' && route.item) {
     const kind = (route.opts && route.opts.kind) || route.item.type;
     if (QUEUE_KINDS.indexOf(kind) < 0) warn('no queue for item type', kind);
-    else playMusic({ ...route.opts, kind, item: route.item });
+    else pressPlay({ ...route.opts, kind, item: route.item });
     return;
   }
   const screen = screenFor(route);
