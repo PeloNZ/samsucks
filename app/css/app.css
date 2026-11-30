@@ -677,7 +677,7 @@ html.fast .nav-track {
   height: 880px;
   overflow: hidden;
 }
-/* Album page: cover on the left, info and a pooled track list on the right. Rows move by transform. */
+/* Album page: cover on the left, info and a pooled track list beside it, a right column after them. Rows move by transform. */
 .album-cover {
   position: absolute;
   left: 96px;
@@ -706,6 +706,19 @@ html.fast .nav-track {
 }
 .album-buttons {
   margin: 32px 0 24px;
+}
+/* Album layout L3: the track list narrows to leave the right column free. */
+.album-l3 .album-info {
+  width: 600px;
+}
+.album-l3 .track-row {
+  width: 600px;
+}
+.album-side {
+  position: absolute;
+  left: 1424px;
+  top: 172px;
+  width: 400px;
 }
 /* Artist page: photo and name on top, the albums row below. */
 .artist-photo {

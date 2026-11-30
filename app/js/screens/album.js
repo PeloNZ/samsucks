@@ -1,5 +1,5 @@
-// The album page: cover, title, "Artist · year", Play and Shuffle, and a pooled track list.
-// The playlist page is the same page with a playlist's cover, title, tracks and numbering.
+// The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, a pooled track list and an empty right column. Focus opens on track 1.
+// The playlist page shares the track list: a playlist's cover, title, tracks and numbering, with focus on Play and no right column.
 // Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
 import { h, setHtml, setText, setTransform, toggleClass } from '../util/dom.js';
 import { playArrow, shuffle as shuffleIcon } from '../ui/icons.js';
@@ -29,6 +29,7 @@ const POOL = LIST_H / ROW_H + 2;
  * @property {(track: any, i: number) => string | number} number  The number column of the track at position `i`.
  * @property {(track: any) => string} artist      The artist column.
  * @property {{ kind: 'album' | 'playlist', item: any }} play  The source `music.play` takes.
+ * @property {boolean} [album]                      Album layout: focus opens on the first track and a right column sits beside the tracks.
  */
 
 /** The album page. */
@@ -49,6 +50,7 @@ export function AlbumScreen(album) {
     number: t => trackLabel(t, multiDisc),
     artist: t => (t.originalTitle && t.originalTitle !== t.grandparentTitle ? t.originalTitle : ''),
     play: { kind: 'album', item: album },
+    album: true,
   });
 }
 
@@ -69,7 +71,7 @@ export function PlaylistScreen(playlist) {
 
 /** @param {TrackPageSource} src */
 function TrackPage(src) {
-  const el = h('div', 'screen album');
+  const el = h('div', src.album ? 'screen album album-l3' : 'screen album');
   const ambience = useAmbience();
   const cover = h('img', 'album-cover', el);
   cover.src = session.server.image(src.cover, COVER, COVER);
@@ -89,6 +91,7 @@ function TrackPage(src) {
 
   const list = h('div', 'track-list', info);
   list.style.height = LIST_H + 'px';
+  if (src.album) h('div', 'album-side', el); // tickets 10 and 11 fill it
   const track = h('div', 'track-track', list);
   const rows = [];
   for (let i = 0; i < POOL; i++) {
@@ -106,7 +109,7 @@ function TrackPage(src) {
 
   /** @type {any[]} */
   let tracks = [];
-  let zone = 'buttons'; // 'buttons' or 'list'
+  let zone = src.album ? 'list' : 'buttons'; // 'buttons' or 'list'
   let button = 0; // 0 Play, 1 Shuffle
   let focus = 0; // focused track
 

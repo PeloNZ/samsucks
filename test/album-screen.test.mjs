@@ -136,6 +136,7 @@ test('Play and Shuffle show the Material icons and no text, each with an aria-la
 
 test('Enter on Play plays the album from its first track and marks that row', async () => {
   const { screen, calls, audio } = await open();
+  screen.onKey('up');
   screen.onKey('enter');
   await flush();
   const post = calls.find(c => c.method === 'POST');
@@ -145,8 +146,9 @@ test('Enter on Play plays the album from its first track and marks that row', as
   assert.deepEqual(playing(screen), ['Track 1']);
 });
 
-test('Right then Enter starts a shuffled queue', async () => {
+test('Enter on Shuffle starts a shuffled queue', async () => {
   const { screen, calls } = await open();
+  screen.onKey('up');
   screen.onKey('right');
   screen.onKey('enter');
   await flush();
@@ -156,7 +158,6 @@ test('Right then Enter starts a shuffled queue', async () => {
 test('Enter on a track plays the album from that track and marks its row', async () => {
   const { screen, calls } = await open();
   screen.onKey('down');
-  screen.onKey('down');
   screen.onKey('enter');
   await flush();
   assert.equal(calls.find(c => c.method === 'POST').params.key, '/library/metadata/502');
@@ -165,7 +166,6 @@ test('Enter on a track plays the album from that track and marks its row', async
 
 test('Up from the first track returns to the buttons, on Play', async () => {
   const { screen, calls } = await open();
-  screen.onKey('down');
   screen.onKey('up');
   screen.onKey('enter');
   await flush();
@@ -181,7 +181,6 @@ test('Up from the first track returns to the buttons, on Play', async () => {
 
 test('moving through a 60-track album creates no DOM nodes and keeps the focused track on screen', async () => {
   const { screen } = await open(tracks(60));
-  screen.onKey('down');
   const before = dom.created();
   for (let i = 0; i < 40; i++) screen.onKey('down');
   assert.equal(dom.created(), before);
@@ -240,6 +239,7 @@ test('Play opens now-playing once the queue plays', async () => {
 
 test('Shuffle and Enter on a track open now-playing too', async () => {
   const shuffled = await open();
+  shuffled.screen.onKey('up');
   shuffled.screen.onKey('right');
   shuffled.screen.onKey('enter');
   await flush();
@@ -270,7 +270,48 @@ test('Back while the queue is made leaves the screen below alone when the play a
   assert.notEqual(router.top().name, 'nowplaying');
 });
 
-test('Up on the buttons is left to the app, so the chip can take focus', async () => {
+const focusedTitles = screen => screen.el.all('focus').map(e => (e.find('track-title') ? e.find('track-title').textContent : e.getAttribute('aria-label')));
+
+test('the album page opens with focus on track 1, and Enter plays the album from it', async () => {
+  const { screen, calls } = await open();
+  assert.deepEqual(focusedTitles(screen), ['Track 1']);
+  screen.onKey('enter');
+  await flush();
+  assert.equal(calls.find(c => c.method === 'POST').params.key, '/library/metadata/501');
+});
+
+test('Up from track 1 reaches Play, Right reaches Shuffle, and Down returns to track 1', async () => {
   const { screen } = await open();
+  assert.equal(screen.onKey('up'), true);
+  assert.deepEqual(focusedTitles(screen), ['Play']);
+  screen.onKey('right');
+  assert.deepEqual(focusedTitles(screen), ['Shuffle']);
+  assert.equal(screen.onKey('down'), true);
+  assert.deepEqual(focusedTitles(screen), ['Track 1']);
+});
+
+test('Up from Play is left to the app, so the chip can take focus', async () => {
+  const { screen } = await open();
+  screen.onKey('up');
   assert.equal(screen.onKey('up'), false);
+});
+
+test('the album page has an empty right column beside the tracks', async () => {
+  const { screen } = await open();
+  assert.ok(screen.el.classList.contains('album-l3'));
+  const side = screen.el.find('album-side');
+  assert.ok(side);
+  assert.equal(side.children.length, 0);
+  assert.equal(side.parentNode, screen.el);
+});
+
+test('track numbers are the server index values, gaps included', async () => {
+  const list = tracks(4);
+  list[2].index = 4;
+  list[3].index = 5;
+  const { screen } = await open(list);
+  assert.deepEqual(
+    rowTexts(screen).map(t => t.split(' ')[0]),
+    ['1', '2', '4', '5'],
+  );
 });
