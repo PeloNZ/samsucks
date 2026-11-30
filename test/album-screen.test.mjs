@@ -295,3 +295,23 @@ test('Up from Play is left to the app, so the chip can take focus', async () => 
   screen.onKey('up');
   assert.equal(screen.onKey('up'), false);
 });
+
+test('the album page has an empty right column beside the tracks', async () => {
+  const { screen } = await open();
+  assert.ok(screen.el.classList.contains('album-l3'));
+  const side = screen.el.find('album-side');
+  assert.ok(side);
+  assert.equal(side.children.length, 0);
+  assert.equal(side.parentNode, screen.el);
+});
+
+test('track numbers are the server index values, gaps included', async () => {
+  const list = tracks(4);
+  list[2].index = 4;
+  list[3].index = 5;
+  const { screen } = await open(list);
+  assert.deepEqual(
+    rowTexts(screen).map(t => t.split(' ')[0]),
+    ['1', '2', '4', '5'],
+  );
+});
