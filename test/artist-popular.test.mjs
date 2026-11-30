@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { after, afterEach, test } from 'node:test';
+import { FakeEl, installFakeDom } from './fake-dom.mjs';
+
+installFakeDom();
+
+const { Server } = await import('../app/js/plex/server.js');
+const { initClient } = await import('../app/js/plex/client.js');
+const { initMusic } = await import('../app/js/music/session.js');
+const { ArtistScreen } = await import('../app/js/screens/artist.js');
+const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
+const { initInput, inject } = await import('../app/js/input.js');
+
+initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const fixture = name => JSON.parse(readFileSync(new URL('./fixtures/music/' + name, import.meta.url), 'utf8'));
+const ITEM = fixture('play-queue-artist.json').MediaContainer.Metadata[0];
+
+const FX = 'artist-album/';
+const SP = { ratingKey: '30087', type: 'artist', title: 'Smashing Pumpkins', thumb: '/library/metadata/30087/thumb/1795836640' };
+const CW = { ratingKey: '26788', type: 'artist', title: 'Chelsea Wolfe', thumb: '/library/metadata/26788/thumb/1' };
+const BS = { ratingKey: '25444', type: 'artist', title: 'Black Sabbath', thumb: '/library/metadata/25444/thumb/1' };
+const AG = { ratingKey: '21776', type: 'artist', title: 'AGONICA', thumb: '' };
+const SLUG = { 30087: 'smashing-pumpkins', 26788: 'chelsea-wolfe', 21776: 'agonica', 25444: 'black-sabbath' };
+const ID_SHIFT = 1000;
+
+// Plex behind fetch, answering with the ticket 01 probe responses (test/fixtures/music/README.md).
+// `edit(name, container)` may change the container of a fixture before it is sent; `fail` lists fixture names that answer 404.
+function fakePlex({ edit = (_name, mc) => mc, fail = [] } = {}) {
+  const calls = [];
+  const reply = mc => ({ ok: true, text: async () => JSON.stringify({ MediaContainer: mc }) });
+  globalThis.fetch = async (url, init = {}) => {
+    const u = new URL(String(url));
+    const params = Object.fromEntries(u.searchParams);
+    calls.push({ method: init.method || 'GET', path: u.pathname, params });
+    if (init.method === 'POST' && u.pathname === '/playQueues') {
+      const items = [{ ...ITEM, playQueueItemID: 3000 }];
+      return reply({ playQueueID: 99, playQueueSelectedItemID: 3000, Metadata: items });
+    }
+    let name = null;
+    const detail = u.pathname.match(/^\/library\/metadata\/(\d+)$/);
+    if (detail) name = SLUG[detail[1]] ? SLUG[detail[1]] + '-detail.json' : 'album-' + detail[1] + '-detail.json';
+    const children = u.pathname.match(/^\/library\/metadata\/(\d+)\/children$/);
+    if (children) name = 'album-' + children[1] + '-tracks.json';
+    const tagList = u.pathname.match(/^\/library\/sections\/5\/(format|subformat)$/);
+    if (tagList && params.type === '9') name = 'tags-' + tagList[1] + '.json';
+    const artist = SLUG[params['artist.id']];
+    if (u.pathname === '/library/sections/5/all' && artist) {
+      if (params.type === '10' && params.sort === 'ratingCount:desc') name = artist + '-popular.json';
+      if (params.type === '10' && params.sort === 'viewCount:desc') name = artist + '-most-played.json';
+      if (params.type === '9') {
+        const kind = params.format ? 'format' : params.subformat ? 'subformat' : '';
+        if (!kind) name = artist + '-albums.json';
+        else {
+          const tags = fixture(FX + 'tags-' + kind + '.json').MediaContainer.Directory;
+          const tag = tags.find(d => Number(d.key) + ID_SHIFT === Number(params[kind]));
+          if (tag) name = artist + '-albums-' + kind + '-' + tag.title.toLowerCase() + '.json';
+        }
+      }
+    }
+    if (!name || fail.includes(name) || !existsSync(new URL('./fixtures/music/' + FX + name, import.meta.url))) return { ok: false, status: 404, text: async () => '' };
+    const body = fixture(FX + name).MediaContainer;
+    if (tagList) body.Directory.forEach(d => (d.key = String(Number(d.key) + ID_SHIFT)));
+    return reply(edit(name, body));
+  };
+  return calls;
+}
+function startRouter() {
+  const root = {
+    appendChild(el) {
+      el.parentNode = this;
+    },
+    removeChild(el) {
+      el.parentNode = null;
+    },
+  };
+  router.init(root, null);
+  initInput({ document: globalThis.document, raf: cb => cb() });
+}
+const reset = () => {
+  startRouter();
+  router.reset({ el: new FakeEl('div') });
+};
+afterEach(reset);
+after(reset);
+
+// Opens the artist page on the router, so inject() reaches it.
+async function open(artist = SP, plex = {}) {
+  const calls = fakePlex(plex);
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  session.userId = 7;
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (_k, fallback) => fallback, set() {} },
+    createAudio: () => ({ open() {}, stop() {}, time: () => 0 }),
+    doc: { hidden: false, addEventListener() {} },
+  });
+  const screen = ArtistScreen(artist);
+  await flush();
+  startRouter();
+  router.reset({ el: new FakeEl('div') });
+  router.push(screen);
+  return { screen, calls };
+}
+const post = calls => calls.find(c => c.method === 'POST');
+
+test('Down, Down, OK from the page start plays the top popular track: an artist queue that starts at that track', async () => {
+  const { calls } = await open(SP);
+  inject('down');
+  inject('down');
+  inject('enter');
+  await flush();
+  assert.equal(post(calls).params.uri, 'server://m1/com.plexapp.plugins.library/library/metadata/30087');
+  assert.equal(post(calls).params.key, '/library/metadata/30153'); // "1979", first of smashing-pumpkins-popular.json
+});
