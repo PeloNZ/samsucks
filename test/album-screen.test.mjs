@@ -435,3 +435,41 @@ test('Left and Right on the strip change the album, its title, cover and tracks,
   assert.equal(router.top(), screen);
   assert.ok(calls.includes('/library/metadata/402/children'));
 });
+
+test('three fast Right presses show only the last album\'s tracks, however the answers arrive', async () => {
+  // Walk to Help! (the first album), then press Right three times to reach the last one.
+  const { screen, release } = await openStrip({ hold: ['402', '403', '32270'] });
+  screen.onKey('up');
+  screen.onKey('up');
+  screen.onKey('left');
+  screen.onKey('left');
+  screen.onKey('left'); // Help!
+  await flush();
+  screen.onKey('right'); // 402
+  screen.onKey('right'); // 403
+  screen.onKey('right'); // 1
+  release('32270');
+  await flush();
+  assert.deepEqual(shownTracks(screen), ['32270 Track 1', '32270 Track 2', '32270 Track 3']);
+  release('403'); // late answers for albums no longer shown
+  release('402');
+  await flush();
+  assert.deepEqual(shownTracks(screen), ['32270 Track 1', '32270 Track 2', '32270 Track 3']);
+  assert.equal(screen.el.find('album-title').textContent, '1');
+});
+
+test('the strip scrolls by transform, reuses its tiles and creates no DOM node while moving', async () => {
+  const many = [STRIP_ALBUM, ...Array.from({ length: 40 }, (_, i) => album(String(600 + i), 'Album ' + i, 1970 + (i % 10), '19' + (70 + (i % 10)) + '-01-' + String(10 + i).padStart(2, '0')))];
+  const { screen } = await openStrip({ albums: many });
+  screen.onKey('up');
+  screen.onKey('up');
+  const tiles = screen.el.all('strip-tile').length;
+  const before = dom.created();
+  for (let i = 0; i < 30; i++) screen.onKey('left');
+  await flush();
+  assert.equal(dom.created(), before);
+  assert.equal(screen.el.all('strip-tile').length, tiles);
+  assert.match(screen.el.find('strip-track').style.transform, /^translateX\(-?\d+px\)$/);
+  assert.ok(stripTitles(screen).length <= tiles);
+  assert.equal(focusedTile(screen).length, 1);
+});
