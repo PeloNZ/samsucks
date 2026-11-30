@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { after, afterEach, test } from 'node:test';
+import { FakeEl, installFakeDom } from './fake-dom.mjs';
+
+installFakeDom();
+
+const { Server } = await import('../app/js/plex/server.js');
+const { initClient } = await import('../app/js/plex/client.js');
+const { initMusic } = await import('../app/js/music/session.js');
+const { ArtistScreen } = await import('../app/js/screens/artist.js');
+const { session } = await import('../app/js/session.js');
+const router = await import('../app/js/router.js');
+const { initInput, inject } = await import('../app/js/input.js');
+
+initClient({ store: { get: (_key, fallback) => fallback, set() {} }, device: { platform: 'Web', model: 'Browser', name: 'SamSUCKS' } });
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const fixture = name => JSON.parse(readFileSync(new URL('./fixtures/music/artist-album/' + name, import.meta.url), 'utf8'));
+
+const SP = { ratingKey: '30087', type: 'artist', title: 'Smashing Pumpkins', thumb: '/library/metadata/30087/thumb/1' };
+const CW = { ratingKey: '26788', type: 'artist', title: 'Chelsea Wolfe', thumb: '/library/metadata/26788/thumb/1' };
+const AG = { ratingKey: '21776', type: 'artist', title: 'AGONICA', thumb: '' };
+const SLUG = { 30087: 'smashing-pumpkins', 26788: 'chelsea-wolfe', 21776: 'agonica' };
+const detailOf = artist => fixture(SLUG[artist.ratingKey] + '-detail.json').MediaContainer.Metadata[0];
+
+// Plex behind fetch: only the artist detail answers; every other call is a 404, so the albums part fails and the page still shows its detail parts.
+function fakePlex() {
+  globalThis.fetch = async url => {
+    const u = new URL(String(url));
+    const detail = u.pathname.match(/^\/library\/metadata\/(\d+)$/);
+    if (!detail || !SLUG[detail[1]]) return { ok: false, status: 404, text: async () => '' };
+    return { ok: true, text: async () => JSON.stringify(fixture(SLUG[detail[1]] + '-detail.json')) };
+  };
+}
+
+const reset = () => {
+  const root = { appendChild() {}, removeChild() {} };
+  router.init(root, null);
+  initInput({ document: globalThis.document, raf: cb => cb() });
+  router.reset({ el: new FakeEl('div') });
+};
+afterEach(reset);
+after(reset);
+
+// The screen on top of a base screen, so Back has somewhere to go.
+async function open(artist) {
+  fakePlex();
+  const server = new Server({ uri: 'http://pms:32400', token: 'tok', name: 'pms', id: 'm1' });
+  session.server = server;
+  session.userId = 7;
+  initMusic({
+    getServer: () => server,
+    getUserId: () => 7,
+    store: { get: (_k, fallback) => fallback, set() {} },
+    createAudio: () => ({ open() {}, stop() {}, time: () => 0 }),
+    doc: { hidden: false, addEventListener() {} },
+  });
+  const screen = ArtistScreen(artist);
+  await flush();
+  reset();
+  const base = { el: new FakeEl('div') };
+  router.reset(base);
+  router.push(screen);
+  return { screen, base };
+}
+
+const focused = screen =>
+  screen.el
+    .all('focus')
+    .map(e => e.getAttribute('aria-label'))
+    .join();
+const tabLabels = screen => screen.el.all('artist-tab').map(t => t.textContent);
+
+test('Smashing Pumpkins and Chelsea Wolfe show an About tab; AGONICA has no bio and no tags, so none', async () => {
+  for (const [artist, expected] of [[SP, true], [CW, true], [AG, false]]) {
+    const { screen } = await open(artist);
+    assert.equal(tabLabels(screen).includes('About'), expected, artist.title);
+  }
+});
