@@ -19,6 +19,7 @@ function track(n) {
     ratingKey: String(500 + n),
     key: '/library/metadata/' + (500 + n),
     title: 'Track ' + n,
+    parentRatingKey: n > 3 ? 'album-two' : ITEM.parentRatingKey, // tracks 4 and up come from a second album
     Media: [{ ...ITEM.Media[0], Part: [{ ...ITEM.Media[0].Part[0], key: '/library/parts/' + n + '/file.mp3' }] }],
   };
 }
@@ -1299,4 +1300,18 @@ test('when the server refuses to shuffle a queue, a new shuffled queue starts fr
   assert.equal(posts[1].params.shuffle, '1');
   assert.equal(music.shuffled(), true);
   assert.equal(music.current().title, 'Track 2');
+});
+
+test('currentAlbumKey is the album of the current track while it plays or pauses, follows a track from another album, and is null after stop', async () => {
+  const { music } = setup();
+  assert.equal(music.currentAlbumKey(), null);
+  await music.play({ kind: 'artist', item: { ratingKey: '32223' } });
+  assert.equal(music.currentAlbumKey(), ITEM.parentRatingKey);
+  music.pause();
+  assert.equal(music.currentAlbumKey(), ITEM.parentRatingKey);
+  music.resume();
+  await music.jump(1004);
+  assert.equal(music.currentAlbumKey(), 'album-two');
+  music.stop();
+  assert.equal(music.currentAlbumKey(), null);
 });
