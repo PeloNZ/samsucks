@@ -102,3 +102,60 @@ test('the bio shows in one box that ends with an ellipsis; OK opens the whole bi
   assert.equal(panelOf(screen).classList.contains('open'), true);
   assert.equal(screen.el.find('text-panel-body').textContent, bio);
 });
+
+const bodyOf = screen => screen.el.find('text-panel-body');
+
+test('Up and Down scroll the panel by transform and stop at the top and at the end of the text', async () => {
+  const { screen } = await open(SP, { measure: () => ({ content: 3000, view: 800 }) });
+  intoAbout(screen);
+  inject('enter');
+  assert.equal(bodyOf(screen).style.transform, 'translateY(0px)');
+  inject('up'); // already at the top
+  assert.equal(bodyOf(screen).style.transform, 'translateY(0px)');
+  inject('down');
+  const first = Number(/translateY\((-\d+)px\)/.exec(bodyOf(screen).style.transform)[1]);
+  assert.equal(first < 0, true);
+  for (let i = 0; i < 20; i++) inject('down');
+  assert.equal(bodyOf(screen).style.transform, 'translateY(-2200px)'); // 3000 high text in an 800 high view
+  inject('up');
+  const up = Number(/translateY\((-\d+)px\)/.exec(bodyOf(screen).style.transform)[1]);
+  assert.equal(up > -2200, true);
+  for (let i = 0; i < 20; i++) inject('up');
+  assert.equal(bodyOf(screen).style.transform, 'translateY(0px)');
+});
+
+test('OK closes the panel and the screen stays', async () => {
+  const { screen } = await open(SP);
+  intoAbout(screen);
+  inject('enter');
+  inject('enter');
+  assert.equal(panelOf(screen).classList.contains('open'), false);
+  assert.equal(router.top(), screen);
+  assert.equal(focused(screen), '');
+  assert.equal(screen.el.find('about-bio').classList.contains('focus'), true);
+});
+
+test('Back closes the panel and does not leave the screen; the next Back leaves it', async () => {
+  const { screen, base } = await open(SP);
+  intoAbout(screen);
+  inject('enter');
+  inject('back');
+  assert.equal(panelOf(screen).classList.contains('open'), false);
+  assert.equal(router.top(), screen);
+  inject('back');
+  assert.equal(router.top(), base);
+});
+
+test('while the panel is open no other key reaches the screen', async () => {
+  const { screen } = await open(SP);
+  intoAbout(screen);
+  inject('enter');
+  for (const key of ['left', 'right', 'up', 'down']) inject(key);
+  assert.equal(panelOf(screen).classList.contains('open'), true);
+  assert.equal(screen.el.find('about-bio').classList.contains('focus'), true);
+  inject('back');
+  assert.equal(focused(screen), '');
+  assert.equal(screen.el.find('about-bio').classList.contains('focus'), true);
+  inject('up'); // Up from the bio goes back to the tab row
+  assert.equal(focused(screen), 'About');
+});
