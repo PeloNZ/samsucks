@@ -836,6 +836,99 @@ html.fast .nav-track {
   background: var(--cream);
   color: var(--bg);
 }
+/* The Popular tab: track rows that scroll by transform. */
+.pop {
+  position: absolute;
+  left: 88px;
+  width: 1776px;
+  overflow: hidden;
+}
+.pop-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1776px;
+  will-change: transform;
+  transition: transform 260ms var(--ease);
+}
+.pop-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 1776px;
+  height: 84px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font: 600 30px / 1 var(--body);
+  white-space: nowrap;
+  will-change: transform;
+}
+.pop-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 48px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pop-label {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  height: 60px;
+  font: 600 28px / 60px var(--body);
+  color: var(--dim);
+  will-change: transform;
+}
+.pop-count {
+  flex: 0 0 auto;
+  margin-right: 32px;
+  color: var(--dim);
+}
+.pop-album {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 760px;
+  margin-right: 32px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+  color: var(--dim);
+}
+.pop-year {
+  flex: 0 0 auto;
+  width: 90px;
+  text-align: right;
+  color: var(--dim);
+}
+.artist.in-content .pop-row.focus {
+  background: var(--cream);
+  color: var(--bg);
+}
+.artist.in-content .pop-row.focus .pop-album,
+.artist.in-content .pop-row.focus .pop-year {
+  color: var(--bg);
+}
+/* The library artists of the Similar tab are tiles; the names the library lacks are plain text under them, never focused. */
+.artist-similar-names {
+  position: absolute;
+  left: 96px;
+  top: 890px;
+  width: 1728px;
+  max-height: 120px;
+  font: 500 28px / 40px var(--body);
+  color: var(--dim);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.artist-similar-names.no-tiles {
+  top: 560px;
+  max-height: 440px;
+  -webkit-line-clamp: 11;
+}
 /* The grid's ring shows only while the content has focus. */
 .artist:not(.in-content) .grid .ring {
   opacity: 0;

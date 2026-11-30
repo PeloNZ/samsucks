@@ -170,6 +170,12 @@ export class Server {
     return (mc.Metadata || [])[0];
   }
 
+  /** The artists in the library that Plex calls similar to one artist: `GET /library/metadata/{id}/similar`. */
+  async similarArtists(ratingKey) {
+    const mc = await this.get('/library/metadata/' + ratingKey + '/similar');
+    return mc.Metadata || [];
+  }
+
   /**
    * Every album of an artist in a music section, or only those with one tag.
    * @param {string|number} sectionId
@@ -178,6 +184,37 @@ export class Server {
    */
   async artistAlbums(sectionId, artistKey, tag = {}) {
     const { items } = await this.items(sectionId, 0, 500, { type: 9, 'artist.id': artistKey, ...tag });
+    return items;
+  }
+
+  /**
+   * The first page (about 20) of an artist's tracks that carry a popularity count, most popular first, one per title.
+   * @param {string|number} sectionId
+   * @param {string|number} artistKey
+   */
+  async popularTracks(sectionId, artistKey) {
+    const { items } = await this.items(sectionId, 0, 20, {
+      type: 10,
+      'artist.id': artistKey,
+      sort: 'ratingCount:desc',
+      group: 'title',
+      'ratingCount>': 1,
+    });
+    return items;
+  }
+
+  /**
+   * The first 100 tracks the user played, most played first. A song on several albums comes back once per album.
+   * @param {string|number} sectionId
+   * @param {string|number} artistKey
+   */
+  async mostPlayedTracks(sectionId, artistKey) {
+    const { items } = await this.items(sectionId, 0, 100, {
+      type: 10,
+      'artist.id': artistKey,
+      sort: 'viewCount:desc',
+      'viewCount>': 1,
+    });
     return items;
   }
 
