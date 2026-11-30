@@ -1,10 +1,10 @@
-// The artist page: the artist's albums in a row and a Play all button.
-// Down moves from the button to the row, Up back. Enter on an album opens its page; Enter on Play all plays every track and opens now-playing.
+// The artist page: a hero (photo, name, Play, Shuffle and, when the artist has a station, Radio).
+// The shell draws at once from the item passed in; the detail call fills the rest.
+// Up from the hero is left to the app, so the chip can take focus.
 import { h, setHtml, toggleClass } from '../util/dom.js';
-import { playArrow } from '../ui/icons.js';
-import { Row } from '../ui/row.js';
+import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
 import { session } from '../session.js';
-import { openItem, playMusic } from '../nav.js';
+import { playMusic } from '../nav.js';
 import { error } from '../util/log.js';
 
 const PHOTO = 360;
@@ -15,51 +15,61 @@ export function ArtistScreen(artist) {
   photo.src = session.server.image(artist.thumb, PHOTO, PHOTO);
   h('h1', 'artist-name', el).textContent = artist.title;
 
-  const play = h('div', 'btn btn-icon artist-play', el);
-  play.setAttribute('role', 'button');
-  play.setAttribute('aria-label', 'Play all');
-  setHtml(play, playArrow);
-
-  const rowBox = h('div', 'artist-albums', el);
-  const albums = new Row({ title: 'Albums', kind: 'square', caption: true, onSelect: item => openItem(item) });
-  rowBox.appendChild(albums.el);
-
-  let zone = 'button'; // 'button' or 'row'
+  const buttons = h('div', 'artist-buttons', el);
+  const button = (className, label, icon) => {
+    const b = h('div', 'btn btn-icon ' + className, buttons);
+    b.setAttribute('role', 'button');
+    b.setAttribute('aria-label', label);
+    setHtml(b, icon);
+    return b;
+  };
+  const play = button('artist-play', 'Play', playArrow);
+  const shuffle = button('artist-shuffle', 'Shuffle', shuffleIcon);
+  const radio = button('artist-radio hidden', 'Radio', radioIcon);
+  /** The station the detail names, or null. */
+  let station = null;
+  /** The visible hero buttons, left to right. */
+  const heroButtons = () => [play, shuffle].concat(station ? [radio] : []);
+  let hero = 0;
 
   function render() {
-    toggleClass(play, 'focus', zone === 'button');
-    albums.setActive(zone === 'row');
+    heroButtons().forEach((b, i) => toggleClass(b, 'focus', i === hero));
   }
   render();
 
-  async function load() {
+  async function loadDetail() {
     try {
-      albums.setItems(await session.server.children(artist.ratingKey));
+      const detail = await session.server.artist(artist.ratingKey);
+      station = (detail && detail.Stations && detail.Stations.Metadata && detail.Stations.Metadata[0]) || null;
+      toggleClass(radio, 'hidden', !station);
     } catch (e) {
-      error('artist albums failed', artist.title, e);
+      error('artist detail failed', artist.title, e);
     }
   }
-  load();
+  loadDetail();
+
+  function activate() {
+    const b = heroButtons()[hero];
+    if (b === shuffle) playMusic({ kind: 'artist', item: artist, shuffle: true });
+    else if (b === radio) playMusic({ kind: 'station', item: station });
+    else playMusic({ kind: 'artist', item: artist });
+  }
 
   return {
     el,
     name: 'artist',
     onKey(action) {
       switch (action) {
-        case 'down':
-          if (zone === 'button' && albums.items.length) zone = 'row';
-          break;
         case 'up':
-          if (zone === 'button') return false; // Up goes to the chip (app.js)
-          zone = 'button';
-          break;
+          return false; // Up goes to the chip (app.js)
         case 'left':
+          hero = Math.max(0, hero - 1);
+          break;
         case 'right':
-          if (zone === 'row') albums.move(action === 'left' ? -1 : 1);
+          hero = Math.min(heroButtons().length - 1, hero + 1);
           break;
         case 'enter':
-          if (zone === 'row') albums.select();
-          else playMusic({ kind: 'artist', item: artist });
+          activate();
           break;
         default:
           return false;

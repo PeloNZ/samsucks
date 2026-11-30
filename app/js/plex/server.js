@@ -164,6 +164,12 @@ export class Server {
     return (mc.Directory || []).map(d => ({ key: String(d.key), title: d.title }));
   }
 
+  /** An artist with its station: `GET /library/metadata/{id}?includeStations=1`. */
+  async artist(ratingKey) {
+    const mc = await this.get('/library/metadata/' + ratingKey, { includeStations: 1 });
+    return (mc.Metadata || [])[0];
+  }
+
   async metadata(ratingKey) {
     const mc = await this.get('/library/metadata/' + ratingKey, { includeOnDeck: 1, includeExtras: 0 });
     const item = (mc.Metadata || [])[0];
