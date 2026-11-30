@@ -541,7 +541,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
 
     /** @returns {'loading' | 'playing' | 'paused' | 'stopped'} `loading`: a play waits for its queue and no track plays. */
     state() {
-      return index < 0 ? (starting ? 'loading' : 'stopped') : paused ? 'paused' : 'playing';
+      return starting ? 'loading' : index < 0 ? 'stopped' : paused ? 'paused' : 'playing';
     },
 
     /**
@@ -551,7 +551,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
      * @param {string} ratingKey
      */
     isSource(kind, ratingKey) {
-      const from = index >= 0 ? source : starting ? pending : null;
+      const from = starting ? pending : index >= 0 ? source : null;
       return !!from && from.kind === kind && (from.item.ratingKey || from.item.key) === ratingKey;
     },
 
