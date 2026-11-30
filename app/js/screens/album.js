@@ -1,11 +1,12 @@
 // The album page (layout L3): cover, title, "Artist · year", Play and Shuffle, an album strip above them, a pooled track list and a right column
-// with About this album and Similar albums. Focus opens on track 1. The strip replaces the album shown in place.
+// with About this album. Similar albums is a full-width grid below the screen, in the same page element. Focus opens on track 1. The strip replaces the album shown in place.
 // Play, Shuffle and Enter on a track start the music session and open now-playing; the playing track's row has a marker.
 // The Artists › button of a track with a credit opens the Go to artist list.
 import { createAlbumSide } from '../ui/album-side.js';
 import { createAlbumStrip } from '../ui/album-strip.js';
 import { createArtistList } from '../ui/artist-list.js';
-import { rankSimilar } from '../ui/similar-albums.js';
+import { createPart } from '../ui/part.js';
+import { createSimilarGrid, rankSimilar } from '../ui/similar-albums.js';
 import { createHead } from '../ui/track-head.js';
 import { createTrackList } from '../ui/track-list.js';
 import { createTextPanel } from '../ui/text-panel.js';
@@ -69,20 +70,32 @@ function albumParts(album) {
  */
 export function AlbumScreen(album, { timers } = {}) {
   const el = h('div', 'screen album album-l3');
+  // The page holds everything that scrolls with the Similar albums grid; the overlays stay on the screen.
+  const page = h('div', 'album-page', el);
   const ambience = useAmbience();
   let parts = albumParts(album);
-  const head = createHead(el, session.server);
+  const head = createHead(page, session.server);
   head.set(parts);
-  const strip = createAlbumStrip(el, session.server);
+  const strip = createAlbumStrip(page, session.server);
   const panel = createTextPanel(el);
   const artistList = createArtistList(el, artist => openItem(artist));
-  const side = createAlbumSide(el, {
+  const side = createAlbumSide(page, {
     panel,
-    server: session.server,
     onTag: (key, tag) => openDetailTag(currentDetail, 9, key, tag),
-    onOpen: openItem,
     timers,
   });
+  const similar = createSimilarGrid(openItem);
+  const similarPart = createPart(similar.el, page, 'similar-loader', timers);
+  /** Puts Similar albums in the page, or takes it out. */
+  const placeSimilar = on => {
+    if (on && similar.el.parentNode !== page) page.appendChild(similar.el);
+    if (!on && similar.el.parentNode === page) page.removeChild(similar.el);
+  };
+  const showSimilar = albums => {
+    if (albums.length) similar.set(albums);
+    placeSimilar(albums.length > 0);
+    similarPart.done();
+  };
   const list = createTrackList(head.info, {
     number: t => parts.number(t),
     credit: t => parts.credit(t),
@@ -137,6 +150,8 @@ export function AlbumScreen(album, { timers } = {}) {
   // The right column of the album shown.
   async function loadSide(mine) {
     side.start();
+    placeSimilar(false);
+    similarPart.start();
     if (zone === 'side') zone = 'list';
     let detail;
     try {
@@ -146,7 +161,7 @@ export function AlbumScreen(album, { timers } = {}) {
       error('album about failed', parts.title, e);
       if (mine === generation) {
         side.showAbout(null);
-        side.showSimilar([]);
+        showSimilar([]);
       }
       return;
     }
@@ -155,9 +170,9 @@ export function AlbumScreen(album, { timers } = {}) {
     if (detail.librarySectionID) sectionId = detail.librarySectionID;
     // A local:// album has no match on the server, so no About.
     side.showAbout((detail.guid || '').startsWith('local://') ? null : detail, albumFacts(detail));
-    const similar = await similarOf(detail, mine);
+    const found = await similarOf(detail, mine);
     if (mine !== generation) return;
-    side.showSimilar(similar);
+    showSimilar(found);
     render();
   }
 
