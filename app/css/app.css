@@ -2205,6 +2205,7 @@ html.fast .np-rows {
 }
 .np-row-num {
   width: 64px;
+  flex: none;
   color: var(--dim);
 }
 .np-row-title {
@@ -2218,8 +2219,14 @@ html.fast .np-rows {
   margin-left: 24px;
   color: var(--dim);
 }
+.np-row-time {
+  width: 96px;
+  flex: none;
+  text-align: right;
+}
 .np-row-artist {
-  max-width: 280px;
+  width: 280px;
+  flex: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

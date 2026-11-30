@@ -4,12 +4,13 @@ import { test } from 'node:test';
 
 const css = readFileSync(new URL('../app/css/app.css', import.meta.url), 'utf8');
 
-// The declarations of the one block whose selector list holds `selector`.
+// The declarations of every block whose selector list holds `selector`.
 const decls = selector => {
-  for (const m of css.matchAll(/(?:^|\})\s*([^{}]+)\{([^}]*)\}/g)) {
-    if (m[1].split(',').some(s => s.trim() === selector)) return m[2];
+  let out = '';
+  for (const m of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+    if (m[1].split(',').some(s => s.trim() === selector)) out += m[2];
   }
-  return '';
+  return out;
 };
 const px = (selector, prop) => {
   const m = new RegExp('(?:^|[;\\s])' + prop + ':\\s*(\\d+)px').exec(decls(selector));
