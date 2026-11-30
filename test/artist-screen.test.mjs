@@ -168,3 +168,38 @@ test('an artist with no colours (AGONICA) takes the colours of its first album',
   await open(AG);
   assert.deepEqual(currentColors(), { topLeft: '1f1e1e', topRight: '973b3e', bottomRight: '923f45', bottomLeft: '4c4b50' });
 });
+
+// The screen on top of a base screen, so Back has somewhere to go.
+function onRouter(screen) {
+  startRouter();
+  const base = { el: new FakeEl('div') };
+  router.reset(base);
+  router.push(screen);
+  return base;
+}
+
+test('Down from Play reaches the Albums tab, Down again reaches the content, Up walks back; the last Up is left to the chip', async () => {
+  const { screen } = await open();
+  onRouter(screen);
+  inject('down');
+  assert.equal(focused(screen), 'Albums');
+  assert.equal(screen.el.classList.contains('in-content'), false);
+  inject('down');
+  assert.equal(focused(screen), '');
+  assert.equal(screen.el.classList.contains('in-content'), true);
+  inject('up');
+  assert.equal(focused(screen), 'Albums');
+  inject('up');
+  assert.equal(focused(screen), 'Play');
+  assert.equal(screen.onKey('up'), false);
+});
+
+test('Back leaves the screen from the hero, the tab and the content, without scrolling to the top first', async () => {
+  for (const downs of [0, 1, 2]) {
+    const { screen } = await open();
+    const base = onRouter(screen);
+    for (let i = 0; i < downs; i++) inject('down');
+    inject('back');
+    assert.equal(router.top(), base, 'after ' + downs + ' Down');
+  }
+});
