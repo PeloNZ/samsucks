@@ -1,6 +1,7 @@
-// The artist page: a hero (photo, name, Play, Shuffle and, when the artist has a station, Radio).
-// The shell draws at once from the item passed in; the detail call fills the rest.
-// Up from the hero is left to the app, so the chip can take focus.
+// The artist page: a hero (photo, name, genre and country, Play, Shuffle and, when the artist has a station, Radio),
+// a tab row with one Albums tab, and a pooled grid of every album. Focus zones: hero buttons, tabs, content.
+// The shell draws at once from the item passed in; the detail and the albums load as parts, each with its own loader.
+// Up from the hero is left to the app, so the chip can take focus. Back is never handled: it leaves the page from any zone.
 import { h, setHtml, setText, toggleClass } from '../util/dom.js';
 import { playArrow, radio as radioIcon, shuffle as shuffleIcon } from '../ui/icons.js';
 import { createPart } from '../ui/part.js';
