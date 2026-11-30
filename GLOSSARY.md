@@ -141,6 +141,10 @@ _Avoid_: mini player, now-playing bar
 The music session's note of the last queue (queue id, item, user, server, track, kind and source title). It lets the chip offer the queue after a relaunch, for the user and server that played it; another user's or server's is cleared.
 _Avoid_: saved queue, history
 
+**Credit**:
+The artist a track names in its `originalTitle` when it differs from the album artist. Names compare by lower case, collapsed spaces, trim and dropping a leading "the ". The album page shows it right-aligned on the row, with an "Artists ›" button at the row's end. Never read from the track title.
+_Avoid_: guest artist, featured artist
+
 **Square tile**:
 The tile kind `square` that Music adds: 240 px by 240 px, six per row in a grid. Album, artist and track items use it.
 _Avoid_: cover tile
