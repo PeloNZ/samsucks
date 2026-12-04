@@ -1,0 +1,6 @@
+# Read by shellcheck 0.12 and later from the repo root.
+# Follow files named in "# shellcheck source=" directives.
+external-sources=true
+source-path=SCRIPTDIR
+# Report-only note: the step and check helpers run functions by name, which shellcheck cannot see.
+disable=SC2329

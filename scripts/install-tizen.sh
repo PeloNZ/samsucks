@@ -67,7 +67,7 @@ else
   if [ "$(uname -sm)" = "Darwin arm64" ]; then
     run arch -x86_64 "$DL" --accept-license "$TIZEN_STUDIO"
   else run "$DL" --accept-license "$TIZEN_STUDIO"; fi
-  log "tools/: $(ls "$TIZEN_STUDIO/tools" 2>&1 | tr '\n' ' ')"
+  log "tools/: $(cd "$TIZEN_STUDIO/tools" 2>&1 && printf '%s ' *)"
   # The installer exits 0 even when it fails.
   [ -x "$TIZEN" ] || fail "The Tizen installer failed: $TIZEN is missing."
   ok "installed in $TIZEN_STUDIO"
@@ -78,9 +78,10 @@ PKGS=$("$PM" show-pkgs 2>&1 || true)
 log "show-pkgs: $PKGS"
 INSTALLED=$(awk '$1 == "i" { print $2 }' <<<"$PKGS")
 MISSING=""
-for p in $PACKAGES; do echo "$INSTALLED" | grep -qx "$p" || MISSING="$MISSING $p"; done
+for p in $PACKAGES; do grep -qx "$p" <<<"$INSTALLED" || MISSING="$MISSING $p"; done
 if [ -n "$MISSING" ]; then
   echo "  Installing Samsung TV extensions (a few minutes)…"
+  # shellcheck disable=SC2086 # MISSING is a space-separated package list
   run "$PM" install --accept-license $MISSING
 fi
 ok "Samsung TV extensions"

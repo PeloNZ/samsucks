@@ -255,7 +255,7 @@ tv_eval() {
 wait_for_tv() {
   local i
   for i in $(seq 1 60); do
-    if curl -s --get --data-urlencode "eval=1" "localhost:8790/send" | grep -q '^sent'; then return 0; fi
+    if grep -q '^sent' < <(curl -s --get --data-urlencode "eval=1" "localhost:8790/send"); then return 0; fi
     sleep 2
     ((i % 10 == 0)) && note "still waiting for the app on the TV ($((i * 2))s)"
   done
@@ -395,10 +395,12 @@ run_wizard() {
   export HOST_IP
   (cd "$WT" && docker compose up -d --force-recreate devserver)
   sleep 2
-  curl -s "localhost:8790/" >/dev/null && say "Devserver answers on port 8790." || {
+  if curl -s "localhost:8790/" >/dev/null; then
+    say "Devserver answers on port 8790."
+  else
     warn "Devserver does not answer on port 8790."
     exit 1
-  }
+  fi
   : >"$RESULTS"
   : >"$NOTES"
 

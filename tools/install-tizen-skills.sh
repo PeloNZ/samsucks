@@ -77,4 +77,6 @@ add('SessionStart', [
 fs.writeFileSync(file, JSON.stringify(settings, null, 2) + '\n');
 EOF
 
-echo "Installed $(ls -d "$CLAUDE"/skills/tizen-* | wc -l | tr -d ' ') skills and $(ls "$CLAUDE"/agents/tizen-*.md | wc -l | tr -d ' ') agents. Restart Claude Code to load them."
+INSTALLED_SKILLS=("$CLAUDE"/skills/tizen-*)
+INSTALLED_AGENTS=("$CLAUDE"/agents/tizen-*.md)
+echo "Installed ${#INSTALLED_SKILLS[@]} skills and ${#INSTALLED_AGENTS[@]} agents. Restart Claude Code to load them."

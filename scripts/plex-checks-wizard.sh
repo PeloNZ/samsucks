@@ -380,7 +380,7 @@ limit_check() {
   if body_has_key; then ctl_has=1; fi
   server_get "$path" "$SERVER_TOKEN" "$phase user: $label"
   if body_has_key; then lim_has=1; fi
-  if ((!ctl_has)); then
+  if ((! ctl_has)); then
     verdict=INCONCLUSIVE
   elif ((lim_has)); then
     verdict=FAIL

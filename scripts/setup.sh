@@ -168,7 +168,7 @@ ensure_signing_profile "$PROFILE" "$P12" "$PW"
 # --- 4. Connect -------------------------------------------------------------------
 bold "4/4  Connecting to the TV"
 "$SDB" connect "$TV_IP:26101" >>"$LOG" 2>&1 || true
-"$SDB" devices | grep -q "^$TV_IP:26101" || fail "The TV didn't accept the connection. Restart the TV and run this again."
+grep -q "^$TV_IP:26101" <<<"$("$SDB" devices)" || fail "The TV didn't accept the connection. Restart the TV and run this again."
 ok "connected"
 
 printf '\n\033[1mAll set.\033[0m Install SamSUCKS on your TV with:\n\n    ./scripts/deploy.sh\n\n'

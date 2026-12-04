@@ -44,5 +44,6 @@ rm -f "$ROOT"/build/*.wgt
   exit 1
 }
 # The package is named after the app ("SamSUCKS - Better Plex.wgt"); the installer chokes on spaces.
-mv "$(ls "$ROOT"/build/*.wgt | head -1)" "$WGT"
+BUILT_WGTS=("$ROOT"/build/*.wgt)
+mv "${BUILT_WGTS[0]}" "$WGT"
 echo "packaged $WGT"

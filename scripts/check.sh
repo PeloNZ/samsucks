@@ -59,8 +59,8 @@ build_output_check() {
 }
 check build_output_check
 
-step "shellcheck (warnings and errors)"
-check shellcheck -S warning "${SHELL_FILES[@]}"
+step "shellcheck (all severities)"
+check shellcheck -S style "${SHELL_FILES[@]}"
 
 step "shfmt: shell format"
 if [ "$FIX" = 1 ]; then check shfmt -i 2 -ci -w "${SHELL_FILES[@]}"; else check shfmt -i 2 -ci -d "${SHELL_FILES[@]}"; fi

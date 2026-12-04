@@ -3,23 +3,26 @@
 # volume on the first ./scripts/setup.sh.
 FROM --platform=linux/amd64 ubuntu:22.04
 
-ARG NODE_VERSION=22.12.0
+ARG NODE_VERSION=22.23.0
 ARG ESBUILD_VERSION=0.24.0
 ARG BIOME_VERSION=1.9.4
-ARG SHFMT_VERSION=3.10.0
+ARG SHFMT_VERSION=3.15.0
+ARG SHELLCHECK_VERSION=0.12.0
 ARG TYPESCRIPT_VERSION=7.0.2
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      ca-certificates curl iproute2 perl python3 shellcheck unzip zip xz-utils \
+      ca-certificates curl iproute2 perl python3 unzip zip xz-utils \
       cpio rpm2cpio libkf5itemmodels5 libkf5kiowidgets5 libkchart2 \
  && rm -rf /var/lib/apt/lists/*
 
-# Checkers for scripts/check.sh: Biome (JS/CSS/JSON lint + format), shfmt (shell format).
+# Checkers for scripts/check.sh: Biome (JS/CSS/JSON lint + format), shellcheck and shfmt (shell).
 RUN curl -fsSL "https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-${BIOME_VERSION}.tgz" \
       | tar -xz -C /usr/local/bin --strip-components=1 package/biome \
  && curl -fsSL -o /usr/local/bin/shfmt "https://github.com/mvdan/sh/releases/download/v${SHFMT_VERSION}/shfmt_v${SHFMT_VERSION}_linux_amd64" \
- && chmod +x /usr/local/bin/shfmt
+ && chmod +x /usr/local/bin/shfmt \
+ && curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz" \
+      | tar -xJ -C /usr/local/bin --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
 
 RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
       | tar -xJ -C /usr/local --strip-components=1 \
