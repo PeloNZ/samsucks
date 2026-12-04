@@ -1,0 +1,11 @@
+# Git hooks. Install once on the host: brew install lefthook && lefthook install
+# Both hooks run in the dev container, so they use the same tool versions as CI.
+pre-commit:
+  commands:
+    check-staged:
+      run: scripts/lint-run.sh ./scripts/check.sh --files {staged_files}
+
+pre-push:
+  commands:
+    check-all:
+      run: scripts/lint-run.sh ./scripts/check.sh

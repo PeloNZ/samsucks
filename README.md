@@ -160,6 +160,12 @@ fill the screen: it looks the same and costs nothing. Want to see the difference
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how the code is laid out, with diagrams.
 
+**Checks and git hooks.** `./scripts/dev.sh ./scripts/check.sh` runs every check CI runs (Biome, ESLint for
+Chromium 56, tsc, shellcheck, shfmt, actionlint, zizmor, build output, unit tests). To run them on each commit
+and push, install [lefthook](https://lefthook.dev) on your computer once: `brew install lefthook && lefthook install`.
+The pre-commit hook checks the staged files (a few seconds). The pre-push hook runs the full check (about 40 s).
+Both run in the dev container through `scripts/lint-run.sh`, so Docker must be running.
+
 <details>
 <summary><b>Dev loop: logs, remote control and benchmarks on the real TV</b></summary>
 

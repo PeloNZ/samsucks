@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Static checks and unit tests. Run in the dev container: ./scripts/dev.sh ./scripts/check.sh
-#   --fix   apply safe lint fixes and formatting instead of reporting them
+#   --fix            apply safe lint fixes and formatting instead of reporting them
+#   --files F...     quick check of the named files only (lint, format, shell and workflow checks;
+#                    no tsc, build or unit tests). The git pre-commit hook uses this.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -10,6 +12,53 @@ FIX=0
 STATUS=0
 step() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 check() { "$@" || STATUS=1; }
+
+# pnpm keeps a copy of the lockfile it installed from; a difference means the packages are stale.
+ensure_node_modules() {
+  cmp -s pnpm-lock.yaml node_modules/.pnpm/lock.yaml && return 0
+  pnpm install --frozen-lockfile --store-dir "$HOME/.pnpm-store"
+}
+
+# Quick check of the files given. Skips deleted files and files no tool reads.
+quick_check() {
+  local f
+  local all=() js=() sh=() wf=()
+  for f in "$@"; do
+    [ -f "$f" ] || continue
+    all+=("$f")
+    case "$f" in
+      app/js/vendor/*) ;;
+      app/js/*.js) js+=("$f") ;;
+      *.sh) sh+=("$f") ;;
+      .github/workflows/*.yml) wf+=("$f") ;;
+    esac
+  done
+  [ "${#all[@]}" -gt 0 ] || return 0
+  step "Biome: ${#all[@]} file(s)"
+  check biome ci --no-errors-on-unmatched "${all[@]}"
+  if [ "${#js[@]}" -gt 0 ]; then
+    step "ESLint: ${#js[@]} file(s)"
+    check ensure_node_modules
+    check node_modules/.bin/eslint "${js[@]}"
+  fi
+  if [ "${#sh[@]}" -gt 0 ]; then
+    step "shellcheck and shfmt: ${#sh[@]} file(s)"
+    check shellcheck -S style "${sh[@]}"
+    check shfmt -i 2 -ci -d "${sh[@]}"
+  fi
+  if [ "${#wf[@]}" -gt 0 ]; then
+    step "actionlint and zizmor: ${#wf[@]} file(s)"
+    check actionlint "${wf[@]}"
+    check zizmor --offline --no-progress "${wf[@]}"
+  fi
+}
+
+if [ "${1:-}" = --files ]; then
+  shift
+  quick_check "$@"
+  [ "$STATUS" = 0 ] && printf '\nQuick check passed. The full check (tsc, build, tests) runs before a push.\n' || printf '\nQuick check failed.\n'
+  exit "$STATUS"
+fi
 
 SHELL_FILES=(scripts/*.sh tools/*.sh)
 
@@ -24,10 +73,6 @@ step "tsc: JSDoc types in app/js (non-strict, zero errors)"
 check tsc -p jsconfig.json --pretty false
 
 step "pnpm: dev dependencies match pnpm-lock.yaml"
-ensure_node_modules() {
-  cmp -s pnpm-lock.yaml node_modules/.pnpm/lock.yaml && return 0
-  pnpm install --frozen-lockfile --store-dir "$HOME/.pnpm-store"
-}
 check ensure_node_modules
 
 step "ESLint: Chromium 56 built-ins and web APIs in app/js"
