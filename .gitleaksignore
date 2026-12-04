@@ -1,0 +1,2 @@
+# scripts/setup.sh in 0ee6465: a perl substitution on a keystore path pattern, not a secret.
+0ee6465c8740188452c12dac3a8ad3c9428f25b7:scripts/setup.sh:generic-api-key:209

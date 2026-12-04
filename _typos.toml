@@ -1,0 +1,12 @@
+[files]
+# Plex responses saved as test fixtures hold real artist and album names. The research note quotes
+# upper-case Plex field names.
+extend-exclude = ["test/fixtures/**", "app/js/vendor/**", "pnpm-lock.yaml", "project/music/collab-artists-research.md"]
+
+[default]
+extend-ignore-re = ["NAMEs", "PNGs"]
+
+[default.extend-words]
+# The HTML media event name.
+seeked = "seeked"
+ba = "ba"

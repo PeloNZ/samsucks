@@ -46,6 +46,9 @@ quick_check() {
     check shellcheck -S style "${sh[@]}"
     check shfmt -i 2 -ci -d "${sh[@]}"
   fi
+  step "typos and gitleaks: ${#all[@]} file(s)"
+  check typos --force-exclude "${all[@]}"
+  for f in "${all[@]}"; do check gitleaks dir --no-banner --redact "$f"; done
   if [ "${#wf[@]}" -gt 0 ]; then
     step "actionlint and zizmor: ${#wf[@]} file(s)"
     check actionlint "${wf[@]}"
@@ -125,6 +128,13 @@ check actionlint
 
 step "zizmor: workflow security (offline)"
 check zizmor --offline --no-progress .github/workflows
+
+step "typos: spelling"
+check typos
+
+step "gitleaks: secrets in the git history"
+# The repo is a bind mount owned by another user, so git needs it marked safe.
+check env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$ROOT" gitleaks git --no-banner --redact
 
 step "Unit tests: node --test"
 check node --import ./test/setup.mjs --test --test-reporter=dot 'test/**/*.test.mjs'

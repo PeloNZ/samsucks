@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Reviewed false positives"
+# Plex API documentation: example ratingKey and gridKey values and a truncated example token.
+paths = ['''^\.claude/skills/plex-api/''']
