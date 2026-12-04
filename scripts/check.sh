@@ -35,7 +35,7 @@ quick_check() {
   done
   [ "${#all[@]}" -gt 0 ] || return 0
   step "Biome: ${#all[@]} file(s)"
-  check biome ci --no-errors-on-unmatched "${all[@]}"
+  check biome ci --diagnostic-level=error --no-errors-on-unmatched "${all[@]}"
   if [ "${#js[@]}" -gt 0 ]; then
     step "ESLint: ${#js[@]} file(s)"
     check ensure_node_modules
@@ -66,7 +66,7 @@ fi
 SHELL_FILES=(scripts/*.sh tools/*.sh)
 
 step "Biome: JS, CSS, JSON lint and format"
-if [ "$FIX" = 1 ]; then check biome check --write .; else check biome ci .; fi
+if [ "$FIX" = 1 ]; then check biome check --write .; else check biome ci --diagnostic-level=error .; fi
 
 step "esbuild: app/js lowers to Chromium 56 (Tizen 4.0)"
 check esbuild app/js/main.js --bundle --format=iife --target=chrome56 --log-level=warning --outfile=/dev/null \

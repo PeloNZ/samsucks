@@ -18,7 +18,7 @@ test('a multi-disc album labels disc and two-digit track', () => {
 
 test('a multi-disc label needs no String.prototype.padStart, which Chromium 56 lacks', () => {
   const padStart = String.prototype.padStart;
-  // @ts-ignore: the test removes the method to stand in for Chromium 56.
+  // @ts-expect-error: the test removes the method to stand in for Chromium 56.
   String.prototype.padStart = undefined;
   try {
     assert.equal(trackLabel(track(3, 2), true), '2-03');
