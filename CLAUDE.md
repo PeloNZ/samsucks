@@ -11,12 +11,17 @@ Run every script in the Ubuntu amd64 dev container (`compose.yaml`). It matches 
     ./scripts/dev.sh                           # shell in the dev container (repo at /work); also starts devserver
     ./scripts/dev.sh <command>                 # run one command, e.g. ./scripts/dev.sh ./scripts/setup.sh
     ./scripts/web.sh                           # dev build, serve build/app on host port 8080 (PORT=n to change), open browser
-    ./scripts/dev.sh ./scripts/check.sh        # Biome lint + format, Chromium 56 syntax, shellcheck, shfmt, unit tests
+    ./scripts/dev.sh ./scripts/check.sh        # full gate: Biome, ESLint (Chromium 56 APIs), tsc and its ratchet, knip, jscpd, markdownlint, shellcheck, shfmt, actionlint, zizmor, typos, gitleaks, unit tests
     ./scripts/dev.sh ./scripts/check.sh --fix  # apply lint fixes and formatting
+    scripts/lint-run.sh ./scripts/check.sh --files app/js/nav.js   # quick check of named files; the git pre-commit hook and the Claude hooks use it
     ./scripts/dev.sh node --import ./test/setup.mjs --test 'test/**/*.test.mjs'                 # unit tests
     ./scripts/dev.sh node --import ./test/setup.mjs --test --test-name-pattern='CueTrack' 'test/**/*.test.mjs'  # one test
     docker compose logs -f devserver           # TV logs from dev builds (also build/tv.log)
     npm run tizen-skills                       # on the host: install Samsung's tizen-sdk-skills for Claude Code
+
+Git hooks come from `lefthook.yml` (`brew install lefthook && lefthook install` on the host). Pre-commit runs `check.sh --files` on the staged files; pre-push runs the full gate. `tools/claude-hooks/` holds a PostToolUse hook (checks the edited file) and a Stop hook (checks every changed file); `tools/claude-hooks/settings.example.json` shows the `.claude/settings.json` entries.
+
+`tsc-baseline.txt` holds the error counts of the strict flags that still have errors (`noImplicitAny`, `strictNullChecks`). `scripts/tsc-ratchet.sh` fails when a count rises or falls without a baseline update; `--update` writes the new counts. ESLint and the other npm tools install into the `samsucks-node-modules` volume on the first `check.sh`. Biome keeps `Object.prototype.hasOwnProperty` (rule `noPrototypeBuiltins` is off) because Chromium 56 lacks `Object.hasOwn`; ESLint enforces this.
 
 `npm run tizen-skills` installs Samsung's Tizen skills, agents and hooks into `.claude/` (gitignored; hooks go in `.claude/settings.local.json`), pinned in `skills-lock.json`. `package.json` holds scripts and one devDependency, `playwright` (exact version), for `tools/ui-check.mjs`; the app has no runtime npm dependencies.
 
