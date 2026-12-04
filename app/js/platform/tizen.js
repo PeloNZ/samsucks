@@ -104,7 +104,7 @@ export function registerKeys(extra = []) {
       () => {},
       e => warn('registerKeyBatch failed', e && e.name),
     );
-  } catch (e) {
+  } catch (/** @type {any} */ e) {
     warn('registerKeyBatch failed', e && e.name);
   }
 }

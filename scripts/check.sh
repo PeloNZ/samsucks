@@ -75,6 +75,9 @@ check esbuild app/js/main.js --bundle --format=iife --target=chrome56 --log-leve
 step "tsc: JSDoc types in app/js (non-strict, zero errors)"
 check tsc -p jsconfig.json --pretty false
 
+step "tsc ratchet: strict flags that still have errors cannot get worse"
+check ./scripts/tsc-ratchet.sh
+
 step "pnpm: dev dependencies match pnpm-lock.yaml"
 check ensure_node_modules
 

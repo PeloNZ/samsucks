@@ -213,7 +213,7 @@ function avplayAudio(listener) {
           },
           e => gen === generation && listener.onError('avplay prepare ' + ((e && e.name) || e)),
         );
-      } catch (e) {
+      } catch (/** @type {any} */ e) {
         // AVPlay throws a WebAPIException for a bad URL or state.
         listener.onError('avplay open ' + ((e && e.name) || e));
       }

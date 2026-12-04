@@ -29,7 +29,7 @@ export function createLaunch({ session, connection, signOut, go }) {
     if (session.accountToken === 'lan-dev' || session.userId != null) return;
     try {
       if (await connection.listUsers()) go.users();
-    } catch (e) {
+    } catch (/** @type {any} */ e) {
       if (!reroute(e)) warn('Home check failed', e.message);
     }
   }
@@ -40,7 +40,7 @@ export function createLaunch({ session, connection, signOut, go }) {
     try {
       const id = await session.server.get('/identity');
       if (id && id.machineIdentifier) connection.confirmServerId(id.machineIdentifier);
-    } catch (e) {
+    } catch (/** @type {any} */ e) {
       warn('saved server unreachable, re-resolving', e.message);
       try {
         await connection.reconnect();
@@ -77,7 +77,7 @@ export function createLaunch({ session, connection, signOut, go }) {
       let hasHome = true;
       try {
         hasHome = !!(await connection.listUsers());
-      } catch (e) {
+      } catch (/** @type {any} */ e) {
         warn('Home check failed', e.message);
       }
       if (hasHome) go.users();

@@ -96,7 +96,7 @@ export function createConnection({ auth, store, timers }) {
   async function guard(flow, work) {
     try {
       await work();
-    } catch (e) {
+    } catch (/** @type {any} */ e) {
       error('connection failed', e);
       flow.emit({ kind: 'failed', message: e.message, route: e.route });
     }

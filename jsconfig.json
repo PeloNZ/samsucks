@@ -10,6 +10,8 @@
     "alwaysStrict": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "useUnknownInCatchVariables": true,
     "target": "ES2017",
     "module": "ES2020",
     "lib": ["ES2017", "DOM"],

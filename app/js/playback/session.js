@@ -131,7 +131,7 @@ export function createPlayback(deps, listener) {
   async function run(atMs) {
     try {
       await open(atMs);
-    } catch (e) {
+    } catch (/** @type {any} */ e) {
       await fail(e.message || String(e));
     }
   }
@@ -281,7 +281,7 @@ export function createPlayback(deps, listener) {
         if (offset == null) offset = full.viewOffset || 0;
         state.position = offset;
         listener.onLoaded(state);
-      } catch (e) {
+      } catch (/** @type {any} */ e) {
         await fail(e.message || String(e));
         return;
       }
@@ -314,7 +314,7 @@ export function createPlayback(deps, listener) {
           player.play();
           setPaused(false);
         }
-      } catch (e) {
+      } catch (/** @type {any} */ e) {
         warn('seek failed, reopening', e.message);
         await run(ms);
       }

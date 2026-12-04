@@ -456,7 +456,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       let mc;
       try {
         mc = await getServer().playQueue(entry.queueId, { window: WINDOW });
-      } catch (e) {
+      } catch (/** @type {any} */ e) {
         if (gen !== generation) return;
         if (e && e.status === 404) {
           store.set(STORE_KEY, undefined);
@@ -652,7 +652,7 @@ export function createMusicSession({ getServer, getUserId, store, createAudio, d
       const run = getServer()
         .changePlayQueue(queueId, shuffled ? 'unshuffle' : 'shuffle')
         .then(mc => {
-          if (gen !== generation) return;
+          if (gen !== generation) return undefined;
           shuffled = !!mc.playQueueShuffled;
           order++;
           atEnd = false;
