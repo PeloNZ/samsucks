@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "tizen-sdk-skills": {
+      "source": "Samsung/tizen-agent-skills",
+      "sourceType": "github",
+      "ref": "6e66798ac8ddbf693ab3d160c790f6f32ca730a2",
+      "pluginVersion": "1.7.0"
+    }
+  }
+}

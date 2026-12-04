@@ -2,7 +2,7 @@
 # Install Samsung's tizen-sdk-skills for Claude Code into this project.
 #   npm run tizen-skills
 #
-# Fetches Samsung/tizen-agent-skills at a pinned commit into vendor/, runs
+# Fetches the repo and commit pinned in skills-lock.json into vendor/, runs
 # Samsung's installer with HOME set to a temporary folder (so it cannot touch
 # the real ~/.claude), then copies:
 #   skills, agents, hook scripts  -> .claude/        (gitignored)
@@ -12,10 +12,10 @@
 # Needs git, bash, rsync and Node 22+.
 set -euo pipefail
 
-REPO=https://github.com/Samsung/tizen-agent-skills.git
-REF=6e66798ac8ddbf693ab3d160c790f6f32ca730a2 # plugin version 1.7.0; no upstream tag for it
-
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+LOCK() { node -p "require('$ROOT/skills-lock.json').skills['tizen-sdk-skills'].$1"; }
+REPO="https://github.com/$(LOCK source).git"
+REF="$(LOCK ref)"
 SRC="$ROOT/vendor/tizen-agent-skills"
 CLAUDE="$ROOT/.claude"
 

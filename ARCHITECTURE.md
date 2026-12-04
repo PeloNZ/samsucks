@@ -401,7 +401,7 @@ sequenceDiagram
 - `tools/remote.mjs` sends real remote keys over the TV websocket (`TV_REMOTE_TOKEN`).
 - `tools/ui-check.mjs <scenario>` drives a dev build in headless Chromium at 1920×1080 with inline Plex fixtures. It aborts on any other request. `check.sh` does not run it.
 - A release bundle holds no dev code. `check.sh` fails if one has `startDevRemote` or the devserver paths, or if a dev bundle lacks `startDevRemote`.
-- `npm run tizen-skills` (`tools/install-tizen-skills.sh`) installs Samsung's Tizen skills, agents and hooks into `.claude/` at a pinned commit. Hooks go in `.claude/settings.local.json`. These are for the Claude Code agent. The app does not use them.
+- `npm run tizen-skills` (`tools/install-tizen-skills.sh`) installs Samsung's Tizen skills, agents and hooks into `.claude/` at the commit pinned in `skills-lock.json`. Hooks go in `.claude/settings.local.json`. These are for the Claude Code agent. The app does not use them.
 
 ## Extension points
 
