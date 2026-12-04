@@ -9,6 +9,7 @@ ARG BIOME_VERSION=1.9.4
 ARG SHFMT_VERSION=3.15.0
 ARG SHELLCHECK_VERSION=0.12.0
 ARG TYPESCRIPT_VERSION=7.0.2
+ARG PNPM_VERSION=11.9.0
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -30,9 +31,13 @@ RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-l
       | tar -xz -C /usr/local/bin --strip-components=2 package/bin/esbuild
 
 # tsc type-checks the JSDoc types in app/js (scripts/check.sh).
-RUN npm install -g "typescript@${TYPESCRIPT_VERSION}"
+# pnpm installs ESLint and its plugins from package.json (scripts/check.sh).
+RUN npm install -g "typescript@${TYPESCRIPT_VERSION}" "pnpm@${PNPM_VERSION}"
 
 # The Tizen installer refuses to run as root.
 RUN useradd -m -s /bin/bash dev
+# /work/node_modules is a volume (compose.yaml, check.yml) so Linux packages stay apart from the
+# host's. A new volume copies the owner of this directory.
+RUN mkdir -p /work/node_modules && chown dev:dev /work /work/node_modules
 USER dev
 WORKDIR /work

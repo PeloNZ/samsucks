@@ -14,6 +14,7 @@ x-base: &base
   platform: linux/amd64
   volumes:
     - .:/work
+    - node_modules:/work/node_modules
     - home:/home/dev
   environment:
     HOST_IP: ${HOST_IP:-}
@@ -36,3 +37,5 @@ services:
 volumes:
   home:
     name: samsucks-home # keeps the Tizen tools, certificates and downloads
+  node_modules:
+    name: samsucks-node-modules # Linux copies of the package.json dev dependencies

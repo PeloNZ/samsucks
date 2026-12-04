@@ -85,6 +85,8 @@ export class HttpError extends Error {
 export async function request(url, { method = 'GET', token, params, timeout = 15000, body, raw } = {}) {
   const headers = Object.assign({ Accept: 'application/json' }, identity());
   if (token) headers['X-Plex-Token'] = token;
+  // Chromium 56 has no AbortController; the typeof check skips the timeout there.
+  // eslint-disable-next-line compat/compat
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), timeout) : 0;
   const full = withQuery(url, params);

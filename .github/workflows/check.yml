@@ -31,4 +31,4 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Run check.sh
-        run: docker run --rm --user dev -v "$PWD":/work -w /work samsucks-dev ./scripts/check.sh
+        run: docker run --rm --user dev -v "$PWD":/work -v /work/node_modules -w /work samsucks-dev ./scripts/check.sh

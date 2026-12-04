@@ -23,6 +23,16 @@ check esbuild app/js/main.js --bundle --format=iife --target=chrome56 --log-leve
 step "tsc: JSDoc types in app/js (non-strict, zero errors)"
 check tsc -p jsconfig.json --pretty false
 
+step "pnpm: dev dependencies match pnpm-lock.yaml"
+ensure_node_modules() {
+  cmp -s pnpm-lock.yaml node_modules/.pnpm/lock.yaml && return 0
+  pnpm install --frozen-lockfile --store-dir "$HOME/.pnpm-store"
+}
+check ensure_node_modules
+
+step "ESLint: Chromium 56 built-ins and web APIs in app/js"
+check node_modules/.bin/eslint app/js
+
 step "Build output: release bundle has no dev code, dev bundle has it"
 build_output_check() {
   local tmp rc=0 version
