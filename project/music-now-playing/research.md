@@ -178,7 +178,7 @@ Thresholds are chosen here from the measured baselines (Now-playing 59 to 61 fps
 
 ### Step 0. On the host: CORS and levels (no TV)
 
-```
+```text
 curl -sI -H 'Origin: http://example.invalid' "$PLEX_SERVER_URL<PART_KEY>?X-Plex-Token=$PLEX_TOKEN" | grep -i '^access-control'
 node .claude/skills/plex-api/scripts/call.mjs /library/streams/<AUDIO_STREAM_ID>/levels subsample=50
 ```
@@ -187,7 +187,7 @@ node .claude/skills/plex-api/scripts/call.mjs /library/streams/<AUDIO_STREAM_ID>
 
 ### Step 1. WebGL 1, WebGL 2 and AudioContext
 
-```
+```text
 tools/tveval.sh '(function(){var r={};["webgl","experimental-webgl","webgl2"].forEach(function(n){try{r[n]=!!document.createElement("canvas").getContext(n)}catch(e){r[n]="err"}});var g=document.createElement("canvas").getContext("webgl");if(g){var d=g.getExtension("WEBGL_debug_renderer_info");r.renderer=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER);r.maxTex=g.getParameter(g.MAX_TEXTURE_SIZE);r.ext=g.getSupportedExtensions().length}r.audioCtx=!!(window.AudioContext||window.webkitAudioContext);r.ua=navigator.userAgent;return JSON.stringify(r)})()'
 ```
 
@@ -197,7 +197,7 @@ Pass: `"webgl":true` (needed for options C; the 2x2 background may already use i
 
 Define the helper once, then run the matrix. Open the Now-playing screen first so the numbers include the real screen. Each run is 8 s.
 
-```
+```text
 tools/tveval.sh 'window.__vz=function(kind,w,h,sec){var c,g,x,bars,d=[],t0,last,loop,ut,i;if(kind==="dom"){c=document.createElement("div");c.style.cssText="position:fixed;left:0;top:0;width:1920px;height:1080px;z-index:99999";bars=[];for(i=0;i<32;i++){var b=document.createElement("div");b.style.cssText="position:absolute;bottom:0;left:"+(i*58+30)+"px;width:44px;height:900px;background:#4cf;transform-origin:50% 100%";c.appendChild(b);bars.push(b)}}else{c=document.createElement("canvas");c.width=w;c.height=h;c.style.cssText="position:fixed;left:0;top:0;z-index:99999;transform-origin:0 0;transform:scale("+1920/w+")";if(kind==="2d"){x=c.getContext("2d")}else{g=c.getContext("webgl");var sh=function(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));g.attachShader(p,sh(g.FRAGMENT_SHADER,"precision mediump float;uniform float t;uniform vec2 r;void main(){vec2 q=gl_FragCoord.xy/r;float a=0.;for(int i=0;i<"+(kind==="glheavy"?24:1)+";i++){q+=0.02*vec2(sin(q.y*9.+t+float(i)),cos(q.x*9.-t));a+=q.x*q.y;}gl_FragColor=vec4(fract(a),q,1.);}"));g.bindAttribLocation(p,0,"p");g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return "link failed "+g.getProgramInfoLog(p);g.useProgram(p);var bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.uniform2f(g.getUniformLocation(p,"r"),w,h);ut=g.getUniformLocation(p,"t")}}document.body.appendChild(c);return new Promise(function(ok){loop=function(now){if(!t0)t0=last=now;else d.push(now-last);last=now;if(bars){for(i=0;i<32;i++)bars[i].style.transform="scaleY("+(0.2+0.6*Math.abs(Math.sin(now/300+i/5)))+")"}else if(x){x.clearRect(0,0,w,h);for(i=0;i<64;i++){x.fillStyle="hsl("+i*5+",80%,50%)";var bh=h*(0.2+0.6*Math.abs(Math.sin(now/300+i/5)));x.fillRect(i*w/64+2,h-bh,w/64-4,bh)}}else{g.uniform1f(ut,now/1000);g.drawArrays(g.TRIANGLE_STRIP,0,4)}if(now-t0<sec*1000)requestAnimationFrame(loop);else{document.body.removeChild(c);var s=d.reduce(function(a,b){return a+b},0);d.sort(function(a,b){return a-b});ok("fps="+Math.round(d.length*1000/s)+" p50="+d[d.length>>1].toFixed(0)+" p95="+d[Math.floor(d.length*0.95)].toFixed(0)+" max="+d[d.length-1].toFixed(0))}};requestAnimationFrame(loop)})};"vz ready"'
 tools/tveval.sh '__vz("2d",1920,1080,8)' 20
 tools/tveval.sh '__vz("2d",480,270,8)' 20
@@ -216,7 +216,7 @@ Pass: `fps >= 30` and `p95 <= 50`. Better: `fps >= 50`. Fail: `fps < 30` or `p95
 
 Run on the Now-playing screen with music playing. The visualiser and the key bench run together.
 
-```
+```text
 tools/tveval.sh 'Promise.all([__vz("gl1",960,540,6),__bench(["right","left","right","left"],400)]).then(function(r){return r.join(" | ")})' 20
 ```
 
@@ -224,7 +224,7 @@ Use the canvas kind and size that passed step 2. Pass: the second result has `p9
 
 ### Step 4. AVPlay spectrum bands
 
-```
+```text
 tools/tveval.sh '(function(){var av=webapis.avplay,url=__ss.session.server.url(__ss.music.current().Media[0].Part[0].key),n=0,first=null,mx=0,f=function(b){n++;if(!first)first=Array.prototype.slice.call(b);for(var i=0;i<b.length;i++)mx=Math.max(mx,Math.abs(b[i]))};try{av.stop();av.close()}catch(e){}av.open(url);try{av.setSoundAnalysisListener(window.OBJ?{ongetbandsarray:f,ongetexception:function(e){first="get "+e.name},onsetexception:function(e){first="set "+e.name}}:f)}catch(e){return "set failed "+e.name}return new Promise(function(ok){av.prepareAsync(function(){av.play();setTimeout(function(){var r=JSON.stringify({calls:n,len:first&&first.length,first:first,max:mx});try{av.unsetSoundAnalysisListener()}catch(e){}av.stop();av.close();ok(r)},5000)},function(e){ok("prepare failed "+e)})})})()' 30
 ```
 
@@ -232,7 +232,7 @@ Pass: `calls` is at least 100 in 5 s (the page says every 30 ms, so about 160), 
 
 ### Step 5. `<audio>` and `AnalyserNode`
 
-```
+```text
 tools/tveval.sh '(function(cors){var a=document.createElement("audio");if(cors)a.crossOrigin="anonymous";a.src=__ss.session.server.url(__ss.music.current().Media[0].Part[0].key);var C=window.AudioContext||window.webkitAudioContext,x=new C(),an=x.createAnalyser(),b=new Uint8Array(512),s=[],i;an.fftSize=1024;x.createMediaElementSource(a).connect(an);an.connect(x.destination);__ss.music.pause();return new Promise(function(ok){a.onerror=function(){ok("audio error "+(a.error&&a.error.code))};a.play().then(function(){var k=0,h=setInterval(function(){an.getByteFrequencyData(b);var m=0;for(i=0;i<512;i++)m=Math.max(m,b[i]);s.push(m);if(++k===20){clearInterval(h);a.pause();ok(JSON.stringify({ctx:x.state,t:a.currentTime,max:s}))}},250)},function(e){ok("play failed "+e.name)})})})(true)' 30
 ```
 
@@ -242,7 +242,7 @@ The snippet pauses the app's own music first, so any sound you hear comes from t
 
 Needs step 0 to pass. In the app, read the levels once and sync them to the player clock.
 
-```
+```text
 tools/tveval.sh 'fetch(__ss.session.server.url("/library/streams/"+__ss.music.current().Media[0].Part[0].Stream.filter(function(s){return s.streamType===2})[0].id+"/levels",{subsample:300}),{headers:{Accept:"application/json"}}).then(function(r){return r.status+" "+r.headers.get("content-type")})'
 ```
 
@@ -252,7 +252,7 @@ Pass: `200 application/json`. Fail: `404` or `403`. (`Server.url` adds the token
 
 Use a FLAC track of 4 minutes or more.
 
-```
+```text
 tools/tveval.sh '(function(){var t=performance.now(),x=new (window.AudioContext||window.webkitAudioContext)();return fetch(__ss.session.server.url(__ss.music.current().Media[0].Part[0].key)).then(function(r){return r.arrayBuffer()}).then(function(b){var t1=performance.now();return new Promise(function(ok,no){x.decodeAudioData(b,function(a){ok(JSON.stringify({fetchMs:Math.round(t1-t),decodeMs:Math.round(performance.now()-t1),bytes:b.byteLength,sec:Math.round(a.duration),rate:a.sampleRate,ch:a.numberOfChannels,floatMB:Math.round(a.length*a.numberOfChannels*4/1048576)}))},no)})})})()' 120
 ```
 

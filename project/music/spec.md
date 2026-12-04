@@ -136,7 +136,7 @@ These come from the prototype. They show layout, not final sizes.
 
 Music tab, Discover:
 
-```
+```text
 Music    ( Discover )  Albums  Artists  Playlists          [♪ Elephant · The White Stripes]
 Stations
 [ Library ] [ Deep Cuts ] [ Time Travel ] [ Random Album ] ...
@@ -152,7 +152,7 @@ Recently Added in Music
 
 Album page:
 
-```
+```text
                                                          [♪ chip]
 [ cover  ]   1  Track one                                  3:41
 [ 600 px ]   2  Track two                                  4:02
@@ -163,7 +163,7 @@ Artist · 2019
 
 Now-playing:
 
-```
+```text
                                                          [♪ chip]
 [ cover  ]   Playing from Album
 [ 600 px ]   Title

@@ -84,6 +84,15 @@ check ensure_node_modules
 step "ESLint: Chromium 56 built-ins and web APIs in app/js"
 check node_modules/.bin/eslint app/js
 
+step "knip: unused files, exports and dependencies"
+check node_modules/.bin/knip
+
+step "jscpd: copy-pasted code in app/js"
+check node_modules/.bin/jscpd
+
+step "markdownlint: broken links and bare code fences"
+check node_modules/.bin/markdownlint-cli2
+
 step "Build output: release bundle has no dev code, dev bundle has it"
 build_output_check() {
   local tmp rc=0 version

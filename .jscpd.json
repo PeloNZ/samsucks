@@ -1,0 +1,9 @@
+{
+  "path": ["app/js"],
+  "ignore": ["app/js/vendor/**"],
+  "minLines": 6,
+  "minTokens": 50,
+  "threshold": 1,
+  "reporters": ["console"],
+  "silent": true
+}

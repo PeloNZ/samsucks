@@ -1,0 +1,13 @@
+{
+  // Only rules that find real mistakes: broken links and code fences without a language.
+  // Line length, table style and spacing rules are off; Biome does not format Markdown.
+  "config": {
+    "default": false,
+    "MD011": true,
+    "MD040": true,
+    "MD042": true,
+    "MD051": true
+  },
+  "globs": ["*.md", "docs/**/*.md", "project/**/*.md"],
+  "gitignore": true
+}

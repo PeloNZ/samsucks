@@ -272,7 +272,7 @@ The tag must match the `config.xml` version, or the release job fails before it 
 <details>
 <summary><b>How the code is laid out</b></summary>
 
-```
+```text
 app/            the whole TV app; build.sh copies it to build/app; package.sh signs it
   js/screens/   home, library, detail, player, search, settings, login
   js/ui/        rows, grids, tiles, image loader, backdrop, perf overlay

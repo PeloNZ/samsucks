@@ -1,0 +1,23 @@
+name: audit
+
+# A weekly check of the npm dev dependencies against the registry's advisories. check.yml does not
+# run it, so a new advisory never fails an unrelated pull request.
+on:
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: pnpm audit
+        run: npx --yes pnpm@11.9.0 audit --audit-level moderate

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["app/js/main.js", "test/setup.mjs", "test/**/*.test.mjs", "tools/*.mjs", "app/js/dev/*.js"],
+  "project": ["app/js/**/*.js", "test/**/*.mjs", "tools/*.mjs"],
+  "ignore": ["app/js/vendor/**"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreDependencies": ["jscpd", "markdownlint-cli2"]
+}
