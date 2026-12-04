@@ -10,6 +10,8 @@ ARG SHFMT_VERSION=3.15.0
 ARG SHELLCHECK_VERSION=0.12.0
 ARG TYPESCRIPT_VERSION=7.0.2
 ARG PNPM_VERSION=11.9.0
+ARG ACTIONLINT_VERSION=1.7.12
+ARG ZIZMOR_VERSION=1.33.1
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -17,11 +19,15 @@ RUN apt-get update \
       cpio rpm2cpio libkf5itemmodels5 libkf5kiowidgets5 libkchart2 \
  && rm -rf /var/lib/apt/lists/*
 
-# Checkers for scripts/check.sh: Biome (JS/CSS/JSON lint + format), shellcheck and shfmt (shell).
+# Checkers for scripts/check.sh: Biome (JS/CSS/JSON lint + format), shellcheck and shfmt (shell), actionlint and zizmor (workflows).
 RUN curl -fsSL "https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-${BIOME_VERSION}.tgz" \
       | tar -xz -C /usr/local/bin --strip-components=1 package/biome \
  && curl -fsSL -o /usr/local/bin/shfmt "https://github.com/mvdan/sh/releases/download/v${SHFMT_VERSION}/shfmt_v${SHFMT_VERSION}_linux_amd64" \
  && chmod +x /usr/local/bin/shfmt \
+ && curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
+      | tar -xz -C /usr/local/bin actionlint \
+ && curl -fsSL "https://github.com/zizmorcore/zizmor/releases/download/v${ZIZMOR_VERSION}/zizmor-x86_64-unknown-linux-gnu.tar.gz" \
+      | tar -xz -C /usr/local/bin zizmor \
  && curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz" \
       | tar -xJ -C /usr/local/bin --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
 

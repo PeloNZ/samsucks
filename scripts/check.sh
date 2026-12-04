@@ -75,6 +75,12 @@ check shellcheck -S style "${SHELL_FILES[@]}"
 step "shfmt: shell format"
 if [ "$FIX" = 1 ]; then check shfmt -i 2 -ci -w "${SHELL_FILES[@]}"; else check shfmt -i 2 -ci -d "${SHELL_FILES[@]}"; fi
 
+step "actionlint: workflow syntax, expressions and embedded shell"
+check actionlint
+
+step "zizmor: workflow security (offline)"
+check zizmor --offline --no-progress .github/workflows
+
 step "Unit tests: node --test"
 check node --import ./test/setup.mjs --test --test-reporter=dot 'test/**/*.test.mjs'
 
